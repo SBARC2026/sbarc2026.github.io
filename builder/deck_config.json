@@ -28,8 +28,8 @@
           "05-1",
           "05-7"
         ],
-        "date": "2026-11-24",
-        "legend": "Tue 24 Nov",
+        "date": "2026-11-30",
+        "legend": "Mon 30 Nov",
         "color": "#E0912B",
         "tint": "#FAEBD9"
       },
@@ -38,8 +38,8 @@
           "05-4",
           "05-8"
         ],
-        "date": "2026-12-01",
-        "legend": "Tue 1 Dec",
+        "date": "2026-12-15",
+        "legend": "Tue 15 Dec",
         "color": "#7A5C9E",
         "tint": "#EEE8F4"
       },
@@ -48,15 +48,15 @@
           "05-3",
           "05-2"
         ],
-        "date": "2026-12-08",
-        "legend": "Tue 8 Dec",
+        "date": "2026-12-31",
+        "legend": "Thu 31 Dec",
         "color": "#C2412F",
         "tint": "#F7E3DF"
       }
     ],
     "status_note": "Target for each partial handover: 92% progress. Clusters 05-9 and 05-10 are partially handed over.",
     "handover_pct": 92,
-    "title": "Partial handover · two clusters a week"
+    "title": "Partial handover · all ten clusters by 31 Dec"
   },
   "_help": "Edit the steps (clusters, target date) and status_note here when the handover plan changes. A step handed over gets \"done\": true. Clusters not listed show as 'Not yet set'. Add a step by copying a line (give it its own color and tint).",
   "logos": [
