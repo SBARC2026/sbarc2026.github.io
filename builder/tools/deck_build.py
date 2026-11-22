@@ -5,7 +5,7 @@ Nothing in the slides is typed by hand: every figure comes from
   - the P6 weekly export        builder/p6/p6.bin (encrypted; needs SBARC_PASSWORD)
   - the exec dashboard          builder/_data/exec   (daily report: villas, buildings, manpower, site layout)
   - the Management Tracking dashboard  builder/_data/frame_p02b.html (recovery plan, actuals)
-  - builder/deck_config.json    handover sequence and target dates (edit this file for the handover slide)
+  - builder/deck_config.json    villa delivery priority: clusters in order, dates, items after delivery (edit this file for slide 6)
 
 Usage:  SBARC_PASSWORD=... python3 builder/tools/deck_build.py --out <folder> [--today YYYY-MM-DD]
 Writes  <folder>/project/slides/{progress,manpower,works,villas,external,handover}.html
@@ -285,8 +285,9 @@ def s_plan(F, V, B, ext, today):
     return s3, s4, s5
 
 
-# ---------------------------------------------------------------- slide 6: partial handover
+# ---------------------------------------------------------------- slide 6: villa delivery priority
 def s_handover(L, VI, VA):
+    """Villa delivery priority: clusters in delivery order with dates, map coloured by cluster, items that follow after delivery."""
     cfg = json.load(open(CFG))['handover']
     site = next(x for x in L if x['kind'] == 'site')
     vill = [v.split(',') for v in site['villas'].split(';')]
@@ -294,62 +295,43 @@ def s_handover(L, VI, VA):
     cls = {c.split(',')[0]: c.split(',') for c in site['clusters'].split(';')}
     tot = {v['villa']: v['total'] for v in VI}
     cl_of = {v['villa']: v['cluster'] for v in VI}
-    step_of = {c: i for i, s in enumerate(cfg['steps']) for c in s['clusters']}
-    COL = [s['color'] for s in cfg['steps']]; TINT = [s['tint'] for s in cfg['steps']]
-    circ = ''.join(f'<circle cx="{x}" cy="{y}" r="38" fill="{COL[step_of[c]] if c in step_of else "#C4CAD3"}"/>' for _, x, y, c in vill)
+    steps = cfg['steps']
+    rank = {c: i for i, s in enumerate(steps) for c in s['clusters']}
+    COL = [s['color'] for s in steps]
+    circ = ''.join(f'<circle cx="{x}" cy="{y}" r="38" fill="{COL[rank[c]] if c in rank else "#C4CAD3"}"/>' for _, x, y, c in vill)
     rect = ''.join(f'<rect x="{int(x) - 34}" y="{int(y) - 34}" width="68" height="68" rx="8" fill="#14304F"/>' for _, x, y in bld)
-    ready_lab = ' '.join(f'cluster {c}' for c in cfg['steps'][0]['clusters'])
-    svg = (f'<svg aria-label="Site layout: {len(vill)} villas coloured by handover sequence. Dark squares are the {len(bld)} buildings." width="780" height="627" viewBox="-23 -5 3038 2443">'
+    svg = (f'<svg aria-label="Site layout: {len(vill)} villas coloured by delivery priority of their cluster. Dark squares are the {len(bld)} buildings." width="780" height="627" viewBox="-23 -5 3038 2443">'
            f'<path d="{site["boundary"]}" fill="#F1EEE4" stroke="#B9B29D" stroke-width="10" stroke-linejoin="round"/>{circ}{rect}</svg>')
     lab = ''
     for c, v in sorted(cls.items()):
-        n = int(c.split('-')[1]); left = (int(v[1]) + 23) * 780 / 3038 - 22; top = (int(v[2]) + 5) * 627 / 2443 - 17
-        lab += f'<p style="position:absolute;left:{left:.0f}px;top:{top:.0f}px;width:{50 if n > 9 else 44}px;text-align:center;font-size:24px;font-weight:600;color:#14304F;text-shadow:0 0 4px #FFFEFB, 0 0 4px #FFFEFB, 0 0 6px #FFFEFB">{n}</p>'
+        if c not in rank: continue
+        n = rank[c] + 1; left = (int(v[1]) + 23) * 780 / 3038 - 22; top = (int(v[2]) + 5) * 627 / 2443 - 17
+        lab += f'<p style="position:absolute;left:{left:.0f}px;top:{top:.0f}px;width:{50 if n > 9 else 44}px;text-align:center;font-size:24px;font-weight:700;color:#14304F;text-shadow:0 0 4px #FFFEFB, 0 0 4px #FFFEFB, 0 0 6px #FFFEFB">{n}</p>'
     mp = (f'<div style="position:relative;width:780px;height:627px;background:#FFFEFB;border:1px solid #DDD8CA;border-radius:14px">{svg}{lab}'
-          f'<p style="position:absolute;left:24px;top:20px;width:420px;font-size:24px;color:#5A6577">Numbers = cluster 05-n</p><p style="position:absolute;left:24px;bottom:18px;width:420px;font-size:24px;color:#5A6577">■ Buildings ({len(bld)})</p></div>')
+          f'<p style="position:absolute;left:24px;top:20px;width:520px;font-size:24px;color:#5A6577">Number = delivery order (1 first)</p><p style="position:absolute;left:24px;bottom:18px;width:420px;font-size:24px;color:#5A6577">■ Buildings ({len(bld)})</p></div>')
     cavg = lambda c: sum(tot[v] for v in tot if cl_of[v] == c) / sum(1 for v in tot if cl_of[v] == c)
     cnt = lambda cs: sum(1 for v in cl_of if cl_of[v] in cs)
-    thr = cfg.get('handover_pct')
     wd = lambda d: datetime.date.fromisoformat(d).strftime('%a') + ' ' + fd(d)
-    pcol = lambda v: '#17694A' if thr and v * 100 >= thr - 0.5 else '#A8440F'
-    rows = ''; planned = set()
-    for i, s in enumerate(cfg['steps']):
-        planned.update(s['clusters'])
-        prog = ' · '.join(f'<span style="color:{pcol(cavg(c))}">{cavg(c) * 100:.0f}%</span>' for c in s['clusters'])
-        st = f'<span style="color:#17694A">✓ {s.get("done_label", "Done")}</span>' if s.get('done') else wd(s['date'])
-        rows += (f'<tr style="background:{TINT[i]}"><td>{i + 1}</td><td>{", ".join(s["clusters"])}</td><td style="text-align:right">{cnt(s["clusters"])}</td>'
-                 f'<td style="text-align:right">{prog}</td><td style="text-align:right">{s.get("target_pct", thr)}%</td><td style="text-align:right">{st}</td></tr>')
-    rest = sorted(set(cls) - planned, key=lambda c: -cavg(c))
+    rows = ''; k = 0
+    for i, s in enumerate(steps):
+        n = cnt(s['clusters']); first, last = k + 1, k + n; k = last
+        st = f'<span style="color:#17694A">✓ {s.get("done_label", "Delivered")}</span>' if s.get('done') else wd(s['date'])
+        rows += (f'<tr><td><span style="color:{s["color"]};font-size:28px">●</span> {i + 1}</td><td style="font-weight:600">{", ".join(s["clusters"])}</td><td style="text-align:right">{n}</td>'
+                 f'<td style="text-align:right;color:#5A6577">{first}–{last}</td><td style="text-align:right">{" · ".join(f"{cavg(c) * 100:.0f}%" for c in s["clusters"])}</td><td style="text-align:right">{st}</td></tr>')
     th = lambda w, t, r=0: f'<th style="width:{w}%;text-align:{"right" if r else "left"};color:#5A6577;font-weight:600">{t}</th>'
-    tbl = f'<table style="font-size:24px;color:#14304F;padding:12px 10px"><tr>{th(5, "#")}{th(24, "Clusters")}{th(10, "Villas", 1)}{th(20, "Progress", 1)}{th(11, "Target", 1)}{th(30, "Status", 1)}</tr>{rows}</table>'
-    dot = lambda c, t: f'<p style="font-size:24px;color:#46546A"><span style="color:{c}">●</span> {t}</p>'
-    legend = '<div style="display:flex;gap:24px;flex-wrap:wrap">' + ''.join(dot(COL[i], cfg['steps'][i].get('legend') or f'Step {i + 1}') for i in range(len(COL))) + dot('#C4CAD3', 'Later') + '</div>'
-    first = [v for v in cl_of if cl_of[v] in cfg['steps'][0]['clusters']]
-    plan_v = [v for v in cl_of if cl_of[v] in planned]
-    done_ed = {r['villa'] for r in VA if r['activity'] == 'External doors' and r['status'] == 'Done'}
-    todo_cl = {c for s in cfg['steps'] if not s.get('done') for c in s['clusters']}
-    todo_v = [v for v in cl_of if cl_of[v] in todo_cl]
-    need = sum(1 for v in todo_v if v not in done_ed)
-    s0 = cfg['steps'][0]
-    ns = next((x for x in cfg['steps'] if not x.get('done')), None)
-    nxt = (f" Next: {' and '.join(ns['clusters'])} at {' and '.join(f'{cavg(c) * 100:.0f}%' for c in ns['clusters'])} now, to reach {thr}% by {fd(ns['date'])}." if ns and thr else '')
-
-    def stat(big, tc, t):
-        return f'<div style="flex:1;display:flex;flex-direction:column;gap:6px;background:#FFFEFB;border:1px solid #DDD8CA;border-radius:14px;box-shadow:0 2px 8px rgba(20,48,79,0.06);padding:20px 22px"><p style="{SG};font-size:44px;font-weight:700;line-height:1.1;color:{tc}">{big}</p><p style="font-size:24px;line-height:1.3;color:#46546A">{t}</p></div>'
-    cards = []
-    done_v = [v for v in cl_of if any(cl_of[v] in s['clusters'] for s in cfg['steps'] if s.get('done'))]
-    if done_v: cards.append(stat(f'{len(done_v)} villas', '#17694A', 'Partially handed over: ' + ', '.join(c for s in cfg['steps'] if s.get('done') for c in s['clusters'])))
-    if ns:
-        gap = max(0, thr - min(cavg(c) * 100 for c in ns['clusters'])) if thr else 0
-        cards.append(stat(fd(ns['date']), '#2E6FB7', f'Next: {", ".join(ns["clusters"])} · {cnt(ns["clusters"])} villas' + (f' · +{gap:.0f} pts to {thr}%' if gap >= 0.5 else '')))
-    cards.append(stat(f'{need} villas', '#A8440F', f'of the {len(todo_v)} still to hand over need external doors'))
-    stats = '<div style="display:flex;gap:16px">' + ''.join(cards) + '</div>'
-    right = f'<div style="flex:1;display:flex;flex-direction:column;gap:22px"><h3 style="{SG};font-size:28px;font-weight:700;color:#14304F">Sequence · partial handover at {thr}% progress</h3>{tbl}{legend}{stats}</div>'
-    body = f'<div style="display:flex;gap:48px;align-items:flex-start">{mp}{right}</div>'
-    seq = '; '.join(f'step {i + 1}: {", ".join(s["clusters"])} ({cnt(s["clusters"])} villas), {"handed over (partial)" if s.get("done") else "target " + fdl(s["date"])}' for i, s in enumerate(cfg['steps']))
-    aside = (f'The November plan covers {len(cfg["steps"][0]["clusters"]) + sum(len(s["clusters"]) for s in cfg["steps"][1:])} villa clusters, {len(plan_v)} villas. Sequence and target dates: {seq}. '
-             f'{"The other clusters are not in the plan and have no target date yet. " if rest else ""}{cfg["status_note"]}{nxt} Target dates are the dates set in the handover configuration, not contractual handover dates.')
-    return slide('handover', cfg['kicker'], cfg.get('title', 'Partial handover layout &amp; plan'), body, aside, pad='96px 128px 96px', gap=28, tsize=60, font="'Inter', Arial, sans-serif").replace(f'<h1 style="{BC};font-size:60px', f'<h1 style="{SG};font-size:60px')
+    tbl = (f'<table style="font-size:24px;color:#14304F;padding:4px 10px"><tr>{th(10, "#")}{th(18, "Cluster")}{th(12, "Villas", 1)}{th(16, "Order", 1)}{th(16, "Progress", 1)}{th(28, "Date", 1)}</tr>{rows}</table>')
+    aft = cfg.get('after', [])
+    half = (len(aft) + 1) // 2
+    col = lambda xs, o: '<div style="flex:1;display:flex;flex-direction:column;gap:4px">' + ''.join(f'<p style="font-size:24px;line-height:1.3;color:#46546A">{o + j + 1}. {t}</p>' for j, t in enumerate(xs)) + '</div>'
+    card = (f'<div style="display:flex;flex-direction:column;gap:8px;background:#FFF8E7;border:1px solid #E8D59A;border-radius:14px;padding:18px 22px">'
+            f'<h3 style="{SG};font-size:28px;font-weight:700;color:#14304F">Delivered at major finish · items that follow after delivery</h3>'
+            f'<div style="display:flex;gap:24px">{col(aft[:half], 0)}{col(aft[half:], half)}</div></div>') if aft else ''
+    right = f'<div style="flex:1;display:flex;flex-direction:column;gap:18px">{tbl}{card}</div>'
+    body = f'<p style="font-size:24px;color:#D7DEE8;margin-top:-18px;position:relative">{cfg.get("subtitle", "")}</p><div style="display:flex;gap:48px;align-items:flex-start">{mp}{right}</div>'
+    seq = '; '.join(f'{i + 1}. {", ".join(s["clusters"])} ({cnt(s["clusters"])} villas, {s.get("done_label", "delivered").lower() if s.get("done") else fdl(s["date"])})' for i, s in enumerate(steps))
+    aside = (f'Villa delivery priority, {len(steps)} clusters in delivery order: {seq}. Villas are delivered at major finish; ' + ', '.join(a.lower() for a in aft) + ' follow after delivery. '
+             f'Progress is the cluster average from the latest daily report. Source: {cfg.get("source", "delivery priority layout")}.')
+    return slide('handover', cfg['kicker'], cfg.get('title', 'Project Delivery Priority'), body, aside, pad='96px 128px 96px', gap=28, tsize=60, font="'Inter', Arial, sans-serif").replace(f'<h1 style="{BC};font-size:60px', f'<h1 style="{SG};font-size:60px')
 
 
 # ---------------------------------------------------------------- main
