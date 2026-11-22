@@ -32,6 +32,26 @@
         "legend": "Tue 24 Nov",
         "color": "#E0912B",
         "tint": "#FAEBD9"
+      },
+      {
+        "clusters": [
+          "05-4",
+          "05-8"
+        ],
+        "date": "2026-12-01",
+        "legend": "Tue 1 Dec",
+        "color": "#7A5C9E",
+        "tint": "#EEE8F4"
+      },
+      {
+        "clusters": [
+          "05-3",
+          "05-2"
+        ],
+        "date": "2026-12-08",
+        "legend": "Tue 8 Dec",
+        "color": "#C2412F",
+        "tint": "#F7E3DF"
       }
     ],
     "status_note": "Target for each partial handover: 92% progress. Clusters 05-9 and 05-10 are partially handed over.",
