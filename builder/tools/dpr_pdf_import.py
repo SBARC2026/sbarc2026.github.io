@@ -68,8 +68,12 @@ def main():
         rows = sorted([w for w in ws if 60 < w['x0'] < 120 and 200 < w['top'] < 620], key=lambda w: w['top'])
         cl = next(w['text'] for w in ws if re.fullmatch(r'05-\d+', w['text']))
         yc = lambda w: int((w['top'] + w['bottom']) / 2)
-        cols = next((r for r in (runs(im, yc(w) - 9, 100, 1000) for w in rows) if len(r) == 29), None)
-        assert cols, ('no 29 columns on page', pg)
+        cols = next((r for r in (runs(im, yc(w) - 9, 100, 1000) for w in rows) if len(r) in (29, 32)), None)
+        assert cols, ('no 29 or 32 columns on page', pg)
+        if len(cols) == 32:  # report 702+: GRC, sanitary ware and HVAC 3rd fix added; not in the BOQ index, dropped
+            hx = [w['x0'] for w in ws if w['text'] in ('GRC', 'Sanitary', '3rd') and w['top'] < 230]
+            drop = {min(range(len(cols)), key=lambda i: abs(cols[i][0] - x)) for x in hx}; cols = [c for i, c in enumerate(cols) if i not in drop]
+            assert len(cols) == 29, ('could not drop the 3 extra columns', pg, len(cols))
         pw = [w for w in ws if re.fullmatch(r'\d+%', w['text'])]
         for w in rows:
             y = yc(w); cells = []
@@ -120,7 +124,13 @@ def main():
     cols = []
     for s in starts:
         if not cols or abs(cols[-1][0] - s[0]) > 3: cols.append(s)
-    assert len(cols) == 36 and len(brow) == 14, (len(cols), len(brow))
+    # report 704+: 46 building columns; map them onto the dashboard's 36 activities (new items such as gypsum paint, feature ceiling, partitions,
+    # joinery, carpet, screens, metalwork, signage, specialist and mechanical plant are not in the dashboard and are left out)
+    MAP46 = [0, 1, 2, 3, 4, 5, 6, 7, None, None, 8, 9, 10, 11, None, None, 12, None, 13, 14, 15, 16, 17, 18, None, 19, None, 20, 21, 22, 23, 24, 25, 26,
+             None, None, 27, 28, 29, 30, 31, 32, 33, 34, 35, None]
+    remap = None
+    if len(cols) == 46: remap = MAP46
+    assert len(cols) in (36, 46) and len(brow) == 14, (len(cols), len(brow))
     pw = [w for w in ws if re.fullmatch(r'\d+%', w['text'])]
     bcells = {}
     for w in brow:
@@ -132,6 +142,11 @@ def main():
             elif c == 'R': cells.append(0)
             else:
                 t = [q for q in pw if x0 - 6 <= q['x0'] <= x1 and w['top'] - 10 <= q['top'] <= w['bottom'] + 6]; assert len(t) == 1, (w['text'], x0, t); cells.append(int(t[0]['text'][:-1]))
+        if remap:
+            nc = [None] * 36
+            for i, j in enumerate(remap):
+                if j is not None: nc[j] = cells[i]
+            cells = nc
         tt = sorted([q for q in pw if q['x0'] > 960 and q['bottom'] - q['top'] > 7 and abs((q['top'] + q['bottom']) / 2 - (w['top'] + w['bottom']) / 2) < 9], key=lambda q: q['x0'])
         assert len(tt) == 3, (w['text'], tt); bcells[w['text']] = (cells, [int(q['text'][:-1]) / 100 for q in tt])
     blds, bstat = [], {}
@@ -145,7 +160,11 @@ def main():
     # ---------- manpower ----------
     txt = pages[wpage - 1]; num = lambda s: int(s.replace(',', ''))
     g = lambda pat: num(re.search(pat, txt, re.S).group(1))
-    kv = {'total': g(r'TOTAL WORKFORCE\s*([\d,]+)'), 'direct': g(r'Direct ([\d,]+)'), 'mc': g(r'Main contractor ([\d,]+)'), 'mh': g(r'MAN-HOURS\s*([\d,]+)'),
+    g0 = lambda pat, dflt: num(m.group(1)) if (m := re.search(pat, txt, re.S)) else dflt
+    old = {r['name']: r['value'] for r in mp0 if r.get('kind') == 'kpi'}
+    # report 702+ prints only the direct workforce; total = direct, main contractor staff kept from the last report that gave it
+    direct = g0(r'Direct ([\d,]+)', None) or g(r'TOTAL DIRECT WORKFORCE\s*([\d,]+)')
+    kv = {'total': g0(r'TOTAL WORKFORCE\s*([\d,]+)', direct), 'direct': direct, 'mc': g0(r'Main contractor ([\d,]+)', old.get('Main contractor (site support)')), 'mh': g(r'MAN-HOURS\s*([\d,]+)'),
           'vil': g(r'Villas ([\d,]+)'), 'bld': g(r'Buildings ([\d,]+)'), 'site': g(r'Site / infra ([\d,]+)')}
     wm = re.search(r'WEATHER\s*(\d+)°.*?/\s*(\d+)°C', txt, re.S)
     p = pdf.pages[wpage - 1]; ws = p.extract_words(); im = img(wpage)  # bars: render again at 288 dpi for exact splits
