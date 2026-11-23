@@ -2,7 +2,7 @@
   "handover": {
     "kicker": "SBARC · Villa delivery · Priority sequence and dates",
     "title": "Project Delivery Priority",
-    "subtitle": "104 villas · 10 clusters · two clusters a week · delivered at major finish",
+    "subtitle": "63 villas · 6 clusters · in delivery order",
     "steps": [
       {
         "clusters": [
@@ -47,34 +47,6 @@
         ],
         "color": "#2F8F5E",
         "date": "2026-11-24"
-      },
-      {
-        "clusters": [
-          "05-2"
-        ],
-        "color": "#C2417A",
-        "date": "2026-12-15"
-      },
-      {
-        "clusters": [
-          "05-4"
-        ],
-        "color": "#2B8794",
-        "date": "2026-12-15"
-      },
-      {
-        "clusters": [
-          "05-3"
-        ],
-        "color": "#8B6C15",
-        "date": "2026-12-31"
-      },
-      {
-        "clusters": [
-          "05-8"
-        ],
-        "color": "#5B6B7A",
-        "date": "2026-12-31"
       }
     ],
     "after": [
