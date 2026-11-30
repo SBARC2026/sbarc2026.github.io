@@ -17,7 +17,7 @@ h1{font-size:clamp(28px,4.4vw,42px);line-height:1.05;margin:0}h2{font-size:24px;
 .top{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 label.wd{display:flex;flex-direction:column;font-size:13px;color:var(--mute)}
-input,textarea{font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px}
+input,textarea,select{font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px}
 button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 button.pri{background:var(--acc);border-color:var(--acc);color:#fff}button:disabled{opacity:.6}
 button:focus-visible,input:focus-visible,a:focus-visible,tr:focus-visible,.tag:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -60,6 +60,9 @@ td.v{font:700 19px "Barlow Condensed",sans-serif;white-space:nowrap}
 .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}.seg label{position:relative}.seg input{position:absolute;opacity:0;pointer-events:none}
 .seg span{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:8px;font-weight:600;font-size:14px;cursor:pointer;text-align:center;line-height:1.1;padding:2px}
 .seg input:checked+span{color:#fff;border-color:transparent}.seg input:focus-visible+span{outline:3px solid var(--acc)}
+.cx{display:inline-block;font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-top:4px;color:var(--mute)}
+.seg.two{grid-template-columns:repeat(2,1fr)}.seg.two span{min-height:38px}.seg.two input:checked+span{background:var(--ink);color:var(--bg)}
+.lbl{font-size:12px;color:var(--mute);margin:2px 0 4px}
 .row2{display:grid;grid-template-columns:1fr 11em;gap:8px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:14px}.acts .del{margin-right:auto;color:var(--iss)}
 textarea{width:100%;min-height:260px;font-size:14px}
@@ -105,7 +108,7 @@ textarea{width:100%;min-height:260px;font-size:14px}
 <main class="band" style="padding-top:0"><div class="wrap">
  <nav id="tabs"><a href="#matrix">Villa matrix</a><a href="#ahead">Look-ahead</a><a href="#contractors">Contractors</a><a href="#log">Daily log</a></nav>
  <section id="v-matrix">
-  <div class="bar" id="flt"><button class="f on" data-f="all">All</button><button class="f" data-f="open">Open</button><button class="f" data-f="late">Overdue</button><button class="f" data-f="due">Due in 2 days</button><button class="f" data-f="done">Completed</button><input id="q" type="search" placeholder="Find villa…" aria-label="Find villa"></div>
+  <div class="bar" id="flt"><button class="f on" data-f="all">All</button><button class="f" data-f="open">Open</button><button class="f" data-f="late">Overdue</button><button class="f" data-f="due">Due in 2 days</button><button class="f" data-f="done">Completed</button><select id="cf" aria-label="Contractor"></select><input id="q" type="search" placeholder="Find villa…" aria-label="Find villa"></div>
   <div id="mx"></div>
  </section>
  <section id="v-ahead" hidden><div id="ah"></div></section>
@@ -169,6 +172,8 @@ const openD=v=>D.filter(([k])=>v[k]?.s!=="done");
 const left=t=>t?Math.round((ms(t)-ms(G.wd))/864e5):null;
 const nextT=v=>openD(v).map(([k])=>v[k]?.t).filter(Boolean).sort()[0]||"";
 const ctr=k=>(meta.ctr||{})[k]||{hvac:"Arkan",plumb:"Oriental",elec:"Oriental"}[k];
+const CX=["Arkan","Oriental"],cList=()=>meta.list||CX,cx=(v,k)=>v[k]?.c||ctr(k);
+const items=c=>villas.flatMap(v=>D.filter(([k])=>v[k]&&cx(v,k)===c).map(([k,l])=>({v,k,l,x:v[k]})));
 const dl=l=>l===null?"—":l<0?`${-l} late`:l===0?"Today":String(l);
 function counts(list=villas){const c={total:list.length,full:list.filter(ok).length};D.forEach(([k])=>c[k]=list.filter(v=>v[k]?.s==="done").length);
  c.late=list.filter(v=>openD(v).some(([k])=>v[k]?.t&&left(v[k].t)<0)).length;return c}
@@ -181,22 +186,23 @@ function setState(st,sha){G.st=st;G.sha=sha;meta=st?.meta||{};villas=st?Object.e
 // ---------- render
 function renderTop(){if(meta.title)$("title").textContent=meta.title;if(meta.sub)$("subt").textContent=meta.sub;const c=counts();
  $("strip").innerHTML=villas.map(v=>`<div class="tag${ok(v)?" ok":""}" data-v="${esc(v.id)}" tabindex="0"><b>${esc(v.villa)}</b><i>${D.map(([k,l])=>`<s class="bg-${esc(v[k]?.s||"pend")}" title="${l}: ${esc(S_[v[k]?.s]||"")}"></s>`).join("")}</i></div>`).join("");
- $("figs").innerHTML=[[`${c.full}<small> / ${c.total}</small>`,"Ceilings released"],[`${c.hvac}<small> / ${c.total}</small>`,`HVAC done · ${esc(ctr("hvac"))}`],[`${c.plumb}<small> / ${c.total}</small>`,`Plumbing done · ${esc(ctr("plumb"))}`],[`${c.elec}<small> / ${c.total}</small>`,`Electrical done · ${esc(ctr("elec"))}`],[c.late,"Villas overdue",c.late?"od":""]]
+ $("figs").innerHTML=[[`${c.full}<small> / ${c.total}</small>`,"Ceilings released"],[`${c.hvac}<small> / ${c.total}</small>`,"HVAC done"],[`${c.plumb}<small> / ${c.total}</small>`,"Plumbing done"],[`${c.elec}<small> / ${c.total}</small>`,"Electrical done"],[c.late,"Villas overdue",c.late?"od":""]]
   .map(([n,l,cl])=>`<div class="${cl||""}"><span class="fig">${n}</span><br><small>${l}</small></div>`).join("")}
-function cell(x){if(!x)return"";const l=left(x.t);return `<span class="chip s-${esc(x.s)}">${esc(S_[x.s]||x.s)}</span>${x.n?`<span class="nt">${esc(x.n)}</span>`:""}${x.t&&x.s!=="done"?`<span class="nt ${l<0?"late":l<=1?"soon":""}">Target ${dd(x.t)}</span>`:""}`}
+function cell(x,c){if(!x)return"";const l=left(x.t);return `<span class="chip s-${esc(x.s)}">${esc(S_[x.s]||x.s)}</span>${c?` <span class="cx">${esc(c)}</span>`:""}${x.n?`<span class="nt">${esc(x.n)}</span>`:""}${x.t&&x.s!=="done"?`<span class="nt ${l<0?"late":l<=1?"soon":""}">Target ${dd(x.t)}</span>`:""}`}
 function renderMatrix(){const q=$("q").value.trim().toLowerCase(),f=G.filt;
- const rows=villas.filter(v=>!q||v.villa.toLowerCase().includes(q)).filter(v=>{const n=nextT(v),l=left(n);return f==="all"||(f==="open"&&!ok(v))||(f==="done"&&ok(v))||(f==="late"&&openD(v).some(([k])=>v[k]?.t&&left(v[k].t)<0))||(f==="due"&&n&&l>=0&&l<=2)});
+ const cf=$("cf").value,rows=villas.filter(v=>!q||v.villa.toLowerCase().includes(q)).filter(v=>!cf||D.some(([k])=>cx(v,k)===cf&&(G.filt==="done"||v[k]?.s!=="done"))).filter(v=>{const n=nextT(v),l=left(n);return f==="all"||(f==="open"&&!ok(v))||(f==="done"&&ok(v))||(f==="late"&&openD(v).some(([k])=>v[k]?.t&&left(v[k].t)<0))||(f==="due"&&n&&l>=0&&l<=2)});
  if(!G.st){$("mx").innerHTML=`<div class="empty">No villas loaded yet.${G.role==="manager"?`<p><button class="pri" id="seed">Load the 28-11-2026 baseline (10 villas)</button></p>`:" Ask the project manager to load the villas."}</div>`;const s=$("seed");if(s)s.onclick=seed;return}
  if(!villas.length){$("mx").innerHTML=`<div class="empty">No villas yet.${canW()?" Use “+ Villa” to add one.":""}</div>`;return}
  if(!rows.length){$("mx").innerHTML=`<div class="empty">No villas match this filter.</div>`;return}
- $("mx").innerHTML=`<table class="stack"><thead><tr><th>Villa</th>${D.map(([k,l])=>`<th>${l} (${esc(ctr(k))})</th>`).join("")}<th>Next target</th><th class="num">Days left</th><th>Holding ceiling</th></tr></thead><tbody>${rows.map(v=>{const n=nextT(v),l=left(n),o=openD(v);
-  return `<tr class="rw" data-v="${esc(v.id)}" tabindex="0"><td class="v" data-l="Villa">${esc(v.villa)}</td>${D.map(([k,lb])=>`<td data-l="${lb}">${cell(v[k])}</td>`).join("")}<td data-l="Next target">${n?dd(n):(o.length?"No date":"—")}</td><td data-l="Days left" class="num ${l!==null&&l<0?"late":l!==null&&l<=1?"soon":""}">${dl(l)}</td><td data-l="Holding">${o.length?o.map(([,lb])=>lb).join(" · "):`<span class="chip s-done">Released</span>`}</td></tr>`}).join("")}</tbody></table>`}
+ $("mx").innerHTML=`<table class="stack"><thead><tr><th>Villa</th>${D.map(([k,l])=>`<th>${l}</th>`).join("")}<th>Next target</th><th class="num">Days left</th><th>Holding ceiling</th></tr></thead><tbody>${rows.map(v=>{const n=nextT(v),l=left(n),o=openD(v);
+  return `<tr class="rw" data-v="${esc(v.id)}" tabindex="0"><td class="v" data-l="Villa">${esc(v.villa)}</td>${D.map(([k,lb])=>`<td data-l="${lb}">${cell(v[k],cx(v,k))}</td>`).join("")}<td data-l="Next target">${n?dd(n):(o.length?"No date":"—")}</td><td data-l="Days left" class="num ${l!==null&&l<0?"late":l!==null&&l<=1?"soon":""}">${dl(l)}</td><td data-l="Holding">${o.length?o.map(([,lb])=>lb).join(" · "):`<span class="chip s-done">Released</span>`}</td></tr>`}).join("")}</tbody></table>`}
 function buckets(){const b=[["Overdue",t=>t&&left(t)<0]];for(let i=0;i<3;i++){const s=addD(G.wd,i);b.push([`${wkd(s)} ${dd(s)}${i===0?" · today":""}`,t=>t===s])}b.push(["No date",t=>!t]);return b}
-function renderAhead(){$("ah").innerHTML=`<div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>Date</th>${D.map(([k,l])=>`<th>${esc(ctr(k))} · ${l}</th>`).join("")}</tr></thead><tbody>${buckets().map(([lab,m])=>`<tr><td data-l="Date"><b>${lab}</b></td>${D.map(([k,l])=>{const vs=villas.filter(v=>v[k]&&v[k].s!=="done"&&m(v[k].t));return `<td data-l="${esc(ctr(k))} ${l}">${vs.length?`<div class="pills">${vs.map(v=>`<span>${esc(v.villa)}</span>`).join("")}</div>`:"—"}</td>`}).join("")}</tr>`).join("")}</tbody></table></div>`}
-function renderCtr(){$("ct").innerHTML=D.map(([k,l])=>{const op=villas.filter(v=>v[k]&&v[k].s!=="done").sort((a,b)=>(a[k].t||"9").localeCompare(b[k].t||"9")),dn=villas.filter(v=>v[k]?.s==="done");
- return `<div class="card"><h3>${l}</h3><div class="cw">${esc(ctr(k))}</div><div class="trio"><div><b>${villas.length}</b><span>In scope</span></div><div><b class="s-done">${dn.length}</b><span>Done</span></div><div><b class="s-iss">${op.length}</b><span>Open</span></div></div>
- ${op.length?`<table><thead><tr><th>Villa</th><th>Status</th><th class="num">Target</th></tr></thead><tbody>${op.map(v=>{const x=v[k],lf=left(x.t);return `<tr><td class="v">${esc(v.villa)}</td><td>${cell({s:x.s,n:x.n})}</td><td class="num ${lf!==null&&lf<0?"late":""}">${x.t?dd(x.t):"No date"}</td></tr>`}).join("")}</tbody></table>`:`<p class="s-done"><b>All done.</b></p>`}
- ${dn.length?`<p class="cw" style="margin:12px 0 6px">Completed</p><div class="pills">${dn.map(v=>`<span>${esc(v.villa)}</span>`).join("")}</div>`:""}</div>`}).join("")}
+function renderAhead(){const cs=cList();$("ah").innerHTML=`<div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>Date</th>${cs.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${buckets().map(([lab,m])=>`<tr><td data-l="Date"><b>${lab}</b></td>${cs.map(c=>{const it=items(c).filter(i=>i.x.s!=="done"&&m(i.x.t));return `<td data-l="${esc(c)}">${it.length?`<div class="pills">${it.map(i=>`<span>${esc(i.v.villa)} · ${i.l}</span>`).join("")}</div>`:"—"}</td>`}).join("")}</tr>`).join("")}</tbody></table></div>`}
+function renderCtr(){$("ct").innerHTML=cList().map(c=>{const all=items(c),op=all.filter(i=>i.x.s!=="done").sort((a,b)=>(a.x.t||"9").localeCompare(b.x.t||"9")),dn=all.filter(i=>i.x.s==="done");
+ const by=D.map(([k,l])=>{const n=all.filter(i=>i.k===k).length;return n?`${l} ${n}`:""}).filter(Boolean).join(" · ");
+ return `<div class="card"><h3>${esc(c)}</h3><div class="cw">${by||"No items assigned"}</div><div class="trio"><div><b>${all.length}</b><span>In scope</span></div><div><b class="s-done">${dn.length}</b><span>Done</span></div><div><b class="s-iss">${op.length}</b><span>Open</span></div></div>
+ ${op.length?`<table><thead><tr><th>Villa</th><th>Item</th><th class="num">Target</th></tr></thead><tbody>${op.map(i=>{const lf=left(i.x.t);return `<tr><td class="v">${esc(i.v.villa)}</td><td><b>${i.l}</b><br>${cell({s:i.x.s,n:i.x.n})}</td><td class="num ${lf!==null&&lf<0?"late":""}">${i.x.t?dd(i.x.t):"No date"}</td></tr>`}).join("")}</tbody></table>`:(all.length?`<p class="s-done"><b>All done.</b></p>`:"")}
+ ${dn.length?`<p class="cw" style="margin:12px 0 6px">Completed</p><div class="pills">${dn.map(i=>`<span>${esc(i.v.villa)} · ${i.l}</span>`).join("")}</div>`:""}</div>`}).join("")}
 function renderLog(){const days=Object.entries(G.st?.days||{}).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,14);
  let h=`<h2 style="margin-top:18px">Progress by day</h2>`+(days.length?days.map(([id,x])=>{const p=x.total?Math.round(x.full/x.total*100):0;return `<div class="prog"><span>${wkd(id)} ${dd(id)}</span><span class="tr"><i style="width:${p}%"></i></span><span class="num">${x.full}/${x.total}</span></div><div class="nt" style="margin:-2px 0 6px 7.6em">HVAC ${x.hvac} · Plumbing ${x.plumb} · Electrical ${x.elec} done</div>`}).join(""):`<p class="nt">Saved every time someone updates a villa.</p>`);
  const g={};G.log.forEach(x=>{(g[x.day]=g[x.day]||[]).push(x)});const ks=Object.keys(g).sort().reverse();
@@ -210,9 +216,9 @@ addEventListener("hashchange",route);
 // ---------- editor
 function openEd(id){if(!canW())return toast("You can view, but not update.");const v=id?villas.find(x=>x.id===id):null;G.edit=v;
  $("dT").textContent=v?`Update ${v.villa}`:"Add villa";$("vn").value=v?v.villa:"";$("vnW").hidden=!!v;$("dDel").hidden=!v||G.role!=="manager";
- $("dd").innerHTML=D.map(([k,l])=>{const x=(v&&v[k])||{s:"pend"};return `<div class="disc"><h4>${l} <span>· ${esc(ctr(k))}</span></h4><div class="seg">${Object.entries(S_).map(([s,t])=>`<label><input type="radio" name="${k}" value="${s}"${x.s===s?" checked":""}><span>${t}</span></label>`).join("")}</div><div class="row2"><input id="${k}-n" placeholder="Note (e.g. pipe insulation, control wire)" value="${esc(x.n||"")}" maxlength="140" aria-label="${l} note"><input type="date" id="${k}-t" value="${esc(x.t||"")}" aria-label="${l} target date"></div></div>`}).join("");
+ $("dd").innerHTML=D.map(([k,l])=>{const x=(v&&v[k])||{s:"pend"};return `<div class="disc"><h4>${l}</h4><div class="lbl">Contractor</div><div class="seg two">${cList().map(c=>`<label><input type="radio" name="${k}-c" value="${esc(c)}"${(x.c||ctr(k))===c?" checked":""}><span>${esc(c)}</span></label>`).join("")}</div><div class="lbl">Status</div><div class="seg">${Object.entries(S_).map(([s,t])=>`<label><input type="radio" name="${k}" value="${s}"${x.s===s?" checked":""}><span>${t}</span></label>`).join("")}</div><div class="row2"><input id="${k}-n" placeholder="Note (e.g. pipe insulation, control wire)" value="${esc(x.n||"")}" maxlength="140" aria-label="${l} note"><input type="date" id="${k}-t" value="${esc(x.t||"")}" aria-label="${l} target date"></div></div>`}).join("");
  paintSeg();$("dlg").hidden=false;(v?$("dd").querySelector("input:checked"):$("vn")).focus()}
-const paintSeg=()=>$("dd").querySelectorAll(".seg input").forEach(i=>i.nextElementSibling.className=i.checked?"bg-"+i.value:"");
+const paintSeg=()=>$("dd").querySelectorAll(".seg:not(.two) input").forEach(i=>i.nextElementSibling.className=i.checked?"bg-"+i.value:"");
 $("dd").addEventListener("change",paintSeg);
 const closeEd=()=>{$("dlg").hidden=true;G.edit=null};$("dX").onclick=$("dC").onclick=closeEd;
 
@@ -234,8 +240,8 @@ addEventListener("online",flush);
 $("frm").onsubmit=async e=>{e.preventDefault();const ed=G.edit,name=ed?ed.villa:$("vn").value.trim().toUpperCase();if(!name)return toast("Type the villa number.");
  const id=ed?ed.id:name.replace(/[^A-Za-z0-9_.-]/g,"-");if(!ed&&villas.some(v=>v.id===id))return toast(`${name} already exists.`);
  const at=new Date().toISOString(),body={villa:name,updatedAt:at,by:G.login},entries=[];
- D.forEach(([k,l])=>{const s=$("frm").querySelector(`input[name=${k}]:checked`)?.value||"pend",n=$(k+"-n").value.trim(),t=$(k+"-t").value;body[k]={s,n,t};
-  const o=ed&&ed[k];if(ed&&(!o||o.s!==s||(o.n||"")!==n||(o.t||"")!==t))entries.push({villa:name,disc:l,from:o?o.s:"",to:s,msg:[n,t&&s!=="done"?`target ${dd(t)}`:""].filter(Boolean).join(" · "),day:G.wd,at,by:G.login})});
+ D.forEach(([k,l])=>{const s=$("frm").querySelector(`input[name=${k}]:checked`)?.value||"pend",c=$("frm").querySelector(`input[name=${k}-c]:checked`)?.value||ctr(k),n=$(k+"-n").value.trim(),t=$(k+"-t").value;body[k]={s,n,t,c};
+  const o=ed&&ed[k],oc=(o&&o.c)||ctr(k);if(ed&&(!o||o.s!==s||(o.n||"")!==n||(o.t||"")!==t||oc!==c))entries.push({villa:name,disc:l,from:o?o.s:"",to:s,msg:[oc!==c?`contractor ${oc} → ${c}`:"",n,t&&s!=="done"?`target ${dd(t)}`:""].filter(Boolean).join(" · "),day:G.wd,at,by:G.login})});
  if(!ed)entries.push({villa:name,disc:"",to:"",msg:"Villa added",day:G.wd,at,by:G.login});
  if(ed&&!entries.length){closeEd();return toast("Nothing changed.")}
  $("dS").disabled=true;$("dS").textContent="Saving…";
@@ -253,13 +259,14 @@ async function seed(){const B=(s,n="",t="")=>({s,n,t}),dn=B("done"),cab=t=>B("is
  catch(e){toast("Could not load: "+e.message,5000);$("seed").disabled=false}}
 
 // ---------- reports
-function report(){const c=counts(),w=G.wd,L=[`*${meta.title||"MEP Ceiling Status"}*`,meta.sub||"",`Status ${wkd(w)} ${dd(w)}-${w.slice(0,4)}`,"",`Ceilings released: ${c.full}/${c.total}`,`HVAC done (${ctr("hvac")}): ${c.hvac}/${c.total}`,`Plumbing done (${ctr("plumb")}): ${c.plumb}/${c.total}`,`Electrical done (${ctr("elec")}): ${c.elec}/${c.total}`,c.late?`Overdue villas: ${c.late}`:""];
+function report(){const c=counts(),w=G.wd,L=[`*${meta.title||"MEP Ceiling Status"}*`,meta.sub||"",`Status ${wkd(w)} ${dd(w)}-${w.slice(0,4)}`,"",`Ceilings released: ${c.full}/${c.total}`,`HVAC done: ${c.hvac}/${c.total}`,`Plumbing done: ${c.plumb}/${c.total}`,`Electrical done: ${c.elec}/${c.total}`,c.late?`Overdue villas: ${c.late}`:""];
+ L.push("",...cList().map(cn=>{const it=items(cn),o=it.filter(i=>i.x.s!=="done").length;return `${cn}: ${it.length-o} done / ${o} open`}));
  const td=G.log.filter(x=>x.day===w).slice().reverse();if(td.length){L.push("","*Today's updates*");td.forEach(x=>L.push(`• ${x.villa}${x.disc?" "+x.disc:""}: ${x.to?(x.from?S_[x.from]+" → ":"")+S_[x.to]:""}${x.msg?" ("+x.msg+")":""}`))}
- L.push("","*Open villas*");villas.filter(v=>!ok(v)).forEach(v=>{const n=nextT(v),l=left(n);L.push(`• ${v.villa}: ${openD(v).map(([k,lb])=>lb+(v[k].t?" "+dd(v[k].t):"")).join(", ")}${n&&l<0?` (${-l}d late)`:""}`)});
+ L.push("","*Open villas*");villas.filter(v=>!ok(v)).forEach(v=>{const n=nextT(v),l=left(n);L.push(`• ${v.villa}: ${openD(v).map(([k,lb])=>`${lb} (${cx(v,k)})`+(v[k].t?" "+dd(v[k].t):"")).join(", ")}${n&&l<0?` (${-l}d late)`:""}`)});
  const dn=villas.filter(ok);if(dn.length)L.push("",`Released: ${dn.map(v=>v.villa).join(", ")}`);return L.filter((x,i)=>x!==""||L[i-1]!=="").join("\n")}
 function save(name,blob){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
 function csv(){const q=s=>`"${String(s??"").replace(/"/g,'""')}"`;
- const rows=[["Villa",...D.flatMap(([,l])=>[l+" status",l+" note",l+" target"]),"Next target","Days left","Holding ceiling"]].concat(villas.map(v=>[v.villa,...D.flatMap(([k])=>[S_[v[k]?.s]||"",v[k]?.n||"",v[k]?.t||""]),nextT(v),left(nextT(v))??"",openD(v).map(([,l])=>l).join(" / ")||"Released"]));
+ const rows=[["Villa",...D.flatMap(([,l])=>[l+" contractor",l+" status",l+" note",l+" target"]),"Next target","Days left","Holding ceiling"]].concat(villas.map(v=>[v.villa,...D.flatMap(([k])=>[cx(v,k),S_[v[k]?.s]||"",v[k]?.n||"",v[k]?.t||""]),nextT(v),left(nextT(v))??"",openD(v).map(([,l])=>l).join(" / ")||"Released"]));
  save(`MEP_Ceiling_Status_${G.wd}.csv`,new Blob(["﻿"+rows.map(r=>r.map(q).join(",")).join("\r\n")],{type:"text/csv"}))}
 const load=src=>new Promise((r,j)=>{if(document.querySelector(`script[src="${src}"]`))return r();const s=document.createElement("script");s.src=src;s.onload=r;s.onerror=j;document.head.appendChild(s)});
 const A=s=>String(s??"").replace(/→/g,"->").replace(/[–—]/g,"-").replace(/[^\n\x20-\xFF]/g,"");
@@ -270,12 +277,12 @@ async function pdf(){const b=$("pdf");b.disabled=true;b.textContent="Building PD
   const head=t=>{doc.setFillColor(...ink);doc.rect(0,0,W,20,"F");doc.setTextColor(255);doc.setFont("helvetica","bold");doc.setFontSize(15);doc.text(A(meta.title||"MEP Ceiling Status"),12,9);doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.text(A(meta.sub||""),12,15);doc.text(A(`Status ${wkd(w)} ${dd(w)}-${w.slice(0,4)}`),W-12,9,{align:"right"});doc.text(A(t),W-12,15,{align:"right"});doc.setTextColor(...ink)};
   const th={fillColor:ink,textColor:255,fontStyle:"bold",fontSize:8.5},base={font:"helvetica",fontSize:8.5,cellPadding:1.8,lineColor:[221,225,228],lineWidth:.2,textColor:ink,valign:"middle"};
   head("Villa status matrix");
-  const k=[[`${c.full}/${c.total}`,"Ceilings released"],[`${c.hvac}/${c.total}`,`HVAC done - ${ctr("hvac")}`],[`${c.plumb}/${c.total}`,`Plumbing done - ${ctr("plumb")}`],[`${c.elec}/${c.total}`,`Electrical done - ${ctr("elec")}`],[String(c.late),"Villas overdue"]],bw=(W-24-16)/5;
+  const k=[[`${c.full}/${c.total}`,"Ceilings released"],[`${c.hvac}/${c.total}`,"HVAC done"],[`${c.plumb}/${c.total}`,"Plumbing done"],[`${c.elec}/${c.total}`,"Electrical done"],[String(c.late),"Villas overdue"]],bw=(W-24-16)/5;
   k.forEach(([n,l],i)=>{const x=12+i*(bw+4),red=i===4&&c.late;doc.setDrawColor(...(red?RGB.iss:ink));doc.setLineWidth(.8);doc.line(x,26,x+bw,26);doc.setFont("helvetica","bold");doc.setFontSize(18);doc.setTextColor(...(red?RGB.iss:ink));doc.text(A(n),x,34);doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(95,103,110);doc.text(A(l),x,39)});
   doc.setTextColor(...ink);
-  const ct=x=>x?[S_[x.s]||x.s,x.n,x.t&&x.s!=="done"?`Target ${dd(x.t)}`:""].filter(Boolean).join("\n"):"";
-  doc.autoTable({startY:44,margin:{left:12,right:12},styles:base,headStyles:th,head:[["#","Villa",...D.map(([kk,l])=>`${l} (${ctr(kk)})`),"Next target","Days left","Holding ceiling"].map(A)],
-   body:villas.map((v,i)=>{const n=nextT(v),o=openD(v);return [i+1,v.villa,...D.map(([kk])=>ct(v[kk])),n?dd(n):(o.length?"No date":"-"),dl(left(n)).replace("—","-"),o.length?o.map(([,lb])=>lb).join(" / "):"Released"].map(A)}),
+  const ct=(x,cn)=>x?[(S_[x.s]||x.s)+(cn?"  ["+cn+"]":""),x.n,x.t&&x.s!=="done"?`Target ${dd(x.t)}`:""].filter(Boolean).join("\n"):"";
+  doc.autoTable({startY:44,margin:{left:12,right:12},styles:base,headStyles:th,head:[["#","Villa",...D.map(([,l])=>l),"Next target","Days left","Holding ceiling"].map(A)],
+   body:villas.map((v,i)=>{const n=nextT(v),o=openD(v);return [i+1,v.villa,...D.map(([kk])=>ct(v[kk],cx(v,kk))),n?dd(n):(o.length?"No date":"-"),dl(left(n)).replace("—","-"),o.length?o.map(([,lb])=>lb).join(" / "):"Released"].map(A)}),
    columnStyles:{0:{cellWidth:8,halign:"center"},1:{cellWidth:18,fontStyle:"bold",fontSize:10},2:{cellWidth:52},3:{cellWidth:56},4:{cellWidth:52},5:{cellWidth:20,halign:"center"},6:{cellWidth:18,halign:"center"}},
    didParseCell:d=>{if(d.section!=="body")return;const v=villas[d.row.index];
     if(d.column.index>=2&&d.column.index<=4){const x=v[D[d.column.index-2][0]];if(x&&RGB[x.s])d.cell.styles.textColor=RGB[x.s];if(x?.s==="done")d.cell.styles.fontStyle="bold"}
@@ -283,13 +290,14 @@ async function pdf(){const b=$("pdf");b.disabled=true;b.textContent="Building PD
     if(d.column.index===7&&ok(v)){d.cell.styles.textColor=RGB.done;d.cell.styles.fontStyle="bold"}if(ok(v))d.cell.styles.fillColor=[230,245,247]}});
   doc.addPage();head("Look-ahead & contractor summary");doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text("3-day look-ahead",12,28);
   const bk=buckets().map(([l,f])=>[l.replace(" · today"," (today)"),f]);
-  doc.autoTable({startY:31,margin:{left:12,right:12},styles:base,headStyles:th,head:[["Date",...D.map(([kk,l])=>`${ctr(kk)} - ${l}`)].map(A)],body:bk.map(([lab,f])=>[lab,...D.map(([kk])=>villas.filter(v=>v[kk]&&v[kk].s!=="done"&&f(v[kk].t)).map(v=>v.villa).join("  ")||"-")].map(A)),
+  const cs=cList();
+  doc.autoTable({startY:31,margin:{left:12,right:12},styles:base,headStyles:th,head:[["Date",...cs].map(A)],body:bk.map(([lab,f])=>[lab,...cs.map(cn=>items(cn).filter(i=>i.x.s!=="done"&&f(i.x.t)).map(i=>`${i.v.villa} ${i.l}`).join(",  ")||"-")].map(A)),
    columnStyles:{0:{cellWidth:34,fontStyle:"bold"}},didParseCell:d=>{if(d.section==="body"&&d.row.index===0&&d.column.index>0&&d.cell.raw!=="-")d.cell.styles.textColor=RGB.iss}});
-  let y=doc.lastAutoTable.finalY+9;doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text("Open items by contractor",12,y);const cw=(W-32)/3;let maxY=y;
-  D.forEach(([kk,l],i)=>{const op=villas.filter(v=>v[kk]&&v[kk].s!=="done").sort((a,b)=>(a[kk].t||"9").localeCompare(b[kk].t||"9")),dn=villas.filter(v=>v[kk]?.s==="done").length;
-   doc.autoTable({startY:y+3,margin:{left:12+i*(cw+4)},tableWidth:cw,styles:{...base,fontSize:8},headStyles:th,head:[[{content:A(`${l} - ${ctr(kk)}   (${dn} done / ${op.length} open)`),colSpan:3}]],
-    body:op.length?op.map(v=>[v.villa,[S_[v[kk].s],v[kk].n].filter(Boolean).join(" - "),v[kk].t?dd(v[kk].t):"No date"].map(A)):[["All done","",""]],columnStyles:{0:{cellWidth:16,fontStyle:"bold"},2:{cellWidth:17,halign:"center"}},
-    didParseCell:d=>{if(d.section==="body"&&d.column.index===2&&op[d.row.index]){const lf=left(op[d.row.index][kk].t);if(lf!==null&&lf<0)d.cell.styles.textColor=RGB.iss}}});maxY=Math.max(maxY,doc.lastAutoTable.finalY)});
+  let y=doc.lastAutoTable.finalY+9;doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text("Open items by contractor",12,y);const cw=(W-24-4*(cs.length-1))/cs.length;let maxY=y;
+  cs.forEach((cn,i)=>{const all=items(cn),op=all.filter(t=>t.x.s!=="done").sort((a,b)=>(a.x.t||"9").localeCompare(b.x.t||"9")),dn=all.length-op.length;
+   doc.autoTable({startY:y+3,margin:{left:12+i*(cw+4)},tableWidth:cw,styles:{...base,fontSize:8},headStyles:th,head:[[{content:A(`${cn}   (${dn} done / ${op.length} open)`),colSpan:4}]],
+    body:op.length?op.map(t=>[t.v.villa,t.l,[S_[t.x.s],t.x.n].filter(Boolean).join(" - "),t.x.t?dd(t.x.t):"No date"].map(A)):[[all.length?"All done":"Nothing assigned","","",""]],columnStyles:{0:{cellWidth:16,fontStyle:"bold"},1:{cellWidth:20},3:{cellWidth:17,halign:"center"}},
+    didParseCell:d=>{if(d.section==="body"&&d.column.index===3&&op[d.row.index]){const lf=left(op[d.row.index].x.t);if(lf!==null&&lf<0)d.cell.styles.textColor=RGB.iss}}});maxY=Math.max(maxY,doc.lastAutoTable.finalY)});
   const td=G.log.filter(x=>x.day===w).slice().reverse();
   if(td.length){y=maxY+9;if(y>180){doc.addPage();head("Updates");y=28}doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text(A(`Updates logged ${dd(w)}`),12,y);
    doc.autoTable({startY:y+3,margin:{left:12,right:12},styles:base,headStyles:th,head:[["Time","Villa","Discipline","Change","Note","By"]],body:td.map(x=>[new Date(x.at).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}),x.villa,x.disc,x.to?(x.from?S_[x.from]+" -> ":"")+S_[x.to]:"",x.msg||"",nameOf(x.by)].map(A))})}
@@ -336,7 +344,7 @@ async function boot(){G.tok=G.tok||store.get("sbarc_tok");if(!G.tok)return signI
  $("addV").hidden=G.role!=="manager";$("wd").value=G.wd;
  $("wd").onchange=()=>{G.wd=$("wd").value||iso(new Date());$("wd").value=G.wd;renderAll()};
  $("flt").onclick=e=>{const b=e.target.closest(".f");if(!b)return;G.filt=b.dataset.f;$("flt").querySelectorAll(".f").forEach(x=>x.classList.toggle("on",x===b));renderMatrix()};
- $("q").oninput=renderMatrix;
+ $("q").oninput=renderMatrix;$("cf").innerHTML=`<option value="">All contractors</option>`+cList().map(c=>`<option value="${esc(c)}">${esc(c)} · open items</option>`).join("");$("cf").onchange=renderMatrix;
  const pick=e=>{const r=e.target.closest("[data-v]");if(r)openEd(r.dataset.v)};$("mx").onclick=pick;$("strip").onclick=pick;
  $("addV").onclick=()=>openEd(null);$("rep").onclick=()=>{$("rt").value=report();$("rdlg").hidden=false};$("pdf").onclick=pdf;$("csv").onclick=csv;
  $("out").onclick=()=>{store.set("sbarc_tok",null);store.set("mepc_cache",null);G.tok=null;signIn("Signed out.")};$("rf").onclick=()=>refresh(false);
