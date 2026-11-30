@@ -116,7 +116,13 @@ td.tk{cursor:pointer;font-weight:700;font-size:17px;color:var(--teal)}
 td.tk.n{color:var(--red)}
 td.pc{cursor:pointer;position:relative;font-variant-numeric:tabular-nums;font-weight:600;min-width:84px;padding:0 6px}
 td.pc i{position:absolute;left:4px;top:7px;bottom:7px;border-radius:5px;max-width:calc(100% - 8px)}
-td.pc span{position:relative}
+td.pc span{position:relative;display:block;line-height:1.1}
+.sb{position:relative;display:inline-block;margin-top:2px;padding:0 6px;border-radius:8px;font-size:11px;font-weight:700;font-style:normal;line-height:16px}
+.sb.or{background:#2f6fb0;color:#fff}.sb.ar{background:#a8641f;color:#fff}
+.subs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 10px}
+.subs button{min-height:40px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-size:14px}
+.subs button.sel.or{background:#2f6fb0;border-color:#2f6fb0;color:#fff}.subs button.sel.ar{background:#a8641f;border-color:#a8641f;color:#fff}.subs button.sel.no{background:var(--nabg);border-color:var(--mut)}
+#pop small.lbl{display:block;font-size:12px;color:var(--mut);margin:0 0 4px}
 td.done i{background:var(--tealbg)}td.part i{background:var(--coralbg)}
 td.zero{color:var(--mut);font-weight:500}
 td.na{color:var(--red);background:var(--nabg)}
@@ -147,10 +153,6 @@ td.rm{text-align:left;white-space:normal;min-width:230px;max-width:330px;font-si
 .ca.na{background:var(--nabg)}.ca.na b{color:var(--red);font-size:14px}
 .vr{margin-top:10px;font-size:13px;color:var(--mut);cursor:pointer;line-height:1.35}
 @media(max-width:700px){.scroll{display:none}#cards{display:grid}}
-select.sc{min-height:36px;border-radius:20px;border:1.5px solid var(--line);background:var(--panel);padding:0 10px;font-size:14px;font-weight:600;cursor:pointer;color:var(--mut)}
-select.sc.or{border-color:#2f6fb0;color:#2f6fb0;background:light-dark(#e3eefa,#14273b)}
-select.sc.ar{border-color:#a8641f;color:light-dark(#8a4f12,#e3a868);background:light-dark(#f8ecdc,#33240f)}
-.vsub{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin:2px 0 8px}
 .empty{padding:28px;text-align:center;color:var(--mut)}
 .log{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;margin-top:22px}
 h2{font-size:28px;margin-bottom:10px}
@@ -226,7 +228,7 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
    <input id="q" type="search" placeholder="Search villa, e.g. R5-13" aria-label="Search villa">
    <select id="fc" aria-label="Cluster"><option value="">All clusters</option></select>
    <select id="fz" aria-label="Zone"><option value="">All zones</option></select>
-   <select id="fsub" aria-label="Subcontractor"><option value="">All subcontractors</option><option>Oriental</option><option>Arkan</option><option value="none">Not set</option></select>
+   <select id="fsub" aria-label="Subcontractor"><option value="">All subcontractors</option><option>Oriental</option><option>Arkan</option></select>
    <select id="fs" aria-label="Status"><option value="">All statuses</option><option value="ready">Ready for AC control</option><option value="prog">In progress</option><option value="none">Not started</option><option value="blocked">On hold (✗)</option><option value="late">Target overdue</option><option value="done">Complete</option></select>
    <button class="ghost" id="add">+ Add villa</button>
   </div>
@@ -234,8 +236,8 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
   <div class="scroll">
    <table>
     <thead>
-     <tr><th class="v"></th><th colspan="4">Location</th><th colspan="3">Scope</th><th colspan="5">Progress</th><th></th><th></th></tr>
-     <tr><th class="v">Villa</th><th>Cluster</th><th>Type</th><th>Zone</th><th>Subcontractor</th><th>HVAC</th><th>Plumbing</th><th>Electrical</th><th>HVAC</th><th>Condensate drain</th><th>Plumbing insulation</th><th>Wiring</th><th>AC control</th><th>Overall</th><th>Remarks / target</th></tr>
+     <tr><th class="v"></th><th colspan="3">Location</th><th colspan="3">Scope</th><th colspan="5">Progress</th><th></th><th></th></tr>
+     <tr><th class="v">Villa</th><th>Cluster</th><th>Type</th><th>Zone</th><th>HVAC</th><th>Plumbing</th><th>Electrical</th><th>HVAC</th><th>Condensate drain</th><th>Plumbing insulation</th><th>Wiring</th><th>AC control</th><th>Overall</th><th>Remarks / target</th></tr>
     </thead>
     <tbody id="tb"></tbody>
    </table>
@@ -261,6 +263,9 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
 
 <div id="pop" role="dialog" aria-label="Update progress">
  <h4 id="pt"></h4>
+ <small class="lbl">Subcontractor for this item</small>
+ <div class="subs" id="psub"></div>
+ <small class="lbl">Progress</small>
  <div class="chips" id="pc"></div>
  <div class="prow"><input id="pv" type="number" min="0" max="100" inputmode="numeric" aria-label="Percent"><button class="ok" id="pok">Apply</button></div>
 </div>
@@ -710,7 +715,9 @@ let S=JSON.parse($('#state').textContent);const APP='sbarc-mep-app';try{const sv
 let usr=null,undo=[],dirty=false,art=null,dl=null,edit=null,dlgI=-1;
 const F={q:'',c:'',z:'',s:'',sub:''};
 const SUBS=['Oriental','Arkan'];
-const subSel=(r,i)=>`<select class="sc ${r.s==='Oriental'?'or':r.s==='Arkan'?'ar':''}" data-i="${i}" aria-label="Subcontractor for ${esc(r.v)}"><option value="">Not set</option>${SUBS.map(x=>`<option${r.s===x?' selected':''}>${x}</option>`).join('')}</select>`;
+const subOf=(r,k)=>(r.u&&r.u[k])||'';
+const subTag=(r,k)=>{const v=subOf(r,k);return v?`<em class="sb ${v==='Oriental'?'or':'ar'}">${v}</em>`:''};
+function migrate(){for(const r of S.rows){if(r.s&&!r.u){r.u=[r.s,'','','',''];}delete r.s;if(r.u&&!r.u.some(Boolean))delete r.u}}
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>iso(new Date());
 const fmt=d=>d?new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'—';
@@ -725,7 +732,7 @@ const status=r=>{if(r.p.some(x=>x<0))return'blocked';const o=ovr(r);return o>=10
 const stats=rows=>{const n=rows.length||1;const a=ACTS.map((_,k)=>{const q=rows.filter(r=>r.p[k]>=0);return q.length?q.reduce((s,r)=>s+r.p[k],0)/q.length:0});const d=ACTS.map((_,k)=>rows.filter(r=>r.p[k]>=100).length);
  return{a,d,o:rows.length?Math.round(rows.reduce((s,r)=>s+ovr(r),0)/rows.length):0,ready:rows.filter(r=>ready(r)&&status(r)!=='done').length,hold:rows.filter(r=>status(r)==='blocked').length,none:rows.filter(r=>status(r)==='none').length,done:rows.filter(r=>status(r)==='done').length}};
 const crank=c=>{const m=String(c).match(/05-0?(\d+)/);const n=m?+m[1]:99;return n===1||n===7?0:n===8?1:n===4?2:3};
-const shown=()=>S.rows.map((r,i)=>({r,i})).sort((x,y)=>crank(x.r.c)-crank(y.r.c)||x.i-y.i).filter(({r})=>(!F.q||r.v.toLowerCase().includes(F.q))&&(!F.c||r.c===F.c)&&(!F.z||r.z===F.z)&&(!F.sub||(F.sub==='none'?!r.s:r.s===F.sub))&&(!F.s||(F.s==='late'?late(r):F.s==='ready'?ready(r)&&status(r)!=='done':status(r)===F.s)));
+const shown=()=>S.rows.map((r,i)=>({r,i})).sort((x,y)=>crank(x.r.c)-crank(y.r.c)||x.i-y.i).filter(({r})=>(!F.q||r.v.toLowerCase().includes(F.q))&&(!F.c||r.c===F.c)&&(!F.z||r.z===F.z)&&(!F.sub||(r.u||[]).includes(F.sub))&&(!F.s||(F.s==='late'?late(r):F.s==='ready'?ready(r)&&status(r)!=='done':status(r)===F.s)));
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
 const cls=x=>x<0?'na':x>=100?'done':x>0?'part':'zero';
 const ring=p=>`<svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--nabg)" stroke-width="5"/><circle cx="18" cy="18" r="15" fill="none" stroke="${p>=100?'var(--teal)':'var(--coral)'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(p/100*94.25).toFixed(1)} 95" transform="rotate(-90 18 18)"/></svg>`;
@@ -733,7 +740,7 @@ const ring=p=>`<svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="
 function opts(){for(const[id,k]of[['#fc','c'],['#fz','z']]){const sel=$(id),cur=sel.value,first=sel.options[0].outerHTML;
  sel.innerHTML=first+[...new Set(S.rows.map(r=>r[k]))].sort().map(x=>`<option>${esc(x)}</option>`).join('');sel.value=cur}}
 
-function render(){
+function render(){migrate();
  const all=stats(S.rows),list=shown(),st=stats(list.map(x=>x.r));
  $('#kick').textContent=S.project+' · '+S.scope;$('#tbO').textContent=all.o+'%';$('#tbN').textContent=S.rows.length;$('#tbS').textContent=fmt(S.saved);
  $('#sum').innerHTML=`<div class="card">${ring(st.o)}<div><div class="num">${st.o}%</div><p>Overall progress${list.length<S.rows.length?' (filtered)':''}</p></div></div>
@@ -742,16 +749,15 @@ function render(){
  <div class="card"><div class="num" style="color:var(--red)">${st.hold+st.none}</div><p>On hold (✗) or not started<br>${st.hold} on hold · ${st.none} not started</p></div>`;
  $('#meters').innerHTML=ACTS.map((a,k)=>{const p=Math.round(st.a[k]);return`<div class="card m"><h3>${a}</h3><div class="num">${p}%</div><div class="track"><i class="${p>=100?'full':''}" style="width:${p}%"></i></div><small>${st.d[k]} of ${list.length} villas complete</small></div>`}).join('');
  $('#tb').innerHTML=list.map(({r,i},n)=>{const o=ovr(r);return`<tr>
-  <td class="v"><button data-e="${i}" aria-label="Edit villa ${esc(r.v)}"><small>${n+1}</small>${esc(r.v)}</button></td><td>${esc(r.c)}</td><td>${esc(r.t)}</td><td>${esc(r.z)}</td><td>${subSel(r,i)}</td>
+  <td class="v"><button data-e="${i}" aria-label="Edit villa ${esc(r.v)}"><small>${n+1}</small>${esc(r.v)}</button></td><td>${esc(r.c)}</td><td>${esc(r.t)}</td><td>${esc(r.z)}</td>
   ${r.f.map((f,j)=>`<td class="tk ${f?'y':'n'}" data-i="${i}" data-j="${j}" title="${FIX[j]}: tap to toggle">${f?'✓':'✗'}</td>`).join('')}
-  ${r.p.map((x,k)=>`<td class="pc ${cls(x)}" data-i="${i}" data-k="${k}"><i style="width:${v0(x)}%"></i><span>${x<0?'✗':x+'%'}</span></td>`).join('')}
+  ${r.p.map((x,k)=>`<td class="pc ${cls(x)}" data-i="${i}" data-k="${k}"><i style="width:${v0(x)}%"></i><span>${x<0?'✗':x+'%'}</span>${subTag(r,k)}</td>`).join('')}
   <td class="ov"><b>${o}%</b><div class="track"><i class="${o>=100?'full':''}" style="width:${o}%"></i></div></td>
   <td class="rm" data-e="${i}">${esc(r.n||'')}${r.g?`${r.n?'<br>':''}<span class="tg ${late(r)?'late':''}">${tgt(r)}</span>`:''}${!r.n&&!r.g?'<span style="opacity:.5">Add remark</span>':''}</td></tr>`}).join('');
  $('#empty').hidden=list.length>0;
  $('#cards').innerHTML=list.map(({r,i},n)=>{const o=ovr(r);return`<div class="vc"><div class="vh"><button class="vn" data-e="${i}"><small>${n+1}</small>${esc(r.v)}</button><span class="vm">${esc(r.c)} · ${esc(r.t)} · ${esc(r.z)}</span><span class="vo" style="color:${o>=100?'var(--teal)':'inherit'}">${o}%</span></div>
-  <label class="vsub">Subcontractor ${subSel(r,i)}</label>
   <div class="vs">${r.f.map((f,j)=>`<button class="tk ${f?'y':'n'}" data-i="${i}" data-j="${j}">${FIX[j]} ${f?'✓':'✗'}</button>`).join('')}</div>
-  <div class="va">${r.p.map((x,k)=>`<button class="pc ca ${cls(x)}" data-i="${i}" data-k="${k}"><i style="width:${v0(x)}%"></i><em>${ACTS[k]}</em><b>${x<0?'✗ On hold':x+'%'}</b></button>`).join('')}</div>
+  <div class="va">${r.p.map((x,k)=>`<button class="pc ca ${cls(x)}" data-i="${i}" data-k="${k}"><i style="width:${v0(x)}%"></i><em>${ACTS[k]}</em><b>${x<0?'✗ On hold':x+'%'}</b>${subTag(r,k)?`<span style="position:relative">${subTag(r,k)}</span>`:''}</button>`).join('')}</div>
   <div class="vr" data-e="${i}">${esc(r.n||'')}${r.g?`${r.n?'<br>':''}<span class="tg ${late(r)?'late':''}">${tgt(r)}</span>`:''}${!r.n&&!r.g?'<span style="opacity:.6">+ Add remark / target</span>':''}</div></div>`}).join('')||'<div class="empty">No villas match these filters.</div>';
  const d=$('#date').value;$('#note').value=S.notes[d]||'';
  renderLog();
@@ -789,14 +795,16 @@ const CH=[0,10,25,50,75,90,100,-1];
 function openPop(i,k,td){edit={i,k};const r=S.rows[i],x=r.p[k];
  $('#pt').textContent=`${r.v} · ${ACTS[k]}`;
  $('#pc').innerHTML=CH.map(v=>`<button type="button" data-v="${v}" class="${v===x?'sel':''}">${v<0?'✗ hold':v+'%'}</button>`).join('');
- $('#pv').value=x<0?'':x;const p=$('#pop');p.classList.add('on');
+ drawSubs();$('#pv').value=x<0?'':x;const p=$('#pop');p.classList.add('on');
  const b=td.getBoundingClientRect(),h=p.offsetHeight;
  p.style.left=Math.min(Math.max(8,b.left+b.width/2-145),innerWidth-298)+'px';
  p.style.top=(b.bottom+h+8<innerHeight?b.bottom+6:Math.max(8,b.top-h-6))+'px';
  if(innerWidth>600)$('#pv').focus()}
+function drawSubs(){if(!edit)return;const cur=subOf(S.rows[edit.i],edit.k);$('#psub').innerHTML=[...SUBS,''].map(v=>`<button type="button" data-s="${v}" class="${v==='Oriental'?'or':v==='Arkan'?'ar':'no'}${v===cur?' sel':''}">${v||'None'}</button>`).join('')}
 const closePop=()=>{$('#pop').classList.remove('on');edit=null};
 function setPct(v){if(!edit)return;const{i,k}=edit;v=v<0?-1:Math.max(0,Math.min(100,Math.round(v)));
  if(S.rows[i].p[k]!==v)change(()=>{S.rows[i].p[k]=v});closePop()}
+$('#psub').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!edit)return;const{i,k}=edit,v=b.dataset.s,r=S.rows[i];if(subOf(r,k)===v)return;change(()=>{r.u=r.u||['','','','',''];r.u[k]=v;if(!r.u.some(Boolean))delete r.u});drawSubs()});
 $('#pc').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPct(+b.dataset.v)});
 $('#pok').addEventListener('click',()=>{const v=$('#pv').value;if(v!=='')setPct(+v)});
 $('#pv').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#pok').click()}});
@@ -807,8 +815,6 @@ const onGrid=e=>{
  const pc=e.target.closest('.pc');if(pc){openPop(+pc.dataset.i,+pc.dataset.k,pc);return}
  const tk=e.target.closest('.tk');if(tk){const i=+tk.dataset.i,j=+tk.dataset.j;change(()=>{S.rows[i].f[j]=S.rows[i].f[j]?0:1});return}
  const ed=e.target.closest('[data-e]');if(ed)openDlg(+ed.dataset.e)};
-const onSub=e=>{const t=e.target;if(!t.matches('select.sc'))return;const i=+t.dataset.i,v=t.value;change(()=>{if(v)S.rows[i].s=v;else delete S.rows[i].s});toast(`${S.rows[i].v}: ${v||'subcontractor cleared'} — press Save`)};
-$('#tb').addEventListener('change',onSub);$('#cards').addEventListener('change',onSub);
 $('#tb').addEventListener('click',onGrid);$('#cards').addEventListener('click',onGrid);
 
 /* villa dialog */
@@ -879,27 +885,27 @@ function makePdf(jsPDF,rows,d,note,flt){
   T(WHITE);font('bold',15);doc.text(p+'%',x+3.5,y1+12.8);T([198,216,228]);font('normal',7);doc.text(`${st.d[k]}/${N} done`,x+aw-3.5,y1+12.8,{align:'right'});
   rr(x+3.5,y1+15.2,aw-7,2,1,[40,82,110]);if(p)rr(x+3.5,y1+15.2,(aw-7)*p/100,2,1,p>=100?TEAL:CORAL)});
  /* schedule table */
- const PC=[9,10,11,12,13];
- const body=rows.map((r,n)=>[n+1,r.v,r.c,r.t,r.z,r.s||'—','','','',...r.p.map(()=>''),'','']);
+ const PC=[8,9,10,11,12];
+ const body=rows.map((r,n)=>[n+1,r.v,r.c,r.t,r.z,'','','',...r.p.map(()=>''),'','']);
  doc.autoTable({startY:y1+25,margin:{left:12,right:12,top:17,bottom:15},theme:'plain',
-  head:[[{content:'Villa details',colSpan:6},{content:'Scope',colSpan:3},{content:'Progress by activity',colSpan:5},{content:'Summary',colSpan:2}],
-   ['#','Villa','Cluster','Type','Zone','Subcon.','HVAC','Plumb.','Elec.','HVAC','Cond. drain','Plumb. insul.','Wiring','AC control','Overall','Status']],
+  head:[[{content:'Villa details',colSpan:5},{content:'Scope',colSpan:3},{content:'Progress by activity',colSpan:5},{content:'Summary',colSpan:2}],
+   ['#','Villa','Cluster','Type','Zone','HVAC','Plumb.','Elec.','HVAC','Cond. drain','Plumb. insul.','Wiring','AC control','Overall','Status']],
   body,styles:{fontSize:8,cellPadding:{top:1.6,bottom:1.6,left:1.5,right:1.5},halign:'center',valign:'middle',textColor:INK,minCellHeight:7.4},
   headStyles:{fillColor:NAVY,textColor:WHITE,fontStyle:'bold',fontSize:7.3},alternateRowStyles:{fillColor:SOFT},
-  columnStyles:{0:{textColor:MUT,cellWidth:7},1:{fontStyle:'bold',cellWidth:15},2:{cellWidth:18},3:{cellWidth:10},4:{cellWidth:14},5:{cellWidth:16,fontStyle:'bold'},6:{cellWidth:11},7:{cellWidth:12},8:{cellWidth:12},9:{cellWidth:22},10:{cellWidth:22},11:{cellWidth:22},12:{cellWidth:22},13:{cellWidth:22},14:{cellWidth:24},15:{cellWidth:23}},
-  didParseCell:c=>{if(c.section==='body'&&c.column.index===5){const v=rows[c.row.index].s;c.cell.styles.textColor=v==='Oriental'?[47,111,176]:v==='Arkan'?[168,100,31]:[150,160,170]}if(c.section==='head'&&c.row.index===0){c.cell.styles.fillColor=DEEP;c.cell.styles.textColor=[159,195,216];c.cell.styles.fontSize=6.8;c.cell.styles.fontStyle='normal'}},
+  columnStyles:{0:{textColor:MUT,cellWidth:7},1:{fontStyle:'bold',cellWidth:15},2:{cellWidth:18},3:{cellWidth:10},4:{cellWidth:14},5:{cellWidth:11},6:{cellWidth:12},7:{cellWidth:12},8:{cellWidth:25.2},9:{cellWidth:25.2},10:{cellWidth:25.2},11:{cellWidth:25.2},12:{cellWidth:25.2},13:{cellWidth:24},14:{cellWidth:23}},
+  didParseCell:c=>{if(c.section==='head'&&c.row.index===0){c.cell.styles.fillColor=DEEP;c.cell.styles.textColor=[159,195,216];c.cell.styles.fontSize=6.8;c.cell.styles.fontStyle='normal'}},
   didDrawCell:c=>{const i=c.column.index,{x,y,width:w,height:h}=c.cell,my=y+h/2;
    if(c.section==='head'&&c.row.index===0&&i>0){D([40,82,110]);doc.setLineWidth(.3);doc.line(x,y+1.5,x,y+h-1.5);return}
    if(c.section!=='body')return;const r=rows[c.row.index];
    if(i===0){D(LINE);doc.setLineWidth(.15);doc.line(12,y+h,W-12,y+h)}
-   if(i>=6&&i<=8){const ok=r.f[i-6],ccx=x+w/2;F(ok?TEAL:RED);doc.circle(ccx,my,1.9,'F');D(WHITE);doc.setLineWidth(.45);
+   if(i>=5&&i<=7){const ok=r.f[i-5],ccx=x+w/2;F(ok?TEAL:RED);doc.circle(ccx,my,1.9,'F');D(WHITE);doc.setLineWidth(.45);
     if(ok){doc.line(ccx-.9,my+.05,ccx-.25,my+.75);doc.line(ccx-.25,my+.75,ccx+1,my-.7)}else{doc.line(ccx-.7,my-.7,ccx+.7,my+.7);doc.line(ccx-.7,my+.7,ccx+.7,my-.7)}}
-   if(PC.includes(i)){const v=r.p[i-9],bx=x+1.8,bw=w-3.6,bh=4.6,by=my-bh/2;
+   if(PC.includes(i)){const v=r.p[i-8],su=subOf(r,i-8);let bx=x+1.8,bw=w-3.6;const bh=4.6,by=my-bh/2;if(su){const sc=su==='Oriental'?[47,111,176]:[168,100,31];rr(bx,by,4.6,bh,1.2,sc);T(WHITE);font('bold',6.5);doc.text(su[0],bx+2.3,my+.9,{align:'center'});bx+=5.6;bw-=5.6}
     if(v<0){rr(bx,by,bw,bh,2.3,REDL);T(RED);font('bold',6.3);doc.text('ON HOLD',x+w/2,my+.9,{align:'center'});return}
     rr(bx,by,bw,bh,2.3,GREY);if(v>0)rr(bx,by,bw*v/100,bh,2.3,v>=100?TEAL:CORAL);
     const inside=v>=55;T(inside?WHITE:v>0?INK:MUT);font('bold',7);doc.text(v+'%',inside?bx+bw*v/200:(v>0?bx+bw*v/100+(bw*(1-v/100))/2:x+w/2),my+1,{align:'center'})}
-   if(i===14){const o=ovr(r);T(o>=100?TEAL:INK);font('bold',9);doc.text(o+'%',x+2,my+1.2);rr(x+11,my-.9,w-13,1.8,.9,GREY);if(o)rr(x+11,my-.9,(w-13)*o/100,1.8,.9,o>=100?TEAL:CORAL)}
-   if(i===15){const[l,bg,fg]=stOf(r);rr(x+1.5,my-2.4,w-3,4.8,2.4,bg);T(fg);font('bold',6.5);doc.text(l,x+w/2,my+.9,{align:'center'})}},
+   if(i===13){const o=ovr(r);T(o>=100?TEAL:INK);font('bold',9);doc.text(o+'%',x+2,my+1.2);rr(x+11,my-.9,w-13,1.8,.9,GREY);if(o)rr(x+11,my-.9,(w-13)*o/100,1.8,.9,o>=100?TEAL:CORAL)}
+   if(i===14){const[l,bg,fg]=stOf(r);rr(x+1.5,my-2.4,w-3,4.8,2.4,bg);T(fg);font('bold',6.5);doc.text(l,x+w/2,my+.9,{align:'center'})}},
   didDrawPage:()=>{if(doc.getCurrentPageInfo().pageNumber>1)hdr()}});
  /* open items & targets */
  const items=rows.filter(r=>r.n||r.g);let y=doc.lastAutoTable.finalY+9;
@@ -918,7 +924,7 @@ function makePdf(jsPDF,rows,d,note,flt){
  if(y>160){doc.addPage();hdr();y=20}
  const nw=148;rr(12,y,nw,32,2.5,SOFT);F(CORAL);doc.rect(12,y+4,1.4,24,'F');T(INK);font('bold',9.5);doc.text('Site note',17,y+7);
  T([55,70,84]);font('normal',8.5);doc.text(doc.splitTextToSize(note||'No note recorded for this day.',nw-12).slice(0,4),17,y+13);
- font('normal',7);let lx=17;[[TEAL,'100% complete'],[CORAL,'In progress'],[GREY,'Not started'],[REDL,'On hold / not released']].forEach(([c,l])=>{rr(lx,y+26.3,4,2.6,1.2,c);T(MUT);doc.text(l,lx+5.5,y+28.4);lx+=doc.getTextWidth(l)+12});
+ font('normal',7);let lx=17;[[TEAL,'Complete'],[CORAL,'In progress'],[GREY,'Not started'],[REDL,'On hold'],[[47,111,176],'O = Oriental'],[[168,100,31],'A = Arkan']].forEach(([c,l])=>{rr(lx,y+26.3,4,2.6,1.2,c);T(MUT);doc.text(l,lx+5.5,y+28.4);lx+=doc.getTextWidth(l)+10});
  const sw=(W-12-(12+nw+6)-8)/3;['Prepared by','Checked by','Approved by'].forEach((t,i)=>{const x=12+nw+6+i*(sw+4);D(LINE);doc.setLineWidth(.3);F(WHITE);doc.roundedRect(x,y,sw,32,2.5,2.5,'FD');
   F(NAVY);doc.roundedRect(x,y,sw,7,2.5,2.5,'F');doc.rect(x,y+4,sw,3,'F');T(WHITE);font('bold',7.5);doc.text(t,x+3,y+4.9);
   D([170,180,190]);doc.line(x+3,y+22,x+sw-3,y+22);T(MUT);font('normal',6.8);doc.text('Signature',x+3,y+25.5);doc.text('Name / date',x+3,y+29.5)});
