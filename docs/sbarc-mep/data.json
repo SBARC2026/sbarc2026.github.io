@@ -24,7 +24,8 @@
     0
    ],
    "n": "HVAC done by Arkan. Electrical not finished (4 mm / 2.5 mm cable issue).",
-   "g": "2026-11-29"
+   "g": "2026-11-29",
+   "s": "Arkan"
   },
   {
    "c": "05-1 / 05-7",
@@ -44,7 +45,8 @@
     0
    ],
    "n": "HVAC with Arkan, due 29/11. Plumbing pending, due 29/11. Electrical not finished (4 mm / 2.5 mm cable issue).",
-   "g": "2026-12-01"
+   "g": "2026-12-01",
+   "s": "Arkan"
   },
   {
    "c": "05-1 / 05-7",
@@ -64,7 +66,8 @@
     0
    ],
    "n": "HVAC done by Arkan. Electrical not finished (4 mm / 2.5 mm cable issue).",
-   "g": "2026-11-29"
+   "g": "2026-11-29",
+   "s": "Arkan"
   },
   {
    "c": "05-1 / 05-7",
@@ -84,7 +87,8 @@
     0
    ],
    "n": "HVAC with Arkan, due 29/11. Electrical not finished (4 mm / 2.5 mm cable issue).",
-   "g": "2026-12-01"
+   "g": "2026-12-01",
+   "s": "Arkan"
   },
   {
    "c": "05-1 / 05-7",
@@ -103,7 +107,8 @@
     100,
     0
    ],
-   "n": "HVAC with Arkan, pending."
+   "n": "HVAC with Arkan, pending.",
+   "s": "Arkan"
   },
   {
    "c": "05-1 / 05-7",
@@ -142,7 +147,8 @@
     100,
     0
    ],
-   "n": "HVAC with Arkan, pending."
+   "n": "HVAC with Arkan, pending.",
+   "s": "Arkan"
   },
   {
    "c": "05-1 / 05-7",
@@ -202,7 +208,8 @@
     0
    ],
    "n": "HVAC with Arkan, due 29/11. Plumbing pending: insulation, valves, modifications. Electrical not finished (4 mm / 2.5 mm cable issue).",
-   "g": "2026-12-01"
+   "g": "2026-12-01",
+   "s": "Arkan"
   },
   {
    "c": "05-4",
