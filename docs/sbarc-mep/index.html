@@ -207,7 +207,6 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
    <label class="btn" style="cursor:pointer">Restore backup<input type="file" id="imp" accept=".json,application/json" hidden></label>
    <button class="btn" id="inst" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Install app</button>
    <button class="btn" id="ref">Refresh</button>
-   <button class="btn" id="set">GitHub settings</button>
    <span class="chip" id="chip">All changes saved</span>
    <span class="chip" id="sync">Connecting…</span>
   </div>
@@ -273,7 +272,7 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
 </div>
 <div class="modal" id="gs">
  <form id="gf">
-  <h2>GitHub settings</h2>
+  <h2>Save settings</h2>
   <p style="margin:0;color:var(--mut);font-size:14px">Anyone with the link can view. To save for everyone, add a GitHub token with write access to this repository. It is stored only on this device.</p>
   <label>Your name (shown in the daily log)<input id="gn" autocomplete="name"></label>
   <label>Repository (owner/name)<input id="gr" placeholder="SBARC2026/sbarc2026.github.io" required></label>
@@ -938,25 +937,25 @@ async function load(quiet){const c=cfg();let d=null,sha=null;
   if(r.ok){const j=await r.json();d=JSON.parse(b64d(j.content));sha=j.sha}}catch(e){}}
  if(!d){try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(r.ok)d=await r.json()}catch(e){}}
  if(d&&Array.isArray(d.rows)){S=d;ghSha=sha;undo=[];dirty=false;try{localStorage.setItem(APP,JSON.stringify(S))}catch(e){}opts();render();
-  sync(sha?(c.token?'Live · you can save for everyone':'Live · view only, add a token to save'):'Showing published copy');if(!quiet)toast('Latest data loaded')}
+  sync(sha?(c.token?'Live · you can save':'Live · view only'):'Showing published copy');if(!quiet)toast('Latest data loaded')}
  else sync('Offline · showing copy on this device')}
 async function ghSave(){const c=cfg();if(c.name&&S.hist[S.saved])S.hist[S.saved].by=c.name;try{localStorage.setItem(APP,JSON.stringify(S))}catch(e){}
- if(!c.token||!c.repo){dirty=false;render();toast('Saved on this device only. Add a GitHub token in Settings to share.');return}
- $('#save').disabled=true;$('#chip').textContent='Saving to GitHub…';
+ if(!c.token||!c.repo){dirty=false;render();toast('Saved on this device only (view-only access).');return}
+ $('#save').disabled=true;$('#chip').textContent='Saving…';
  try{const h={Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json','Content-Type':'application/json'};
   let sha=ghSha;if(!sha){const g=await fetch(api(c)+'?ref='+encodeURIComponent(c.branch)+'&t='+Date.now(),{headers:h,cache:'no-store'});if(g.ok)sha=(await g.json()).sha;else if(g.status===401||g.status===403)throw new Error('token');else if(g.status!==404)throw new Error('read')}
   const p=await fetch(api(c),{method:'PUT',headers:h,body:JSON.stringify({message:`Daily update ${S.saved}${c.name?' by '+c.name:''}`,content:b64e(JSON.stringify(S,null,1)),branch:c.branch,...(sha?{sha}:{})})});
   if(p.status===409){toast('Someone saved before you. Loading their version, please redo your edit.');await load(true);return}
   if(p.status===401||p.status===403||p.status===404)throw new Error('token');
   if(!p.ok)throw new Error('write');
-  ghSha=(await p.json()).content.sha;try{localStorage.removeItem(KEY)}catch(e){}dirty=false;undo=[];render();sync('Live · saved for everyone');toast('Saved to GitHub for everyone')}
- catch(e){dirty=true;render();toast(e.message==='token'?'GitHub refused the token or repository. Check Settings.':'Could not reach GitHub. Your edits are kept on this device, try again.')}
+  ghSha=(await p.json()).content.sha;try{localStorage.removeItem(KEY)}catch(e){}dirty=false;undo=[];render();sync('Live · saved');toast('Saved for everyone')}
+ catch(e){dirty=true;render();toast(e.message==='token'?'Save was refused. Check your save access.':'Could not save — no connection. Your edits are kept on this device, try again.')}
  finally{$('#save').disabled=false}}
 function openSet(){const c=cfg();$('#gn').value=c.name;$('#gr').value=c.repo;$('#gb').value=c.branch;$('#gp').value=c.path;$('#gt').value=c.token;$('#gs').classList.add('on')}
-$('#set').addEventListener('click',openSet);$('#gx').addEventListener('click',()=>$('#gs').classList.remove('on'));
+if(location.hash==='#settings')setTimeout(openSet,300);addEventListener('hashchange',()=>{if(location.hash==='#settings')openSet()});$('#gx').addEventListener('click',()=>{$('#gs').classList.remove('on');if(location.hash==='#settings')history.replaceState(null,'',location.pathname)});
 $('#gx0').addEventListener('click',()=>{$('#gt').value=''});
 $('#gf').addEventListener('submit',e=>{e.preventDefault();const c={name:$('#gn').value.trim(),repo:$('#gr').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/$/,''),branch:$('#gb').value.trim()||'main',path:$('#gp').value.trim()||'data.json',token:$('#gt').value.trim()};
- try{localStorage.setItem(GK,JSON.stringify(c))}catch(_){}$('#gs').classList.remove('on');ghSha=null;if(!dirty)load(true);sync(c.token?'Token saved':'View only');toast('Settings saved')});
+ try{localStorage.setItem(GK,JSON.stringify(c))}catch(_){}$('#gs').classList.remove('on');if(location.hash==='#settings')history.replaceState(null,'',location.pathname);ghSha=null;if(!dirty)load(true);sync(c.token?'Token saved':'View only');toast('Settings saved')});
 $('#ref').addEventListener('click',()=>{if(dirty){toast('Save or undo your changes first');return}load()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!dirty)load(true)});
 /* install as app */
