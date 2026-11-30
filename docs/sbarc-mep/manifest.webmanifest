@@ -1,0 +1,28 @@
+{
+ "name": "SBARC MEP",
+ "short_name": "SBARC MEP",
+ "description": "Daily MEP & AC progress tracker for SBARC villas",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0d3550",
+ "theme_color": "#0d3550",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
