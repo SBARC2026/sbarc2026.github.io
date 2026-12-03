@@ -150,7 +150,7 @@ td.tt{min-width:120px;border-left:3px solid var(--navy);background:light-dark(#e
 td.tt b{display:block;font:700 22px/1 "Barlow Condensed",Barlow,sans-serif}
 td.tt .track{height:6px;margin:4px 12px 0}
 th.ag{background:#5a3d1e!important;color:#f3d9b8!important}
-th.a0,td.a0{border-left:3px solid light-dark(#c9a27a,#6b4a28)}
+th.a0,td.a0{border-left:1px solid var(--line)}
 .vah{display:flex;justify-content:space-between;gap:8px;margin:12px 0 6px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--mut)}
 .vah b{color:var(--ink)}
 .mh{grid-column:1/-1;margin:6px 0 -2px;font:700 18px "Barlow Condensed",Barlow,sans-serif;color:var(--mut)}
@@ -239,8 +239,7 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
   <div class="scroll" id="mepwrap">
    <table>
     <thead>
-     <tr><th class="v"></th><th colspan="3">Location</th><th colspan="3">Scope</th><th colspan="5">MEP &amp; AC progress</th><th></th><th colspan="10" class="ag">ARC remaining works (site inspection)</th><th colspan="2"></th><th class="tg2">MEP + ARC</th><th></th></tr>
-     <tr><th class="v">Villa</th><th>Cluster</th><th>Type</th><th>Zone</th><th>HVAC</th><th>Plumbing</th><th>Electrical</th><th>HVAC</th><th>Condensate drain</th><th>Plumbing insulation</th><th>Wiring</th><th>AC control</th><th>MEP overall</th><th class="a0">Plaster</th><th>Screed</th><th>Marble</th><th>Quartz</th><th>Ceiling gypsum</th><th>Porcelain</th><th>Painting (ceiling)</th><th>Painting (walls)</th><th>Windows</th><th>Wall penetration</th><th>ARC overall</th><th>Open items</th><th class="tt">Total %<br><small style="font-weight:500;opacity:.8">all 15 items</small></th><th>Remarks / target</th></tr>
+     <tr><th class="v">Villa</th><th>Cluster</th><th>Type</th><th>Zone</th><th>HVAC scope</th><th>Plumbing scope</th><th>Electrical scope</th><th>HVAC</th><th>Condensate drain</th><th>Plumbing insulation</th><th>Wiring</th><th>AC control</th><th>MEP overall</th><th class="a0">Plaster</th><th>Screed</th><th>Marble</th><th>Quartz</th><th>Ceiling gypsum</th><th>Porcelain</th><th>Painting (ceiling)</th><th>Painting (walls)</th><th>Windows</th><th>Wall penetration</th><th>ARC overall</th><th>Open items</th><th class="tt">Total %<br><small style="font-weight:500;opacity:.8">all 15 items</small></th><th>Remarks / target</th></tr>
     </thead>
     <tbody id="tb"></tbody>
    </table>
@@ -938,12 +937,12 @@ function makePdf(jsPDF,rows,d,note,flt){
  const rr=(x,y,w,h,r,c,style='F')=>{if(w<=0)return;r=Math.min(r,w/2,h/2);if(c)F(c);doc.roundedRect(x,y,w,h,r,r,style)};
  const arc=(cx,cy,r,a0,a1,c,lw)=>{D(c);doc.setLineWidth(lw);doc.setLineCap('round');const n=Math.max(2,Math.ceil((a1-a0)/0.07));let px,py;for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);if(i)doc.line(px,py,x,y);px=x;py=y}doc.setLineCap('butt')};
  const stOf=r=>{const s=status(r);return s==='done'?['Complete',TEAL,WHITE]:s==='blocked'?['On hold',REDL,RED]:s==='none'?['Not started',GREY,MUT]:ready(r)?['Ready for AC',TEALL,TEAL]:['In progress',CORALL,[190,72,40]]};
- const hdr=()=>{F(DEEP);doc.rect(0,0,W,11,'F');F(CORAL);doc.rect(0,11,W,.8,'F');T(WHITE);font('bold',10);doc.text('MEP & AC Progress Report',12,7.3);T([198,216,228]);font('normal',8);doc.text(`${S.project}  ·  ${fmt(d)}`,W-12,7.3,{align:'right'})};
+ const hdr=()=>{F(DEEP);doc.rect(0,0,W,11,'F');F(CORAL);doc.rect(0,11,W,.8,'F');T(WHITE);font('bold',10);doc.text('MEP & ARC Progress Report',12,7.3);T([198,216,228]);font('normal',8);doc.text(`${S.project}  ·  ${fmt(d)}`,W-12,7.3,{align:'right'})};
  /* header: drawing-sheet band with title block */
  F(DEEP);doc.rect(0,0,W,32,'F');D([28,68,96]);doc.setLineWidth(.12);for(let x=0;x<=W;x+=6)doc.line(x,0,x,32);for(let y=0;y<=32;y+=6)doc.line(0,y,W,y);
  F(CORAL);doc.rect(0,32,W,1.3,'F');
  T([159,195,216]);font('normal',8.5);doc.text(`${S.project}  ·  ${S.scope}`,12,10.5);
- T(WHITE);font('bold',23);doc.text('MEP & AC Progress Report',12,21.5);
+ T(WHITE);font('bold',23);doc.text('MEP & ARC Progress Report',12,21.5);
  T([198,216,228]);font('normal',9);doc.text(flt?'Filtered view of the villa schedule':'Daily site progress, all villas',12,27.5);
  const tx=W-118,cw=[46,30,30];D(WHITE);doc.setLineWidth(.45);F(NAVY);doc.rect(tx,7,106,19,'FD');doc.setLineWidth(.2);
  [['Report date',fmt(d)],['Villas',String(N)],['Total (MEP+ARC)',stot(rows)+'%']].reduce((x,[l,v],i)=>{if(i)doc.line(x,7,x,26);T([159,195,216]);font('normal',7);doc.text(l,x+3,12);T(WHITE);font('bold',i===2?15:12.5);doc.text(v,x+3,21.5);return x+cw[i]},tx);
@@ -966,23 +965,21 @@ function makePdf(jsPDF,rows,d,note,flt){
  const body=rows.map((r,n)=>{const ao=aov(r);return[n+1,r.v,r.c,...r.p.map(v=>v<0?'Hold':v+'%'),ovr(r)+'%',...ARCS.map((_,k)=>alab(av(r,k))),ao==null?'—':ao+'%',r.oi!=null?String(r.oi):'—',tot(r)+'%']});
  const tint=x=>x==null?null:x<0?REDL:x>=100?TEALL:x>0?CORALL:null;
  doc.autoTable({startY:y1+25,margin:{left:12,right:12,top:17,bottom:15},theme:'plain',
-  head:[[{content:'Villa',colSpan:3},{content:'MEP & AC progress',colSpan:6},{content:'ARC remaining works (site inspection)',colSpan:12},{content:'Total',colSpan:1}],
-   ['#','Villa','Cluster','HVAC','Cond. drain','Plumb. insul.','Wiring','AC control','MEP %',...AW,'ARC %','Open items','Total %']],
+  head:[['#','Villa','Cluster','HVAC','Cond. drain','Plumb. insul.','Wiring','AC control','MEP %',...AW,'ARC %','Open items','Total %']],
   body,styles:{fontSize:7.2,cellPadding:{top:1.5,bottom:1.5,left:.6,right:.6},halign:'center',valign:'middle',textColor:INK,minCellHeight:7,overflow:'linebreak'},
   headStyles:{fillColor:NAVY,textColor:WHITE,fontStyle:'bold',fontSize:6.5},alternateRowStyles:{fillColor:SOFT},
   columnStyles:{0:{textColor:MUT,cellWidth:6},1:{fontStyle:'bold',cellWidth:13.5},2:{cellWidth:14},3:{cellWidth:13},4:{cellWidth:12.4},5:{cellWidth:12.4},6:{cellWidth:12.4},7:{cellWidth:12.4},8:{fontStyle:'bold',cellWidth:12},
    9:{cellWidth:12.55},10:{cellWidth:12.55},11:{cellWidth:12.55},12:{cellWidth:12.55},13:{cellWidth:12.55},14:{cellWidth:12.55},15:{cellWidth:12.55},16:{cellWidth:12.55},17:{cellWidth:12.55},18:{cellWidth:12.55},19:{fontStyle:'bold',cellWidth:13},20:{fontStyle:'bold',cellWidth:12},21:{fontStyle:'bold',cellWidth:14,fontSize:8.4}},
   didParseCell:c=>{const i=c.column.index;
-   if(c.section==='head'){if(c.row.index===0){c.cell.styles.fillColor=i===21?DEEP:i>=9?[90,61,30]:DEEP;c.cell.styles.textColor=i===21?WHITE:i>=9?[243,217,184]:[159,195,216];c.cell.styles.fontSize=6.8;c.cell.styles.fontStyle='normal'}else if(i>=9&&i<=20)c.cell.styles.fillColor=[110,76,40];return}
+   if(c.section==='head'){if(i===21)c.cell.styles.fillColor=DEEP;return}
    const r=rows[c.row.index];let x=null;
    if(PC.includes(i))x=r.p[i-3];else if(AC.includes(i))x=av(r,i-9);else if(i===8)x=ovr(r);else if(i===19)x=aov(r);else if(i===21)x=tot(r);else return;
    if(PC.includes(i)&&subOf(r,i-3))c.cell.styles.cellPadding={top:1.5,bottom:1.5,left:4.6,right:.4};
    const t=tint(x);if(t)c.cell.styles.fillColor=t;c.cell.styles.textColor=x==null||x===0?MUT:x<0?RED:INK;if(x>=100)c.cell.styles.fontStyle='bold'},
   didDrawCell:c=>{const i=c.column.index,{x,y,width:w,height:h}=c.cell;
-   if(c.section==='head'&&c.row.index===0&&i>0){D([40,82,110]);doc.setLineWidth(.3);doc.line(x,y+1.5,x,y+h-1.5);return}
+   if(c.section==='head'&&i>0){D([40,82,110]);doc.setLineWidth(.3);doc.line(x,y+1.5,x,y+h-1.5);return}
    if(c.section!=='body')return;const r=rows[c.row.index];
    if(i===0){D(LINE);doc.setLineWidth(.15);doc.line(12,y+h,W-12,y+h)}
-   if(i===9){D([201,162,122]);doc.setLineWidth(.6);doc.line(x,y,x,y+h)}
    if(i===21){D(NAVY);doc.setLineWidth(.6);doc.line(x,y,x,y+h)}
    if(PC.includes(i)){const su=subOf(r,i-3);if(su){F(su==='Oriental'?[47,111,176]:[168,100,31]);doc.roundedRect(x+.6,y+h/2-1.6,3.2,3.2,.6,.6,'F');T(WHITE);font('bold',5.2);doc.text(su[0],x+2.2,y+h/2+.8,{align:'center'})}}},
   didDrawPage:()=>{if(doc.getCurrentPageInfo().pageNumber>1)hdr()}});
