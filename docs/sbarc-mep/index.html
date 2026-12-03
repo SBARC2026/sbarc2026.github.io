@@ -97,7 +97,7 @@ td.ov b{display:block;font-size:15px}
 td.ov .track{height:5px;margin:2px 10px 0}
 tbody tr:hover td{background-color:light-dark(#f6f9fb,#152634)}
 tbody tr:hover td.v{background:light-dark(#f6f9fb,#152634)}
-td.rm{text-align:left;white-space:normal;min-width:230px;max-width:330px;font-size:13px;line-height:1.35;color:var(--mut);cursor:pointer;padding:6px 10px}
+td.rm{text-align:left;white-space:normal;min-width:320px;max-width:380px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:auto;border-bottom:0;font-size:13px;line-height:1.35;color:var(--mut);cursor:pointer;padding:6px 10px}
 .tg{display:inline-block;margin-top:3px;padding:1px 8px;border-radius:20px;background:var(--nabg);color:var(--ink);font-weight:600;font-size:12px;white-space:nowrap}
 .tg.late{background:var(--coralbg);color:light-dark(#b2401f,#ffb79f)}
 .modal textarea{min-height:80px;background:var(--bg)}
@@ -140,10 +140,15 @@ body.locked #login{display:flex;min-height:100vh;min-height:100dvh;align-items:c
 .modal select{min-height:44px;border:1px solid var(--line);border-radius:9px;padding:0 10px;background:var(--bg)}
 .steps{margin:0;padding-left:22px;display:grid;gap:10px}.steps li{line-height:1.4}
 .ico{display:inline-flex;vertical-align:middle;width:26px;height:26px;border-radius:6px;background:var(--nabg);align-items:center;justify-content:center;margin:0 2px}
-.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:var(--panel);border:1px solid var(--line);margin:22px 0 0}
+.tabs-unused{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:var(--panel);border:1px solid var(--line);margin:22px 0 0}
 .tabs button{min-height:40px;padding:0 18px;border:0;border-radius:9px;background:none;font-weight:700;color:var(--mut)}
 .tabs button.on{background:var(--navy);color:#fff}
 td.nr,.ca.nr{color:var(--mut)}
+th.ag{background:#5a3d1e!important;color:#f3d9b8!important}
+th.a0,td.a0{border-left:3px solid light-dark(#c9a27a,#6b4a28)}
+.vah{display:flex;justify-content:space-between;gap:8px;margin:12px 0 6px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--mut)}
+.vah b{color:var(--ink)}
+.mh{grid-column:1/-1;margin:6px 0 -2px;font:700 18px "Barlow Condensed",Barlow,sans-serif;color:var(--mut)}
 td.oi{font-weight:700;font-variant-numeric:tabular-nums}
 .empty{padding:28px;text-align:center;color:var(--mut)}
 .log{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;margin-top:22px}
@@ -217,7 +222,6 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
   <div class="sum" id="sum"></div>
   <div class="meters" id="meters"></div>
 
-  <div class="tabs" role="tablist"><button type="button" class="on" data-view="mep" role="tab">MEP &amp; AC</button><button type="button" data-view="arc" role="tab">ARC works</button></div>
   <div class="bar">
    <input id="q" type="search" placeholder="Search villa, e.g. R5-13" aria-label="Search villa">
    <select id="fc" aria-label="Cluster"><option value="">All clusters</option></select>
@@ -230,21 +234,12 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
   <div class="scroll" id="mepwrap">
    <table>
     <thead>
-     <tr><th class="v"></th><th colspan="3">Location</th><th colspan="3">Scope</th><th colspan="5">Progress</th><th></th><th></th></tr>
-     <tr><th class="v">Villa</th><th>Cluster</th><th>Type</th><th>Zone</th><th>HVAC</th><th>Plumbing</th><th>Electrical</th><th>HVAC</th><th>Condensate drain</th><th>Plumbing insulation</th><th>Wiring</th><th>AC control</th><th>Overall</th><th>Remarks / target</th></tr>
+     <tr><th class="v"></th><th colspan="3">Location</th><th colspan="3">Scope</th><th colspan="5">MEP &amp; AC progress</th><th></th><th colspan="10" class="ag">ARC remaining works (site inspection)</th><th colspan="2"></th><th></th></tr>
+     <tr><th class="v">Villa</th><th>Cluster</th><th>Type</th><th>Zone</th><th>HVAC</th><th>Plumbing</th><th>Electrical</th><th>HVAC</th><th>Condensate drain</th><th>Plumbing insulation</th><th>Wiring</th><th>AC control</th><th>MEP overall</th><th class="a0">Plaster</th><th>Screed</th><th>Marble</th><th>Quartz</th><th>Ceiling gypsum</th><th>Porcelain</th><th>Painting (ceiling)</th><th>Painting (walls)</th><th>Windows</th><th>Wall penetration</th><th>ARC overall</th><th>Open items</th><th>Remarks / target</th></tr>
     </thead>
     <tbody id="tb"></tbody>
    </table>
    <div class="empty" id="empty" hidden>No villas match these filters.</div>
-  </div>
-  <div class="scroll" id="arcwrap" hidden>
-   <table>
-    <thead>
-     <tr><th class="v"></th><th colspan="2">Location</th><th colspan="10">ARC remaining works (site inspection)</th><th colspan="2"></th></tr>
-     <tr><th class="v">Villa</th><th>Cluster</th><th>Zone</th><th>Plaster</th><th>Screed</th><th>Marble</th><th>Quartz</th><th>Ceiling gypsum</th><th>Porcelain</th><th>Painting (ceiling)</th><th>Painting (walls)</th><th>Windows</th><th>Wall penetration</th><th>ARC overall</th><th>Open items</th></tr>
-    </thead>
-    <tbody id="tba"></tbody>
-   </table>
   </div>
   <div id="cards"></div>
   <div class="legend"><span style="--c:var(--tealbg)">100% complete</span><span style="--c:var(--coralbg)">In progress</span><span style="--c:var(--nabg)">✗ On hold / not released</span><span>Tap a villa number to edit or delete it</span></div>
@@ -808,24 +803,19 @@ function render(){migrate();
   ${r.f.map((f,j)=>`<td class="tk ${f?'y':'n'}" data-i="${i}" data-j="${j}" title="${FIX[j]}: tap to toggle">${f?'✓':'✗'}</td>`).join('')}
   ${r.p.map((x,k)=>`<td class="pc ${cls(x)}" data-i="${i}" data-k="${k}"><i style="width:${v0(x)}%"></i><span>${x<0?'✗':x+'%'}</span>${subTag(r,k)}</td>`).join('')}
   <td class="ov"><b>${o}%</b><div class="track"><i class="${o>=100?'full':''}" style="width:${o}%"></i></div></td>
+  ${ARCS.map((_,k)=>{const x=av(r,k);return`<td class="pc ${acls(x)}${k?'':' a0'}" data-i="${i}" data-k="${k}" data-m="a"><i style="width:${x>0?x:0}%"></i><span>${alab(x)}</span></td>`}).join('')}
+  <td class="ov">${(a=>`<b>${a==null?'—':a+'%'}</b><div class="track"><i class="${a>=100?'full':''}" style="width:${a||0}%"></i></div>`)(aov(r))}</td><td class="oi" data-e="${i}">${r.oi!=null?esc(r.oi):'—'}</td>
   <td class="rm" data-e="${i}">${esc(r.n||'')}${r.g?`${r.n?'<br>':''}<span class="tg ${late(r)?'late':''}">${tgt(r)}</span>`:''}${!r.n&&!r.g?'<span style="opacity:.5">Add remark</span>':''}</td></tr>`}).join('');
  $('#empty').hidden=list.length>0;
  $('#cards').innerHTML=list.map(({r,i},n)=>{const o=ovr(r);return`<div class="vc"><div class="vh"><button class="vn" data-e="${i}"><small>${n+1}</small>${esc(r.v)}</button><span class="vm">${esc(r.c)} · ${esc(r.t)} · ${esc(r.z)}</span><span class="vo" style="color:${o>=100?'var(--teal)':'inherit'}">${o}%</span></div>
   <div class="vs">${r.f.map((f,j)=>`<button class="tk ${f?'y':'n'}" data-i="${i}" data-j="${j}">${FIX[j]} ${f?'✓':'✗'}</button>`).join('')}</div>
   <div class="va">${r.p.map((x,k)=>`<button class="pc ca ${cls(x)}" data-i="${i}" data-k="${k}"><i style="width:${v0(x)}%"></i><em>${ACTS[k]}</em><b>${x<0?'✗ On hold':x+'%'}</b>${subTag(r,k)?`<span style="position:relative">${subTag(r,k)}</span>`:''}</button>`).join('')}</div>
   <div class="vr" data-e="${i}">${esc(r.n||'')}${r.g?`${r.n?'<br>':''}<span class="tg ${late(r)?'late':''}">${tgt(r)}</span>`:''}${!r.n&&!r.g?'<span style="opacity:.6">+ Add remark / target</span>':''}</div></div>`}).join('')||'<div class="empty">No villas match these filters.</div>';
- $('#mepwrap').hidden=VIEW!=='mep';$('#arcwrap').hidden=VIEW!=='arc';
- if(VIEW==='arc'){const as=astats(list.map(x=>x.r));
-  $('#sum').innerHTML=`<div class="card">${ring(as.o)}<div><div class="num">${as.o}%</div><p>ARC progress${list.length<S.rows.length?' (filtered)':''}<br>${as.n} of ${list.length} villas inspected</p></div></div>
-  <div class="card"><div class="num" style="color:var(--teal)">${as.done}</div><p>Villas with ARC complete</p></div>
-  <div class="card"><div class="num" style="color:var(--coral)">${as.oi}</div><p>ARC open items<br>across the villas shown</p></div>
-  <div class="card"><div class="num" style="color:var(--red)">${as.hold}</div><p>Villas with ARC items on hold</p></div>`;
-  $('#meters').innerHTML=ARCS.map((a,k)=>{const x=as.a[k];return`<div class="card m"><h3>${a}</h3><div class="num">${x.p}%</div><div class="track"><i class="${x.p>=100?'full':''}" style="width:${x.p}%"></i></div><small>${x.d} of ${x.n} villas done</small></div>`}).join('');
-  $('#tba').innerHTML=list.map(({r,i},n)=>{const o=aov(r);return`<tr><td class="v"><button data-e="${i}" aria-label="Edit villa ${esc(r.v)}"><small>${n+1}</small>${esc(r.v)}</button></td><td>${esc(r.c)}</td><td>${esc(r.z)}</td>
-   ${ARCS.map((_,k)=>{const x=av(r,k);return`<td class="pc ${acls(x)}" data-i="${i}" data-k="${k}" data-m="a"><i style="width:${x>0?x:0}%"></i><span>${alab(x)}</span></td>`}).join('')}
-   <td class="ov"><b>${o==null?'—':o+'%'}</b><div class="track"><i class="${o>=100?'full':''}" style="width:${o||0}%"></i></div></td><td class="oi" data-e="${i}">${r.oi!=null?esc(r.oi):'—'}</td></tr>`}).join('');
-  $('#cards').innerHTML=list.map(({r,i},n)=>{const o=aov(r);return`<div class="vc"><div class="vh"><button class="vn" data-e="${i}"><small>${n+1}</small>${esc(r.v)}</button><span class="vm">${esc(r.c)} · ${esc(r.z)} · ${r.oi!=null?esc(r.oi)+' open items':'no inspection yet'}</span><span class="vo" style="color:${o>=100?'var(--teal)':'inherit'}">${o==null?'—':o+'%'}</span></div>
-   <div class="va">${ARCS.map((a,k)=>{const x=av(r,k);return`<button class="pc ca ${acls(x)}" data-i="${i}" data-k="${k}" data-m="a"><i style="width:${x>0?x:0}%"></i><em>${a}</em><b>${alab(x)}</b></button>`}).join('')}</div></div>`}).join('')||'<div class="empty">No villas match these filters.</div>'}
+ {const as=astats(list.map(x=>x.r));
+  $('#sum').insertAdjacentHTML('beforeend',`<div class="card">${ring(as.o)}<div><div class="num">${as.o}%</div><p>ARC progress<br>${as.n} of ${list.length} villas inspected · ${as.oi} open items</p></div></div>`);
+  $('#meters').innerHTML='<div class="mh">MEP &amp; AC</div>'+$('#meters').innerHTML+'<div class="mh">ARC remaining works</div>'+ARCS.map((a,k)=>{const x=as.a[k];return`<div class="card m"><h3>${a}</h3><div class="num">${x.p}%</div><div class="track"><i class="${x.p>=100?'full':''}" style="width:${x.p}%"></i></div><small>${x.d} of ${x.n} villas done</small></div>`}).join('');
+  document.querySelectorAll('#cards .vc').forEach((el,n)=>{const {r,i}=list[n],o=aov(r);
+   el.querySelector('.vr').insertAdjacentHTML('beforebegin',`<div class="vah"><span>ARC remaining works</span><span><b>${o==null?'—':o+'%'}</b> · ${r.oi!=null?esc(r.oi)+' open items':'not inspected'}</span></div><div class="va">${ARCS.map((a,k)=>{const x=av(r,k);return`<button class="pc ca ${acls(x)}" data-i="${i}" data-k="${k}" data-m="a"><i style="width:${x>0?x:0}%"></i><em>${a}</em><b>${alab(x)}</b></button>`}).join('')}</div>`)})}
  const d=$('#date').value;$('#note').value=S.notes[d]||'';
  renderLog();
  const c=$('#chip');c.textContent=dirty?'Unsaved changes':'All changes saved';c.classList.toggle('dirty',dirty);
@@ -890,8 +880,7 @@ const onGrid=e=>{
  const pc=e.target.closest('.pc');if(pc){openPop(+pc.dataset.i,+pc.dataset.k,pc,pc.dataset.m);return}
  const tk=e.target.closest('.tk');if(tk){const i=+tk.dataset.i,j=+tk.dataset.j;change(()=>{S.rows[i].f[j]=S.rows[i].f[j]?0:1});return}
  const ed=e.target.closest('[data-e]');if(ed)openDlg(+ed.dataset.e)};
-$('#tb').addEventListener('click',onGrid);$('#cards').addEventListener('click',onGrid);$('#tba').addEventListener('click',onGrid);
-document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{VIEW=b.dataset.view;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));closePop();render()}));
+$('#tb').addEventListener('click',onGrid);$('#cards').addEventListener('click',onGrid);
 
 /* villa dialog */
 function openDlg(i){dlgI=i;const r=i>=0?S.rows[i]:{v:'',t:'',c:F.c||'',z:F.z||''};
@@ -960,45 +949,32 @@ function makePdf(jsPDF,rows,d,note,flt){
   F(NAVY);doc.roundedRect(x,y1,aw,20,2.2,2.2,'F');T([159,195,216]);font('normal',7.5);doc.text(a,x+3.5,y1+5.5);
   T(WHITE);font('bold',15);doc.text(p+'%',x+3.5,y1+12.8);T([198,216,228]);font('normal',7);doc.text(`${st.d[k]}/${N} done`,x+aw-3.5,y1+12.8,{align:'right'});
   rr(x+3.5,y1+15.2,aw-7,2,1,[40,82,110]);if(p)rr(x+3.5,y1+15.2,(aw-7)*p/100,2,1,p>=100?TEAL:CORAL)});
- /* schedule table */
- const PC=[8,9,10,11,12];
- const body=rows.map((r,n)=>[n+1,r.v,r.c,r.t,r.z,'','','',...r.p.map(()=>''),'','']);
+ /* schedule table: MEP + ARC in one */
+ const PC=[3,4,5,6,7],AC=[9,10,11,12,13,14,15,16,17,18];
+ const AW=['Plaster','Screed','Marble','Quartz','Ceiling gyp.','Porcelain','Paint ceil.','Paint walls','Windows','Wall pen.'];
+ const body=rows.map((r,n)=>{const ao=aov(r);return[n+1,r.v,r.c,...r.p.map(v=>v<0?'Hold':v+'%'),ovr(r)+'%',...ARCS.map((_,k)=>alab(av(r,k))),ao==null?'—':ao+'%',r.oi!=null?String(r.oi):'—']});
+ const tint=x=>x==null?null:x<0?REDL:x>=100?TEALL:x>0?CORALL:null;
  doc.autoTable({startY:y1+25,margin:{left:12,right:12,top:17,bottom:15},theme:'plain',
-  head:[[{content:'Villa details',colSpan:5},{content:'Scope',colSpan:3},{content:'Progress by activity',colSpan:5},{content:'Summary',colSpan:2}],
-   ['#','Villa','Cluster','Type','Zone','HVAC','Plumb.','Elec.','HVAC','Cond. drain','Plumb. insul.','Wiring','AC control','Overall','Status']],
-  body,styles:{fontSize:8,cellPadding:{top:1.6,bottom:1.6,left:1.5,right:1.5},halign:'center',valign:'middle',textColor:INK,minCellHeight:7.4},
-  headStyles:{fillColor:NAVY,textColor:WHITE,fontStyle:'bold',fontSize:7.3},alternateRowStyles:{fillColor:SOFT},
-  columnStyles:{0:{textColor:MUT,cellWidth:7},1:{fontStyle:'bold',cellWidth:15},2:{cellWidth:18},3:{cellWidth:10},4:{cellWidth:14},5:{cellWidth:11},6:{cellWidth:12},7:{cellWidth:12},8:{cellWidth:25.2},9:{cellWidth:25.2},10:{cellWidth:25.2},11:{cellWidth:25.2},12:{cellWidth:25.2},13:{cellWidth:24},14:{cellWidth:23}},
-  didParseCell:c=>{if(c.section==='head'&&c.row.index===0){c.cell.styles.fillColor=DEEP;c.cell.styles.textColor=[159,195,216];c.cell.styles.fontSize=6.8;c.cell.styles.fontStyle='normal'}},
-  didDrawCell:c=>{const i=c.column.index,{x,y,width:w,height:h}=c.cell,my=y+h/2;
+  head:[[{content:'Villa',colSpan:3},{content:'MEP & AC progress',colSpan:6},{content:'ARC remaining works (site inspection)',colSpan:12}],
+   ['#','Villa','Cluster','HVAC','Cond. drain','Plumb. insul.','Wiring','AC control','MEP %',...AW,'ARC %','Open items']],
+  body,styles:{fontSize:7.2,cellPadding:{top:1.5,bottom:1.5,left:.6,right:.6},halign:'center',valign:'middle',textColor:INK,minCellHeight:7,overflow:'linebreak'},
+  headStyles:{fillColor:NAVY,textColor:WHITE,fontStyle:'bold',fontSize:6.5},alternateRowStyles:{fillColor:SOFT},
+  columnStyles:{0:{textColor:MUT,cellWidth:6},1:{fontStyle:'bold',cellWidth:13.5},2:{cellWidth:17},3:{cellWidth:13},4:{cellWidth:12.5},5:{cellWidth:12.5},6:{cellWidth:12.5},7:{cellWidth:12.5},8:{fontStyle:'bold',cellWidth:12},
+   9:{cellWidth:12.9},10:{cellWidth:12.9},11:{cellWidth:12.9},12:{cellWidth:12.9},13:{cellWidth:12.9},14:{cellWidth:12.9},15:{cellWidth:12.9},16:{cellWidth:12.9},17:{cellWidth:12.9},18:{cellWidth:12.9},19:{fontStyle:'bold',cellWidth:13},20:{fontStyle:'bold',cellWidth:13}},
+  didParseCell:c=>{const i=c.column.index;
+   if(c.section==='head'){if(c.row.index===0){c.cell.styles.fillColor=i>=9?[90,61,30]:DEEP;c.cell.styles.textColor=i>=9?[243,217,184]:[159,195,216];c.cell.styles.fontSize=6.8;c.cell.styles.fontStyle='normal'}else if(i>=9)c.cell.styles.fillColor=[110,76,40];return}
+   const r=rows[c.row.index];let x=null;
+   if(PC.includes(i))x=r.p[i-3];else if(AC.includes(i))x=av(r,i-9);else if(i===8)x=ovr(r);else if(i===19)x=aov(r);else return;
+   if(PC.includes(i)&&subOf(r,i-3))c.cell.styles.cellPadding={top:1.5,bottom:1.5,left:4.6,right:.4};
+   const t=tint(x);if(t)c.cell.styles.fillColor=t;c.cell.styles.textColor=x==null||x===0?MUT:x<0?RED:INK;if(x>=100)c.cell.styles.fontStyle='bold'},
+  didDrawCell:c=>{const i=c.column.index,{x,y,width:w,height:h}=c.cell;
    if(c.section==='head'&&c.row.index===0&&i>0){D([40,82,110]);doc.setLineWidth(.3);doc.line(x,y+1.5,x,y+h-1.5);return}
    if(c.section!=='body')return;const r=rows[c.row.index];
    if(i===0){D(LINE);doc.setLineWidth(.15);doc.line(12,y+h,W-12,y+h)}
-   if(i>=5&&i<=7){const ok=r.f[i-5],ccx=x+w/2;F(ok?TEAL:RED);doc.circle(ccx,my,1.9,'F');D(WHITE);doc.setLineWidth(.45);
-    if(ok){doc.line(ccx-.9,my+.05,ccx-.25,my+.75);doc.line(ccx-.25,my+.75,ccx+1,my-.7)}else{doc.line(ccx-.7,my-.7,ccx+.7,my+.7);doc.line(ccx-.7,my+.7,ccx+.7,my-.7)}}
-   if(PC.includes(i)){const v=r.p[i-8],su=subOf(r,i-8);let bx=x+1.8,bw=w-3.6;const bh=4.6,by=my-bh/2;if(su){const sc=su==='Oriental'?[47,111,176]:[168,100,31];rr(bx,by,4.6,bh,1.2,sc);T(WHITE);font('bold',6.5);doc.text(su[0],bx+2.3,my+.9,{align:'center'});bx+=5.6;bw-=5.6}
-    if(v<0){rr(bx,by,bw,bh,2.3,REDL);T(RED);font('bold',6.3);doc.text('ON HOLD',x+w/2,my+.9,{align:'center'});return}
-    rr(bx,by,bw,bh,2.3,GREY);if(v>0)rr(bx,by,bw*v/100,bh,2.3,v>=100?TEAL:CORAL);
-    const inside=v>=55;T(inside?WHITE:v>0?INK:MUT);font('bold',7);doc.text(v+'%',inside?bx+bw*v/200:(v>0?bx+bw*v/100+(bw*(1-v/100))/2:x+w/2),my+1,{align:'center'})}
-   if(i===13){const o=ovr(r);T(o>=100?TEAL:INK);font('bold',9);doc.text(o+'%',x+2,my+1.2);rr(x+11,my-.9,w-13,1.8,.9,GREY);if(o)rr(x+11,my-.9,(w-13)*o/100,1.8,.9,o>=100?TEAL:CORAL)}
-   if(i===14){const[l,bg,fg]=stOf(r);rr(x+1.5,my-2.4,w-3,4.8,2.4,bg);T(fg);font('bold',6.5);doc.text(l,x+w/2,my+.9,{align:'center'})}},
+   if(i===9){D([201,162,122]);doc.setLineWidth(.6);doc.line(x,y,x,y+h)}
+   if(PC.includes(i)){const su=subOf(r,i-3);if(su){F(su==='Oriental'?[47,111,176]:[168,100,31]);doc.roundedRect(x+.6,y+h/2-1.6,3.2,3.2,.6,.6,'F');T(WHITE);font('bold',5.2);doc.text(su[0],x+2.2,y+h/2+.8,{align:'center'})}}},
   didDrawPage:()=>{if(doc.getCurrentPageInfo().pageNumber>1)hdr()}});
- /* ARC remaining works */
- const arows=rows.filter(r=>r.a);let y=doc.lastAutoTable.finalY+9;
- if(arows.length){if(y>150){doc.addPage();hdr();y=21}
-  const as=astats(arows);T(INK);font('bold',12);doc.text('ARC remaining works (site inspection)',12,y);T(MUT);font('normal',7.5);doc.text(`ARC progress ${as.o}% · ${as.done} of ${arows.length} villas complete · ${as.oi} open items`,W-12,y,{align:'right'});
-  const AW=['Plaster','Screed','Marble','Quartz','Ceiling gyp.','Porcelain','Paint ceil.','Paint walls','Windows','Wall pen.'];
-  doc.autoTable({startY:y+3,margin:{left:12,right:12,top:17,bottom:15},theme:'plain',
-   head:[['#','Villa','Cluster',...AW,'ARC overall','Open items']],
-   body:arows.map((r,n)=>[n+1,r.v,r.c,...ARCS.map((_,k)=>alab(av(r,k))),(aov(r)??'—')+(aov(r)==null?'':'%'),r.oi!=null?String(r.oi):'—']),
-   styles:{fontSize:7.6,cellPadding:{top:1.6,bottom:1.6,left:1,right:1},halign:'center',valign:'middle',textColor:INK,minCellHeight:7},
-   headStyles:{fillColor:NAVY,textColor:WHITE,fontStyle:'bold',fontSize:7},alternateRowStyles:{fillColor:SOFT},
-   columnStyles:{0:{textColor:MUT,cellWidth:7},1:{fontStyle:'bold',cellWidth:15},2:{cellWidth:18},13:{fontStyle:'bold',cellWidth:20},14:{fontStyle:'bold',cellWidth:16}},
-   didParseCell:c=>{if(c.section!=='body')return;const k=c.column.index-3;if(k<0||k>9)return;const x=av(arows[c.row.index],k);
-    c.cell.styles.fillColor=x==null?[255,255,255]:x<0?REDL:x>=100?TEALL:x>0?CORALL:[255,255,255];c.cell.styles.textColor=x==null||x===0?MUT:x<0?RED:INK;if(x>=100)c.cell.styles.fontStyle='bold'},
-   didDrawCell:c=>{if(c.section==='body'&&c.column.index===0){D(LINE);doc.setLineWidth(.15);doc.line(12,c.cell.y+c.cell.height,W-12,c.cell.y+c.cell.height)}},
-   didDrawPage:()=>{if(doc.getCurrentPageInfo().pageNumber>1)hdr()}});
-  y=doc.lastAutoTable.finalY+9}
+ let y=doc.lastAutoTable.finalY+9;
  /* open items & targets */
  const items=rows.filter(r=>r.n||r.g);
  if(items.length){if(y>172){doc.addPage();hdr();y=21}
