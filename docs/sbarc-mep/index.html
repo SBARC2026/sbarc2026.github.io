@@ -293,6 +293,16 @@ td.tt{background:light-dark(#eaf1f7,#12212c)}
 .toast{border-radius:14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45)}
 @media(prefers-reduced-motion:reduce){.btn,.chip2,.sum .card{transition:none}}
 body.locked #iosb{display:none!important}
+/* login background: Zone 3 site plan as a night blueprint */
+body.locked #login{position:relative;overflow:hidden;isolation:isolate}
+#login::before{content:"";position:absolute;inset:-6%;z-index:-1;background:url(zone3.webp) 88% 55%/auto 118% no-repeat;opacity:.7;animation:plandrift 70s ease-in-out infinite alternate;transform-origin:60% 45%}
+#login::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 50% 50%,transparent 45%,rgba(4,16,27,.85) 100%),linear-gradient(90deg,rgba(6,25,42,.86),rgba(6,25,42,.55) 38%,rgba(6,25,42,.12) 62%,rgba(6,25,42,.3))}
+@keyframes plandrift{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.1) translate(-1.5%,1%)}}
+.lplan{position:absolute;left:clamp(16px,4vw,48px);bottom:16px;z-index:1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#a9c4d6;font-size:13px;letter-spacing:.2px}
+.lplan i{width:12px;height:12px;border-radius:50%;background:#6ef0d7;box-shadow:0 0 12px 3px rgba(52,214,186,.7);display:inline-block}
+.lplan b{color:#fff;font-weight:600}
+@media(max-width:860px){#login::before{background-position:50% 0;background-size:auto 62%;opacity:.6}#login::after{background:radial-gradient(130% 80% at 50% 40%,transparent 35%,rgba(4,16,27,.9) 100%),rgba(6,25,42,.35)}.lplan{position:static;justify-content:center;margin-top:18px;grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){#login::before{animation:none}}
 .sum{grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}
 .sum .card{gap:12px}.sum .num{font-size:36px}
 </style>
@@ -414,6 +424,7 @@ body.locked #iosb{display:none!important}
     <p class="lerr" id="lerr" role="alert"></p>
    </form>
   </div>
+  <div class="lplan" style="grid-area:auto"><b>Zone 3 site plan</b><span>·</span><i></i><span>Tracked clusters 05-2 · 05-3 · 05-4 · 05-8</span></div>
   <div class="icard" id="icard">
    <div class="ihead"><b>Install the app</b><span>Opens full screen from your home screen</span></div>
    <div class="itabs" role="tablist" aria-label="Device">
