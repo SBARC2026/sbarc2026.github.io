@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SBARC</title>
 <meta name="theme-color" content="#0a1a33">
-<script>try{var sk=localStorage.getItem("sbarc-skin");if(sk&&sk!=="navy")document.documentElement.setAttribute("data-skin",sk)}catch(e){}</script>
+<script>try{var sk=localStorage.getItem("sbarc-skin");if(sk&&sk!=="navy")document.documentElement.setAttribute("data-skin",sk);if(sk==="pearl"||sk==="ivory"||sk==="marble")document.documentElement.setAttribute("data-tone","light")}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SBARC">
@@ -567,6 +567,56 @@ tr.cgrp .gin>*{flex:none}
 .thchk{position:absolute;top:10px;left:10px;width:24px;height:24px;border-radius:50%;display:none;place-items:center;background:var(--sa2);color:var(--sh2);font-weight:900;font-size:14px}
 .thc.on .thchk{display:grid}
 .thc.on .thprev b{padding-left:30px}
+
+/* ===== white premium themes ===== */
+:root[data-skin=pearl]{--h1:#2c2823;--h2:#15120f;--a1:#ecd59b;--a2:#c9a04a;--a3:#94702a;--hg:rgba(201,160,74,.16);--ov:255,255,255;--tint:rgba(201,160,74,.07);--w1:#ffffff;--w2:#f6f1e6;--hink:#1d1a16;--hmut:#7a7264}
+:root[data-skin=ivory]{--h1:#1f3d66;--h2:#0b1d38;--a1:#ecdcb0;--a2:#c7a661;--a3:#937338;--hg:rgba(31,61,102,.10);--ov:255,255,255;--tint:rgba(31,61,102,.05);--w1:#fffdf7;--w2:#f1ece0;--hink:#0e2240;--hmut:#5e6b7d}
+:root[data-skin=marble]{--h1:#5a3934;--h2:#2a1815;--a1:#f6d8ca;--a2:#d49b82;--a3:#a46a53;--hg:rgba(212,155,130,.16);--ov:255,255,255;--tint:rgba(164,106,83,.06);--w1:#ffffff;--w2:#f5efec;--hink:#2b1c19;--hmut:#7d6a66}
+:root[data-skin=pearl],:root[data-skin=ivory],:root[data-skin=marble]{color-scheme:light;--bg:color-mix(in srgb,var(--w2) 70%,#fff);--panel:#fff;--line:color-mix(in srgb,var(--hmut) 22%,#fff);--ink:var(--hink);--mut:var(--hmut);--nabg:color-mix(in srgb,var(--hmut) 10%,#fff)}
+:root[data-tone=light] body{background:radial-gradient(1200px 520px at 100% -10%,color-mix(in srgb,var(--a2) 10%,transparent),transparent 60%),var(--bg)}
+:root[data-tone=light] .hd{color:var(--hink)!important;background:radial-gradient(700px 300px at 85% -20%,var(--hg),transparent 60%),linear-gradient(var(--tint) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,var(--tint) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(170deg,var(--w1),var(--w2))!important;box-shadow:0 1px 0 color-mix(in srgb,var(--hmut) 18%,transparent)}
+:root[data-tone=light] .hd h1,:root[data-tone=light] .hd h1.brand{background:none!important;color:var(--hink)!important;-webkit-text-fill-color:var(--hink)!important}
+:root[data-tone=light] .hd p,:root[data-tone=light] #kick,:root[data-tone=light] #sync,:root[data-tone=light] #chip,:root[data-tone=light] .hd small{color:var(--hmut)!important}
+:root[data-tone=light] .tb{background:#fff!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--a2) 40%,transparent) inset,0 14px 30px -18px rgba(0,0,0,.25)!important}
+:root[data-tone=light] .tb>div{border-color:color-mix(in srgb,var(--hmut) 18%,transparent)!important}
+:root[data-tone=light] .tb label,:root[data-tone=light] .tb small{color:var(--a3)!important}
+:root[data-tone=light] .tb input,:root[data-tone=light] .tb b,:root[data-tone=light] .tb span,:root[data-tone=light] .tb div{color:var(--hink);color-scheme:light}
+:root[data-tone=light] .btn:not(.pri){border-color:color-mix(in srgb,var(--hmut) 30%,transparent)!important;background:#fff!important;color:var(--hink)!important;box-shadow:0 6px 16px -10px rgba(0,0,0,.3)}
+:root[data-tone=light] .btn.out{color:var(--a3)!important;border-color:color-mix(in srgb,var(--a2) 55%,transparent)!important}
+:root[data-tone=light] .mtop{background:#fff!important;color:var(--hink)!important;border-color:color-mix(in srgb,var(--hmut) 30%,transparent)!important}
+:root[data-tone=light] .bmark img{box-shadow:0 0 0 1px color-mix(in srgb,var(--a2) 60%,transparent),0 10px 22px -8px rgba(0,0,0,.35)}
+:root[data-tone=light] body.locked #login,:root[data-tone=light] #login{background:radial-gradient(900px 600px at 8% 0%,var(--hg),transparent 60%),radial-gradient(900px 700px at 100% 100%,color-mix(in srgb,var(--a2) 8%,transparent),transparent 60%),linear-gradient(var(--tint) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,var(--tint) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(160deg,var(--w1),var(--w2))!important}
+:root[data-tone=light] #login::before{display:none}
+:root[data-tone=light] #login::after{background:none!important}
+:root[data-tone=light] .lhead{color:var(--hink)}
+:root[data-tone=light] .lhead h1.brand2{background:linear-gradient(180deg,var(--hink) 0%,var(--hink) 50%,var(--a3) 140%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+:root[data-tone=light] .lhead .eyebrow{color:var(--a3)!important}:root[data-tone=light] .lhead .eyebrow::before{background:var(--a3)!important}
+:root[data-tone=light] .ltag{color:var(--hmut)!important}
+:root[data-tone=light] .lhead .lg{box-shadow:0 10px 24px -12px rgba(0,0,0,.35),0 0 0 1px color-mix(in srgb,var(--a2) 45%,transparent)!important}
+:root[data-tone=light] .lcard{background:#fff!important;color:var(--hink)!important;box-shadow:0 40px 80px -36px rgba(0,0,0,.35),0 0 0 1px color-mix(in srgb,var(--a2) 35%,transparent)!important}
+:root[data-tone=light] .lcard h2{color:var(--hink)!important}:root[data-tone=light] .lcard .lsub,:root[data-tone=light] .lcard .rem{color:var(--hmut)!important}
+:root[data-tone=light] .lcard label{color:var(--a3)!important}
+:root[data-tone=light] .lcard input:not([type=checkbox]){background:color-mix(in srgb,var(--w2) 60%,#fff)!important;border:1px solid color-mix(in srgb,var(--a2) 40%,transparent)!important;color:var(--hink)!important}
+:root[data-tone=light] .lcard input:not([type=checkbox]):focus{border-color:var(--a2)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--a2) 20%,transparent)!important}
+:root[data-tone=light] .lcard .ok,:root[data-tone=light] .ibtn,:root[data-tone=light] .btn.pri,:root[data-tone=light] .tab.main{color:var(--h2)!important}
+:root[data-tone=light] .icard{background:rgba(255,255,255,.85)!important;color:var(--hink)!important;border-color:color-mix(in srgb,var(--a2) 35%,transparent)!important;box-shadow:0 24px 50px -30px rgba(0,0,0,.3)}
+:root[data-tone=light] .icard *{color:inherit}
+:root[data-tone=light] .ihead span,:root[data-tone=light] .icard small,:root[data-tone=light] .icard p{color:var(--hmut)!important}
+:root[data-tone=light] .iguide{color:var(--a3)!important}
+:root[data-tone=light] .itabs{background:color-mix(in srgb,var(--hmut) 10%,#fff)!important}
+:root[data-tone=light] .itabs button{color:var(--hmut)!important}
+:root[data-tone=light] .itabs button[aria-selected=true]{color:#fff!important}
+:root[data-tone=light] .lmapin{background:radial-gradient(80% 70% at 50% 45%,color-mix(in srgb,var(--a2) 14%,transparent),transparent 70%),linear-gradient(160deg,var(--h1),var(--h2))!important;box-shadow:0 40px 80px -40px rgba(0,0,0,.55)}
+:root[data-tone=light] .lmap figcaption{color:var(--hmut)!important}:root[data-tone=light] .lmap figcaption b{color:var(--hink)!important}
+:root[data-skin=ivory] .lmap img{filter:saturate(.85)}
+:root[data-skin=marble] .lmap img{filter:hue-rotate(-18deg) saturate(.8) brightness(1.05)}
+:root[data-tone=light] .tabbar{background:rgba(255,255,255,.94)!important;box-shadow:0 18px 40px -14px rgba(0,0,0,.35),0 0 0 1px color-mix(in srgb,var(--a2) 35%,transparent) inset!important}
+:root[data-tone=light] .tab{color:var(--hmut)!important}
+.thc.lt .thprev{background:radial-gradient(260px 120px at 85% -10%,var(--shg),transparent 60%),linear-gradient(160deg,var(--sw1),var(--sw2))}
+.thc.lt .thprev b{background:linear-gradient(180deg,var(--sink) 40%,var(--sa3));-webkit-background-clip:text;background-clip:text}
+.thc.lt .thprev .bars i{background:color-mix(in srgb,var(--sink) 10%,transparent)}
+.thc.lt .thmeta{border-top:1px solid color-mix(in srgb,var(--smut) 20%,transparent)}
+.thsec{grid-column:1/-1;margin:6px 2px -4px;font:700 12px/1 Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
 </style>
 </head>
 <body class="locked">
@@ -1673,12 +1723,16 @@ const SKINS=[
  {id:'onyx',n:'Onyx Noir',d:'Dark · black and gold',h1:'#232327',h2:'#09090a',a1:'#f7e3a6',a2:'#e0b95c',a3:'#b8892f',hg:'rgba(224,185,92,.20)',bg:'#161619',ink:'#efeff3',mut:'#9b9ba4',tc:'#09090a'},
  {id:'emerald',n:'Emerald & Champagne',d:'Deep green, soft gold',h1:'#0f4a3a',h2:'#03130e',a1:'#f6ead0',a2:'#d8bd84',a3:'#a8864f',hg:'rgba(216,189,132,.22)',bg:'#edf3f0',ink:'#0f2a22',mut:'#55706a',tc:'#03130e'},
  {id:'burgundy',n:'Burgundy & Rose Gold',d:'Wine red, rose gold',h1:'#5c1528',h2:'#1a040a',a1:'#fde6db',a2:'#e8b098',a3:'#b8775c',hg:'rgba(232,176,152,.24)',bg:'#f7f0ef',ink:'#2a1015',mut:'#7a5c60',tc:'#1a040a'},
- {id:'platinum',n:'Platinum Slate',d:'Graphite and silver',h1:'#3a4553',h2:'#10151b',a1:'#ffffff',a2:'#d3dae2',a3:'#8f9cad',hg:'rgba(211,218,226,.20)',bg:'#eef1f4',ink:'#141a22',mut:'#5f6b78',tc:'#10151b'}];
+ {id:'platinum',n:'Platinum Slate',d:'Graphite and silver',h1:'#3a4553',h2:'#10151b',a1:'#ffffff',a2:'#d3dae2',a3:'#8f9cad',hg:'rgba(211,218,226,.20)',bg:'#eef1f4',ink:'#141a22',mut:'#5f6b78',tc:'#10151b'},
+ {id:'pearl',lt:1,n:'Pearl & Gold',d:'Bright white, polished gold',h1:'#2c2823',h2:'#15120f',a1:'#ecd59b',a2:'#c9a04a',a3:'#94702a',hg:'rgba(201,160,74,.18)',w1:'#ffffff',w2:'#f6f1e6',bg:'#ffffff',ink:'#1d1a16',mut:'#7a7264',tc:'#ffffff'},
+ {id:'ivory',lt:1,n:'Ivory & Navy',d:'Warm ivory, navy and gold',h1:'#1f3d66',h2:'#0b1d38',a1:'#ecdcb0',a2:'#c7a661',a3:'#937338',hg:'rgba(31,61,102,.12)',w1:'#fffdf7',w2:'#f1ece0',bg:'#fffdf7',ink:'#0e2240',mut:'#5e6b7d',tc:'#fffdf7'},
+ {id:'marble',lt:1,n:'Marble & Rose Gold',d:'Soft white, rose gold',h1:'#5a3934',h2:'#2a1815',a1:'#f6d8ca',a2:'#d49b82',a3:'#a46a53',hg:'rgba(212,155,130,.18)',w1:'#ffffff',w2:'#f5efec',bg:'#ffffff',ink:'#2b1c19',mut:'#7d6a66',tc:'#ffffff'}];
 function curSkin(){try{return localStorage.getItem('sbarc-skin')||'navy'}catch(e){return'navy'}}
-function setSkin(id){const s=SKINS.find(x=>x.id===id)||SKINS[0];if(s.id==='navy')document.documentElement.removeAttribute('data-skin');else document.documentElement.setAttribute('data-skin',s.id);
+function setSkin(id){const s=SKINS.find(x=>x.id===id)||SKINS[0];if(s.id==='navy')document.documentElement.removeAttribute('data-skin');else document.documentElement.setAttribute('data-skin',s.id);if(s.lt)document.documentElement.setAttribute('data-tone','light');else document.documentElement.removeAttribute('data-tone');
  try{localStorage.setItem('sbarc-skin',s.id)}catch(e){}const m=document.querySelector('meta[name=theme-color]');if(m)m.content=s.tc;const t=$('#thnow');if(t)t.textContent=s.n;
  document.querySelectorAll('#thgrid .thc').forEach(b=>{const on=b.dataset.sk===s.id;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
-$('#thgrid').innerHTML=SKINS.map(s=>`<button type="button" class="thc" data-sk="${s.id}" style="--sh1:${s.h1};--sh2:${s.h2};--sa1:${s.a1};--sa2:${s.a2};--sa3:${s.a3};--shg:${s.hg};--sbg:${s.bg};--sink:${s.ink};--smut:${s.mut}"><div class="thprev"><span class="thchk">✓</span><b>SBARC</b><span class="pill"></span><span class="bars"><i style="--w:86%"></i><i style="--w:62%"></i><i style="--w:40%"></i></span></div><div class="thmeta"><div><strong>${s.n}</strong><small>${s.d}</small></div><span class="thsw"><i style="background:${s.h1}"></i><i style="background:${s.a2}"></i><i style="background:${s.bg}"></i></span></div></button>`).join('');
+const thCard=s=>`<button type="button" class="thc${s.lt?' lt':''}" data-sk="${s.id}" style="--sw1:${s.w1||''};--sw2:${s.w2||''};--sh1:${s.h1};--sh2:${s.h2};--sa1:${s.a1};--sa2:${s.a2};--sa3:${s.a3};--shg:${s.hg};--sbg:${s.bg};--sink:${s.ink};--smut:${s.mut}"><div class="thprev"><span class="thchk">✓</span><b>SBARC</b><span class="pill"></span><span class="bars"><i style="--w:86%"></i><i style="--w:62%"></i><i style="--w:40%"></i></span></div><div class="thmeta"><div><strong>${s.n}</strong><small>${s.d}</small></div><span class="thsw"><i style="background:${s.h1}"></i><i style="background:${s.a2}"></i><i style="background:${s.bg}"></i></span></div></button>`;
+$('#thgrid').innerHTML='<div class="thsec">Dark</div>'+SKINS.filter(s=>!s.lt).map(thCard).join('')+'<div class="thsec">White</div>'+SKINS.filter(s=>s.lt).map(thCard).join('');
 setSkin(curSkin());
 const thOpen=()=>{const m=$('#menu');if(m)m.hidden=true;$('#thsheet').hidden=false;const on=document.querySelector('#thgrid .thc.on');if(on)on.focus()};
 const thClose=()=>{$('#thsheet').hidden=true};
