@@ -830,6 +830,30 @@ body.pfsopen{overflow:hidden}
 body.pfsopen .tabbar{display:none}
 #pfs{display:grid;place-items:center}
 @media(max-width:700px){.plan{margin-inline:-12px;border-radius:20px}.planin{width:240%}.planscroll{max-height:66vh}.pnl text{font-size:15px}}
+
+/* plan v4: refined elegance */
+.pv .pf{fill-opacity:.10;stroke-width:1.6;stroke-opacity:.75}
+.pv .pg{stroke-width:3}
+.pv:hover .pf,.pv:focus-visible .pf{fill-opacity:.32}
+.pv.done .pg{opacity:.45}
+.pmo{fill:none;stroke:rgba(224,185,92,.35);stroke-width:1}
+.pmb{fill:url(#pdisc);stroke:rgba(255,255,255,.08);stroke-width:1}
+.pmt{fill:none;stroke:rgba(255,255,255,.10);stroke-width:4}
+.pma{stroke-width:4.5;filter:drop-shadow(0 0 4px var(--pc))}
+.pmv{fill:#f6f8fb;font:700 18px Outfit,system-ui,sans-serif;letter-spacing:-.01em}
+.pmp{font-size:9.5px;font-weight:600;fill:rgba(246,248,251,.65)}
+.pnl rect{fill:rgba(4,10,22,.80);stroke:none}
+.pnl text{fill:#e8edf4;font:600 14.5px Outfit,system-ui,sans-serif;letter-spacing:.06em}
+.ctag{pointer-events:none}
+.ctb{fill:rgba(4,10,22,.9);stroke:color-mix(in srgb,var(--cc) 45%,transparent);stroke-width:1.2}
+.ctt{fill:none;stroke:rgba(255,255,255,.08);stroke-width:4}
+.cta{fill:none;stroke:var(--cc);stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 5px var(--cc))}
+.ctc{fill:var(--cc);text-anchor:middle;font:800 19px Outfit,system-ui,sans-serif;letter-spacing:.04em}
+.ctp2{fill:rgba(255,255,255,.85);text-anchor:middle;font:600 15px Outfit,system-ui,sans-serif}
+.ctag.off{opacity:.25}
+.plan::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(120% 90% at 50% 45%,transparent 60%,rgba(2,6,14,.55) 100%)}
+.plan .pkpi,.plan .pzoom,.plan .ptip,.plan .plegend{z-index:4}
+.plegend{position:relative}
 </style>
 </head>
 <body class="locked">
@@ -1699,16 +1723,17 @@ const pval=r=>PMODE==='m'?ovr(r):PMODE==='a'?aov(r):tot(r);
 function pcol(r){const v=pval(r);if(v==null)return'#5b6b7a';if(r.p.some(x=>x<0)&&PMODE!=='a')return'#d2453b';if(v>=100)return'#14a08c';if(v<=0)return'#8a97a5';
  const t=v/100,a=[236,106,69],b=[224,185,92],c=[52,195,143];const m=(x,y,k)=>Math.round(x+(y-x)*k);const q=t<.5?[0,1,2].map(i=>m(a[i],b[i],t*2)):[0,1,2].map(i=>m(b[i],c[i],(t-.5)*2));return`rgb(${q})`}
 function renderPlan(list){const svg=$('#plansvg');if(!svg)return;{const pl=$('.plan');if(pl)pl.classList.toggle('zin',PZOOM>1);if(!PCENT&&PZOOM>1){requestAnimationFrame(()=>{const sc=$('.planscroll');if(sc&&sc.scrollWidth>sc.clientWidth+10){PCENT=1;sc.scrollLeft=1180/2472*sc.scrollWidth-sc.clientWidth/2;sc.scrollTop=820/1981*sc.scrollHeight-sc.clientHeight/2}})}}const vis=new Set(list.map(x=>x.r.v)),R0=24,C=2*Math.PI*R0;
- const img=`<image href="zone3.webp" x="0" y="0" width="2472" height="1981" filter="url(#pimgf)" opacity=".92"/>`;const defs=`<defs><filter id="pimgf"><feColorMatrix type="saturate" values=".55"/><feComponentTransfer><feFuncR type="linear" slope=".7"/><feFuncG type="linear" slope=".7"/><feFuncB type="linear" slope=".75"/></feComponentTransfer></filter><filter id="pglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="pshadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity=".55"/></filter></defs>`;
+ const img=`<image href="zone3.webp" x="0" y="0" width="2472" height="1981" filter="url(#pimgf)" opacity=".92"/>`;const defs=`<defs><filter id="pimgf"><feColorMatrix type="saturate" values=".35"/><feComponentTransfer><feFuncR type="linear" slope=".5"/><feFuncG type="linear" slope=".52"/><feFuncB type="linear" slope=".62"/></feComponentTransfer></filter><radialGradient id="pdisc" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#1c3558"/><stop offset="1" stop-color="#060f20"/></radialGradient><filter id="pglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="pshadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity=".55"/></filter></defs>`;
  svg.innerHTML=defs+img+S.rows.map((r,i)=>{const p=PLAN_P[r.v];if(!p)return'';let cx=0,cy=0;const n=p.length/2;for(let k=0;k<p.length;k+=2){cx+=p[k];cy+=p[k+1]}cx/=n;cy/=n;
   const v=pval(r),on=vis.has(r.v),col=pcol(r),hold=r.p.some(x=>x<0),sn=(r.sn||[]).filter(s=>!s.done).length,done=v!=null&&v>=100;
   return`<g class="pv${on?'':' off'}${done?' done':''}${hold?' hold':''}" data-e="${i}" tabindex="0" role="button" aria-label="Villa ${esc(r.v)}, ${v==null?'no data':v+' percent'}" style="--pc:${col}">
    <polygon class="pf" points="${p.join(',')}"/><polygon class="pg" points="${p.join(',')}" filter="url(#pglow)"/>
-   <g class="pm" transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)})" filter="url(#pshadow)"><circle r="${R0+7}" class="pmb"/><circle r="${R0}" class="pmt"/>${v>0?`<circle r="${R0}" class="pma" stroke-dasharray="${(Math.min(v,100)/100*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90)"/>`:''}
-    ${done?`<path d="M-9 1l6 6 12-13" class="pck"/>`:`<text y="7" class="pmv">${v==null?'—':v}</text>`}</g>
+   <g class="pm" transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)})" filter="url(#pshadow)"><circle r="${R0+8}" class="pmo"/><circle r="${R0+5}" class="pmb"/><circle r="${R0}" class="pmt"/>${v>0?`<circle r="${R0}" class="pma" stroke-dasharray="${(Math.min(v,100)/100*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90)"/>`:''}
+    ${done?`<path d="M-9 1l6 6 12-13" class="pck"/>`:`<text y="6.5" class="pmv">${v==null?'—':v}<tspan class="pmp" dx="1" dy="-6">%</tspan></text>`}</g>
    ${sn?`<g transform="translate(${(cx+R0+4).toFixed(1)} ${(cy-R0-2).toFixed(1)})" class="psn"><circle r="13"/><text y="5">${sn}</text></g>`:''}
    ${r.hr?`<g transform="translate(${(cx-R0-4).toFixed(1)} ${(cy-R0-2).toFixed(1)})" class="phr"><circle r="11"/><rect x="-4" y="-5" width="2.6" height="10" rx="1"/><rect x="1.4" y="-5" width="2.6" height="10" rx="1"/></g>`:''}
   </g>`}).join('')+`<g class="plabels">${S.rows.map(r=>{const L=labelPos()[r.v];if(!L)return'';const w=L.w;return`<g class="pnl${vis.has(r.v)?'':' off'}" transform="translate(${L.x.toFixed(1)} ${L.y.toFixed(1)})"><rect x="${(-w/2).toFixed(1)}" y="-11" width="${w.toFixed(1)}" height="22" rx="11"/><text y="5.5">${esc(r.v)}</text></g>`}).join('')}</g>`}
+const CTAG={"05-5":[1550,614],"05-1":[600,712],"05-2":[813,757],"05-4":[1389,795],"05-6":[1919,797],"05-3":[1037,889],"05-7":[1689,1005],"05-8":[1477,1103],"05-9":[1034,1128],"05-10":[690,1177]};
 let LPOS=null;
 function labelPos(){if(LPOS)return LPOS;const R0=24,B=31,ctr={};Object.keys(PLAN_P).forEach(v=>{const p=PLAN_P[v];let x=0,y=0;const n=p.length/2;for(let k=0;k<p.length;k+=2){x+=p[k];y+=p[k+1]}ctr[v]=[x/n,y/n]});
  const boxes=Object.values(ctr).map(([x,y])=>[x-B,y-B,x+B,y+B]),placed=[],out={};
