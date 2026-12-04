@@ -453,6 +453,20 @@ body.locked #login{position:relative;overflow-x:clip;overflow-y:visible;isolatio
 @media(prefers-reduced-motion:reduce){#login::before{animation:none}}
 .sum{grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}
 .sum .card{gap:12px}.sum .num{font-size:36px}
+
+/* portal-matched login identity */
+@font-face{font-family:'Archivo';src:url(archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+.lhead .logos{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin:0 0 22px}
+.lhead .lg{height:78px;display:flex;align-items:center;justify-content:center;border-radius:10px;overflow:hidden;background:#fff;padding:5px 8px;box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 0 1px rgba(232,194,122,.35)}
+.lhead .lg img{height:100%;width:auto;display:block}
+.lhead .lg-sterling{padding:0;background:#000}
+.lhead .eyebrow{font:500 12.5px/1.2 'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.22em;text-transform:uppercase;color:#E8C27A;display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.lhead .eyebrow::before{content:"";width:28px;height:2px;background:#E8C27A}
+.lhead h1.brand2{font:800 clamp(56px,6.4vw,100px)/.9 'Archivo','Arial Narrow',system-ui,sans-serif;font-stretch:68%;letter-spacing:-.01em;background:linear-gradient(180deg,#fff 0%,#fff 55%,#F3D9A4 140%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;white-space:nowrap}
+.lhead h1.brand2 .gm{background:linear-gradient(180deg,#F3D9A4,#E8C27A 60%,#b8893a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.lhead .ltag{margin:10px 0 0;color:#C9D4E3}
+@media (max-height:820px) and (min-width:861px){.lhead .lg{height:56px}.lhead .logos{margin-bottom:16px}.lhead h1.brand2{font-size:clamp(52px,5.6vw,84px)}}
+@media(max-width:860px){.lhead .logos{justify-content:center;margin-bottom:16px}.lhead .lg{height:56px}.lhead .eyebrow{justify-content:center}.lhead h1.brand2{font-size:clamp(48px,15vw,78px)}}
 </style>
 </head>
 <body class="locked">
@@ -566,11 +580,10 @@ body.locked #login{position:relative;overflow-x:clip;overflow-y:visible;isolatio
 <div id="login">
  <div class="lwrap">
   <div class="lhead">
-   <div class="llogo"><svg aria-hidden="true" viewBox="0 0 64 64"><defs><linearGradient id="sbB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#13305a"/><stop offset="1" stop-color="#050f22"/></linearGradient><linearGradient id="sbS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e3a6"/><stop offset=".5" stop-color="#d4a84b"/><stop offset="1" stop-color="#9c7428"/></linearGradient><linearGradient id="sbT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe9b4"/><stop offset="1" stop-color="#c99a3f"/></linearGradient><radialGradient id="sbG" cx=".5" cy=".35" r=".6"><stop offset="0" stop-color="#e8c26a" stop-opacity=".28"/><stop offset="1" stop-color="#e8c26a" stop-opacity="0"/></radialGradient></defs><rect x="1.5" y="1.5" width="61" height="61" rx="16" fill="url(#sbB)" stroke="url(#sbS)" stroke-width="2.5"/><circle cx="32" cy="30" r="24" fill="url(#sbG)"/><path d="M11 45V32l7.5-6.5L26 32v13z" fill="url(#sbT)" opacity=".5"/><path d="M38 45V31l7.5-6.5L53 31v14z" fill="url(#sbT)" opacity=".72"/><path d="M23 45V26.5l9-8 9 8V45z" fill="url(#sbT)"/><rect x="29.4" y="32" width="5.2" height="6.4" rx="1.2" fill="#0a1d3a"/><rect x="15.6" y="36" width="3.8" height="4.4" rx=".9" fill="#0a1d3a" opacity=".7"/><rect x="43.6" y="35" width="3.8" height="4.4" rx=".9" fill="#0a1d3a" opacity=".7"/><rect x="11" y="48.5" width="42" height="3.4" rx="1.7" fill="url(#sbS)"/></svg>
-
-</div>
-   <h1>SBARC <span class="gm">MEP</span></h1>
-   <p class="ltag">MEP &amp; ARC progress tracker · SBARC villas, Al Khafji</p>
+   <div class="logos"><span class="lg lg-kharafi"><img src="lg-kharafi.png" alt="Mohammed Abdulmohsin Al-Kharafi &amp; Sons"></span><span class="lg lg-gcd"><img src="lg-gcd.png" alt="Gulf Coast Development"></span><span class="lg lg-sterling"><img src="lg-sterling.png" alt="Sterling Ark"></span></div>
+   <div class="eyebrow">Zone 3 · Al Khafji</div>
+   <h1 class="brand2">SBARC <span class="gm">MEP</span></h1>
+   <p class="ltag">MEP &amp; ARC progress tracker for the SBARC villas</p>
    <ul class="feats">
     <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>Live progress for every villa</li>
     <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span>Edit and save from phone or PC</li>
