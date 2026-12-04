@@ -684,6 +684,176 @@ tr.cgrp .gin>*{flex:none}
 .tb>div{min-width:130px}
 @media(max-width:700px){.tb{grid-template-columns:1fr 1fr!important}.tb>div:first-child{grid-column:1/-1}
  .kpi:not(.hero):not(.st){flex-direction:column;align-items:flex-start;gap:10px}}
+
+/* ===== trial features ===== */
+.trialbar{background:linear-gradient(90deg,#b8892f,#e0b95c,#b8892f);color:#0a1a33;font:800 12px/1 Barlow,sans-serif;letter-spacing:.12em;text-align:center;padding:9px 12px}
+.newb{margin-left:auto;font-style:normal;font:800 10px/1 Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#0a1a33;background:var(--grad,linear-gradient(135deg,#f7e3a6,#e0b95c));padding:4px 7px;border-radius:999px}
+.hrtag{display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border-radius:999px;font:700 11.5px/1.4 Barlow,sans-serif;color:#b3261e;background:color-mix(in srgb,#d2453b 12%,transparent);border:1px solid color-mix(in srgb,#d2453b 35%,transparent)}
+.hrtag::before{content:"⏸ "}
+.blk{display:grid;gap:4px;padding:14px 22px;border-radius:22px;background:var(--panel);border:1px solid light-dark(rgba(13,53,80,.08),rgba(255,255,255,.07));box-shadow:var(--glow)}
+.blk-empty{color:var(--mut);font-size:14.5px;padding:6px 0}.blk-empty b{color:var(--ink)}
+.blk-row{display:grid;grid-template-columns:220px 1fr;gap:6px 18px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.blk-row:first-child{border-top:0}
+.blk-h{display:flex;justify-content:space-between;gap:8px}.blk-h b{font:700 15px Barlow,sans-serif;color:var(--ink)}.blk-h span{color:var(--mut);font-size:13px}
+.blk-bar{height:8px;border-radius:8px;background:var(--nabg);overflow:hidden}.blk-bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#f08a6b,#d2453b)}
+.blk-v{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.blk-chip{border:1px solid color-mix(in srgb,var(--cc) 40%,transparent);background:color-mix(in srgb,var(--cc) 12%,transparent);color:var(--ink);border-radius:999px;padding:4px 10px;font:700 12.5px Barlow,sans-serif;cursor:pointer}
+.ct{grid-template-rows:auto auto auto auto}
+.ctf{grid-column:1/-1;margin-top:8px;padding-top:8px;border-top:1px dashed color-mix(in srgb,var(--cc) 35%,var(--line));font-size:11.5px;color:var(--ink);line-height:1.35;display:block}
+.ctf.mute{color:var(--mut)}.ctf.done{color:var(--teal);font-weight:700}
+.ct .fb{all:unset;display:inline-block;font:800 10.5px/1.5 Barlow,sans-serif;padding:1px 8px;border-radius:999px;margin-right:6px;vertical-align:1px}
+.ct .fb.ok{background:color-mix(in srgb,var(--teal) 16%,transparent);color:var(--teal)}.ct .fb.bh{background:color-mix(in srgb,#d2453b 14%,transparent);color:#c0392b}
+.modal form.wide{width:min(860px,100%)}
+#imp form,#sumd form,#tgd form{max-height:calc(100dvh - 40px);overflow:auto}
+.imp-note{color:var(--mut);font-size:14px;margin:0}
+.imp-keep{display:flex!important;align-items:center;gap:8px;margin:14px 0 0;font-size:14px;font-weight:600}.imp-keep input{width:18px;height:18px}
+.imp-warn{background:color-mix(in srgb,#d2453b 10%,transparent);color:#b3261e;border-radius:12px;padding:10px 12px;margin:6px 0;font-size:14px}
+.imp-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 4px}
+.imp-sum div{background:var(--nabg);border-radius:14px;padding:12px;text-align:center}.imp-sum b{display:block;font:800 24px/1 Outfit,system-ui,sans-serif;color:var(--ink)}.imp-sum span{font-size:12px;color:var(--mut)}
+#impbody h3{margin:16px 0 6px;font:800 16px Outfit,system-ui,sans-serif}
+.imp-chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.imp-chk label{display:grid;grid-template-columns:92px 1fr;grid-template-rows:auto auto;gap:2px 8px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:12px;font-size:12px}
+.imp-chk img{grid-row:1/3;width:92px;height:46px;border-radius:6px}.imp-chk input{padding:6px 8px;font-size:15px}
+.imp-tbl{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.imp-tbl table{width:100%;border-collapse:collapse;font-size:13.5px}.imp-tbl th{position:sticky;top:0;background:var(--panel);text-align:left;padding:8px 10px;color:var(--mut);font-weight:700;border-bottom:1px solid var(--line)}.imp-tbl td{padding:6px 10px;border-top:1px solid var(--line)}
+.imp-load{display:grid;place-items:center;gap:10px;padding:30px 0;color:var(--mut)}
+.spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--gold2,#e0b95c);animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.tglist{display:grid;gap:8px}
+.tgrow{display:flex!important;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px;border:1px solid color-mix(in srgb,var(--cc) 35%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--cc) 7%,transparent)}
+.tgc{display:flex;align-items:center;gap:8px;font:800 16px Outfit,system-ui,sans-serif;color:var(--ink)}.tgc i{width:11px;height:11px;border-radius:50%;background:var(--cc)}.tgc small{font:600 12px Barlow,sans-serif;color:var(--mut);margin-left:4px}
+.tgrow input{max-width:170px}
+.sumbig{width:100%;padding:14px!important;font-size:16px!important}
+@media(max-width:700px){.blk{padding:10px 16px}.blk-row{grid-template-columns:1fr}.imp-sum{grid-template-columns:1fr 1fr}.trialbar{font-size:10.5px;letter-spacing:.06em}}
+
+/* ===== trial 2 ===== */
+.pmode{margin-left:auto;display:flex;gap:4px;background:var(--nabg);padding:4px;border-radius:999px}
+.pmode button{border:0;background:none;color:var(--mut);font:700 13px Barlow,sans-serif;padding:6px 14px;border-radius:999px;cursor:pointer}
+.pmode button.on{background:linear-gradient(160deg,var(--navym,#13305a),var(--navyd,#050f22));color:#fff}
+.plan{position:relative;border-radius:26px;overflow:hidden;isolation:isolate;
+ background:radial-gradient(70% 60% at 55% 40%,rgba(224,185,92,.10),transparent 70%),radial-gradient(120% 100% at 50% 0%,#132f55 0%,#081830 55%,#040c1a 100%);
+ box-shadow:0 40px 80px -40px rgba(4,12,26,.9),0 0 0 1px rgba(224,185,92,.28),inset 0 1px 0 rgba(255,255,255,.06)}
+.plan::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(224,185,92,.05) 1px,transparent 1px) 0 0/36px 36px,linear-gradient(90deg,rgba(224,185,92,.05) 1px,transparent 1px) 0 0/36px 36px;pointer-events:none}
+.planscroll{overflow:auto;max-height:80vh;scrollbar-width:thin;scrollbar-color:rgba(224,185,92,.4) transparent}
+.planin{position:relative;width:100%;transition:width .3s ease}
+.planin img{display:block;width:100%;height:auto;filter:saturate(.6) brightness(.66) contrast(1.12);opacity:.9}
+#plansvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pv{cursor:pointer;outline:none}
+.pv .pf{fill:var(--pc);fill-opacity:.28;stroke:var(--pc);stroke-width:3;stroke-linejoin:round;transition:fill-opacity .25s}
+.pv .pg{fill:none;stroke:var(--pc);stroke-width:5;opacity:.0;transition:opacity .25s}
+.pv.done .pg,.pv.hold .pg{opacity:.55}
+.pv:hover .pf,.pv:focus-visible .pf{fill-opacity:.55}.pv:hover .pg,.pv:focus-visible .pg{opacity:.95}
+.pv .pm{transition:transform .25s}
+.pmb{fill:rgba(6,16,32,.92);stroke:rgba(255,255,255,.14);stroke-width:1.5}
+.pmt{fill:none;stroke:rgba(255,255,255,.12);stroke-width:5}
+.pma{fill:none;stroke:var(--pc);stroke-width:5;stroke-linecap:round}
+.pmv{fill:#fff;text-anchor:middle;font:800 19px Outfit,system-ui,sans-serif;letter-spacing:-.02em}
+.pck{fill:none;stroke:#34d3b0;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.pnm{fill:rgba(255,255,255,.82);text-anchor:middle;font:600 15px Outfit,system-ui,sans-serif;letter-spacing:.04em;paint-order:stroke;stroke:rgba(4,12,26,.85);stroke-width:5px;opacity:0;transition:opacity .25s;pointer-events:none}
+.plan.zin .pnm,.pv:hover .pnm,.pv:focus-visible .pnm{opacity:1}
+.psn circle{fill:#ff9f1c;stroke:#081830;stroke-width:3}.psn text{fill:#081830;text-anchor:middle;font:800 14px Outfit,system-ui,sans-serif}
+.phr circle{fill:#fff;stroke:#d2453b;stroke-width:3}.phr rect{fill:#d2453b}
+.pv.hold .pmb{stroke:#d2453b;stroke-width:3}
+.pv.off{opacity:.18}.pv.off .pg{display:none}
+@media (prefers-reduced-motion:no-preference){.pv.hold .pg{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.15}}}
+.pzoom{position:absolute;top:16px;right:16px;z-index:3;display:grid;gap:8px}
+.pzoom button{width:42px;height:42px;border-radius:14px;border:1px solid rgba(224,185,92,.35);background:rgba(6,16,32,.72);color:#f3d9a4;font-size:22px;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 10px 24px -12px rgba(0,0,0,.8)}
+.pzoom button:hover{background:rgba(224,185,92,.18)}
+.pkpi{position:absolute;top:16px;left:16px;z-index:3;display:flex;flex-wrap:wrap;gap:8px;max-width:calc(100% - 90px)}
+.pkpi span{display:flex;align-items:baseline;gap:6px;padding:8px 12px;border-radius:12px;background:rgba(6,16,32,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.62);font:600 11.5px Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.pkpi b{color:#fff;font:800 17px Outfit,system-ui,sans-serif;letter-spacing:0;text-transform:none}
+.pkpi span:first-child b{background:linear-gradient(180deg,#fff,#f3d9a4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ptip{position:absolute;z-index:5;width:230px;padding:12px 14px;border-radius:16px;background:rgba(8,20,40,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;border:1px solid rgba(224,185,92,.35);box-shadow:0 24px 50px -16px rgba(0,0,0,.8);pointer-events:none;font-size:13px}
+.ptip[hidden]{display:none}
+.tth{display:flex;align-items:center;gap:8px;margin-bottom:8px}.tth b{font:800 18px Outfit,system-ui,sans-serif}.tth em{font-style:normal;color:rgba(255,255,255,.55);margin-left:auto}
+.ptip .cpill{color:#fff;background:color-mix(in srgb,var(--cc) 35%,transparent)}
+.ttr{display:flex;justify-content:space-between;color:rgba(255,255,255,.7)}.ttr b{color:#fff;font:800 16px Outfit,system-ui,sans-serif}
+.ttbar{height:6px;border-radius:6px;background:rgba(255,255,255,.12);margin:6px 0 8px;overflow:hidden}.ttbar i{display:block;height:100%;border-radius:6px}
+.ttg{display:flex;gap:16px;color:rgba(255,255,255,.6)}.ttg b{color:#fff}
+.ttf{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ttsn,.tthr{padding:2px 8px;border-radius:999px;font-weight:700;font-size:11.5px}.ttsn{background:rgba(255,159,28,.2);color:#ffb84d}.tthr{background:rgba(210,69,59,.25);color:#ff8a80}
+.ptip small{display:block;margin-top:8px;color:rgba(224,185,92,.85);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.plegend{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:14px 20px;color:rgba(255,255,255,.72);font:500 12.5px Barlow,sans-serif;background:linear-gradient(180deg,rgba(4,12,26,.0),rgba(4,12,26,.65));border-top:1px solid rgba(224,185,92,.15)}
+.lgs{display:flex;align-items:center;gap:10px}.lgs em{font-style:normal;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:#e0b95c}
+.lgr{display:flex;align-items:center;gap:8px}.plegend .grad{display:inline-block;width:130px;height:8px;border-radius:8px;background:linear-gradient(90deg,#ec6a45,#e0b95c,#34c38f);box-shadow:0 0 12px rgba(224,185,92,.35)}
+.lg2{display:inline-flex;align-items:center;gap:7px}
+.lg2 .mk{width:18px;height:18px;border-radius:50%;background:rgba(6,16,32,.92);box-shadow:inset 0 0 0 3px var(--pc);display:inline-grid;place-items:center;color:#34d3b0;font-size:10px;font-weight:900}
+.lg2 .bd{min-width:18px;height:18px;border-radius:999px;display:inline-grid;place-items:center;font:800 10px Outfit,sans-serif;padding:0 4px}
+.lg2 .bd.sn{background:#ff9f1c;color:#081830}.lg2 .bd.hr{background:#fff;color:#d2453b;font-size:8px;box-shadow:inset 0 0 0 2px #d2453b}
+@media(max-width:700px){.pkpi{top:10px;left:10px;gap:5px;max-width:calc(100% - 64px)}.pkpi span{padding:6px 8px;font-size:10px}.pkpi b{font-size:14px}.pzoom{top:10px;right:10px}.pzoom button{width:38px;height:38px}.planin{width:240%}.planscroll{max-height:62vh}.plegend{gap:8px 12px;padding:12px 14px}.plegend .grad{width:80px}}
+.dxs{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.dxs h3{margin:0 0 8px;font:800 16px Outfit,system-ui,sans-serif}
+.snlist{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.sn{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.sn.done{opacity:.6}.sn.done .snb b{text-decoration:line-through}
+.snck{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid color-mix(in srgb,var(--teal) 70%,var(--line));background:none;color:#fff;font-weight:900;cursor:pointer;padding:0}
+.sn.done .snck{background:var(--teal);border-color:var(--teal)}
+.snb{flex:1;min-width:0;display:grid;gap:2px}.snb b{font-weight:600;font-size:14.5px}.snb small{color:var(--mut);font-size:12px}
+.snph{display:flex;gap:6px;margin-top:4px}.snph img{width:54px;height:40px;object-fit:cover;border-radius:6px;cursor:pointer;background:var(--nabg)}
+.snpb,.sndel{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:9px;min-width:32px;height:32px;cursor:pointer;color:var(--ink);font-size:15px}
+.sndel.arm{color:#c0392b;border-color:#c0392b;font-size:12px;font-weight:700;padding:0 8px}
+.snempty{color:var(--mut);font-size:14px;list-style:none}
+.snadd{display:grid;grid-template-columns:1fr 170px;gap:8px}
+.snadd #snt{grid-column:1/-1}.snadd #snok{grid-column:2}
+.phgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.phb{border:0;padding:0;background:none;cursor:pointer;display:grid;gap:3px;text-align:left}
+.phb img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--nabg)}
+.phb small{color:var(--mut);font-size:11.5px}
+.phadd{aspect-ratio:4/3;border:2px dashed color-mix(in srgb,var(--gold2,#e0b95c) 60%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--gold2,#e0b95c) 8%,transparent);color:var(--ink);font:700 13px Barlow,sans-serif;cursor:pointer;display:grid;place-content:center;gap:2px}
+.phadd span{font-size:26px;line-height:1;color:var(--gold3,#c49a3f)}
+.phstat{margin:8px 0 0;color:var(--mut);font-size:13px}
+.phvf{width:min(980px,100%)!important;padding:14px!important}
+#phimg{width:100%;max-height:72vh;object-fit:contain;border-radius:12px;background:#000;min-height:120px}
+#phcap{margin:8px 2px 0;color:var(--mut);font-size:14px}
+.blk-bar.snbar i{background:linear-gradient(90deg,#ffc46b,#ff9f1c)}
+.blk-chip em{font-style:normal;margin-left:4px;opacity:.7}
+.snsum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:6px 0 10px}
+.snsum div{background:var(--nabg);border-radius:14px;padding:10px 12px}.snsum b{display:block;font:800 24px/1 Outfit,system-ui,sans-serif;color:var(--ink)}.snsum span{font-size:12px;color:var(--mut)}
+#dlg form{max-height:calc(100dvh - 40px);overflow:auto}
+@media(max-width:700px){.pmode{margin-left:0}.planin img{min-height:240px}.snadd{grid-template-columns:1fr}.snadd #snok{grid-column:1}.plegend .grad{width:80px}}
+
+/* plan v3: bigger, labels always on */
+.plan{margin-inline:calc(min(0px, (1340px - 100vw) / 2 + 16px))}
+@media(min-width:1500px){.plan{margin-inline:-60px}}
+#plansvg{position:relative;inset:auto;display:block;width:100%;height:auto}
+.planin img{display:none}
+.planscroll{max-height:none}
+.pnl rect{fill:rgba(6,16,32,.88);stroke:rgba(224,185,92,.45);stroke-width:1.2}
+.pnl text{fill:#fff;text-anchor:middle;font:700 15.5px Outfit,system-ui,sans-serif;letter-spacing:.03em}
+.pnl.off{opacity:.15}
+.plabels{pointer-events:none}
+.pnm{display:none}
+.pmv{font-size:18px}
+.plan.fs{position:fixed;inset:0;z-index:95;margin:0;border-radius:0;display:flex;flex-direction:column}
+.plan.fs .planscroll{flex:1;max-height:none;height:100%}
+.plan.fs .pkpi{top:max(16px,env(safe-area-inset-top))}
+.plan.fs .pzoom{top:max(16px,env(safe-area-inset-top))}
+body.pfsopen{overflow:hidden}
+body.pfsopen .tabbar{display:none}
+#pfs{display:grid;place-items:center}
+@media(max-width:700px){.plan{margin-inline:-12px;border-radius:20px}.planin{width:240%}.planscroll{max-height:66vh}.pnl text{font-size:15px}}
+
+/* plan v4: refined elegance */
+.pv .pf{fill-opacity:.10;stroke-width:1.6;stroke-opacity:.75}
+.pv .pg{stroke-width:3}
+.pv:hover .pf,.pv:focus-visible .pf{fill-opacity:.32}
+.pv.done .pg{opacity:.45}
+.pmo{fill:none;stroke:rgba(224,185,92,.35);stroke-width:1}
+.pmb{fill:url(#pdisc);stroke:rgba(255,255,255,.08);stroke-width:1}
+.pmt{fill:none;stroke:rgba(255,255,255,.10);stroke-width:4}
+.pma{stroke-width:4.5;filter:drop-shadow(0 0 4px var(--pc))}
+.pmv{fill:#f6f8fb;font:700 18px Outfit,system-ui,sans-serif;letter-spacing:-.01em}
+.pmp{font-size:9.5px;font-weight:600;fill:rgba(246,248,251,.65)}
+.pnl rect{fill:rgba(4,10,22,.80);stroke:none}
+.pnl text{fill:#e8edf4;font:600 14.5px Outfit,system-ui,sans-serif;letter-spacing:.06em}
+.ctag{pointer-events:none}
+.ctb{fill:rgba(4,10,22,.9);stroke:color-mix(in srgb,var(--cc) 45%,transparent);stroke-width:1.2}
+.ctt{fill:none;stroke:rgba(255,255,255,.08);stroke-width:4}
+.cta{fill:none;stroke:var(--cc);stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 5px var(--cc))}
+.ctc{fill:var(--cc);text-anchor:middle;font:800 19px Outfit,system-ui,sans-serif;letter-spacing:.04em}
+.ctp2{fill:rgba(255,255,255,.85);text-anchor:middle;font:600 15px Outfit,system-ui,sans-serif}
+.ctag.off{opacity:.25}
+.plan::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(120% 90% at 50% 45%,transparent 60%,rgba(2,6,14,.55) 100%)}
+.plan .pkpi,.plan .pzoom,.plan .ptip,.plan .plegend{z-index:4}
+.plegend{position:relative}
 </style>
 </head>
 <body class="locked">
@@ -714,6 +884,11 @@ tr.cgrp .gin>*{flex:none}
      <button class="mi" id="restore" role="menuitem" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 2"/><path d="M3.05 11a9 9 0 1 1 .5 4"/><path d="M3 4v7h7"/></svg><span>Restore unsaved edits</span></button>
      <button class="mi" id="ref" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg><span>Refresh data</span></button>
      <div class="msep"></div>
+     <button class="mi" id="impbtn" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg><span>Import daily report (PDF)</span><em class="newb">New</em></button>
+     <button class="mi" id="sumbtn" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M5.6 5.6l1.4 1.4M3 12h2M19 12h2M17 7l1.4-1.4"/><path d="M7 16a5 5 0 1 1 10 0"/><path d="M3 20h18"/></svg><span>Morning summary</span><em class="newb">New</em></button>
+     <button class="mi" id="tgbtn" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Cluster targets</span><em class="newb">New</em></button>
+     <button class="mi" id="teambtn" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.6-5.5 6.5-5.5s5.5 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5c2.3 0 4 1.5 4.6 4"/></svg><span>Team logins</span></button>
+     <div class="msep"></div>
      <button class="mi" id="thbtn" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4 4h-1.6a1.9 1.9 0 0 0-1.3 3.3c.6.6.4 2.7-3.1 2.7Z"/><circle cx="7.5" cy="10.5" r="1.3"/><circle cx="11" cy="6.8" r="1.3"/><circle cx="16" cy="7.8" r="1.3"/></svg><span>Theme</span><em class="thnow" id="thnow"></em></button>
      <button class="mi" id="accbtn" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Account &amp; users</span></button>
      <button class="mi instb" id="inst" role="menuitem" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3M10 18h4"/></svg><span>Install app</span></button>
@@ -736,7 +911,14 @@ tr.cgrp .gin>*{flex:none}
   <div class="sum" id="sum"></div>
   <div class="sech"><h2>Activities</h2><span class="sechs">Average completion of each work item</span></div>
   <div class="meters" id="meters"></div>
+  <div class="sech"><h2>What is holding villas</h2><span class="sechs">Delay reasons set on each villa</span></div>
+  <div class="blk" id="blk"></div>
+  <div class="sech"><h2>Open snags</h2><span class="sechs">By trade · tap a villa to see its snags and photos</span></div>
+  <div class="blk" id="snp"></div>
 
+  <div class="sech"><h2>Site plan</h2><span class="sechs">Villas coloured by progress · tap a villa to open it</span><div class="pmode" role="group" aria-label="Colour by"><button type="button" data-pm="t" class="on">Overall</button><button type="button" data-pm="m">MEP</button><button type="button" data-pm="a">ARC</button></div></div>
+  <div class="plan"><div class="pkpi" id="pkpi"></div><div class="pzoom"><button type="button" data-pz="1" aria-label="Zoom in">＋</button><button type="button" data-pz="-1" aria-label="Zoom out">−</button><button type="button" id="pfs" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div><div class="planscroll"><div class="planin" id="planin"><svg id="plansvg" viewBox="400 380 1800 1000" aria-label="Site plan with villas" preserveAspectRatio="xMidYMid meet"></svg></div></div>
+   <div id="ptip" class="ptip" hidden></div><div class="plegend"><span class="lgs"><em>Progress</em><span class="lgr">0%<i class="grad"></i>100%</span></span><span class="lg2"><b class="mk" style="--pc:#14a08c">✓</b>Complete</span><span class="lg2"><b class="mk" style="--pc:#d2453b"></b>On hold</span><span class="lg2"><b class="mk" style="--pc:#8a97a5"></b>Not started</span><span class="lg2"><b class="bd sn">3</b>Open snags</span><span class="lg2"><b class="bd hr">❚❚</b>Delay reason</span></div></div>
   <div class="sech"><h2>Clusters</h2><span class="sechs">Tap to select one or more</span><button type="button" class="secall" id="call">Show all</button></div>
   <div class="cgrid" id="cgrid" role="group" aria-label="Clusters overview"></div>
   <div class="chiprow" role="group" aria-label="Cluster"><span>Cluster</span><div id="cchips" style="display:contents"></div></div>
@@ -753,7 +935,7 @@ tr.cgrp .gin>*{flex:none}
   <div class="scroll" id="mepwrap">
    <table>
     <thead>
-     <tr><th class="v">Villa</th><th>Cluster</th><th>Type</th><th>Zone</th><th>HVAC scope</th><th>Plumbing scope</th><th>Electrical scope</th><th>HVAC</th><th>Condensate drain</th><th>Plumbing insulation</th><th>Wiring</th><th>AC control</th><th>MEP overall</th><th class="a0">Plaster</th><th>Screed</th><th>Marble</th><th>Quartz</th><th>Ceiling gypsum</th><th>Porcelain</th><th>Painting (ceiling)</th><th>Painting (walls)</th><th>Windows</th><th>Wall penetration</th><th>ARC overall</th><th>Open items</th><th class="tt">Total %<br><small style="font-weight:500;opacity:.8">all 15 items</small></th><th>Remarks / target</th></tr>
+     <tr><th class="v">Villa</th><th>Cluster</th><th>Type</th><th>Zone</th><th>HVAC scope</th><th>Plumbing scope</th><th>Electrical scope</th><th>HVAC</th><th>Condensate drain</th><th>Plumbing insulation</th><th>Wiring</th><th>AC control</th><th>MEP overall</th><th class="a0">Plaster</th><th>Screed</th><th>Marble</th><th>Quartz</th><th>Ceiling gypsum</th><th>Porcelain</th><th>Painting (ceiling)</th><th>Painting (walls)</th><th>Windows</th><th>Wall penetration</th><th>Floor tiles</th><th>Kitchen</th><th>Internal doors</th><th>External doors</th><th>GRC</th><th>Balcony waterproofing</th><th>Wooden handrail</th><th>Balcony handrail</th><th>Pergolas</th><th>Car shade</th><th>Cage ladder</th><th>ARC overall</th><th>Open items</th><th class="tt">Total %<br><small style="font-weight:500;opacity:.8">all 26 items</small></th><th>Remarks / target</th></tr>
     </thead>
     <tbody id="tb"></tbody>
    </table>
@@ -792,7 +974,13 @@ tr.cgrp .gin>*{flex:none}
   <div class="row2"><label>Villa no.<input id="dv" required></label><label>Type<input id="dty" placeholder="R2"></label></div>
   <div class="row2"><label>Cluster<input id="dc" placeholder="05-4"></label><label>Zone<input id="dz" placeholder="ZONE D"></label></div>
   <div class="row2"><label>Target date<input id="dg" type="date"></label><label>ARC open items<input id="doi" type="number" min="0" inputmode="numeric"></label></div>
+  <label>Hold / delay reason<select id="dhr"><option value="">None</option><option>Material</option><option>Manpower</option><option>Design / RFI</option><option>Access / handover</option><option>MEP clash</option><option>Client / consultant</option><option>Other</option></select></label>
   <label>Remarks<textarea id="dn" placeholder="Pending items, subcontractor, issues…"></textarea></label>
+  <div id="dlgx" hidden>
+   <div class="dxs"><h3 id="snh">Snags</h3><ul id="snlist" class="snlist"></ul>
+    <div id="snform"><div id="snadd" class="snadd"><input id="snt" placeholder="Describe the snag, e.g. crack in living room ceiling"><select id="sntr" aria-label="Trade"><option>Civil</option><option>Finishing</option><option>Painting</option><option>Gypsum</option><option>Tiling / marble</option><option>Doors / joinery</option><option>Aluminium / windows</option><option>MEP – HVAC</option><option>MEP – Plumbing</option><option>MEP – Electrical</option><option>External works</option><option>Other</option></select><input id="snown" placeholder="Owner / subcontractor"><button type="button" class="ok" id="snok">Add snag</button></div></div></div>
+   <div class="dxs"><h3 id="phh">Photos</h3><div id="phgrid" class="phgrid"></div><p id="phstat" class="phstat" hidden></p></div>
+  </div>
   <div class="mact"><button type="button" class="ghost del" id="ddel">Delete villa</button><button type="button" class="ghost" id="dx">Cancel</button><button class="ok">Save</button></div>
  </form>
 </div>
@@ -876,6 +1064,24 @@ tr.cgrp .gin>*{flex:none}
   <div class="mact"><button type="button" class="ghost del" id="out">Sign out</button><button type="button" class="ghost" id="accx">Close</button></div>
  </form>
 </div>
+<div class="modal" id="imp"><form onsubmit="return false" class="wide">
+  <h2>Import daily report</h2><p class="imp-note" style="margin-top:-6px">Reads the colour table of every cluster in the SBARC daily report and updates the finishing items. Nothing is saved until you press <b>Save today</b>.</p>
+  <div id="impbody"></div>
+  <div class="mact"><button type="button" class="ghost" id="impx">Cancel</button><button type="button" class="ok" id="impok" disabled>Apply</button></div>
+ </form><input type="file" id="impfile" accept="application/pdf" hidden></div>
+<div class="modal" id="tgd"><form onsubmit="return false">
+  <h2>Cluster targets</h2><p class="imp-note" style="margin-top:-6px">Set the date each cluster must reach 100%. The cluster cards then show the daily progress needed and whether it is on track.</p>
+  <div id="tglist" class="tglist"></div>
+  <div class="mact"><button type="button" class="ghost" id="tgx">Cancel</button><button type="button" class="ok" id="tgok">Save targets</button></div>
+ </form></div>
+<div class="modal" id="sumd"><form onsubmit="return false">
+  <h2>Morning summary</h2><p class="imp-note" style="margin-top:-6px">A one-page report for management: overall, clusters, activities and what is holding villas.</p>
+  <button type="button" class="ok sumbig" id="sumpdf">Download / share summary PDF</button>
+  <label>WhatsApp message<textarea id="sumtxt" rows="9"></textarea></label>
+  <div class="mact"><button type="button" class="ghost" id="sumx">Close</button><button type="button" class="ghost" id="sumcp">Copy text</button><button type="button" class="ok" id="sumwa">Send on WhatsApp</button></div>
+ </form></div>
+<div class="modal" id="phv"><form onsubmit="return false" class="phvf"><img id="phimg" alt="Villa photo"><p id="phcap"></p><div class="mact"><button type="button" class="ghost del" id="phdel">Remove photo</button><button type="button" class="ok" id="phx">Close</button></div></form></div>
+<input type="file" id="phfile" accept="image/*" multiple hidden>
 <div class="modal" id="ig">
  <form onsubmit="return false">
   <h2>Install SBARC</h2>
@@ -1359,13 +1565,263 @@ function opts(){const cl=[...new Set(S.rows.map(r=>r.c))].sort((a,b)=>crank(a)-c
 for(const[id,k]of[['#fc','c'],['#fz','z']]){const sel=$(id),cur=sel.value,first=sel.options[0].outerHTML;
  sel.innerHTML=first+[...new Set(S.rows.map(r=>r[k]))].sort().map(x=>`<option>${esc(x)}</option>`).join('');sel.value=cur}}
 
+const RPT_T={"DW":14,"PW":17,"H":20,"T1":{"2":[0,0,0,1,1,1,1,0,0,1,0,0,1,1,0,13,13,79,79,100,100,100,99,93,45,45,1,1,0,13,13,79,79,100,100,100,99,93,45,45,1,1,4,68,68,97,97,85,85,96,99,97,90,90,19,19,4,75,75,100,100,83,83,95,98,99,95,95,22,22,7,79,79,82,82,31,31,64,73,81,99,99,30,30,9,80,80,72,72,5,5,48,60,72,100,100,34,34,5,49,49,45,45,7,7,58,71,79,98,98,30,30,1,0,0,1,1,9,9,74,87,92,94,94,26,26,1,1,1,1,1,17,17,76,88,90,87,87,24,24,1,1,1,4,4,63,63,98,100,95,50,50,6,6,1,1,1,4,4,63,63,98,100,95,50,50,6,6,0,4,4,66,66,97,97,73,63,50,6,6,2,2,0,4,4,70,70,100,100,70,60,45,2,2,2,2,2,57,57,91,91,99,99,74,68,62,48,48,21,21,4,82,82,100,100,98,98,75,71,70,68,68,31,31,5,79,79,99,99,98,98,89,88,88,84,84,37,37,5,78,78,99,99,98,98,99,99,99,96,96,40,40,4,54,54,68,68,69,69,69,69,69,67,67,28,28,0,0,0,0,0,1,1,0,0,0,1,1,0,0],"6":[0,1,1,0,0,0,0,0,0,0,0,0,0,0,3,15,15,91,91,100,100,87,87,87,12,12,0,0,3,15,15,91,91,100,100,87,87,87,12,12,0,0,4,56,56,97,97,84,84,94,94,94,52,52,4,4,2,91,91,99,99,71,71,100,100,100,80,80,7,7,11,95,95,72,72,41,41,66,66,66,61,61,4,4,23,100,100,38,38,3,3,19,19,19,38,38,0,0,26,100,100,54,54,32,32,42,42,42,38,38,0,0,32,100,100,92,92,100,100,100,100,100,49,49,1,1,32,100,100,92,92,100,100,100,100,100,49,49,1,1,33,100,100,90,90,43,43,94,94,94,100,100,18,18,33,100,100,90,90,43,43,94,94,94,100,100,18,18,31,100,100,62,62,15,15,68,68,68,100,100,19,19,27,100,100,52,52,0,0,55,55,55,100,100,20,20,15,98,98,81,81,42,42,80,80,80,100,100,17,17,8,97,97,100,100,77,77,100,100,100,99,99,13,13,6,70,70,98,98,88,88,100,100,100,70,70,7,7,0,35,35,98,98,100,100,100,100,100,32,32,0,0,0,35,35,98,98,100,100,100,100,100,32,32,0,0,0,0,0,2,2,1,1,0,0,0,0,0,0,0],"4":[0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,1,1,49,49,58,65,65,36,36,0,0,0,0,0,1,1,49,49,58,65,65,36,36,0,2,2,0,0,37,37,100,100,100,100,100,59,59,0,2,2,0,0,37,37,100,100,100,100,100,59,59,0,1,1,10,10,86,86,100,100,100,100,100,61,61,0,0,0,13,13,97,97,100,100,100,100,100,61,61,0,2,2,26,26,96,96,90,90,90,100,100,59,59,0,4,4,78,78,98,98,46,46,58,100,100,62,62,0,4,4,78,78,98,98,46,46,58,100,100,62,62,0,48,48,100,100,40,40,26,26,46,100,100,59,59,0,48,48,100,100,40,40,26,26,46,100,100,59,59,3,94,94,100,100,100,100,100,100,100,100,100,100,100,3,94,94,100,100,100,100,100,100,100,100,100,100,100,2,64,64,73,73,75,75,87,87,94,100,100,96,96,2,55,55,68,68,69,69,83,83,90,100,100,93,93,0,20,20,31,31,28,28,50,50,57,100,100,67,67,0,2,2,2,2,0,0,36,36,52,100,100,58,58,0,1,1,2,2,0,0,29,29,45,82,82,48,48,0,0,0,0,0,0,0,0,0,0,5,5,1,1],"5":[0,0,0,0,0,0,0,0,0,0,1,1,0,0,7,69,69,99,99,99,99,99,99,99,88,88,25,25,7,69,69,99,99,99,99,99,99,99,88,88,25,25,8,74,74,100,100,99,99,100,100,100,88,88,23,23,7,76,76,100,100,99,99,100,100,100,89,89,23,23,8,77,77,91,91,57,57,51,51,51,44,44,11,11,8,77,77,82,82,17,17,8,6,5,2,2,1,1,8,77,77,85,85,34,34,28,26,26,21,21,5,5,8,75,75,100,100,100,100,100,100,100,88,88,18,18,8,76,76,100,100,99,99,99,99,99,88,88,19,19,7,72,72,90,90,36,36,41,55,60,100,100,54,54,7,72,72,90,90,36,36,41,55,60,100,100,54,54,4,37,37,40,40,7,7,17,30,36,97,97,57,57,3,29,29,29,29,2,2,13,24,30,97,97,57,57,4,50,50,66,66,45,45,49,59,64,98,98,49,49,6,71,71,100,100,84,84,83,91,93,100,100,43,43,4,52,52,92,92,89,89,89,95,95,88,88,30,30,0,16,16,77,77,100,100,100,100,98,62,62,7,7,0,15,15,69,69,89,89,89,89,88,55,55,6,6,0,0,0,1,1,0,0,1,1,1,1,1,0,0],"1":[0,1,1,0,0,1,1,1,0,0,0,0,0,0,5,77,77,98,99,88,84,84,13,13,2,2,42,42,5,77,77,98,99,88,84,84,13,13,2,2,42,42,6,78,78,99,100,93,92,92,12,12,21,21,87,89,6,79,79,99,100,94,94,94,12,12,25,25,97,99,2,40,40,89,91,92,94,94,13,13,40,40,98,100,0,8,8,81,82,90,94,94,14,14,52,52,98,100,0,8,8,81,82,90,94,94,14,14,57,57,98,99,1,4,4,80,82,90,94,94,15,15,68,68,96,97,1,4,4,80,82,90,94,94,15,15,68,68,96,97,0,7,7,80,82,89,94,94,14,14,68,68,96,97,0,7,7,80,82,89,94,94,14,14,68,68,96,97,0,5,5,79,81,90,95,95,14,14,54,54,98,99,0,5,5,79,80,90,95,95,14,14,52,52,98,99,0,5,5,79,81,89,94,94,13,13,35,35,98,100,0,5,5,80,82,89,93,93,12,12,25,25,98,100,0,5,5,80,82,90,94,94,13,13,15,15,74,75,0,6,6,82,84,92,94,94,15,15,1,1,41,42,0,5,5,70,72,79,81,81,13,13,0,0,35,35,0,0,0,1,1,1,2,2,0,0,0,0,0,0],"7":[0,1,1,1,0,0,0,0,0,0,1,1,0,0,9,77,77,89,98,99,100,100,99,99,94,94,60,31,9,77,77,89,98,99,100,100,99,99,94,94,60,31,9,79,79,90,99,99,99,99,100,99,94,94,61,33,8,79,79,91,100,99,99,99,100,100,94,94,61,33,5,42,42,48,53,54,58,70,96,98,88,88,54,25,0,1,1,0,0,5,13,39,92,96,79,79,47,17,0,1,1,0,1,7,20,46,94,96,69,69,42,17,1,1,1,1,1,17,41,65,99,93,42,42,27,16,1,1,1,1,1,18,43,67,99,93,41,41,26,16,0,0,0,3,8,41,79,90,88,74,11,11,13,16,0,0,0,3,8,41,79,90,88,74,11,11,13,16,0,1,1,15,30,64,97,92,62,47,2,2,7,11,0,1,1,17,34,67,100,93,57,42,1,1,6,11,0,3,3,28,56,79,97,83,38,27,1,1,4,7,0,5,5,39,73,86,94,73,22,15,0,0,2,4,0,12,12,48,83,87,84,61,14,9,0,0,2,2,0,25,25,61,96,89,72,45,3,1,0,0,1,1,0,24,24,57,89,82,65,41,3,1,1,1,1,1,0,0,0,1,1,0,0,0,1,1,1,1,1,0],"3":[0,0,0,0,0,1,1,0,1,1,1,1,0,0,1,24,24,70,77,96,100,97,85,85,39,39,9,5,1,24,24,70,77,96,100,97,85,85,39,39,9,5,13,59,59,89,93,95,91,92,92,93,74,74,28,22,14,68,68,95,99,94,89,91,92,92,83,83,34,28,12,49,49,61,62,52,51,62,76,77,84,84,36,30,7,28,28,25,24,9,10,28,60,61,85,85,39,33,4,18,18,26,29,32,37,49,71,71,75,75,31,28,0,1,1,26,32,68,85,92,100,99,61,61,17,13,0,1,1,26,32,68,85,92,100,99,62,62,18,14,0,0,0,26,32,69,87,92,100,100,71,71,26,23,0,0,0,26,32,69,87,92,100,100,71,71,26,23,8,25,25,23,21,13,14,27,58,59,89,89,47,41,9,29,29,22,20,5,3,18,50,51,91,91,51,45,14,55,55,62,62,48,43,52,70,70,90,90,48,41,18,74,74,90,91,78,71,75,83,83,89,89,44,37,11,56,56,83,87,87,84,85,89,89,74,74,30,25,1,33,33,77,82,96,100,100,96,95,54,54,15,10,1,28,28,66,71,84,87,87,83,84,47,47,14,9,0,0,0,0,0,0,1,1,0,1,1,1,1,1],"8":[0,1,1,2,2,0,0,0,0,0,0,0,0,0,0,9,9,70,70,100,100,100,100,100,64,64,2,2,0,9,9,70,70,100,100,100,100,100,64,64,2,2,0,54,54,95,95,87,87,87,90,90,94,94,48,48,0,63,63,100,100,85,85,85,88,88,100,100,56,56,0,69,69,100,100,46,46,46,51,51,100,100,62,62,0,72,72,100,100,11,11,11,18,18,100,100,66,66,0,62,62,100,100,29,29,29,35,35,100,100,55,55,0,25,25,100,100,98,98,98,99,99,100,100,15,15,0,25,25,100,100,98,98,98,99,99,100,100,15,15,0,52,52,100,100,89,89,89,92,92,100,100,46,46,0,52,52,100,100,89,89,89,92,92,100,100,46,46,3,83,83,95,95,15,15,15,21,21,99,99,83,83,3,89,89,93,93,2,2,2,10,10,99,99,90,90,4,82,82,95,95,29,29,29,35,35,99,99,81,81,4,77,77,100,100,51,51,51,54,54,100,100,73,73,3,54,54,98,98,71,71,71,72,72,96,96,48,48,0,22,22,95,95,100,100,100,100,100,89,89,13,13,0,19,19,85,85,90,90,90,90,90,80,80,12,12,0,0,0,2,2,3,3,3,3,3,0,0,0,0],"9":[0,0,0,1,1,0,0,1,1,1,1,1,0,0,0,0,0,54,54,99,99,100,100,100,71,71,7,7,0,0,0,54,54,99,99,100,100,100,71,71,7,7,0,35,35,92,92,96,96,84,84,84,95,95,52,52,0,42,42,100,100,95,95,81,81,81,100,100,58,58,0,59,59,100,100,45,45,31,31,31,94,94,72,72,0,69,69,100,100,20,20,5,5,5,92,92,82,82,0,68,68,100,100,27,27,14,14,14,94,94,84,84,0,52,52,100,100,62,62,48,48,48,100,100,88,88,0,52,52,100,100,62,62,48,48,48,100,100,88,88,0,12,12,86,86,100,100,100,100,100,99,99,88,88,0,12,12,86,86,100,100,100,100,100,99,99,88,88,0,5,5,23,23,21,21,24,24,24,85,85,85,85,0,3,3,11,11,6,6,8,8,8,82,82,86,86,0,17,17,72,72,62,62,36,36,36,94,94,68,68,0,24,24,100,100,87,87,53,53,53,100,100,58,58,0,12,12,75,75,93,93,77,77,77,89,89,30,30,0,1,1,50,50,100,100,100,100,100,78,78,3,3,0,1,1,41,41,83,83,83,83,83,65,65,2,2,0,0,0,0,0,1,1,0,0,0,1,1,1,1]},"T2":{"0":[0,0,1,1,1,1,0,0,1,1,1,0,0,1,84,84,100,100,92,89,50,34,15,1,2,8,8,47,84,84,100,100,92,89,50,34,15,1,2,8,8,47,97,97,100,100,98,98,83,77,45,20,23,44,44,77,100,100,100,100,100,100,92,87,52,23,27,53,53,83,79,79,49,49,66,71,86,92,63,37,41,59,59,75,58,58,4,4,37,45,81,97,72,50,53,63,63,68,55,55,3,3,34,42,79,96,74,53,55,54,54,72,47,47,2,2,25,32,76,96,79,60,58,29,29,87,48,48,2,2,25,32,76,96,79,60,58,28,28,83,48,48,2,2,25,32,76,95,79,61,57,3,3,1,48,48,2,2,25,32,76,95,79,61,57,3,3,1,56,56,4,4,36,45,81,96,72,48,45,2,2,1,58,58,4,4,38,46,81,97,71,46,43,2,2,1,81,81,59,59,74,78,88,92,61,34,32,1,1,2,100,100,100,100,100,100,93,89,54,25,24,1,1,2,93,93,100,100,97,96,76,67,37,14,14,1,1,8,84,84,100,100,93,91,52,37,16,2,2,1,1,17,74,74,87,87,81,79,45,32,15,1,1,1,1,15,1,1,0,0,0,0,0,0,0,1,1,1,1,0],"4":[0,0,0,0,0,2,2,1,1,0,0,1,1,0,1,1,44,44,50,65,65,35,35,3,3,25,25,60,1,1,44,44,50,65,65,35,35,3,3,25,25,60,36,36,85,85,91,95,95,54,54,17,17,76,76,73,44,44,94,94,100,100,100,57,57,20,20,86,86,72,67,67,100,100,100,100,100,57,57,21,21,90,90,58,91,91,100,100,100,100,100,59,59,23,23,92,92,41,91,91,88,88,88,100,100,60,60,19,19,86,86,55,97,97,53,53,48,95,95,58,58,6,6,59,59,96,97,97,53,53,48,95,95,58,58,6,6,59,59,96,41,41,32,32,33,92,92,57,57,6,6,0,0,0,41,41,32,32,33,92,92,57,57,6,6,0,0,0,89,89,90,90,90,100,100,92,92,36,36,4,4,0,100,100,100,100,100,100,100,100,100,41,41,4,4,0,86,86,89,89,91,99,99,97,97,33,33,2,2,4,73,73,81,81,84,99,99,91,91,29,29,2,2,7,43,43,58,58,62,93,93,78,78,20,20,0,0,22,0,0,29,29,33,93,93,61,61,7,7,1,1,50,0,0,26,26,30,83,83,55,55,6,6,1,1,44,0,0,0,0,0,0,0,0,0,1,1,1,1,0],"1":[1,1,1,1,0,0,1,1,1,1,1,1,1,0,68,68,74,74,98,98,79,79,66,26,26,16,16,50,68,68,74,74,98,98,79,79,66,26,26,16,16,50,67,67,76,76,100,100,81,81,71,36,36,52,52,76,66,66,78,78,100,100,83,83,73,39,39,63,63,83,52,52,46,46,86,86,86,86,76,39,39,64,64,69,41,41,13,13,69,69,86,86,75,38,38,67,67,57,34,34,13,13,70,70,85,85,73,35,35,59,59,63,20,20,14,14,69,69,84,84,73,28,28,39,39,88,20,20,14,14,69,69,84,84,72,28,28,35,35,81,4,4,14,14,69,69,82,82,72,29,29,0,0,1,4,4,14,14,69,69,82,82,72,29,29,0,0,1,0,0,11,11,68,68,86,86,77,31,31,0,0,0,0,0,12,12,69,69,86,86,77,31,31,0,0,0,0,0,14,14,68,68,82,82,72,29,29,1,1,5,0,0,15,15,66,66,81,81,69,28,28,2,2,7,0,0,15,15,68,68,83,83,72,28,28,1,1,18,0,0,17,17,71,71,85,85,76,30,30,0,0,30,0,0,15,15,62,62,76,76,67,27,27,0,0,26,0,0,0,0,1,1,1,1,0,0,0,0,0,0]}};
+const RPT_TPL=[["05-9",["R2-22","R2-23","R2-24","R3-09","R5-21","R5-22","R6-09","R6-10","R1-10","R4-13"]],["05-10",["R2-25","R2-26","R3-10","R6-11","R1-11","R1-12","R4-14","R4-15","R4-16","R5-23","R5-24"]],["05-5",["R2-08","R2-06","R2-09","R2-07","R5-14","R2-05","R6-04","R2-10","R1-02","R1-03","R4-05","R4-04"]],["05-6",["R3-02","R3-01","R3-03","R5-02","R5-03","R5-04"]],["05-1",["R5-19","R2-19","R4-11","R4-12","R2-21","R5-20","R2-20","R3-08","R6-08","R1-09"]],["05-7",["R5-08","R5-06","R5-09","R5-07","R6-01","R5-10","R5-05","R2-02","R2-28","R4-02","R3-11","R3-04"]],["05-4",["R2-11","R5-15","R4-08","R5-01","R1-04","R2-01","R2-13","R4-06","R1-05","R4-07","R2-12","R3-05"]],["05-8",["R5-13","R2-03","R2-04","R1-01","R3-06","R4-01","R4-03","R6-02","R2-27","R5-11","R6-03","R5-12"]],["05-3",["R5-16","R1-06","R1-07","R2-14","R2-15","R3-07","R4-09","R5-17","R6-05"]],["05-2",["R2-18","R6-06","R5-18","R1-08","R4-10","R2-17","R6-07","R2-16"]]];
+
+/* ===================== TRIAL FEATURES ===================== */
+const HOLDR=['Material','Manpower','Design / RFI','Access / handover','MEP clash','Client / consultant','Other'];
+/* ---- hold reasons: blockers panel ---- */
+function renderBlk(list){const el=$('#blk');if(!el)return;const rows=list.map(x=>x.r).filter(r=>r.hr);
+ const by={};rows.forEach(r=>{(by[r.hr]=by[r.hr]||[]).push(r)});
+ const ks=Object.keys(by).sort((a,b)=>by[b].length-by[a].length);
+ if(!ks.length){el.innerHTML=`<div class="blk-empty"><b>No delay reasons recorded.</b> Open a villa (tap its number) and choose a <i>Hold / delay reason</i> — this panel then shows what is holding the site.</div>`;return}
+ const mx=Math.max(...ks.map(k=>by[k].length));
+ el.innerHTML=ks.map(k=>`<div class="blk-row"><div class="blk-h"><b>${esc(k)}</b><span>${by[k].length} villa${by[k].length>1?'s':''}</span></div><div class="blk-bar"><i style="width:${by[k].length/mx*100}%"></i></div><div class="blk-v">${by[k].map(r=>`<button type="button" class="blk-chip" style="--cc:${ccol(r.c)}" data-e="${S.rows.indexOf(r)}">${esc(r.v)}</button>`).join('')}</div></div>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('.blk-chip');if(b)openDlg(+b.dataset.e)});
+
+/* ---- cluster targets & forecast ---- */
+const clSnap=()=>{const o={};[...new Set(S.rows.map(r=>r.c))].forEach(c=>o[c]=cstat(S.rows.filter(r=>r.c===c)).t);return o};
+function fcast(c){const cur=cstat(S.rows.filter(r=>r.c===c)).t,t0=today();
+ const pts=Object.keys(S.hist||{}).sort().filter(d=>S.hist[d].cl&&S.hist[d].cl[c]!=null).map(d=>[d,S.hist[d].cl[c]]);
+ if(!pts.length||pts[pts.length-1][0]!==t0)pts.push([t0,cur]);
+ const tg=(S.ctg||{})[c];let need=null,dl=null;
+ if(tg){dl=Math.round((Date.parse(tg)-Date.parse(t0))/864e5);need=cur>=100?0:dl>0?(100-cur)/dl:null}
+ let rate=null,eta=null;
+ if(pts.length>=2){const d=(Date.parse(pts[pts.length-1][0])-Date.parse(pts[0][0]))/864e5;if(d>=1){rate=(pts[pts.length-1][1]-pts[0][1])/d;if(rate>0&&cur<100)eta=new Date(Date.now()+(100-cur)/rate*864e5)}}
+ let st='';if(cur>=100)st='done';else if(tg&&dl!=null&&dl<0)st='late';else if(tg&&rate!=null)st=rate>=need?'ok':'behind';
+ return{cur,tg,dl,need,rate,eta,st,n:pts.length}}
+const fmtS=d=>new Date(typeof d==='string'?d+'T00:00':d).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+function fcLine(c){const f=fcast(c);
+ if(f.st==='done')return`<span class="ctf done">Complete</span>`;
+ const badge=f.st==='ok'?'<em class="fb ok">On track</em>':f.st==='behind'?'<em class="fb bh">Behind</em>':f.st==='late'?'<em class="fb bh">Overdue</em>':'';
+ if(f.tg)return`<span class="ctf">${badge}Target ${fmtS(f.tg)}${f.need!=null?` · needs ${f.need.toFixed(1)}%/day`:''}${f.rate!=null?` · doing ${f.rate.toFixed(1)}%/day`:''}</span>`;
+ if(f.eta)return`<span class="ctf">Forecast finish ${fmtS(f.eta)} · ${f.rate.toFixed(1)}%/day</span>`;
+ return`<span class="ctf mute">Set a target · forecast after 2 days of saves</span>`}
+function openTg(){const cl=[...new Set(S.rows.map(r=>r.c))].sort((a,b)=>crank(a)-crank(b)||a.localeCompare(b,undefined,{numeric:true}));
+ $('#tglist').innerHTML=cl.map(c=>{const f=fcast(c);return`<label class="tgrow" style="--cc:${ccol(c)}"><span class="tgc"><i></i>${esc(c)}<small>${f.cur}% now</small></span><input type="date" data-c="${esc(c)}" value="${esc((S.ctg||{})[c]||'')}"></label>`}).join('');
+ $('#tgd').classList.add('on')}
+$('#tgx').addEventListener('click',()=>$('#tgd').classList.remove('on'));
+$('#tgok').addEventListener('click',()=>{const o={};document.querySelectorAll('#tglist input').forEach(i=>{if(i.value)o[i.dataset.c]=i.value});change(()=>{S.ctg=o});$('#tgd').classList.remove('on');toast('Targets updated — press Save today to keep them')});
+
+/* ---- daily report import ---- */
+const RX=[233,275,317,359,403,445,487,531,573,615,659,701,743,785,828,870,912,955,999,1041,1083,1126];
+const RNAME=['Porcelain tiles','Paint','Quartz','Floor tiles','Suspension','Tape & joint','Gypsum finish','Marble 60×60','Marble 40×40','Stairs','Balcony WP','Wooden handrail','Cage ladder','Internal doors','External doors','GRC','Kitchen','Windows','Balcony pergola','Walkway pergola','Car shade','Balcony handrail'];
+function rcls(r,g,b){if(g>150&&r<120)return'G';if(r>190&&g<110)return'R';if(r>200&&g>120&&g<200&&b<100)return'O';return''}
+async function loadPdfjs(){if(window.pdfjsLib)return;await new Promise((res,rej)=>{const s=document.createElement('script');s.src='vendor/pdf.min.js';s.onload=res;s.onerror=()=>rej(new Error('Could not load the PDF reader — check the internet connection'));document.head.appendChild(s)});
+ pdfjsLib.GlobalWorkerOptions.workerSrc='vendor/pdf.worker.min.js'}
+async function pageImg(page,W){const vp0=page.getViewport({scale:1}),vp=page.getViewport({scale:W/vp0.width});const c=document.createElement('canvas');c.width=Math.round(vp.width);c.height=Math.round(vp.height);const x=c.getContext('2d',{willReadFrequently:true});await page.render({canvasContext:x,viewport:vp}).promise;return{c,x,w:c.width,h:c.height,d:x.getImageData(0,0,c.width,c.height).data}}
+function runs(I,x,y0,y1,minLen){const out=[];let s=-1;for(let y=y0;y<y1;y++){const i=(y*I.w+x)*4,k=rcls(I.d[i],I.d[i+1],I.d[i+2]);if(k&&s<0)s=y;if(!k&&s>=0){if(y-s>=minLen)out.push((s+y-1)>>1);s=-1}}return out}
+function readPct(I,x,y){const x0=x-50,y0=y-30,W=100,H=72,g=new Float32Array(W*H);let mnx=W,mny=H,mxx=-1,n=0;
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++){const p=((y0+j)*I.w+(x0+i))*4,v=.299*I.d[p]+.587*I.d[p+1]+.114*I.d[p+2];g[j*W+i]=v;if(v<120){n++;if(i<mnx)mnx=i;if(i>mxx)mxx=i;if(j<mny)mny=j}}
+ if(n<20)return null;const {DW,PW,H:GH,T1,T2}=RPT_T,G=(j,i)=>(j<0||i<0||j>=H||i>=W)?0:Math.min(1,Math.max(0,(170-g[j*W+i])/120));
+ const reg=(yy,xx,w,h)=>{const o=new Float32Array(w*h);for(let j=0;j<h;j++)for(let i=0;i<w;i++)o[j*w+i]=G(yy+j,xx+i);return o};
+ const best=(f,T,w,h)=>{const r=[];for(const k in T){const t=T[k];let b=1e9;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){let d=0;for(let j=0;j<h;j++){const sj=((j-dy)%h+h)%h;for(let i=0;i<w;i++){const si=((i-dx)%w+w)%w,q=f[sj*w+si]-t[j*w+i]/100;d+=q*q}}if(d<b)b=d}r.push([b,k])}return r.sort((a,b)=>a[0]-b[0])};
+ const L=reg(mny-1,mnx-1,DW,GH),R2=reg(mny-1,mxx-PW-DW+1,DW,GH),T2x={...T1,...T2};
+ const a=best(L,T1,DW,GH),b=best(R2,T2x,DW,GH);let d1=a[0][1],m1=a[1][0]-a[0][0];
+ if(d1==='5'||d1==='6'){let s1=0,s2=0;for(let j=11;j<14;j++)for(let i=0;i<2;i++)s1+=G(mny+j,mnx+i);for(let j=0;j<2;j++)for(let i=9;i<11;i++)s2+=G(mny+j,mnx+i);d1=(s1/6-s2/4)>.35?'6':'5';if('56'.includes(a[1][1]))m1=99}
+ const v=parseInt(d1+b[0][1],10),ok=a[0][0]<30&&m1>3&&b[0][0]<35&&(b[1][0]-b[0][0])>5&&v>0&&v<100;
+ return{v,ok}}
+function cropURL(I,x,y){const c=document.createElement('canvas');c.width=92;c.height=46;c.getContext('2d').drawImage(I.c,x-46,y-22,92,46,0,0,92,46);return c.toDataURL('image/png')}
+async function readReport(file,prog){await loadPdfjs();const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;const mats=[];
+ for(let p=1;p<=pdf.numPages;p++){prog(`Scanning page ${p} of ${pdf.numPages}…`);const page=await pdf.getPage(p);const L=await pageImg(page,1000);
+  const r1=runs(L,Math.round(116.5),165,500,8),r2=runs(L,Math.round(563),165,500,8);L.c.width=0;
+  if(r1.length>=4&&r2.length>=4)mats.push(p)}
+ const out=[];
+ for(const p of mats){prog(`Reading cluster table on page ${p}…`);const page=await pdf.getPage(p);const I=await pageImg(page,5000);
+  const ys=runs(I,Math.round(233*2.5),825,2500,40),rows=[];
+  for(const y of ys){const cells=RX.map(fx=>{const x=Math.round(fx*2.5),cnt={G:0,R:0,O:0};for(let yy=y-24;yy<=y+24;yy+=6)for(let xx=x-28;xx<=x+28;xx+=7){const i=(yy*I.w+xx)*4,k=rcls(I.d[i],I.d[i+1],I.d[i+2]);if(k)cnt[k]++}
+    const k=['G','R','O'].sort((a,b)=>cnt[b]-cnt[a])[0];if(!cnt[k])return{k:'',v:null};
+    if(k==='G')return{k,v:100};if(k==='R')return{k,v:0};const r=readPct(I,x,y+16);return{k,v:r?r.v:null,ok:r?r.ok:false,img:(!r||!r.ok)?cropURL(I,x,y+16):null}});
+   rows.push(cells)}
+  out.push({p,rows});I.c.width=0}
+ return out}
+function mapReport(mats){/* match cluster pages to the known page order */
+ const used=new Set(),res=[],warn=[];
+ mats.forEach((m,i)=>{let t=RPT_TPL[i];if(!t||t[1].length!==m.rows.length||used.has(i)){const cand=RPT_TPL.map((x,j)=>[x,j]).filter(([x,j])=>!used.has(j)&&x[1].length===m.rows.length);t=cand.length===1?cand[0][0]:null;if(t)used.add(cand[0][1])}else used.add(i);
+  if(!t){warn.push(`Page ${m.p}: ${m.rows.length} rows — could not match it to a cluster, skipped`);return}
+  m.rows.forEach((cells,j)=>res.push({c:t[0],v:t[1][j],cells,p:m.p}))});
+ return{res,warn}}
+const avgN=a=>{const q=a.filter(x=>x!=null);return q.length?Math.round(q.reduce((s,x)=>s+x,0)/q.length):null};
+const REPMAP=[[2,[7,8,9]],[3,[2]],[4,[4,5,6]],[5,[0]],[6,[1]],[7,[1]],[8,[17]],[10,[3]],[11,[16]],[12,[13]],[13,[14]],[14,[15]],[15,[10]],[16,[11]],[17,[21]],[18,[18,19]],[19,[20]],[20,[12]]];
+let IMP=null;
+function impBuild(){const ch=[];IMP.res.forEach(x=>{const i=S.rows.findIndex(r=>r.v===x.v);if(i<0)return;const r=S.rows[i];
+  REPMAP.forEach(([k,cols])=>{const nv=avgN(cols.map(c=>x.cells[c].v));if(nv==null)return;const ov=av(r,k);if(IMP.keep&&ov!=null&&ov>=0&&nv<ov)return;if(ov!==nv)ch.push({i,k,ov,nv,v:x.v,c:x.c})});
+  if(r.c!==x.c)ch.push({i,k:'c',ov:r.c,nv:x.c,v:x.v,c:x.c})});return ch}
+function impRender(){const chk=[];IMP.res.forEach(x=>x.cells.forEach((cl,k)=>{if(cl.k==='O'&&!cl.ok)chk.push({x,cl,k})}));
+ const ch=impBuild();IMP.ch=ch;
+ const cnt={};ch.forEach(c=>cnt[c.c]=(cnt[c.c]||0)+1);
+ $('#impbody').innerHTML=`<div class="imp-sum"><div><b>${new Set(IMP.res.map(x=>x.c)).size}</b><span>clusters read</span></div><div><b>${IMP.res.length}</b><span>villas</span></div><div><b>${ch.length}</b><span>values change</span></div><div><b>${chk.length}</b><span>to check</span></div></div>
+ ${IMP.warn.map(w=>`<p class="imp-warn">${esc(w)}</p>`).join('')}
+ ${chk.length?`<h3>Please check these readings</h3><p class="imp-note">The app was not sure of these in-progress percentages. Correct any that are wrong.</p><div class="imp-chk">${chk.map((o,n)=>`<label><img src="${o.cl.img}" alt=""><span>${esc(o.x.v)} · ${esc(RNAME[o.k])}</span><input type="number" min="1" max="99" inputmode="numeric" data-n="${n}" value="${o.cl.v??''}"></label>`).join('')}</div>`:''}
+ <label class="imp-keep"><input type="checkbox" id="impkeep" ${IMP.keep?'checked':''}> Don't lower values already entered in the app</label><h3>Changes to apply</h3>${ch.length?`<div class="imp-tbl"><table><thead><tr><th>Villa</th><th>Item</th><th>Now</th><th>Report</th></tr></thead><tbody>${ch.map(c=>`<tr><td><span class="cpill" style="--cc:${ccol(c.c)}">${esc(c.v)}</span></td><td>${c.k==='c'?'Cluster':esc(ARCS[c.k])}</td><td>${c.k==='c'?esc(c.ov):alab(c.ov)}</td><td><b>${c.k==='c'?esc(c.nv):alab(c.nv)}</b></td></tr>`).join('')}</tbody></table></div>`:'<p class="imp-note">Nothing to change — the app already matches this report.</p>'}`;
+ document.querySelectorAll('#impbody .imp-chk input').forEach(inp=>inp.addEventListener('change',()=>{const o=chk[+inp.dataset.n],v=parseInt(inp.value,10);if(v>=0&&v<=100){o.cl.v=v;o.cl.ok=true;o.cl.fixed=true}const keep=[...document.querySelectorAll('#impbody .imp-chk input')].map(x=>x.value);impRender();document.querySelectorAll('#impbody .imp-chk input').forEach((x,j)=>x.value=keep[j]??x.value)}));
+ {const kb=$('#impkeep');if(kb)kb.addEventListener('change',()=>{IMP.keep=kb.checked;impRender()})}
+ $('#impok').disabled=!ch.length;$('#impok').textContent=ch.length?`Apply ${ch.length} changes`:'Nothing to apply'}
+$('#impfile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ $('#impbody').innerHTML='<div class="imp-load"><span class="spin"></span><p id="impprog">Opening report…</p></div>';$('#impok').disabled=true;$('#imp').classList.add('on');
+ try{const mats=await readReport(f,t=>{const p=$('#impprog');if(p)p.textContent=t});if(!mats.length)throw new Error('No cluster tables found in this PDF. Use the SBARC daily report that has the colour matrix per cluster.');
+  IMP=mapReport(mats);IMP.file=f.name;IMP.keep=true;impRender()}
+ catch(err){$('#impbody').innerHTML=`<p class="imp-warn">${esc(err.message||'Could not read this PDF')}</p>`}});
+$('#impx').addEventListener('click',()=>$('#imp').classList.remove('on'));
+$('#impok').addEventListener('click',()=>{const ch=IMP&&IMP.ch;if(!ch||!ch.length)return;change(()=>{ch.forEach(c=>{const r=S.rows[c.i];if(c.k==='c'){r.c=c.nv;return}r.a=r.a||ARCS.map(()=>null);while(r.a.length<ARCS.length)r.a.push(null);r.a[c.k]=c.nv})});
+ $('#imp').classList.remove('on');toast(`${ch.length} values updated from ${IMP.file} — check, then press Save today`)});
+
+/* ---- morning summary ---- */
+function summaryPdf(){const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'}),W=210,d=$('#date').value||today(),R=S.rows;
+ const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+ const NAVY=[10,26,51],GOLD=[224,185,92],INK=[17,28,40],MUT=[100,114,128],LINE=[226,231,236],TEAL=[20,160,140],CORAL=[236,106,69],RED=[210,69,59];
+ const S1=stats(R),A1=astats(R),T1=stot(R);
+ doc.setFillColor(...NAVY);doc.rect(0,0,W,40,'F');doc.setFillColor(...GOLD);doc.rect(0,40,W,1.2,'F');
+ doc.setTextColor(...GOLD);doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.text('MORNING SUMMARY · AL KHAFJI',14,13);
+ doc.setTextColor(255,255,255);doc.setFontSize(26);doc.text('SBARC',14,27);doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(200,210,225);doc.text(`Progress as of ${fmt(d)} · ${R.length} villas · 10 clusters`,14,34);
+ doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(30);doc.text(T1+'%',W-14,27,{align:'right'});doc.setFontSize(8);doc.setTextColor(...GOLD);doc.text('OVERALL PROGRESS',W-14,13,{align:'right'});
+ let y=50;const kp=[['MEP & AC',S1.o+'%'],['Finishing (ARC)',A1.o+'%'],['Complete villas',String(S1.done)],['On hold',String(S1.hold)]];
+ kp.forEach(([l,v],i)=>{const x=14+i*46;doc.setDrawColor(...LINE);doc.setFillColor(248,250,252);doc.roundedRect(x,y,43,20,2.5,2.5,'FD');doc.setTextColor(...MUT);doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.text(l.toUpperCase(),x+4,y+6.5);doc.setTextColor(...INK);doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text(v,x+4,y+16)});
+ y+=30;doc.setTextColor(...INK);doc.setFontSize(12);doc.text('Clusters',14,y);y+=3;
+ const cl=[...new Set(R.map(r=>r.c))].sort((a,b)=>crank(a)-crank(b)||a.localeCompare(b,undefined,{numeric:true}));
+ doc.autoTable({startY:y,margin:{left:14,right:14},head:[['Cluster','Villas','MEP','ARC','Total','Target / forecast']],body:cl.map(c=>{const s=cstat(R.filter(r=>r.c===c)),f=fcast(c);return[c,s.n,s.o+'%',s.a==null?'—':s.a+'%',s.t+'%',f.st==='done'?'Complete':f.tg?`${fmtS(f.tg)}${f.st==='ok'?' · on track':f.st==='behind'?' · behind':f.st==='late'?' · overdue':''}${f.need!=null?` · needs ${f.need.toFixed(1)}%/day`:''}`:f.eta?`Forecast ${fmtS(f.eta)}`:'—']}),
+  styles:{fontSize:8.5,cellPadding:2.2,textColor:INK,lineColor:LINE,lineWidth:.2},headStyles:{fillColor:NAVY,textColor:[255,255,255],fontStyle:'bold'},alternateRowStyles:{fillColor:[248,250,252]},
+  didParseCell:h=>{if(h.section==='body'&&h.column.index===0){h.cell.styles.fontStyle='bold';h.cell.styles.textColor=hex(ccol(cl[h.row.index])).map(v=>v*.8|0)}},
+  didDrawCell:h=>{if(h.section==='body'&&h.column.index===4){const s=cstat(R.filter(r=>r.c===cl[h.row.index])).t,x=h.cell.x+12,yy=h.cell.y+h.cell.height/2-1;doc.setFillColor(...LINE);doc.roundedRect(x,yy,16,2,1,1,'F');doc.setFillColor(...hex(ccol(cl[h.row.index])));doc.roundedRect(x,yy,16*s/100,2,1,1,'F')}}});
+ y=doc.lastAutoTable.finalY+9;
+ /* activities two columns */
+ doc.setTextColor(...INK);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text('Activities',14,y);y+=5;
+ const items=[...ACTS.map((a,k)=>[a,Math.round(S1.a[k])]),...ARCS.map((a,k)=>[a,A1.a[k].p])];
+ const colH=Math.ceil(items.length/2);items.forEach(([l,p],n)=>{const col=n<colH?0:1,row=n%colH,x=14+col*93,yy=y+row*4.7;doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...INK);doc.text(l,x,yy+2.5);doc.setFillColor(...LINE);doc.roundedRect(x+42,yy,36,2.2,1.1,1.1,'F');doc.setFillColor(...(p>=100?TEAL:CORAL));if(p>0)doc.roundedRect(x+42,yy,36*p/100,2.2,1.1,1.1,'F');doc.setFont('helvetica','bold');doc.text(p+'%',x+88,yy+2.5,{align:'right'})});
+ y+=colH*4.7+5;
+ /* blockers */
+ const hr={};R.filter(r=>r.hr).forEach(r=>{(hr[r.hr]=hr[r.hr]||[]).push(r.v)});const hk=Object.keys(hr).sort((a,b)=>hr[b].length-hr[a].length);
+ if(y>262){doc.addPage();y=20}
+ doc.setTextColor(...INK);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text('What is holding villas',14,y);y+=6;doc.setFontSize(8.5);
+ if(!hk.length){doc.setFont('helvetica','normal');doc.setTextColor(...MUT);doc.text('No delay reasons recorded.',14,y);y+=6}
+ hk.forEach(k=>{doc.setFont('helvetica','bold');doc.setTextColor(...RED);doc.text(`${k} (${hr[k].length})`,14,y);doc.setFont('helvetica','normal');doc.setTextColor(...INK);const t=doc.splitTextToSize(hr[k].join(', '),140);doc.text(t,56,y);y+=t.length*4.2+1.5});
+ const note=S.notes[d]||$('#note').value.trim();if(note){y+=3;doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(...INK);doc.text('Site note',14,y);y+=5;doc.setFont('helvetica','normal');doc.setFontSize(9);const t=doc.splitTextToSize(note,182);doc.text(t,14,y)}
+ doc.setFontSize(7.5);doc.setTextColor(...MUT);doc.text(`SBARC progress tracker · generated ${new Date().toLocaleString('en-GB')}`,14,290);
+ return doc}
+function summaryText(){const d=$('#date').value||today(),R=S.rows,S1=stats(R),A1=astats(R);const cl=[...new Set(R.map(r=>r.c))].sort((a,b)=>crank(a)-crank(b)||a.localeCompare(b,undefined,{numeric:true}));
+ const hr={};R.filter(r=>r.hr).forEach(r=>hr[r.hr]=(hr[r.hr]||0)+1);
+ return `*SBARC — morning summary ${fmt(d)}*\nOverall: *${stot(R)}%* · MEP ${S1.o}% · ARC ${A1.o}%\nVillas: ${S1.done} complete · ${S1.hold} on hold · ${R.length} total\n\n*Clusters*\n${cl.map(c=>{const s=cstat(R.filter(r=>r.c===c)),f=fcast(c);return`${c}: ${s.t}%${f.st==='behind'?' ⚠ behind':f.st==='ok'?' ✓ on track':''}`}).join('\n')}${Object.keys(hr).length?`\n\n*Holding villas*\n${Object.entries(hr).map(([k,n])=>`${k}: ${n}`).join('\n')}`:''}`}
+$('#sumbtn').addEventListener('click',()=>{const m=$('#menu');if(m)m.hidden=true;$('#sumtxt').value=summaryText();$('#sumd').classList.add('on')});
+$('#sumx').addEventListener('click',()=>$('#sumd').classList.remove('on'));
+$('#sumpdf').addEventListener('click',async()=>{if(!window.jspdf){toast('PDF engine still loading — try again');return}const d=$('#date').value||today(),blob=summaryPdf().output('blob'),name=`SBARC-Summary-${d}.pdf`;
+ try{const file=new File([blob],name,{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'SBARC morning summary'});return}}catch(e){if(e&&e.name==='AbortError')return}
+ fileDl(blob,name);toast('Summary PDF downloaded')});
+$('#sumwa').addEventListener('click',()=>{window.open('https://wa.me/?text='+encodeURIComponent($('#sumtxt').value),'_blank','noopener')});
+$('#sumcp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#sumtxt').value);toast('Copied')}catch(e){$('#sumtxt').select()}});
+/* menu wiring */
+$('#impbtn').addEventListener('click',()=>{const m=$('#menu');if(m)m.hidden=true;$('#impfile').click()});
+$('#tgbtn').addEventListener('click',()=>{const m=$('#menu');if(m)m.hidden=true;openTg()});
+$('#teambtn').addEventListener('click',()=>{const m=$('#menu');if(m)m.hidden=true;$('#accbtn').click()});
+
+const PLAN_P={"R4-04":[1659,449,1622,515,1661,537,1698,471],"R2-07":[1452,459,1424,511,1476,540,1505,488],"R6-04":[1508,490,1478,542,1531,571,1560,519],"R2-06":[1582,506,1553,559,1605,588,1634,536],"R2-05":[1689,512,1660,564,1712,594,1741,541],"R4-11":[652,545,616,611,654,633,691,567],"R6-08":[694,569,665,621,717,651,746,598],"R1-02":[1404,545,1367,611,1406,633,1443,567],"R2-08":[1446,569,1417,622,1469,651,1498,598],"R2-19":[579,595,550,647,602,676,632,624],"R2-21":[684,636,655,689,707,718,736,665],"R5-19":[530,682,501,733,553,763,583,711],"R4-07":[1361,622,1324,687,1363,709,1400,644],"R5-18":[803,630,774,683,826,712,855,660],"R2-16":[750,673,736,697,742,706,747,698,750,708,736,710,734,701,721,726,772,755,802,703],"R6-06":[890,679,861,732,912,761,942,709],"R4-05":[1544,653,1508,718,1547,740,1583,674],"R3-08":[499,737,470,789,522,818,552,766],"R5-20":[637,750,608,802,661,831,690,779],"R1-06":[974,727,952,766,1017,803,1039,764],"R2-18":[879,747,850,799,902,828,932,776],"R1-05":[1304,722,1283,761,1348,798,1370,759],"R1-07":[950,769,928,808,993,845,1015,805],"R2-12":[1281,764,1251,816,1304,845,1333,793],"R3-07":[1074,783,1045,836,1096,865,1126,813],"R1-08":[784,797,748,862,787,884,823,819],"R4-09":[926,811,904,850,970,887,992,848],"R4-10":[835,825,817,855,835,863,816,868,814,860,798,889,834,911,873,848],"R6-05":[1013,925,1012,985,1072,985,1072,926],"R2-22":[1013,1033,1014,1092,1073,1091,1073,1032],"R5-23":[761,1043,704,1059,720,1117,777,1101],"R2-15":[1076,926,1076,985,1135,986,1135,926],"R3-06":[1462,1002,1402,1003,1403,1062,1462,1062],"R3-09":[1209,1050,1149,1051,1150,1110,1209,1110],"R2-27":[1376,1067,1377,1126,1436,1125,1436,1066],"R4-13":[1135,1114,1135,1159,1210,1158,1209,1114],"R6-02":[1424,1154,1425,1213,1484,1213,1484,1153],"R2-24":[994,1158,995,1218,1054,1217,1053,1158],"R4-03":[1384,1169,1310,1170,1310,1214,1385,1214],"R2-03":[1547,1143,1488,1144,1488,1203,1548,1203],"R6-11":[841,1185,784,1201,800,1258,857,1242],"R1-12":[577,1239,540,1304,579,1326,616,1261],"R2-28":[1742,908,1696,946,1734,993,1780,955],"R5-08":[1608,926,1572,956,1578,962,1568,972,1600,1010,1647,972],"R5-09":[1637,985,1590,1023,1629,1069,1675,1031],"R5-11":[1600,1053,1554,1091,1592,1138,1638,1100],"R2-04":[1551,1152,1552,1212,1611,1211,1610,1152],"R5-06":[1851,963,1805,1001,1843,1047,1889,1009],"R5-07":[1791,990,1744,1028,1783,1074,1829,1036],"R5-10":[1683,1040,1637,1079,1676,1125,1722,1086],"R4-02":[1736,1079,1678,1127,1707,1162,1764,1114],"R5-12":[1327,1097,1267,1098,1268,1157,1327,1157],"R5-24":[684,1229,627,1244,643,1302,700,1286],"R6-01":[1894,901,1848,940,1886,986,1932,948],"R4-01":[1538,979,1527,988,1560,1007,1552,1019,1514,999,1480,1027,1509,1062,1566,1014],"R3-01":[1991,856,1962,907,2014,937,2044,885],"R3-11":[1681,876,1635,915,1673,961,1719,923],"R5-13":[1267,1035,1267,1094,1327,1093,1326,1034],"R4-16":[843,1134,771,1154,783,1197,855,1177],"R6-10":[990,1158,931,1159,931,1218,991,1218],"R5-04":[1936,824,1907,876,1959,906,1988,853],"R5-05":[1853,853,1807,892,1846,938,1892,899],"R1-01":[1569,1016,1511,1064,1540,1099,1598,1051],"R5-21":[1136,1031,1077,1032,1077,1091,1136,1091],"R2-02":[1730,836,1683,874,1721,920,1768,882],"R5-15":[1486,854,1457,906,1506,933,1538,883],"R2-14":[1174,864,1144,916,1197,945,1226,893],"R2-23":[867,1126,867,1186,927,1185,926,1126],"R4-08":[1433,850,1417,879,1424,884,1429,879,1431,885,1448,879,1451,888,1417,891,1415,882,1397,915,1436,937,1472,872],"R5-22":[926,1053,866,1054,867,1113,926,1113],"R3-10":[533,1187,504,1239,556,1268,586,1216],"R2-26":[745,1211,688,1227,704,1285,761,1269],"R5-01":[1378,819,1349,871,1401,900,1430,848],"R6-03":[1339,1004,1339,1063,1399,1062,1398,1003],"R1-11":[585,1095,564,1134,629,1170,651,1131],"R4-15":[562,1137,540,1176,605,1212,627,1173],"R3-03":[1844,751,1815,803,1868,832,1896,780],"R3-02":[2018,654,1980,720,2048,758,2086,692],"R3-04":[1798,805,1752,843,1790,889,1837,851],"R2-13":[1326,862,1297,914,1349,944,1378,891],"R5-16":[945,887,915,939,967,969,997,917],"R6-09":[950,1033,950,1093,1010,1092,1009,1033],"R5-03":[1875,696,1846,748,1899,777,1928,725],"R2-11":[1522,791,1493,843,1545,872,1574,820],"R3-05":[1250,819,1221,872,1273,900,1302,849],"R2-25":[832,1062,775,1078,790,1135,848,1119],"R2-09":[1579,689,1550,742,1602,771,1631,719],"R5-17":[1129,814,1100,867,1152,896,1181,844],"R2-17":[876,849,847,901,899,930,929,878],"R4-14":[696,1046,653,1058,673,1130,716,1118],"R1-04":[1499,734,1462,799,1501,821,1538,756],"R4-06":[1456,711,1420,776,1459,798,1495,732],"R6-07":[737,751,708,803,760,832,790,780],"R1-09":[602,813,580,852,645,889,667,850],"R2-10":[1658,567,1629,620,1681,649,1710,597],"R5-14":[1630,645,1600,697,1653,726,1682,674],"R2-01":[1403,645,1374,698,1426,727,1455,675],"R4-12":[661,708,640,747,705,783,726,744],"R2-20":[537,799,508,852,560,881,589,829],"R1-03":[1502,629,1466,694,1505,716,1541,650],"R5-02":[2007,772,2087,772,2087,852,2007,852],"R1-10":[1083,1163,1163,1163,1163,1243,1083,1243]};
+
+/* ===================== TRIAL 2: site plan · snags · photos ===================== */
+/* ---- site plan ---- */
+let PMODE='t',PZOOM=matchMedia('(max-width:700px)').matches?2.4:1,PCENT=0;
+const pval=r=>PMODE==='m'?ovr(r):PMODE==='a'?aov(r):tot(r);
+function pcol(r){const v=pval(r);if(v==null)return'#5b6b7a';if(r.p.some(x=>x<0)&&PMODE!=='a')return'#d2453b';if(v>=100)return'#14a08c';if(v<=0)return'#8a97a5';
+ const t=v/100,a=[236,106,69],b=[224,185,92],c=[52,195,143];const m=(x,y,k)=>Math.round(x+(y-x)*k);const q=t<.5?[0,1,2].map(i=>m(a[i],b[i],t*2)):[0,1,2].map(i=>m(b[i],c[i],(t-.5)*2));return`rgb(${q})`}
+function renderPlan(list){const svg=$('#plansvg');if(!svg)return;{const pl=$('.plan');if(pl)pl.classList.toggle('zin',PZOOM>1);if(!PCENT&&PZOOM>1){requestAnimationFrame(()=>{const sc=$('.planscroll');if(sc&&sc.scrollWidth>sc.clientWidth+10){PCENT=1;sc.scrollLeft=1180/2472*sc.scrollWidth-sc.clientWidth/2;sc.scrollTop=820/1981*sc.scrollHeight-sc.clientHeight/2}})}}const vis=new Set(list.map(x=>x.r.v)),R0=24,C=2*Math.PI*R0;
+ const img=`<image href="zone3.webp" x="0" y="0" width="2472" height="1981" filter="url(#pimgf)" opacity=".92"/>`;const defs=`<defs><filter id="pimgf"><feColorMatrix type="saturate" values=".35"/><feComponentTransfer><feFuncR type="linear" slope=".5"/><feFuncG type="linear" slope=".52"/><feFuncB type="linear" slope=".62"/></feComponentTransfer></filter><radialGradient id="pdisc" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#1c3558"/><stop offset="1" stop-color="#060f20"/></radialGradient><filter id="pglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="pshadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity=".55"/></filter></defs>`;
+ svg.innerHTML=defs+img+S.rows.map((r,i)=>{const p=PLAN_P[r.v];if(!p)return'';let cx=0,cy=0;const n=p.length/2;for(let k=0;k<p.length;k+=2){cx+=p[k];cy+=p[k+1]}cx/=n;cy/=n;
+  const v=pval(r),on=vis.has(r.v),col=pcol(r),hold=r.p.some(x=>x<0),sn=(r.sn||[]).filter(s=>!s.done).length,done=v!=null&&v>=100;
+  return`<g class="pv${on?'':' off'}${done?' done':''}${hold?' hold':''}" data-e="${i}" tabindex="0" role="button" aria-label="Villa ${esc(r.v)}, ${v==null?'no data':v+' percent'}" style="--pc:${col}">
+   <polygon class="pf" points="${p.join(',')}"/><polygon class="pg" points="${p.join(',')}" filter="url(#pglow)"/>
+   <g class="pm" transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)})" filter="url(#pshadow)"><circle r="${R0+8}" class="pmo"/><circle r="${R0+5}" class="pmb"/><circle r="${R0}" class="pmt"/>${v>0?`<circle r="${R0}" class="pma" stroke-dasharray="${(Math.min(v,100)/100*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90)"/>`:''}
+    ${done?`<path d="M-9 1l6 6 12-13" class="pck"/>`:`<text y="6.5" class="pmv">${v==null?'—':v}<tspan class="pmp" dx="1" dy="-6">%</tspan></text>`}</g>
+   ${sn?`<g transform="translate(${(cx+R0+4).toFixed(1)} ${(cy-R0-2).toFixed(1)})" class="psn"><circle r="13"/><text y="5">${sn}</text></g>`:''}
+   ${r.hr?`<g transform="translate(${(cx-R0-4).toFixed(1)} ${(cy-R0-2).toFixed(1)})" class="phr"><circle r="11"/><rect x="-4" y="-5" width="2.6" height="10" rx="1"/><rect x="1.4" y="-5" width="2.6" height="10" rx="1"/></g>`:''}
+  </g>`}).join('')+`<g class="plabels">${S.rows.map(r=>{const L=labelPos()[r.v];if(!L)return'';const w=L.w;return`<g class="pnl${vis.has(r.v)?'':' off'}" transform="translate(${L.x.toFixed(1)} ${L.y.toFixed(1)})"><rect x="${(-w/2).toFixed(1)}" y="-11" width="${w.toFixed(1)}" height="22" rx="11"/><text y="5.5">${esc(r.v)}</text></g>`}).join('')}</g>`}
+const CTAG={"05-5":[1550,614],"05-1":[600,712],"05-2":[813,757],"05-4":[1389,795],"05-6":[1919,797],"05-3":[1037,889],"05-7":[1689,1005],"05-8":[1477,1103],"05-9":[1034,1128],"05-10":[690,1177]};
+let LPOS=null;
+function labelPos(){if(LPOS)return LPOS;const R0=24,B=31,ctr={};Object.keys(PLAN_P).forEach(v=>{const p=PLAN_P[v];let x=0,y=0;const n=p.length/2;for(let k=0;k<p.length;k+=2){x+=p[k];y+=p[k+1]}ctr[v]=[x/n,y/n]});
+ const boxes=Object.values(ctr).map(([x,y])=>[x-B,y-B,x+B,y+B]),placed=[],out={};
+ const ov=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
+ Object.keys(ctr).sort((a,b)=>ctr[a][1]-ctr[b][1]).forEach(v=>{const [x,y]=ctr[v],w=v.length*9.6+14,hh=22;
+  const cand=[[0,R0+15],[0,-(R0+15)],[R0+w/2+6,0],[-(R0+w/2+6),0],[R0*.8+w/2,R0+8],[-(R0*.8+w/2),R0+8],[R0*.8+w/2,-(R0+8)],[-(R0*.8+w/2),-(R0+8)]];
+  let best=null;cand.forEach(([dx,dy],ci)=>{const bx=[x+dx-w/2,y+dy-hh/2,x+dx+w/2,y+dy+hh/2];let s=ci*12;boxes.forEach(b=>s+=ov(bx,b));placed.forEach(b=>s+=ov(bx,b)*1.5);if(!best||s<best[0])best=[s,bx,dx,dy]});
+  placed.push(best[1]);out[v]={x:x+best[2],y:y+best[3],w}});
+ return LPOS=out}
+function planKpi(list){const el=$('#pkpi');if(!el)return;const L=list.map(x=>x.r),n=L.length,done=L.filter(r=>tot(r)>=100).length,hold=L.filter(r=>r.p.some(x=>x<0)).length,sn=L.reduce((t,r)=>t+(r.sn||[]).filter(s=>!s.done).length,0);
+ el.innerHTML=`<span><b>${stot(L)}%</b>overall</span><span><b>${n}</b>villas</span><span><b>${done}</b>complete</span><span><b>${hold}</b>on hold</span>${sn?`<span><b>${sn}</b>snags</span>`:''}`}
+function planTip(g){const t=$('#ptip');if(!g){t.hidden=true;return}const r=S.rows[+g.dataset.e];if(!r){t.hidden=true;return}const o=ovr(r),a=aov(r),tt=tot(r),sn=(r.sn||[]).filter(s=>!s.done).length;
+ t.innerHTML=`<div class="tth"><span class="cpill" style="--cc:${ccol(r.c)}">${esc(r.c)}</span><b>${esc(r.v)}</b><em>${esc(r.t)}</em></div><div class="ttr"><span>Overall</span><b>${tt}%</b></div><div class="ttbar"><i style="width:${tt}%;background:${pcol(r)}"></i></div><div class="ttg"><span>MEP <b>${o}%</b></span><span>ARC <b>${a==null?'—':a+'%'}</b></span></div>${sn||r.hr?`<div class="ttf">${sn?`<span class="ttsn">${sn} open snag${sn>1?'s':''}</span>`:''}${r.hr?`<span class="tthr">${esc(r.hr)}</span>`:''}</div>`:''}<small>Click to open</small>`;
+ const pr=$('.plan').getBoundingClientRect(),b=g.querySelector('.pm').getBoundingClientRect();t.hidden=false;const tw=t.offsetWidth,th=t.offsetHeight;
+ let x=b.left-pr.left+b.width/2-tw/2,y=b.top-pr.top-th-12;if(y<8)y=b.bottom-pr.top+12;x=Math.max(8,Math.min(pr.width-tw-8,x));t.style.left=x+'px';t.style.top=y+'px'}
+document.addEventListener('click',e=>{if(!e.target.closest('#pfs'))return;const pl=$('.plan'),on=!pl.classList.contains('fs');pl.classList.toggle('fs',on);document.body.classList.toggle('pfsopen',on);planTip(null);if(on&&PZOOM<1.6){PZOOM=1.6;$('#planin').style.width='160%'}else if(!on){PZOOM=matchMedia('(max-width:700px)').matches?2.4:1;$('#planin').style.width=''}pl.classList.toggle('zin',PZOOM>1);requestAnimationFrame(()=>{const sc=$('.planscroll');sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2;sc.scrollTop=(sc.scrollHeight-sc.clientHeight)/2})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.plan.fs'))$('#pfs').click()});
+document.addEventListener('mouseover',e=>{const g=e.target.closest&&e.target.closest('#plansvg .pv');if(matchMedia('(hover:hover)').matches)planTip(g)});
+document.addEventListener('focusin',e=>{const g=e.target.closest&&e.target.closest('#plansvg .pv');if(g)planTip(g)});
+document.addEventListener('click',e=>{const g=e.target.closest('#plansvg .pv');if(g)openDlg(+g.dataset.e);const m=e.target.closest('[data-pm]');if(m){PMODE=m.dataset.pm;document.querySelectorAll('[data-pm]').forEach(x=>x.classList.toggle('on',x===m));render()}
+ const z=e.target.closest('[data-pz]');if(z){const sc=$('.planscroll'),fx=(sc.scrollLeft+sc.clientWidth/2)/sc.scrollWidth,fy=(sc.scrollTop+sc.clientHeight/2)/sc.scrollHeight;PZOOM=Math.min(3.5,Math.max(1,PZOOM+(+z.dataset.pz)*.5));requestAnimationFrame(()=>setTimeout(()=>{sc.scrollLeft=fx*sc.scrollWidth-sc.clientWidth/2;sc.scrollTop=fy*sc.scrollHeight-sc.clientHeight/2},320));$('#planin').style.width=(PZOOM*100)+'%';$('.plan').classList.toggle('zin',PZOOM>1);planTip(null)}});
+document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('#plansvg .pv');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openDlg(+g.dataset.e)}});
+
+/* ---- snags ---- */
+const TRADES=['Civil','Finishing','Painting','Gypsum','Tiling / marble','Doors / joinery','Aluminium / windows','MEP – HVAC','MEP – Plumbing','MEP – Electrical','External works','Other'];
+const sid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const syncOI=r=>{if(r.sn&&r.sn.length)r.oi=r.sn.filter(s=>!s.done).length};
+function renderDlgExtra(){const box=$('#dlgx');if(!box)return;if(dlgI<0){box.hidden=true;return}box.hidden=false;const r=S.rows[dlgI],sn=r.sn||[],open=sn.filter(s=>!s.done).length,canE=!!(SES&&SES.role!=='viewer');
+ $('#snh').textContent=`Snags · ${open} open${sn.length>open?` · ${sn.length-open} closed`:''}`;
+ $('#snlist').innerHTML=sn.length?sn.map(s=>`<li class="sn${s.done?' done':''}"><button type="button" class="snck" data-snt="${s.id}" ${canE?'':'disabled'} aria-label="${s.done?'Reopen':'Close'} snag">${s.done?'✓':''}</button><div class="snb"><b>${esc(s.t)}</b><small>${esc(s.tr||'')}${s.own?' · '+esc(s.own):''} · ${fmtS(s.d)}${s.done&&s.cd?' · closed '+fmtS(s.cd):''}</small>${(r.ph||[]).filter(p=>p.s===s.id).length?`<span class="snph">${(r.ph||[]).filter(p=>p.s===s.id).map(p=>`<img data-ph="${p.id}" alt="Snag photo">`).join('')}</span>`:''}</div>${canE?`<button type="button" class="snpb" data-snp="${s.id}" title="Add photo to this snag" aria-label="Add photo to this snag">📷</button><button type="button" class="sndel" data-snd="${s.id}" aria-label="Delete snag">×</button>`:''}</li>`).join(''):'<li class="snempty">No snags recorded for this villa.</li>';
+ $('#snadd').hidden=!canE;
+ const ph=(r.ph||[]);$('#phh').textContent=`Photos · ${ph.length}`;
+ $('#phgrid').innerHTML=ph.map(p=>`<button type="button" class="phb" data-pv="${p.id}"><img data-ph="${p.id}" alt="Villa photo ${fmtS(p.d)}"><small>${fmtS(p.d)}${p.s?' · snag':''}</small></button>`).join('')+(canE?`<button type="button" class="phadd" id="phaddb"><span>＋</span>Add photo</button>`:'');
+ if(!ph.length&&!canE)$('#phgrid').innerHTML='<p class="snempty">No photos yet.</p>';
+ loadThumbs(box)}
+$('#snform').addEventListener('click',e=>{if(!e.target.closest('#snok'))return;const t=$('#snt').value.trim();if(!t){$('#snt').focus();return}const r=S.rows[dlgI];
+ change(()=>{r.sn=r.sn||[];r.sn.push({id:sid(),t,tr:$('#sntr').value,own:$('#snown').value.trim(),d:today(),done:0});syncOI(r)});$('#snt').value='';$('#snown').value='';renderDlgExtra()});
+$('#dlgx').addEventListener('click',e=>{const r=S.rows[dlgI];if(!r)return;
+ const ck=e.target.closest('[data-snt]');if(ck){change(()=>{const s=r.sn.find(x=>x.id===ck.dataset.snt);s.done=s.done?0:1;s.cd=s.done?today():'';syncOI(r)});renderDlgExtra();return}
+ const dl=e.target.closest('[data-snd]');if(dl){if(!confirmSoft(dl))return;change(()=>{r.sn=r.sn.filter(x=>x.id!==dl.dataset.snd);syncOI(r)});renderDlgExtra();return}
+ const sp=e.target.closest('[data-snp]');if(sp){PHFOR=sp.dataset.snp;$('#phfile').click();return}
+ if(e.target.closest('#phaddb')){PHFOR='';$('#phfile').click();return}
+ const pv=e.target.closest('[data-pv]');if(pv){openPhoto(pv.dataset.pv);return}
+ const im=e.target.closest('.snph img');if(im){openPhoto(im.dataset.ph)}});
+function confirmSoft(b){if(b.dataset.arm){return true}b.dataset.arm=1;b.textContent='Delete?';b.classList.add('arm');setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent='×';b.classList.remove('arm')}},2500);return false}
+function renderSnags(list){const el=$('#snp');if(!el)return;const rows=list.map(x=>x.r);const all=[];rows.forEach(r=>(r.sn||[]).forEach(s=>{if(!s.done)all.push({r,s})}));
+ const closed=rows.reduce((t,r)=>t+(r.sn||[]).filter(s=>s.done).length,0);
+ if(!all.length){el.innerHTML=`<div class="blk-empty"><b>${closed?`All ${closed} recorded snags are closed.`:'No snags recorded yet.'}</b> Open a villa and add snags with a trade, an owner and a photo — they appear here by trade.</div>`;return}
+ const by={};all.forEach(o=>{(by[o.s.tr||'Other']=by[o.s.tr||'Other']||[]).push(o)});const ks=Object.keys(by).sort((a,b)=>by[b].length-by[a].length),mx=Math.max(...ks.map(k=>by[k].length));
+ el.innerHTML=`<div class="snsum"><div><b>${all.length}</b><span>open snags</span></div><div><b>${new Set(all.map(o=>o.r.v)).size}</b><span>villas affected</span></div><div><b>${closed}</b><span>closed</span></div></div>`+ks.map(k=>`<div class="blk-row"><div class="blk-h"><b>${esc(k)}</b><span>${by[k].length} open</span></div><div class="blk-bar snbar"><i style="width:${by[k].length/mx*100}%"></i></div><div class="blk-v">${[...new Map(by[k].map(o=>[o.r.v,o.r])).values()].map(r=>`<button type="button" class="blk-chip" style="--cc:${ccol(r.c)}" data-e="${S.rows.indexOf(r)}">${esc(r.v)} <em>${by[k].filter(o=>o.r===r).length}</em></button>`).join('')}</div></div>`).join('')}
+
+/* ---- photos (encrypted, stored in the repository) ---- */
+const PHDIR='docs/sbarc-mep/photos';let PHFOR='';const PHC=new Map();
+const phApi=id=>`https://api.github.com/repos/${REPO}/contents/${PHDIR}/${id}.bin`;
+async function shrink(file,max,q){let bm;try{bm=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){bm=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=URL.createObjectURL(file)})}
+ const s=Math.min(1,max/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+ const b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));return new Uint8Array(await b.arrayBuffer())}
+async function putBin(id,bytesB64,msg){const p=await fetch(phApi(id),{method:'PUT',headers:{Authorization:'Bearer '+SES.tok,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({message:msg,content:bytesB64,branch:BRANCH})});if(!p.ok)throw new Error(p.status===401||p.status===403?'token':'net')}
+async function addPhoto(file){if(!SES||!SES.tok){toast('Your account can view only — photos need edit access');return}const r=S.rows[dlgI];if(!r)return;
+ const st=$('#phstat');st.hidden=false;st.textContent='Preparing photo…';
+ try{const key=await aes(SES.dek),big=await shrink(file,1600,.74),th=await shrink(file,360,.62),id=(r.v+'-'+sid()).replace(/[^A-Za-z0-9-]/g,'');
+  st.textContent='Uploading photo (encrypted)…';await putBin(id,await seal(key,big),`Photo ${r.v}`);await putBin(id+'.t',await seal(key,th),`Photo ${r.v} (thumb)`);
+  PHC.set(id+'.t',URL.createObjectURL(new Blob([th],{type:'image/jpeg'})));PHC.set(id,URL.createObjectURL(new Blob([big],{type:'image/jpeg'})));
+  change(()=>{r.ph=r.ph||[];r.ph.push({id,d:today(),by:SES.u,...(PHFOR?{s:PHFOR}:{})})});renderDlgExtra();toast('Photo added — press Save today to keep it with the villa')}
+ catch(e){toast(e.message==='token'?'Upload refused — ask the admin to check the GitHub token':'Could not upload the photo — check the connection and try again')}
+ finally{st.hidden=true}}
+$('#snt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#snok').click()}});
+$('#phfile').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';for(const f of fs)await addPhoto(f)});
+async function getPhoto(id){if(PHC.has(id))return PHC.get(id);let buf=null;
+ try{const r=await fetch(`photos/${id}.bin`,{cache:'force-cache'});if(r.ok)buf=new Uint8Array(await r.arrayBuffer())}catch(e){}
+ if(!buf&&SES&&SES.tok){try{const r=await fetch(phApi(id)+'?ref='+BRANCH,{headers:{Authorization:'Bearer '+SES.tok,Accept:'application/vnd.github.raw'}});if(r.ok)buf=new Uint8Array(await r.arrayBuffer())}catch(e){}}
+ if(!buf)return null;const pt=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},await aes(SES.dek),buf.slice(12)));
+ const u=URL.createObjectURL(new Blob([pt],{type:'image/jpeg'}));PHC.set(id,u);return u}
+function loadThumbs(root){root.querySelectorAll('img[data-ph]').forEach(async im=>{if(im.src)return;const u=await getPhoto(im.dataset.ph+'.t');if(u)im.src=u;else im.closest('.phb,.snph')&&im.classList.add('miss')})}
+async function openPhoto(id){const r=S.rows[dlgI],p=(r.ph||[]).find(x=>x.id===id);const v=$('#phv');v.classList.add('on');$('#phimg').removeAttribute('src');$('#phcap').textContent='Loading…';
+ const sn=p&&p.s&&(r.sn||[]).find(s=>s.id===p.s);
+ const u=await getPhoto(id);if(u)$('#phimg').src=u;$('#phcap').textContent=u?`${r.v} · ${fmt(p.d)}${p.by?' · '+p.by:''}${sn?' · snag: '+sn.t:''}`:'Photo not available yet — it can take a minute after upload.';
+ $('#phdel').hidden=!(SES&&SES.role!=='viewer');$('#phdel').dataset.id=id;$('#phdel').textContent='Remove photo';delete $('#phdel').dataset.arm}
+$('#phx').addEventListener('click',()=>$('#phv').classList.remove('on'));
+$('#phv').addEventListener('click',e=>{if(e.target.id==='phv')$('#phv').classList.remove('on')});
+$('#phdel').addEventListener('click',e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Tap again to remove';return}const r=S.rows[dlgI];change(()=>{r.ph=(r.ph||[]).filter(x=>x.id!==b.dataset.id)});$('#phv').classList.remove('on');renderDlgExtra()});
+
 function cstat(rows){const n=rows.length,m=f=>n?Math.round(rows.reduce((s,r)=>s+f(r),0)/n):0;const ar=rows.map(aov).filter(x=>x!=null);return{n,t:m(tot),o:m(ovr),a:ar.length?Math.round(ar.reduce((s,x)=>s+x,0)/ar.length):null}}
 function grpHead(c,rows){const s=cstat(rows);return`<span class="gdot"></span><b>Cluster ${esc(c)}</b><span class="gmeta">${s.n} villas · MEP ${s.o}% · ARC ${s.a==null?'—':s.a+'%'}</span><span class="gbar"><i style="width:${s.t}%"></i></span><span class="gtot">${s.t}%</span>`}
-function grpRow(list,n){const c=list[n].r.c;if(n&&list[n-1].r.c===c)return'';const rows=list.filter(x=>x.r.c===c).map(x=>x.r);return`<tr class="cgrp" style="--cc:${ccol(c)}"><td colspan="27"><div class="gin">${grpHead(c,rows)}</div></td></tr>`}
+function grpRow(list,n){const c=list[n].r.c;if(n&&list[n-1].r.c===c)return'';const rows=list.filter(x=>x.r.c===c).map(x=>x.r);return`<tr class="cgrp" style="--cc:${ccol(c)}"><td colspan="${18+ARCS.length}"><div class="gin">${grpHead(c,rows)}</div></td></tr>`}
 function grpCard(list,n){const c=list[n].r.c;if(n&&list[n-1].r.c===c)return'';const rows=list.filter(x=>x.r.c===c).map(x=>x.r);return`<div class="cgrpc" style="--cc:${ccol(c)}">${grpHead(c,rows)}</div>`}
 function renderCgrid(){const g=$('#cgrid');if(!g)return;{const a=$('#call');if(a){a.hidden=!F.cs.length;a.textContent='Show all clusters'}}const cl=[...new Set(S.rows.map(r=>r.c))].sort((a,b)=>crank(a)-crank(b)||a.localeCompare(b,undefined,{numeric:true}));
  g.innerHTML=cl.map(c=>{const s=cstat(S.rows.filter(r=>r.c===c)),on=F.cs.includes(c),dim=F.cs.length&&!on;const L=2*Math.PI*21;
- return`<button type="button" class="ct${on?' on':''}${dim?' dim':''}" data-cl="${esc(c)}" style="--cc:${ccol(c)}" aria-pressed="${on}"><svg viewBox="0 0 52 52" class="cring"><circle cx="26" cy="26" r="21" class="bg"/><circle cx="26" cy="26" r="21" class="fg" stroke-dasharray="${(s.t/100*L).toFixed(1)} ${L.toFixed(1)}"/></svg><span class="ctp">${s.t}<small>%</small></span><span class="ctn">${esc(c)}</span><span class="ctm">${s.n} villas</span><span class="cts"><span>MEP <b>${s.o}%</b></span><span>ARC <b>${s.a==null?'—':s.a+'%'}</b></span></span></button>`}).join('')}
+ return`<button type="button" class="ct${on?' on':''}${dim?' dim':''}" data-cl="${esc(c)}" style="--cc:${ccol(c)}" aria-pressed="${on}"><svg viewBox="0 0 52 52" class="cring"><circle cx="26" cy="26" r="21" class="bg"/><circle cx="26" cy="26" r="21" class="fg" stroke-dasharray="${(s.t/100*L).toFixed(1)} ${L.toFixed(1)}"/></svg><span class="ctp">${s.t}<small>%</small></span><span class="ctn">${esc(c)}</span><span class="ctm">${s.n} villas</span><span class="cts"><span>MEP <b>${s.o}%</b></span><span>ARC <b>${s.a==null?'—':s.a+'%'}</b></span></span>${fcLine(c)}</button>`}).join('')}
 function render(){migrate();syncChips();renderCgrid();
  const all=stats(S.rows),list=shown(),st=stats(list.map(x=>x.r));
  $('#kick').textContent=S.project+' · '+S.scope;$('#tbO').textContent=all.o+'%';$('#tbN').textContent=S.rows.length;$('#tbS').textContent=fmt(S.saved);
@@ -1382,9 +1838,9 @@ function render(){migrate();syncChips();renderCgrid();
   ${ARCS.map((_,k)=>{const x=av(r,k);return`<td class="pc ${acls(x)}${k?'':' a0'}" data-i="${i}" data-k="${k}" data-m="a"><i style="width:${x>0?x:0}%"></i><span>${alab(x)}</span></td>`}).join('')}
   <td class="ov">${(a=>`<b>${a==null?'—':a+'%'}</b><div class="track"><i class="${a>=100?'full':''}" style="width:${a||0}%"></i></div>`)(aov(r))}</td><td class="oi" data-e="${i}">${r.oi!=null?esc(r.oi):'—'}</td>
   ${(t=>`<td class="tt"><b style="color:${t>=100?'var(--teal)':'inherit'}">${t}%</b><div class="track"><i class="${t>=100?'full':''}" style="width:${t}%"></i></div></td>`)(tot(r))}
-  <td class="rm" data-e="${i}"><span class="rmc">${esc(r.n||'')}</span>${r.g?`${r.n?'<br>':''}<span class="tg ${late(r)?'late':''}">${tgt(r)}</span>`:''}${!r.n&&!r.g?'<span style="opacity:.5">Add remark</span>':''}</td></tr>`}).join('');
+  <td class="rm" data-e="${i}"><span class="rmc">${esc(r.n||'')}</span>${r.g?`${r.n?'<br>':''}<span class="tg ${late(r)?'late':''}">${tgt(r)}</span>`:''}${r.hr?`<span class="hrtag">${esc(r.hr)}</span>`:''}${!r.n&&!r.g&&!r.hr?'<span style="opacity:.5">Add remark</span>':''}</td></tr>`}).join('');
  $('#empty').hidden=list.length>0;
- $('#cards').innerHTML=list.map(({r,i},n)=>{const o=ovr(r);return`${grpCard(list,n)}<div class="vc" style="--cc:${ccol(r.c)}"><div class="vh"><button class="vn" data-e="${i}"><small>${n+1}</small>${esc(r.v)}</button><span class="vm"><span class="cpill">${esc(r.c)}</span> ${esc(r.t)} · ${esc(r.z)}</span><span class="vo" style="color:${o>=100?'var(--teal)':'inherit'}">${o}%</span></div>
+ $('#cards').innerHTML=list.map(({r,i},n)=>{const o=ovr(r);return`${grpCard(list,n)}<div class="vc" style="--cc:${ccol(r.c)}"><div class="vh"><button class="vn" data-e="${i}"><small>${n+1}</small>${esc(r.v)}</button><span class="vm"><span class="cpill">${esc(r.c)}</span> ${esc(r.t)} · ${esc(r.z)}${r.hr?` <span class="hrtag">${esc(r.hr)}</span>`:''}</span><span class="vo" style="color:${o>=100?'var(--teal)':'inherit'}">${o}%</span></div>
   <div class="vs">${r.f.map((f,j)=>`<button class="tk ${f?'y':'n'}" data-i="${i}" data-j="${j}">${FIX[j]} ${f?'✓':'✗'}</button>`).join('')}</div>
   <div class="va">${r.p.map((x,k)=>`<button class="pc ca ${cls(x)}" data-i="${i}" data-k="${k}"><i style="width:${v0(x)}%"></i><em>${ACTS[k]}</em><b>${x<0?'✗ On hold':x+'%'}</b>${subTag(r,k)?`<span style="position:relative">${subTag(r,k)}</span>`:''}</button>`).join('')}</div>
   <div class="vr" data-e="${i}">${esc(r.n||'')}${r.g?`${r.n?'<br>':''}<span class="tg ${late(r)?'late':''}">${tgt(r)}</span>`:''}${!r.n&&!r.g?'<span style="opacity:.6">+ Add remark / target</span>':''}</div></div>`}).join('')||'<div class="empty">No villas match these filters.</div>';
@@ -1403,6 +1859,7 @@ function render(){migrate();syncChips();renderCgrid();
   <div class="kpi">${R(S1.o,64,6,'kr2 m')}<div class="kv"><span class="kl">MEP &amp; AC</span><b>${S1.o}<small>%</small></b><span class="ks">${S1.d[S1.d.length-1]} villas AC done</span></div></div>
   <div class="kpi">${R(A1.o,64,6,'kr2 a')}<div class="kv"><span class="kl">Finishing</span><b>${A1.o}<small>%</small></b><span class="ks">${A1.oi} open items</span></div></div>
   <div class="kpi st"><span class="kl">Villa status</span><div class="sbar">${seg.map(([k,_,n])=>n?`<i class="${k}" style="flex:${n}"></i>`:'').join('')}</div><ul>${seg.map(([k,l,n])=>`<li><i class="${k}"></i><span>${l}</span><b>${n}</b></li>`).join('')}</ul></div>`;}
+ renderBlk(list);renderPlan(list);planKpi(list);renderSnags(list);if($('#dlg').classList.contains('on'))renderDlgExtra();
  const d=$('#date').value;$('#note').value=S.notes[d]||'';
  applyDisc();
  renderLog();
@@ -1446,7 +1903,7 @@ const DISCS={all:{mep:[0,1,2,3,4],scope:[0,1,2],mepSum:1,arc:1,total:1,l:'All'},
 let DISC='all';try{const d=localStorage.getItem('sbarc-disc');if(DISCS[d])DISC=d}catch(e){}
 function applyDisc(){const D=DISCS[DISC],hide=[];
  [0,1,2].forEach(j=>{if(!D.scope.includes(j))hide.push(5+j)});[0,1,2,3,4].forEach(k=>{if(!D.mep.includes(k))hide.push(8+k)});
- if(!D.mepSum)hide.push(13);if(!D.arc)for(let c=14;c<=25;c++)hide.push(c);if(!D.total)hide.push(26);
+ if(!D.mepSum)hide.push(13);if(!D.arc)for(let c=14;c<=15+ARCS.length;c++)hide.push(c);if(!D.total)hide.push(16+ARCS.length);
  let css=hide.map(c=>`#mepwrap tr>:nth-child(${c})`).join(',');css=css?css+'{display:none}':'';
  const hk=[0,1,2,3,4].filter(k=>!D.mep.includes(k)),hj=[0,1,2].filter(j=>!D.scope.includes(j));
  const cs=[...hk.map(k=>`#cards .pc:not([data-m="a"])[data-k="${k}"],#meters [data-mk="${k}"]`),...hj.map(j=>`#cards .tk[data-j="${j}"]`)];
@@ -1455,7 +1912,9 @@ function applyDisc(){const D=DISCS[DISC],hide=[];
  if(cs.length)css+=cs.join(',')+'{display:none}';
  let st=$('#discss');if(!st){st=document.createElement('style');st.id='discss';document.head.appendChild(st)}st.textContent=css;
  $('#dchips').innerHTML=Object.entries(DISCS).map(([k,v])=>`<button type="button" class="chip2${k===DISC?' on':''}" data-disc="${k}">${v.l}</button>`).join('')}
-const ARCS=['Plaster','Screed','Marble','Quartz','Ceiling gypsum','Porcelain','Painting (ceiling)','Painting (walls)','Windows','Wall penetration'];
+const ARCS=['Plaster','Screed','Marble','Quartz','Ceiling gypsum','Porcelain','Painting (ceiling)','Painting (walls)','Windows','Wall penetration','Floor tiles','Kitchen','Internal doors','External doors','GRC','Balcony waterproofing','Wooden handrail','Balcony handrail','Pergolas','Car shade','Cage ladder'];
+const ARCSH=["Plaster", "Screed", "Marble", "Quartz", "Ceiling gyp.", "Porcelain", "Paint ceil.", "Paint walls", "Windows", "Wall pen.", "Floor tiles", "Kitchen", "Int. doors", "Ext. doors", "GRC", "Balc. WP", "Wood rail", "Balc. rail", "Pergolas", "Car shade", "Cage ladder"];
+const NITEMS=5+ARCS.length;
 let VIEW='mep';
 const av=(r,k)=>r.a&&r.a[k]!=null?r.a[k]:null;
 const aov=r=>{if(!r.a)return null;const q=r.a.filter(x=>x!=null&&x>=0);return q.length?Math.round(q.reduce((s,x)=>s+x,0)/q.length):null};
@@ -1497,11 +1956,11 @@ $('#dchips').addEventListener('click',e=>{const b=e.target.closest('[data-disc]'
 
 /* villa dialog */
 function openDlg(i){dlgI=i;const r=i>=0?S.rows[i]:{v:'',t:'',c:F.c||'',z:F.z||''};
- $('#dt').textContent=i>=0?'Edit villa '+r.v:'Add villa';$('#dv').value=r.v;$('#dty').value=r.t;$('#dc').value=r.c;$('#dz').value=r.z;$('#dg').value=r.g||'';$('#dn').value=r.n||'';$('#doi').value=r.oi!=null?r.oi:'';
- $('#ddel').hidden=i<0;$('#dlg').classList.add('on');$('#dv').focus()}
+ $('#dt').textContent=i>=0?'Edit villa '+r.v:'Add villa';$('#dv').value=r.v;$('#dty').value=r.t;$('#dc').value=r.c;$('#dz').value=r.z;$('#dg').value=r.g||'';$('#dn').value=r.n||'';$('#doi').value=r.oi!=null?r.oi:'';$('#dhr').value=r.hr||'';
+ $('#ddel').hidden=i<0;$('#dlg').classList.add('on');renderDlgExtra();$('#dv').focus()}
 $('#add').addEventListener('click',()=>openDlg(-1));
 $('#dx').addEventListener('click',()=>$('#dlg').classList.remove('on'));
-$('#df').addEventListener('submit',e=>{e.preventDefault();const o={v:$('#dv').value.trim(),t:$('#dty').value.trim(),c:$('#dc').value.trim(),z:$('#dz').value.trim().toUpperCase(),g:$('#dg').value,n:$('#dn').value.trim(),oi:$('#doi').value===''?null:Math.max(0,parseInt($('#doi').value,10)||0)};
+$('#df').addEventListener('submit',e=>{e.preventDefault();const o={v:$('#dv').value.trim(),t:$('#dty').value.trim(),c:$('#dc').value.trim(),z:$('#dz').value.trim().toUpperCase(),g:$('#dg').value,n:$('#dn').value.trim(),oi:$('#doi').value===''?null:Math.max(0,parseInt($('#doi').value,10)||0),hr:$('#dhr').value};
  if(!o.v)return;change(()=>{const t=dlgI>=0?Object.assign(S.rows[dlgI],o):(S.rows.push({...o,f:[1,1,1],p:[0,0,0,0,0]}),S.rows[S.rows.length-1]);if(!t.g)delete t.g;if(!t.n)delete t.n;if(t.oi==null)delete t.oi});
  opts();$('#dlg').classList.remove('on');toast(dlgI>=0?'Villa updated':'Villa added')});
 let delArm=0;
@@ -1520,7 +1979,7 @@ function build(){return SRC.replace(/(<script id="state" type="application\/json
 $('#save').addEventListener('click',async()=>{
  const d=$('#date').value||today(),st=stats(S.rows),nt=$('#note').value.trim();
  if(nt)S.notes[d]=nt;
- S.hist[d]={o:st.o,a:st.a.map(Math.round),r:st.ready};try{if(usr){const id=await usr.id();if(id)S.hist[d].by=id}}catch(_){}S.saved=d;S.updated=new Date().toISOString();
+ S.hist[d]={o:st.o,a:st.a.map(Math.round),r:st.ready,cl:clSnap()};try{if(usr){const id=await usr.id();if(id)S.hist[d].by=id}}catch(_){}S.saved=d;S.updated=new Date().toISOString();
  if(!art){await ghSave();return}
  $('#save').disabled=true;$('#chip').textContent='Saving…';
  try{try{localStorage.removeItem(KEY)}catch(e){}await art.publish(build());toast('Saved')}
@@ -1559,14 +2018,14 @@ function makePdf(jsPDF,rows,d,note,flt){
  doc.setLineWidth(.25);const tw=(W-12-88-9)/4;tiles.forEach(([n,l,s,c],i)=>{const x=88+i*(tw+3);rr(x,y0,tw,32,2.5,WHITE);D(LINE);doc.roundedRect(x,y0,tw,32,2.5,2.5,'S');F(c);doc.rect(x,y0+5,1.6,22,'F');
   T(c);font('bold',22);doc.text(String(n),x+6,y0+15);T(INK);font('bold',8.5);doc.text(l,x+6,y0+22);T(MUT);font('normal',7);doc.text(s,x+6,y0+26.5)});
  /* activity cards */
- const AC2=isA?ARCS.map((a,k)=>({l:['Plaster','Screed','Marble','Quartz','Ceiling gypsum','Porcelain','Paint ceiling','Paint walls','Windows','Wall pen.'][k],p:ast.a[k].p,d:`${ast.a[k].d}/${ast.a[k].n}`})):DISCS[DISC].mep.map(k=>({l:ACTS[k],p:Math.round(st.a[k]),d:`${st.d[k]}/${N}`}));
+ const AC2=isA?ARCS.map((a,k)=>({l:ARCSH[k],p:ast.a[k].p,d:`${ast.a[k].d}/${ast.a[k].n}`})):DISCS[DISC].mep.map(k=>({l:ACTS[k],p:Math.round(st.a[k]),d:`${st.d[k]}/${N}`}));
  const nC=AC2.length,y1=y0+36,aw=(W-24-(nC-1)*3)/nC;AC2.forEach((it,k)=>{const a=it.l,x=12+k*(aw+3),p=it.p;
   F(NAVY);doc.roundedRect(x,y1,aw,20,2.2,2.2,'F');T([159,195,216]);font('normal',nC>6?6.5:7.5);doc.text(a,x+(nC>6?2:3.5),y1+5.5);
   T(WHITE);font('bold',nC>6?12:15);doc.text(p+'%',x+(nC>6?2:3.5),y1+12.8);T([198,216,228]);font('normal',nC>6?6:7);doc.text(`${it.d}${nC>6?'':' done'}`,x+aw-(nC>6?2:3.5),y1+12.8,{align:'right'});
   const bp=nC>6?2:3.5;rr(x+bp,y1+15.2,aw-2*bp,2,1,[40,82,110]);if(p)rr(x+bp,y1+15.2,(aw-2*bp)*p/100,2,1,p>=100?TEAL:CORAL)});
  /* schedule table: columns follow the discipline filter */
  const DS=DISCS[DISC],MH=['HVAC','Cond. drain','Plumb. insul.','Wiring','AC control'];
- const AW=['Plaster','Screed','Marble','Quartz','Ceiling gyp.','Porcelain','Paint ceil.','Paint walls','Windows','Wall pen.'];
+ const AW=ARCSH;
  const cols=[{h:'#',w:6,v:(r,n)=>String(n+1),mut:1},{h:'Villa',w:14,v:r=>r.v,b:1},{h:'Cluster',w:15,v:r=>r.c}];
  DS.mep.forEach(k=>cols.push({h:MH[k],w:12.5,v:r=>r.p[k]<0?'Hold':r.p[k]+'%',x:r=>r.p[k],sub:k}));
  if(DS.mepSum)cols.push({h:'MEP %',w:12,v:r=>ovr(r)+'%',x:r=>ovr(r),b:1});
