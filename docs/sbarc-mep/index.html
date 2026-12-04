@@ -155,6 +155,10 @@ th.a0,td.a0{border-left:1px solid var(--line)}
 .vah b{color:var(--ink)}
 .mh{grid-column:1/-1;margin:6px 0 -2px;font:700 18px "Barlow Condensed",Barlow,sans-serif;color:var(--mut)}
 td.oi{font-weight:700;font-variant-numeric:tabular-nums}
+.chiprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.chiprow>span{font-weight:700;color:var(--mut);min-width:84px;font-size:14px}
+.chip2{min-height:40px;padding:0 16px;border-radius:20px;border:1.5px solid var(--line);background:var(--panel);font-weight:700;font-size:14px}
+.chip2.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .empty{padding:28px;text-align:center;color:var(--mut)}
 .log{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;margin-top:22px}
 h2{font-size:28px;margin-bottom:10px}
@@ -227,6 +231,8 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
   <div class="sum" id="sum"></div>
   <div class="meters" id="meters"></div>
 
+  <div class="chiprow" role="group" aria-label="Cluster"><span>Cluster</span><div id="cchips" style="display:contents"></div></div>
+  <div class="chiprow" role="group" aria-label="Discipline"><span>Discipline</span><div id="dchips" style="display:contents"></div></div>
   <div class="bar">
    <input id="q" type="search" placeholder="Search villa, e.g. R5-13" aria-label="Search villa">
    <select id="fc" aria-label="Cluster"><option value="">All clusters</option></select>
@@ -791,17 +797,19 @@ const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearT
 const cls=x=>x<0?'na':x>=100?'done':x>0?'part':'zero';
 const ring=p=>`<svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--nabg)" stroke-width="5"/><circle cx="18" cy="18" r="15" fill="none" stroke="${p>=100?'var(--teal)':'var(--coral)'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(p/100*94.25).toFixed(1)} 95" transform="rotate(-90 18 18)"/></svg>`;
 
-function opts(){for(const[id,k]of[['#fc','c'],['#fz','z']]){const sel=$(id),cur=sel.value,first=sel.options[0].outerHTML;
+function opts(){const cl=[...new Set(S.rows.map(r=>r.c))].sort((a,b)=>crank(a)-crank(b)||a.localeCompare(b));
+ $('#cchips').innerHTML=['',...cl].map(c=>`<button type="button" class="chip2${(F.c||'')===c?' on':''}" data-cl="${esc(c)}">${c?esc(c):'All'}</button>`).join('');
+for(const[id,k]of[['#fc','c'],['#fz','z']]){const sel=$(id),cur=sel.value,first=sel.options[0].outerHTML;
  sel.innerHTML=first+[...new Set(S.rows.map(r=>r[k]))].sort().map(x=>`<option>${esc(x)}</option>`).join('');sel.value=cur}}
 
-function render(){migrate();
+function render(){migrate();document.querySelectorAll('#cchips .chip2').forEach(x=>x.classList.toggle('on',x.dataset.cl===(F.c||'')));
  const all=stats(S.rows),list=shown(),st=stats(list.map(x=>x.r));
  $('#kick').textContent=S.project+' · '+S.scope;$('#tbO').textContent=all.o+'%';$('#tbN').textContent=S.rows.length;$('#tbS').textContent=fmt(S.saved);
  $('#sum').innerHTML=`<div class="card">${ring(st.o)}<div><div class="num">${st.o}%</div><p>Overall progress${list.length<S.rows.length?' (filtered)':''}</p></div></div>
  <div class="card"><div class="num" style="color:var(--teal)">${st.ready}</div><p>Villas ready for AC control<br>all other works at 100%</p></div>
  <div class="card"><div class="num" style="color:var(--coral)">${list.length-st.ready-st.hold-st.none-st.done}</div><p>Villas in progress</p></div>
  <div class="card"><div class="num" style="color:var(--red)">${st.hold+st.none}</div><p>On hold (✗) or not started<br>${st.hold} on hold · ${st.none} not started</p></div>`;
- $('#meters').innerHTML=ACTS.map((a,k)=>{const p=Math.round(st.a[k]);return`<div class="card m"><h3>${a}</h3><div class="num">${p}%</div><div class="track"><i class="${p>=100?'full':''}" style="width:${p}%"></i></div><small>${st.d[k]} of ${list.length} villas complete</small></div>`}).join('');
+ $('#meters').innerHTML=ACTS.map((a,k)=>{const p=Math.round(st.a[k]);return`<div class="card m" data-mk="${k}"><h3>${a}</h3><div class="num">${p}%</div><div class="track"><i class="${p>=100?'full':''}" style="width:${p}%"></i></div><small>${st.d[k]} of ${list.length} villas complete</small></div>`}).join('');
  $('#tb').innerHTML=list.map(({r,i},n)=>{const o=ovr(r);return`<tr>
   <td class="v"><button data-e="${i}" aria-label="Edit villa ${esc(r.v)}"><small>${n+1}</small>${esc(r.v)}</button></td><td>${esc(r.c)}</td><td>${esc(r.t)}</td><td>${esc(r.z)}</td>
   ${r.f.map((f,j)=>`<td class="tk ${f?'y':'n'}" data-i="${i}" data-j="${j}" title="${FIX[j]}: tap to toggle">${f?'✓':'✗'}</td>`).join('')}
@@ -821,10 +829,11 @@ function render(){migrate();
   const f=$('#sum .card p');if(f)f.firstChild.textContent='MEP progress';
   $('#sum').insertAdjacentHTML('afterbegin',`<div class="card" style="border:2px solid var(--navy)">${ring(tt)}<div><div class="num">${tt}%</div><p>Total progress${list.length<S.rows.length?' (filtered)':''}<br>MEP + ARC, all 15 items</p></div></div>`);
   $('#sum').insertAdjacentHTML('beforeend',`<div class="card">${ring(as.o)}<div><div class="num">${as.o}%</div><p>ARC progress<br>${as.n} of ${list.length} villas inspected · ${as.oi} open items</p></div></div>`);
-  $('#meters').innerHTML='<div class="mh">MEP &amp; AC</div>'+$('#meters').innerHTML+'<div class="mh">ARC remaining works</div>'+ARCS.map((a,k)=>{const x=as.a[k];return`<div class="card m"><h3>${a}</h3><div class="num">${x.p}%</div><div class="track"><i class="${x.p>=100?'full':''}" style="width:${x.p}%"></i></div><small>${x.d} of ${x.n} villas done</small></div>`}).join('');
+  $('#meters').innerHTML='<div class="mh mh-m">MEP &amp; AC</div>'+$('#meters').innerHTML+'<div class="mh mh-a">ARC remaining works</div>'+ARCS.map((a,k)=>{const x=as.a[k];return`<div class="card m am"><h3>${a}</h3><div class="num">${x.p}%</div><div class="track"><i class="${x.p>=100?'full':''}" style="width:${x.p}%"></i></div><small>${x.d} of ${x.n} villas done</small></div>`}).join('');
   document.querySelectorAll('#cards .vc').forEach((el,n)=>{const {r,i}=list[n],o=aov(r),t=tot(r),vo=el.querySelector('.vo');vo.innerHTML=`<small style="display:block;font:600 11px Barlow,sans-serif;color:var(--mut);text-align:right">Total</small>${t}%`;vo.style.color=t>=100?'var(--teal)':'inherit';el.querySelector('.vm').insertAdjacentHTML('beforeend',` · MEP ${ovr(r)}%${o==null?'':' · ARC '+o+'%'}`);
-   el.querySelector('.vr').insertAdjacentHTML('beforebegin',`<div class="vah"><span>ARC remaining works</span><span><b>${o==null?'—':o+'%'}</b> · ${r.oi!=null?esc(r.oi)+' open items':'not inspected'}</span></div><div class="va">${ARCS.map((a,k)=>{const x=av(r,k);return`<button class="pc ca ${acls(x)}" data-i="${i}" data-k="${k}" data-m="a"><i style="width:${x>0?x:0}%"></i><em>${a}</em><b>${alab(x)}</b></button>`}).join('')}</div>`)})}
+   el.querySelector('.vr').insertAdjacentHTML('beforebegin',`<div class="vah"><span>ARC remaining works</span><span><b>${o==null?'—':o+'%'}</b> · ${r.oi!=null?esc(r.oi)+' open items':'not inspected'}</span></div><div class="va arcva">${ARCS.map((a,k)=>{const x=av(r,k);return`<button class="pc ca ${acls(x)}" data-i="${i}" data-k="${k}" data-m="a"><i style="width:${x>0?x:0}%"></i><em>${a}</em><b>${alab(x)}</b></button>`}).join('')}</div>`)})}
  const d=$('#date').value;$('#note').value=S.notes[d]||'';
+ applyDisc();
  renderLog();
  const c=$('#chip');c.textContent=dirty?'Unsaved changes':'All changes saved';c.classList.toggle('dirty',dirty);
  $('#undo').disabled=!undo.length;
@@ -857,6 +866,24 @@ function change(fn){undo.push(JSON.stringify(S));if(undo.length>60)undo.shift();
 
 /* progress popover */
 const CH=[0,10,25,50,75,90,100,-1];
+const DISCS={all:{mep:[0,1,2,3,4],scope:[0,1,2],mepSum:1,arc:1,total:1,l:'All'},
+ mep:{mep:[0,1,2,3,4],scope:[0,1,2],mepSum:1,arc:0,total:0,l:'MEP & AC'},
+ hvac:{mep:[0,1,4],scope:[0],mepSum:1,arc:0,total:0,l:'HVAC'},
+ plumb:{mep:[2],scope:[1],mepSum:1,arc:0,total:0,l:'Plumbing'},
+ elec:{mep:[3],scope:[2],mepSum:1,arc:0,total:0,l:'Electrical'},
+ arc:{mep:[],scope:[],mepSum:0,arc:1,total:0,l:'ARC'}};
+let DISC='all';try{const d=localStorage.getItem('sbarc-disc');if(DISCS[d])DISC=d}catch(e){}
+function applyDisc(){const D=DISCS[DISC],hide=[];
+ [0,1,2].forEach(j=>{if(!D.scope.includes(j))hide.push(5+j)});[0,1,2,3,4].forEach(k=>{if(!D.mep.includes(k))hide.push(8+k)});
+ if(!D.mepSum)hide.push(13);if(!D.arc)for(let c=14;c<=25;c++)hide.push(c);if(!D.total)hide.push(26);
+ let css=hide.map(c=>`#mepwrap tr>:nth-child(${c})`).join(',');css=css?css+'{display:none}':'';
+ const hk=[0,1,2,3,4].filter(k=>!D.mep.includes(k)),hj=[0,1,2].filter(j=>!D.scope.includes(j));
+ const cs=[...hk.map(k=>`#cards .pc:not([data-m="a"])[data-k="${k}"],#meters [data-mk="${k}"]`),...hj.map(j=>`#cards .tk[data-j="${j}"]`)];
+ if(!D.arc)cs.push('#cards .arcva,#cards .vah,#meters .am,#meters .mh-a');
+ if(!D.mep.length)cs.push('#cards .vs,#meters .mh-m');
+ if(cs.length)css+=cs.join(',')+'{display:none}';
+ let st=$('#discss');if(!st){st=document.createElement('style');st.id='discss';document.head.appendChild(st)}st.textContent=css;
+ $('#dchips').innerHTML=Object.entries(DISCS).map(([k,v])=>`<button type="button" class="chip2${k===DISC?' on':''}" data-disc="${k}">${v.l}</button>`).join('')}
 const ARCS=['Plaster','Screed','Marble','Quartz','Ceiling gypsum','Porcelain','Painting (ceiling)','Painting (walls)','Windows','Wall penetration'];
 let VIEW='mep';
 const av=(r,k)=>r.a&&r.a[k]!=null?r.a[k]:null;
@@ -891,6 +918,8 @@ const onGrid=e=>{
  const tk=e.target.closest('.tk');if(tk){const i=+tk.dataset.i,j=+tk.dataset.j;change(()=>{S.rows[i].f[j]=S.rows[i].f[j]?0:1});return}
  const ed=e.target.closest('[data-e]');if(ed)openDlg(+ed.dataset.e)};
 $('#tb').addEventListener('click',onGrid);$('#cards').addEventListener('click',onGrid);
+$('#cchips').addEventListener('click',e=>{const b=e.target.closest('[data-cl]');if(!b)return;F.c=b.dataset.cl;$('#fc').value=F.c;document.querySelectorAll('#cchips .chip2').forEach(x=>x.classList.toggle('on',x===b));render()});
+$('#dchips').addEventListener('click',e=>{const b=e.target.closest('[data-disc]');if(!b)return;DISC=b.dataset.disc;try{localStorage.setItem('sbarc-disc',DISC)}catch(_){}applyDisc();closePop()});
 
 /* villa dialog */
 function openDlg(i){dlgI=i;const r=i>=0?S.rows[i]:{v:'',t:'',c:F.c||'',z:F.z||''};
@@ -943,45 +972,49 @@ function makePdf(jsPDF,rows,d,note,flt){
  F(CORAL);doc.rect(0,32,W,1.3,'F');
  T([159,195,216]);font('normal',8.5);doc.text(`${S.project}  ·  ${S.scope}`,12,10.5);
  T(WHITE);font('bold',23);doc.text('MEP & ARC Progress Report',12,21.5);
- T([198,216,228]);font('normal',9);doc.text(flt?'Filtered view of the villa schedule':'Daily site progress, all villas',12,27.5);
+ T([198,216,228]);font('normal',9);doc.text((flt?'Filtered view of the villa schedule':'Daily site progress, all villas')+(DISC!=='all'?' · Discipline: '+DISCS[DISC].l:''),12,27.5);
  const tx=W-118,cw=[46,30,30];D(WHITE);doc.setLineWidth(.45);F(NAVY);doc.rect(tx,7,106,19,'FD');doc.setLineWidth(.2);
  [['Report date',fmt(d)],['Villas',String(N)],['Total (MEP+ARC)',stot(rows)+'%']].reduce((x,[l,v],i)=>{if(i)doc.line(x,7,x,26);T([159,195,216]);font('normal',7);doc.text(l,x+3,12);T(WHITE);font('bold',i===2?15:12.5);doc.text(v,x+3,21.5);return x+cw[i]},tx);
  /* summary band */
  const y0=39;rr(12,y0,70,32,2.5,WHITE,'F');D(LINE);doc.setLineWidth(.25);doc.roundedRect(12,y0,70,32,2.5,2.5,'S');
- const cx=30,cy=y0+16;arc(cx,cy,10.5,0,Math.PI*2,GREY,3.4);if(st.o>0)arc(cx,cy,10.5,-Math.PI/2,-Math.PI/2+Math.PI*2*st.o/100,st.o>=100?TEAL:CORAL,3.4);
- T(INK);font('bold',13);doc.text(st.o+'%',cx,cy+1.6,{align:'center'});
- T(MUT);font('normal',8);doc.text('MEP progress',46,y0+11);T(INK);font('bold',11);doc.text(`${st.done} of ${N}`,46,y0+18.5);T(MUT);font('normal',7.5);doc.text('villas fully complete',46,y0+23.5);
+ const isA=DISC==='arc',ast=astats(rows),ro=isA?ast.o:st.o;
+ const cx=30,cy=y0+16;arc(cx,cy,10.5,0,Math.PI*2,GREY,3.4);if(ro>0)arc(cx,cy,10.5,-Math.PI/2,-Math.PI/2+Math.PI*2*ro/100,ro>=100?TEAL:CORAL,3.4);
+ T(INK);font('bold',13);doc.text(ro+'%',cx,cy+1.6,{align:'center'});
+ T(MUT);font('normal',8);doc.text(isA?'ARC progress':'MEP progress',46,y0+11);T(INK);font('bold',11);doc.text(isA?`${ast.done} of ${N}`:`${st.done} of ${N}`,46,y0+18.5);T(MUT);font('normal',7.5);doc.text(isA?`villas complete · ${ast.oi} open items`:'villas fully complete',46,y0+23.5);
  const inprog=N-st.ready-st.hold-st.none-st.done,tiles=[[st.ready,'Ready for AC control','all other works at 100%',TEAL],[inprog,'In progress','works ongoing on site',CORAL],[st.none,'Not started','no progress recorded',MUT],[st.hold,'On hold (X)','scope not released',RED]];
  doc.setLineWidth(.25);const tw=(W-12-88-9)/4;tiles.forEach(([n,l,s,c],i)=>{const x=88+i*(tw+3);rr(x,y0,tw,32,2.5,WHITE);D(LINE);doc.roundedRect(x,y0,tw,32,2.5,2.5,'S');F(c);doc.rect(x,y0+5,1.6,22,'F');
   T(c);font('bold',22);doc.text(String(n),x+6,y0+15);T(INK);font('bold',8.5);doc.text(l,x+6,y0+22);T(MUT);font('normal',7);doc.text(s,x+6,y0+26.5)});
  /* activity cards */
- const y1=y0+36,aw=(W-24-12)/5;ACTS.forEach((a,k)=>{const x=12+k*(aw+3),p=Math.round(st.a[k]),c=p>=100?TEAL:p>0?CORAL:MUT;
-  F(NAVY);doc.roundedRect(x,y1,aw,20,2.2,2.2,'F');T([159,195,216]);font('normal',7.5);doc.text(a,x+3.5,y1+5.5);
-  T(WHITE);font('bold',15);doc.text(p+'%',x+3.5,y1+12.8);T([198,216,228]);font('normal',7);doc.text(`${st.d[k]}/${N} done`,x+aw-3.5,y1+12.8,{align:'right'});
-  rr(x+3.5,y1+15.2,aw-7,2,1,[40,82,110]);if(p)rr(x+3.5,y1+15.2,(aw-7)*p/100,2,1,p>=100?TEAL:CORAL)});
- /* schedule table: MEP + ARC in one */
- const PC=[3,4,5,6,7],AC=[9,10,11,12,13,14,15,16,17,18];
+ const AC2=isA?ARCS.map((a,k)=>({l:['Plaster','Screed','Marble','Quartz','Ceiling gypsum','Porcelain','Paint ceiling','Paint walls','Windows','Wall pen.'][k],p:ast.a[k].p,d:`${ast.a[k].d}/${ast.a[k].n}`})):DISCS[DISC].mep.map(k=>({l:ACTS[k],p:Math.round(st.a[k]),d:`${st.d[k]}/${N}`}));
+ const nC=AC2.length,y1=y0+36,aw=(W-24-(nC-1)*3)/nC;AC2.forEach((it,k)=>{const a=it.l,x=12+k*(aw+3),p=it.p;
+  F(NAVY);doc.roundedRect(x,y1,aw,20,2.2,2.2,'F');T([159,195,216]);font('normal',nC>6?6.5:7.5);doc.text(a,x+(nC>6?2:3.5),y1+5.5);
+  T(WHITE);font('bold',nC>6?12:15);doc.text(p+'%',x+(nC>6?2:3.5),y1+12.8);T([198,216,228]);font('normal',nC>6?6:7);doc.text(`${it.d}${nC>6?'':' done'}`,x+aw-(nC>6?2:3.5),y1+12.8,{align:'right'});
+  const bp=nC>6?2:3.5;rr(x+bp,y1+15.2,aw-2*bp,2,1,[40,82,110]);if(p)rr(x+bp,y1+15.2,(aw-2*bp)*p/100,2,1,p>=100?TEAL:CORAL)});
+ /* schedule table: columns follow the discipline filter */
+ const DS=DISCS[DISC],MH=['HVAC','Cond. drain','Plumb. insul.','Wiring','AC control'];
  const AW=['Plaster','Screed','Marble','Quartz','Ceiling gyp.','Porcelain','Paint ceil.','Paint walls','Windows','Wall pen.'];
- const body=rows.map((r,n)=>{const ao=aov(r);return[n+1,r.v,r.c,...r.p.map(v=>v<0?'Hold':v+'%'),ovr(r)+'%',...ARCS.map((_,k)=>alab(av(r,k))),ao==null?'—':ao+'%',r.oi!=null?String(r.oi):'—',tot(r)+'%']});
- const tint=x=>x==null?null:x<0?REDL:x>=100?TEALL:x>0?CORALL:null;
+ const cols=[{h:'#',w:6,v:(r,n)=>String(n+1),mut:1},{h:'Villa',w:14,v:r=>r.v,b:1},{h:'Cluster',w:15,v:r=>r.c}];
+ DS.mep.forEach(k=>cols.push({h:MH[k],w:12.5,v:r=>r.p[k]<0?'Hold':r.p[k]+'%',x:r=>r.p[k],sub:k}));
+ if(DS.mepSum)cols.push({h:'MEP %',w:12,v:r=>ovr(r)+'%',x:r=>ovr(r),b:1});
+ if(DS.arc){ARCS.forEach((_,k)=>cols.push({h:AW[k],w:12.5,v:r=>alab(av(r,k)),x:r=>av(r,k),a0:k===0&&DS.mep.length>0}));
+  cols.push({h:'ARC %',w:12.5,v:r=>{const a=aov(r);return a==null?'—':a+'%'},x:r=>aov(r),b:1},{h:'Open items',w:12,v:r=>r.oi!=null?String(r.oi):'—',b:1})}
+ if(DS.total)cols.push({h:'Total %',w:14,v:r=>tot(r)+'%',x:r=>tot(r),b:1,tot:1});
+ const cw0=cols.reduce((t,c)=>t+c.w,0),scl=Math.min((W-24)/cw0,2.2);cols.forEach(c=>c.w*=scl);
+ const tint=x=>x==null?null:x<0?REDL:x>=100?TEALL:x>0?CORALL:null,fs=cols.length>14?7.2:cols.length>9?8:9;
  doc.autoTable({startY:y1+25,margin:{left:12,right:12,top:17,bottom:15},theme:'plain',
-  head:[['#','Villa','Cluster','HVAC','Cond. drain','Plumb. insul.','Wiring','AC control','MEP %',...AW,'ARC %','Open items','Total %']],
-  body,styles:{fontSize:7.2,cellPadding:{top:1.5,bottom:1.5,left:.6,right:.6},halign:'center',valign:'middle',textColor:INK,minCellHeight:7,overflow:'linebreak'},
-  headStyles:{fillColor:NAVY,textColor:WHITE,fontStyle:'bold',fontSize:6.5},alternateRowStyles:{fillColor:SOFT},
-  columnStyles:{0:{textColor:MUT,cellWidth:6},1:{fontStyle:'bold',cellWidth:13.5},2:{cellWidth:14},3:{cellWidth:13},4:{cellWidth:12.4},5:{cellWidth:12.4},6:{cellWidth:12.4},7:{cellWidth:12.4},8:{fontStyle:'bold',cellWidth:12},
-   9:{cellWidth:12.55},10:{cellWidth:12.55},11:{cellWidth:12.55},12:{cellWidth:12.55},13:{cellWidth:12.55},14:{cellWidth:12.55},15:{cellWidth:12.55},16:{cellWidth:12.55},17:{cellWidth:12.55},18:{cellWidth:12.55},19:{fontStyle:'bold',cellWidth:13},20:{fontStyle:'bold',cellWidth:12},21:{fontStyle:'bold',cellWidth:14,fontSize:8.4}},
-  didParseCell:c=>{const i=c.column.index;
-   if(c.section==='head'){if(i===21)c.cell.styles.fillColor=DEEP;return}
-   const r=rows[c.row.index];let x=null;
-   if(PC.includes(i))x=r.p[i-3];else if(AC.includes(i))x=av(r,i-9);else if(i===8)x=ovr(r);else if(i===19)x=aov(r);else if(i===21)x=tot(r);else return;
-   if(PC.includes(i)&&subOf(r,i-3))c.cell.styles.cellPadding={top:1.5,bottom:1.5,left:4.6,right:.4};
-   const t=tint(x);if(t)c.cell.styles.fillColor=t;c.cell.styles.textColor=x==null||x===0?MUT:x<0?RED:INK;if(x>=100)c.cell.styles.fontStyle='bold'},
-  didDrawCell:c=>{const i=c.column.index,{x,y,width:w,height:h}=c.cell;
+  head:[cols.map(c=>c.h)],body:rows.map((r,n)=>cols.map(c=>c.v(r,n))),
+  styles:{fontSize:fs,cellPadding:{top:1.5,bottom:1.5,left:.6,right:.6},halign:'center',valign:'middle',textColor:INK,minCellHeight:7,overflow:'linebreak'},
+  headStyles:{fillColor:NAVY,textColor:WHITE,fontStyle:'bold',fontSize:fs-.7},alternateRowStyles:{fillColor:SOFT},
+  columnStyles:Object.fromEntries(cols.map((c,i)=>[i,{cellWidth:c.w,...(c.b?{fontStyle:'bold'}:{}),...(c.mut?{textColor:MUT}:{}),...(c.tot?{fontSize:fs+1.2}:{})}])),
+  didParseCell:c=>{const col=cols[c.column.index];if(c.section==='head'){if(col.tot)c.cell.styles.fillColor=DEEP;return}
+   const r=rows[c.row.index];if(col.sub!=null&&subOf(r,col.sub))c.cell.styles.cellPadding={top:1.5,bottom:1.5,left:4.6,right:.4};
+   if(!col.x)return;const x=col.x(r),t=tint(x);if(t)c.cell.styles.fillColor=t;c.cell.styles.textColor=x==null||x===0?MUT:x<0?RED:INK;if(x>=100)c.cell.styles.fontStyle='bold'},
+  didDrawCell:c=>{const i=c.column.index,col=cols[i],{x,y,width:w,height:h}=c.cell;
    if(c.section==='head'&&i>0){D([40,82,110]);doc.setLineWidth(.3);doc.line(x,y+1.5,x,y+h-1.5);return}
    if(c.section!=='body')return;const r=rows[c.row.index];
-   if(i===0){D(LINE);doc.setLineWidth(.15);doc.line(12,y+h,W-12,y+h)}
-   if(i===21){D(NAVY);doc.setLineWidth(.6);doc.line(x,y,x,y+h)}
-   if(PC.includes(i)){const su=subOf(r,i-3);if(su){F(su==='Oriental'?[47,111,176]:[168,100,31]);doc.roundedRect(x+.6,y+h/2-1.6,3.2,3.2,.6,.6,'F');T(WHITE);font('bold',5.2);doc.text(su[0],x+2.2,y+h/2+.8,{align:'center'})}}},
+   if(i===0){D(LINE);doc.setLineWidth(.15);doc.line(12,y+h,12+cols.reduce((t,q)=>t+q.w,0),y+h)}
+   if(col.tot){D(NAVY);doc.setLineWidth(.6);doc.line(x,y,x,y+h)}
+   if(col.sub!=null){const su=subOf(r,col.sub);if(su){F(su==='Oriental'?[47,111,176]:[168,100,31]);doc.roundedRect(x+.6,y+h/2-1.6,3.2,3.2,.6,.6,'F');T(WHITE);font('bold',5.2);doc.text(su[0],x+2.2,y+h/2+.8,{align:'center'})}}},
   didDrawPage:()=>{if(doc.getCurrentPageInfo().pageNumber>1)hdr()}});
  let y=doc.lastAutoTable.finalY+9;
  /* open items & targets */
