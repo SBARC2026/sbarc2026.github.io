@@ -293,6 +293,31 @@ td.tt{background:light-dark(#eaf1f7,#12212c)}
 .toast{border-radius:14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45)}
 @media(prefers-reduced-motion:reduce){.btn,.chip2,.sum .card{transition:none}}
 body.locked #iosb{display:none!important}
+/* header actions: settings menu + sign out */
+.acts{align-items:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.btn.icn{padding:0 14px}
+.btn.icn svg{width:20px;height:20px}
+#mbtn{width:46px;padding:0;justify-content:center}
+.btn.out{border-color:rgba(255,140,105,.45);color:#ffd2c2}
+.btn.out:hover{background:rgba(236,106,69,.18)}
+.mwrap{position:relative}
+.menu{position:absolute;top:calc(100% + 10px);right:0;z-index:40;width:280px;padding:8px;border-radius:18px;background:light-dark(rgba(255,255,255,.98),rgba(16,30,41,.98));color:var(--ink);box-shadow:0 30px 70px -18px rgba(0,0,0,.5),0 0 0 1px light-dark(rgba(13,53,80,.08),rgba(255,255,255,.08));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transform-origin:top right;animation:mpop .16s ease-out}
+.menu[hidden]{display:none}
+@keyframes mpop{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
+.mhead{display:flex;align-items:center;gap:12px;padding:10px 10px 12px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.mhead b{display:block;font:700 16px Outfit,Barlow,sans-serif}.mhead small{color:var(--mut);font-size:13px}
+.mav{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(150deg,#0b3148,#0d3550);color:#8ff5e2;flex:none}.mav svg{width:20px;height:20px}
+.mi{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:11px;background:none;color:var(--ink);font:600 15px Barlow,sans-serif;text-align:left;cursor:pointer}
+.mi[hidden]{display:none}
+.mi svg{width:20px;height:20px;flex:none;color:#2f6fb0}
+.mi:hover,.mi:focus-visible{background:light-dark(#eef4f9,#1a2d3b);outline:none}
+.mi:disabled{opacity:.42;cursor:default;background:none}
+.mi.danger{color:var(--red)}.mi.danger svg{color:var(--red)}
+.msep{height:1px;background:var(--line);margin:6px 8px}
+@media(max-width:600px){.btn.out span{display:none}.btn.out{width:46px;padding:0;justify-content:center}
+ .menu{position:fixed;top:auto;bottom:max(10px,env(safe-area-inset-bottom));left:10px;right:10px;width:auto;transform-origin:bottom center}}
+@media(prefers-reduced-motion:reduce){.menu{animation:none}}
 /* brand: SBARC mark and Outfit display type */
 h1,h2,h3,.num,.vo,td.tt b,.mh,.ihead b,.m h3{font-family:Outfit,Barlow,system-ui,sans-serif}
 h1,h2,.num{letter-spacing:-.01em}
@@ -342,13 +367,24 @@ body.locked #login{position:relative;overflow:hidden;isolation:isolate}
   <div class="acts">
    <button class="btn pri" id="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg>Save today</button>
    <button class="btn" id="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><path d="M7 14h10v7H7z"/></svg>Download PDF</button>
-   <button class="btn" id="undo" disabled>Undo</button>
-   <button class="btn" id="restore" hidden>Restore unsaved edits</button>
-   <button class="btn" id="bak">Backup data</button>
-   <label class="btn" style="cursor:pointer">Restore backup<input type="file" id="imp" accept=".json,application/json" hidden></label>
-   <button class="btn instb" id="inst" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Install app</button>
-   <button class="btn" id="ref">Refresh</button>
-   <button class="btn" id="accbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span id="who">Account</span></button>
+   <div class="mwrap">
+    <button class="btn icn" id="mbtn" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" title="Settings"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="19" cy="12" r="2.1"/></svg><span class="sr">Settings</span></button>
+    <div class="menu" id="menu" role="menu" hidden>
+     <div class="mhead"><span class="mav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><div><b id="who">Account</b><small id="whorole">Signed in</small></div></div>
+     <button class="mi" id="undo" role="menuitem" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>Undo last change</span></button>
+     <button class="mi" id="restore" role="menuitem" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 2"/><path d="M3.05 11a9 9 0 1 1 .5 4"/><path d="M3 4v7h7"/></svg><span>Restore unsaved edits</span></button>
+     <button class="mi" id="ref" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg><span>Refresh data</span></button>
+     <div class="msep"></div>
+     <button class="mi" id="accbtn" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Account &amp; users</span></button>
+     <button class="mi instb" id="inst" role="menuitem" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3M10 18h4"/></svg><span>Install app</span></button>
+     <div class="msep"></div>
+     <button class="mi" id="bak" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 7.9"/><path d="M12 12v9M9 15l3-3 3 3"/></svg><span>Backup data</span></button>
+     <label class="mi" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 7.9"/><path d="M12 21v-9M9 18l3 3 3-3"/></svg><span>Restore backup</span><input type="file" id="imp" accept=".json,application/json" hidden></label>
+     <div class="msep"></div>
+     <button class="mi danger" id="mout" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l5-5-5-5M15 12H3"/></svg><span>Sign out</span></button>
+    </div>
+   </div>
+   <button class="btn icn out" id="hout" title="Sign out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l5-5-5-5M15 12H3"/></svg><span>Sign out</span></button>
    <span class="chip" id="chip">All changes saved</span>
    <span class="chip" id="sync">Connecting…</span>
   </div>
@@ -1298,6 +1334,15 @@ function openAcc(forced){if(!SES)return;const a=$('#acc');a.classList.add('on');
 $('#accbtn').addEventListener('click',()=>openAcc(false));
 $('#accx').addEventListener('click',()=>$('#acc').classList.remove('on'));
 $('#out').addEventListener('click',()=>signOut('Signed out.'));
+{const mb=$('#mbtn'),mn=$('#menu'),close=()=>{mn.hidden=true;mb.setAttribute('aria-expanded','false')};
+ mb.addEventListener('click',e=>{e.stopPropagation();const open=mn.hidden;mn.hidden=!open;mb.setAttribute('aria-expanded',String(open));if(open){$('#whorole').textContent=SES?(SES.role==='admin'?'Admin':SES.role==='editor'?'Can edit':'View only'):'';const f=mn.querySelector('.mi:not([disabled]):not([hidden])');if(f)f.focus()}});
+ mn.addEventListener('click',e=>{const it=e.target.closest('.mi');if(it&&it.tagName!=='LABEL')close()});
+ $('#imp').addEventListener('change',close);
+ document.addEventListener('click',e=>{if(!mn.hidden&&!e.target.closest('.mwrap'))close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mn.hidden){close();mb.focus()}});
+ const so=()=>{if(dirty&&!confirmOut()){return}close();signOut('Signed out.')};
+ let outArm=0;function confirmOut(){if(Date.now()-outArm<3000)return true;outArm=Date.now();toast('You have unsaved changes — tap Sign out again to leave without saving');return false}
+ $('#hout').addEventListener('click',so);$('#mout').addEventListener('click',so)}
 async function busy(btn,fn){btn.disabled=true;try{await fn()}catch(e){toast(e.message&&e.message.length>20?e.message:why(e))}finally{btn.disabled=false}}
 $('#pwbtn').addEventListener('click',e=>busy(e.target,async()=>{const p1=$('#pw1').value,p2=$('#pw2').value;
  if(p1.length<8)throw new Error('The new password needs at least 8 characters.');if(p1!==p2)throw new Error('The two new passwords do not match.');
