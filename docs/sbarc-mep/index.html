@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SBARC</title>
 <meta name="theme-color" content="#0a1a33">
+<script>try{var sk=localStorage.getItem("sbarc-skin");if(sk&&sk!=="navy")document.documentElement.setAttribute("data-skin",sk)}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SBARC">
@@ -511,6 +512,61 @@ tr.cgrp .gin>*{flex:none}
 .cts b{color:var(--fg,inherit);font-weight:700}
 @media (prefers-color-scheme:dark){.ctn,.gin b,.cgrpc b{color:color-mix(in srgb,var(--cc) 70%,#fff)}}
 @media(max-width:600px){.cgrid{grid-template-columns:repeat(2,1fr);gap:10px}.ct{padding:12px;grid-template-columns:46px 1fr;column-gap:10px}.cring{width:46px;height:46px}.ctp{width:46px;height:46px;left:12px;top:12px;font-size:12.5px}.ctn{font-size:16px}.cts{flex-direction:column;gap:0}}
+
+/* ===== premium themes ===== */
+:root[data-skin=onyx]{color-scheme:dark;--h1:#232327;--h2:#09090a;--a1:#f7e3a6;--a2:#e0b95c;--a3:#b8892f;--hg:rgba(224,185,92,.20);--ov:9,9,10;--tint:rgba(224,185,92,.045);--bg:#0c0c0e;--panel:#161619;--line:#2a2a2f;--nabg:#1f1f23;--mut:#9b9ba4;--ink:#efeff3;--tealbg:#0f2f2a;--coralbg:#3a1f17}
+:root[data-skin=emerald]{--h1:#0f4a3a;--h2:#03130e;--a1:#f6ead0;--a2:#d8bd84;--a3:#a8864f;--hg:rgba(216,189,132,.22);--ov:3,20,15;--tint:rgba(216,189,132,.05);--bg:light-dark(#edf3f0,#07120e);--panel:light-dark(#fff,#0d1c17);--line:light-dark(#d4e2da,#1d3029)}
+:root[data-skin=burgundy]{--h1:#5c1528;--h2:#1a040a;--a1:#fde6db;--a2:#e8b098;--a3:#b8775c;--hg:rgba(232,176,152,.24);--ov:27,5,11;--tint:rgba(232,176,152,.05);--bg:light-dark(#f7f0ef,#140a0c);--panel:light-dark(#fff,#1e1013);--line:light-dark(#ecdad9,#33201f)}
+:root[data-skin=platinum]{--h1:#3a4553;--h2:#10151b;--a1:#ffffff;--a2:#d3dae2;--a3:#8f9cad;--hg:rgba(211,218,226,.20);--ov:13,17,23;--tint:rgba(255,255,255,.05);--bg:light-dark(#eef1f4,#0d1116);--panel:light-dark(#fff,#151b22);--line:light-dark(#dce2e8,#252e38)}
+:root[data-skin]{--gold1:var(--a1);--gold2:var(--a2);--gold3:var(--a3);--gold4:var(--a3);--grad:linear-gradient(135deg,var(--a1),var(--a2) 45%,var(--a3) 85%);--navy:var(--h1);--navy2:var(--h2);--navyd:var(--h2);--navym:var(--h1)}
+:root[data-skin] body{background:radial-gradient(1200px 500px at 100% -10%,color-mix(in srgb,var(--a2) 9%,transparent),transparent 60%),var(--bg)}
+:root[data-skin] .hd{background:radial-gradient(700px 300px at 85% -20%,var(--hg),transparent 60%),radial-gradient(600px 260px at 0% 120%,rgba(255,255,255,.06),transparent 60%),linear-gradient(var(--tint) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,var(--tint) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(160deg,var(--h1),var(--h2))!important;border-image:linear-gradient(90deg,transparent,var(--a1) 20%,var(--a2) 50%,var(--a3) 80%,transparent) 1!important}
+:root[data-skin] thead th,:root[data-skin] thead tr:first-child th,:root[data-skin] th.tg2,:root[data-skin] th.tt,:root[data-skin] #mepwrap thead th.tt,:root[data-skin] #mepwrap thead th.tg2,:root[data-skin] thead th.v{background:linear-gradient(180deg,var(--h1),var(--h2))!important}
+:root[data-skin] .sum .card:first-child{background:linear-gradient(150deg,var(--h1),var(--h2))!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--a2) 32%,transparent) inset,var(--glow)!important}
+:root[data-skin] .sum .card:first-child p{color:color-mix(in srgb,var(--a2) 55%,#fff)!important}
+:root[data-skin] .chip2.on:not(.cc),:root[data-skin] .chips button.sel,:root[data-skin] .mav,:root[data-skin] .itabs button[aria-selected=true]{background:linear-gradient(160deg,var(--h1),var(--h2))!important;border-color:var(--h1)!important;color:#fff!important}
+:root[data-skin] body.locked #login,:root[data-skin] #login{background:radial-gradient(900px 600px at 8% 0%,var(--hg),transparent 60%),radial-gradient(900px 700px at 100% 100%,rgba(255,255,255,.05),transparent 60%),linear-gradient(var(--tint) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,var(--tint) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(160deg,var(--h1),var(--h2) 65%)!important}
+:root[data-skin] #login::after{background:radial-gradient(120% 90% at 50% 50%,transparent 45%,rgba(var(--ov),.85) 100%),linear-gradient(90deg,rgba(var(--ov),.86),rgba(var(--ov),.55) 38%,rgba(var(--ov),.12) 62%,rgba(var(--ov),.3))!important}
+:root[data-skin=platinum] #login::before,:root[data-skin=platinum] .lmap img{filter:grayscale(1) brightness(1.15) contrast(1.05)}
+:root[data-skin=burgundy] #login::before,:root[data-skin=burgundy] .lmap img{filter:hue-rotate(-22deg) saturate(.85) brightness(1.05)}
+:root[data-skin=emerald] #login::before,:root[data-skin=emerald] .lmap img{filter:saturate(.7) brightness(1.08)}
+:root[data-skin] .lcard{background:linear-gradient(165deg,color-mix(in srgb,var(--h1) 94%,#fff 6%),var(--h2))!important;box-shadow:0 40px 90px -25px rgba(0,0,0,.75),0 0 0 1px color-mix(in srgb,var(--a2) 30%,transparent) inset!important}
+:root[data-skin] .lcard::before{background:linear-gradient(90deg,transparent,var(--a1) 20%,var(--a2) 50%,var(--a3) 80%,transparent)!important}
+:root[data-skin] .gm,:root[data-skin] .lhead h1.brand2 .gm{background:linear-gradient(180deg,var(--a1),var(--a2) 60%,var(--a3))!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+:root[data-skin] .lhead h1.brand2{background:linear-gradient(180deg,#fff 0%,#fff 55%,var(--a1) 140%);-webkit-background-clip:text;background-clip:text}
+:root[data-skin] .lhead .eyebrow{color:var(--a2)!important}:root[data-skin] .lhead .eyebrow::before{background:var(--a2)!important}
+:root[data-skin] .lg .t{background:var(--a2)!important;box-shadow:0 0 10px 2px color-mix(in srgb,var(--a2) 60%,transparent)!important}
+:root[data-skin] .lhead .lg{box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 0 1px color-mix(in srgb,var(--a2) 40%,transparent)!important}
+:root[data-skin] .ltag,:root[data-skin] .lcard label,:root[data-skin] .ihead span,:root[data-skin] .tb label,:root[data-skin] .tb small,:root[data-skin] .tab{color:color-mix(in srgb,var(--a2) 60%,#fff)!important}
+:root[data-skin] .btn.pri,:root[data-skin] .ok,:root[data-skin] .tab.main,:root[data-skin] .lcard .ok,:root[data-skin] .ibtn{color:var(--h2)!important;box-shadow:0 10px 24px -10px color-mix(in srgb,var(--a2) 75%,transparent),0 0 0 1px rgba(255,255,255,.3) inset!important}
+:root[data-skin] .tabbar{background:color-mix(in srgb,var(--h2) 93%,transparent)!important;box-shadow:0 18px 40px -12px rgba(0,0,0,.6),0 0 0 1px color-mix(in srgb,var(--a2) 25%,transparent) inset!important}
+:root[data-skin] .bmark img{box-shadow:0 0 0 1px color-mix(in srgb,var(--a2) 50%,transparent),0 10px 24px rgba(0,0,0,.45)}
+/* theme picker */
+.mi .thnow{margin-left:auto;font-style:normal;font-size:12.5px;font-weight:600;color:var(--mut)}
+.thsheet{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(3,8,16,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:thfade .2s ease}
+.thsheet[hidden]{display:none}
+@keyframes thfade{from{opacity:0}to{opacity:1}}
+.thbox{width:min(760px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--panel);color:var(--ink);border-radius:24px;padding:22px;box-shadow:0 40px 100px -20px rgba(0,0,0,.6),0 0 0 1px var(--line)}
+.thtop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.thtop h2{margin:0;font:800 24px/1.1 Outfit,system-ui,sans-serif}.thtop p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.thx{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.thgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.thc{position:relative;display:flex;flex-direction:column;text-align:left;border:1.5px solid var(--line);border-radius:18px;padding:0;overflow:hidden;background:var(--panel);color:var(--ink);cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s}
+.thc:hover{transform:translateY(-2px);box-shadow:0 16px 34px -18px rgba(0,0,0,.5)}
+.thc.on{border-color:var(--sa2);box-shadow:0 0 0 2px var(--sa2),0 16px 34px -18px rgba(0,0,0,.5)}
+.thprev{height:108px;position:relative;background:radial-gradient(260px 120px at 85% -10%,var(--shg),transparent 60%),linear-gradient(160deg,var(--sh1),var(--sh2));padding:14px}
+.thprev::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,var(--sa1) 20%,var(--sa2) 50%,var(--sa3) 80%,transparent)}
+.thprev b{display:block;font:800 26px/1 Outfit,system-ui,sans-serif;letter-spacing:.04em;background:linear-gradient(180deg,#fff 40%,var(--sa1));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.thprev .pill{display:inline-block;margin-top:12px;height:22px;width:84px;border-radius:999px;background:linear-gradient(135deg,var(--sa1),var(--sa2) 45%,var(--sa3))}
+.thprev .bars{position:absolute;right:14px;top:16px;display:grid;gap:6px;width:70px}
+.thprev .bars i{display:block;height:7px;border-radius:7px;background:rgba(255,255,255,.12);overflow:hidden}
+.thprev .bars i::before{content:"";display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--sa2),var(--sa3))}
+.thmeta{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;background:var(--sbg)}
+.thmeta strong{font:700 15px/1.2 Outfit,system-ui,sans-serif;color:var(--sink)}.thmeta small{display:block;color:var(--smut);font-size:12px;margin-top:2px}
+.thsw{display:flex;gap:4px}.thsw i{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.12) inset}
+.thchk{position:absolute;top:10px;left:10px;width:24px;height:24px;border-radius:50%;display:none;place-items:center;background:var(--sa2);color:var(--sh2);font-weight:900;font-size:14px}
+.thc.on .thchk{display:grid}
+.thc.on .thprev b{padding-left:30px}
 </style>
 </head>
 <body class="locked">
@@ -541,6 +597,7 @@ tr.cgrp .gin>*{flex:none}
      <button class="mi" id="restore" role="menuitem" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 2"/><path d="M3.05 11a9 9 0 1 1 .5 4"/><path d="M3 4v7h7"/></svg><span>Restore unsaved edits</span></button>
      <button class="mi" id="ref" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg><span>Refresh data</span></button>
      <div class="msep"></div>
+     <button class="mi" id="thbtn" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4 4h-1.6a1.9 1.9 0 0 0-1.3 3.3c.6.6.4 2.7-3.1 2.7Z"/><circle cx="7.5" cy="10.5" r="1.3"/><circle cx="11" cy="6.8" r="1.3"/><circle cx="16" cy="7.8" r="1.3"/></svg><span>Theme</span><em class="thnow" id="thnow"></em></button>
      <button class="mi" id="accbtn" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Account &amp; users</span></button>
      <button class="mi instb" id="inst" role="menuitem" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3M10 18h4"/></svg><span>Install app</span></button>
      <div class="msep"></div>
@@ -1603,5 +1660,31 @@ $('#bak').addEventListener('click',()=>{fileDl(new Blob([JSON.stringify(S,null,1
 $('#imp').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.rows))throw 0;change(()=>{S=d});dirty=true;opts();render();toast('Backup loaded — press Save to keep it')}catch(_){toast('That file is not a tracker backup')}e.target.value=''});
 }
 </script>
+<div class="thsheet" id="thsheet" hidden role="dialog" aria-modal="true" aria-labelledby="thtitle">
+ <div class="thbox">
+  <div class="thtop"><div><h2 id="thtitle">Choose a theme</h2><p>Applies on this device only.</p></div><button class="thx" id="thx" aria-label="Close">×</button></div>
+  <div class="thgrid" id="thgrid"></div>
+ </div>
+</div>
+<script>(()=>{const $=s=>document.querySelector(s);
+/* premium themes */
+const SKINS=[
+ {id:'navy',n:'Navy & Gold',d:'Signature',h1:'#13305a',h2:'#050f22',a1:'#f7e3a6',a2:'#e0b95c',a3:'#c49a3f',hg:'rgba(224,185,92,.22)',bg:'#eef2f5',ink:'#0f1d2a',mut:'#5a6b7a',tc:'#0a1a33'},
+ {id:'onyx',n:'Onyx Noir',d:'Dark · black and gold',h1:'#232327',h2:'#09090a',a1:'#f7e3a6',a2:'#e0b95c',a3:'#b8892f',hg:'rgba(224,185,92,.20)',bg:'#161619',ink:'#efeff3',mut:'#9b9ba4',tc:'#09090a'},
+ {id:'emerald',n:'Emerald & Champagne',d:'Deep green, soft gold',h1:'#0f4a3a',h2:'#03130e',a1:'#f6ead0',a2:'#d8bd84',a3:'#a8864f',hg:'rgba(216,189,132,.22)',bg:'#edf3f0',ink:'#0f2a22',mut:'#55706a',tc:'#03130e'},
+ {id:'burgundy',n:'Burgundy & Rose Gold',d:'Wine red, rose gold',h1:'#5c1528',h2:'#1a040a',a1:'#fde6db',a2:'#e8b098',a3:'#b8775c',hg:'rgba(232,176,152,.24)',bg:'#f7f0ef',ink:'#2a1015',mut:'#7a5c60',tc:'#1a040a'},
+ {id:'platinum',n:'Platinum Slate',d:'Graphite and silver',h1:'#3a4553',h2:'#10151b',a1:'#ffffff',a2:'#d3dae2',a3:'#8f9cad',hg:'rgba(211,218,226,.20)',bg:'#eef1f4',ink:'#141a22',mut:'#5f6b78',tc:'#10151b'}];
+function curSkin(){try{return localStorage.getItem('sbarc-skin')||'navy'}catch(e){return'navy'}}
+function setSkin(id){const s=SKINS.find(x=>x.id===id)||SKINS[0];if(s.id==='navy')document.documentElement.removeAttribute('data-skin');else document.documentElement.setAttribute('data-skin',s.id);
+ try{localStorage.setItem('sbarc-skin',s.id)}catch(e){}const m=document.querySelector('meta[name=theme-color]');if(m)m.content=s.tc;const t=$('#thnow');if(t)t.textContent=s.n;
+ document.querySelectorAll('#thgrid .thc').forEach(b=>{const on=b.dataset.sk===s.id;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+$('#thgrid').innerHTML=SKINS.map(s=>`<button type="button" class="thc" data-sk="${s.id}" style="--sh1:${s.h1};--sh2:${s.h2};--sa1:${s.a1};--sa2:${s.a2};--sa3:${s.a3};--shg:${s.hg};--sbg:${s.bg};--sink:${s.ink};--smut:${s.mut}"><div class="thprev"><span class="thchk">✓</span><b>SBARC</b><span class="pill"></span><span class="bars"><i style="--w:86%"></i><i style="--w:62%"></i><i style="--w:40%"></i></span></div><div class="thmeta"><div><strong>${s.n}</strong><small>${s.d}</small></div><span class="thsw"><i style="background:${s.h1}"></i><i style="background:${s.a2}"></i><i style="background:${s.bg}"></i></span></div></button>`).join('');
+setSkin(curSkin());
+const thOpen=()=>{const m=$('#menu');if(m)m.hidden=true;$('#thsheet').hidden=false;const on=document.querySelector('#thgrid .thc.on');if(on)on.focus()};
+const thClose=()=>{$('#thsheet').hidden=true};
+$('#thbtn').addEventListener('click',thOpen);$('#thx').addEventListener('click',thClose);
+$('#thsheet').addEventListener('click',e=>{if(e.target.id==='thsheet')thClose();const b=e.target.closest('[data-sk]');if(b)setSkin(b.dataset.sk)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#thsheet').hidden)thClose()});
+})();</script>
 </body>
 </html>
