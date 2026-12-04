@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SBARC MEP</title>
-<meta name="theme-color" content="#0d3550">
+<meta name="theme-color" content="#0a1a33">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SBARC MEP">
@@ -320,6 +320,54 @@ body.locked #login{align-items:center;overflow-x:clip;overflow-y:visible}
 @media(max-width:860px){.lwrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "map" "card" "inst";gap:16px}.lmap{position:static}
  .lmap img{max-height:46vh}.lmapin{border-radius:22px;padding:8px}.lmap figcaption{justify-content:center;font-size:12.5px;gap:6px 12px}.lmap .dim{margin-right:0}}
 @media(prefers-reduced-motion:reduce){.lmap img{animation:none}}
+/* ===== navy & gold theme ===== */
+:root{--gold1:#f7e3a6;--gold2:#e0b95c;--gold3:#c49a3f;--gold4:#9c7428;--grad:linear-gradient(135deg,#f7e3a6,#e0b95c 45%,#c49a3f 80%,#b58a33);--navyd:#050f22;--navym:#0a1d3a}
+.gm{background:linear-gradient(90deg,#fbe9b4,#e0b95c 50%,#c49a3f);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+/* login */
+body.locked #login{background:radial-gradient(900px 600px at 8% 0%,rgba(224,185,92,.16),transparent 60%),radial-gradient(900px 700px at 100% 100%,rgba(40,80,170,.30),transparent 60%),linear-gradient(rgba(224,185,92,.045) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(224,185,92,.045) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(160deg,#081833,#050f22 60%,#040b19)}
+.lhead .llogo{filter:drop-shadow(0 18px 36px rgba(224,185,92,.28)) drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+.lhead h1{letter-spacing:.05em}
+.ltag{color:#c9b98f;letter-spacing:.02em}
+.lcard{background:linear-gradient(165deg,rgba(19,44,82,.96),rgba(8,22,46,.97));color:#eef2f8;box-shadow:0 40px 90px -25px rgba(0,0,0,.75),0 0 0 1px rgba(224,185,92,.28) inset}
+.lcard::before{height:3px;background:linear-gradient(90deg,transparent,#f7e3a6 20%,#e0b95c 50%,#c49a3f 80%,transparent)}
+.lcard h2{color:#fff;letter-spacing:.01em}.lcard .lsub{color:#a8b7cc}
+.lcard label{color:#c9b98f!important;letter-spacing:.03em}
+.lcard input:not([type=checkbox]){background:rgba(255,255,255,.05)!important;border:1px solid rgba(224,185,92,.28)!important;color:#fff}
+.lcard input:not([type=checkbox]):focus{border-color:#e0b95c!important;box-shadow:0 0 0 4px rgba(224,185,92,.18)!important}
+.lcard .rem{color:#dfe6f0!important}.lcard .rem input{accent-color:#e0b95c}
+.lcard .ok,.ibtn{background:var(--grad)!important;color:#0a1d3a!important;font-weight:800;letter-spacing:.04em;box-shadow:0 14px 30px -12px rgba(224,185,92,.75),0 0 0 1px rgba(255,255,255,.35) inset!important}
+.lerr{color:#ffb4a6}
+.icard{background:linear-gradient(165deg,rgba(19,44,82,.55),rgba(8,22,46,.6));border-color:rgba(224,185,92,.24)}
+.ihead b{color:#fff}.ihead span{color:#c9b98f}
+.itabs{background:rgba(0,0,0,.3)}
+.itabs button[aria-selected=true]{background:var(--grad);color:#0a1d3a}
+.kk{background:rgba(224,185,92,.16);color:#f7e3a6}
+.iguide{color:#e0b95c}
+.lmapin{background:radial-gradient(80% 70% at 50% 45%,rgba(224,185,92,.10),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.01))}
+.lmapin::before{background:linear-gradient(135deg,rgba(247,227,166,.75),rgba(196,154,63,.25) 45%,rgba(247,227,166,.6))}
+.lmap figcaption b{color:#f7e3a6}
+.lg .t{background:#e0b95c;box-shadow:0 0 10px 2px rgba(224,185,92,.6)}
+.lg .o{background:#4a7fd0;box-shadow:0 0 8px 1px rgba(74,127,208,.5)}
+.lg .b{background:#f7e3a6;box-shadow:0 0 8px 1px rgba(247,227,166,.55)}
+/* app accents */
+.hd{background:radial-gradient(700px 300px at 85% -20%,rgba(224,185,92,.22),transparent 60%),radial-gradient(600px 260px at 0% 120%,rgba(40,80,170,.30),transparent 60%),linear-gradient(rgba(224,185,92,.04) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(224,185,92,.04) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(160deg,#0c2347,#050f22);border-image:linear-gradient(90deg,transparent,#f7e3a6 15%,#e0b95c 50%,#c49a3f 85%,transparent) 1}
+.bmark{filter:drop-shadow(0 10px 22px rgba(224,185,92,.3))}
+.tb{box-shadow:0 0 0 1px rgba(224,185,92,.28) inset}
+.tb label,.tb small{color:#c9b98f}
+.btn.pri,.ok,.tab.main{background:var(--grad);color:#0a1d3a;border-color:transparent;box-shadow:0 10px 24px -10px rgba(224,185,92,.75),0 0 0 1px rgba(255,255,255,.3) inset}
+.btn.pri svg,.tab.main svg{color:#0a1d3a}
+.btn.out{border-color:rgba(224,185,92,.45);color:#f7e3a6}
+.btn.out:hover{background:rgba(224,185,92,.14)}
+.mtop{border-color:rgba(224,185,92,.4);color:#f7e3a6}
+.mav{color:#f7e3a6;background:linear-gradient(150deg,#13305a,#0a1d3a)}
+.mi svg{color:#b58a33}
+.sum .card:first-child{background:linear-gradient(150deg,#13305a,#0a1d3a);box-shadow:0 0 0 1px rgba(224,185,92,.3) inset,var(--glow)}
+.chip2.on{background:linear-gradient(160deg,#13305a,#0a1d3a);border-color:rgba(224,185,92,.55);color:#f7e3a6}
+thead th{background:linear-gradient(180deg,#13305a,#0c2347)}
+.tabbar{background:rgba(6,16,36,.94);box-shadow:0 18px 40px -12px rgba(0,0,0,.6),0 0 0 1px rgba(224,185,92,.22) inset}
+.tab{color:#c9b98f}
+.tab.dirty::after{background:#0a1d3a;box-shadow:0 0 0 2px #f7e3a6}
+.chips button.sel{background:linear-gradient(160deg,#13305a,#0a1d3a);color:#f7e3a6}
 /* header actions: settings menu + sign out */
 .acts{align-items:center}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -381,14 +429,14 @@ body.locked #login{align-items:center;overflow-x:clip;overflow-y:visible}
 /* brand: SBARC mark and Outfit display type */
 h1,h2,h3,.num,.vo,td.tt b,.mh,.ihead b,.m h3{font-family:Outfit,Barlow,system-ui,sans-serif}
 h1,h2,.num{letter-spacing:-.01em}
-.gm{background:linear-gradient(90deg,#3fe0c4,#7fb7e8 45%,#ff7a48);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.lhead .llogo{width:96px;height:96px;border-radius:0;box-shadow:none;margin:0 0 18px;filter:drop-shadow(0 18px 34px rgba(63,224,196,.35)) drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+.gm{background:linear-gradient(90deg,#fbe9b4,#e0b95c 50%,#c49a3f);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.lhead .llogo{width:96px;height:96px;border-radius:0;box-shadow:none;margin:0 0 18px;filter:drop-shadow(0 18px 34px rgba(224,185,92,.28)) drop-shadow(0 4px 10px rgba(0,0,0,.45))}
 .llogo svg,.bmark svg{width:100%;height:100%;display:block}
 .lhead h1{font-weight:800;letter-spacing:.03em;-webkit-text-fill-color:initial}
 .lhead h1:not(.x){background:none;color:#fff}
 .hd h1.brand{display:flex;align-items:center;gap:14px;background:none;color:#fff;-webkit-text-fill-color:#fff;font-weight:800;letter-spacing:.03em}
 .hd h1.brand .gm{-webkit-text-fill-color:transparent}
-.bmark{width:58px;height:58px;flex:none;filter:drop-shadow(0 10px 22px rgba(63,224,196,.35))}
+.bmark{width:58px;height:58px;flex:none;filter:drop-shadow(0 10px 22px rgba(224,185,92,.3))}
 .lcard h2{font-weight:700}
 @media(max-width:860px){.lhead .llogo{width:76px;height:76px;margin:0 auto 10px}}
 @media(max-width:600px){.bmark{width:44px;height:44px}.hd h1.brand{gap:10px}}
@@ -414,7 +462,8 @@ body.locked #login{position:relative;overflow-x:clip;overflow-y:visible;isolatio
   <div class="hd-in">
    <div>
     <div class="kick" id="kick">SBARC · Al Khafji · Clusters 05-4 &amp; 05-8</div>
-    <h1 class="brand"><span class="bmark"><svg aria-hidden="true" viewBox="0 0 64 64"><defs><linearGradient id="hbB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#114766"/><stop offset="1" stop-color="#05182a"/></linearGradient><linearGradient id="hbS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fe0c4"/><stop offset=".5" stop-color="#3b82c8"/><stop offset="1" stop-color="#ff7a48"/></linearGradient><linearGradient id="hbT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9af7e6"/><stop offset="1" stop-color="#19b597"/></linearGradient><radialGradient id="hbG" cx=".5" cy=".35" r=".6"><stop offset="0" stop-color="#3fe0c4" stop-opacity=".35"/><stop offset="1" stop-color="#3fe0c4" stop-opacity="0"/></radialGradient></defs><rect x="1.5" y="1.5" width="61" height="61" rx="16" fill="url(#hbB)" stroke="url(#hbS)" stroke-width="2.5"/><circle cx="32" cy="30" r="24" fill="url(#hbG)"/><path d="M11 45V32l7.5-6.5L26 32v13z" fill="url(#hbT)" opacity=".5"/><path d="M38 45V31l7.5-6.5L53 31v14z" fill="url(#hbT)" opacity=".72"/><path d="M23 45V26.5l9-8 9 8V45z" fill="url(#hbT)"/><rect x="29.4" y="32" width="5.2" height="6.4" rx="1.2" fill="#0b3148"/><rect x="15.6" y="36" width="3.8" height="4.4" rx=".9" fill="#0b3148" opacity=".7"/><rect x="43.6" y="35" width="3.8" height="4.4" rx=".9" fill="#0b3148" opacity=".7"/><rect x="11" y="48.5" width="42" height="3.4" rx="1.7" fill="#ff7a48"/></svg>
+    <h1 class="brand"><span class="bmark"><svg aria-hidden="true" viewBox="0 0 64 64"><defs><linearGradient id="hbB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#13305a"/><stop offset="1" stop-color="#050f22"/></linearGradient><linearGradient id="hbS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e3a6"/><stop offset=".5" stop-color="#d4a84b"/><stop offset="1" stop-color="#9c7428"/></linearGradient><linearGradient id="hbT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe9b4"/><stop offset="1" stop-color="#c99a3f"/></linearGradient><radialGradient id="hbG" cx=".5" cy=".35" r=".6"><stop offset="0" stop-color="#e8c26a" stop-opacity=".28"/><stop offset="1" stop-color="#e8c26a" stop-opacity="0"/></radialGradient></defs><rect x="1.5" y="1.5" width="61" height="61" rx="16" fill="url(#hbB)" stroke="url(#hbS)" stroke-width="2.5"/><circle cx="32" cy="30" r="24" fill="url(#hbG)"/><path d="M11 45V32l7.5-6.5L26 32v13z" fill="url(#hbT)" opacity=".5"/><path d="M38 45V31l7.5-6.5L53 31v14z" fill="url(#hbT)" opacity=".72"/><path d="M23 45V26.5l9-8 9 8V45z" fill="url(#hbT)"/><rect x="29.4" y="32" width="5.2" height="6.4" rx="1.2" fill="#0a1d3a"/><rect x="15.6" y="36" width="3.8" height="4.4" rx=".9" fill="#0a1d3a" opacity=".7"/><rect x="43.6" y="35" width="3.8" height="4.4" rx=".9" fill="#0a1d3a" opacity=".7"/><rect x="11" y="48.5" width="42" height="3.4" rx="1.7" fill="url(#hbS)"/></svg>
+
 </span><span>SBARC <span class="gm">MEP</span></span></h1>
     <p class="sub">Tap any cell to update it. Press Save at the end of the day to log progress, then download the PDF to print.</p>
    </div>
@@ -517,7 +566,8 @@ body.locked #login{position:relative;overflow-x:clip;overflow-y:visible;isolatio
 <div id="login">
  <div class="lwrap">
   <div class="lhead">
-   <div class="llogo"><svg aria-hidden="true" viewBox="0 0 64 64"><defs><linearGradient id="sbB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#114766"/><stop offset="1" stop-color="#05182a"/></linearGradient><linearGradient id="sbS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fe0c4"/><stop offset=".5" stop-color="#3b82c8"/><stop offset="1" stop-color="#ff7a48"/></linearGradient><linearGradient id="sbT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9af7e6"/><stop offset="1" stop-color="#19b597"/></linearGradient><radialGradient id="sbG" cx=".5" cy=".35" r=".6"><stop offset="0" stop-color="#3fe0c4" stop-opacity=".35"/><stop offset="1" stop-color="#3fe0c4" stop-opacity="0"/></radialGradient></defs><rect x="1.5" y="1.5" width="61" height="61" rx="16" fill="url(#sbB)" stroke="url(#sbS)" stroke-width="2.5"/><circle cx="32" cy="30" r="24" fill="url(#sbG)"/><path d="M11 45V32l7.5-6.5L26 32v13z" fill="url(#sbT)" opacity=".5"/><path d="M38 45V31l7.5-6.5L53 31v14z" fill="url(#sbT)" opacity=".72"/><path d="M23 45V26.5l9-8 9 8V45z" fill="url(#sbT)"/><rect x="29.4" y="32" width="5.2" height="6.4" rx="1.2" fill="#0b3148"/><rect x="15.6" y="36" width="3.8" height="4.4" rx=".9" fill="#0b3148" opacity=".7"/><rect x="43.6" y="35" width="3.8" height="4.4" rx=".9" fill="#0b3148" opacity=".7"/><rect x="11" y="48.5" width="42" height="3.4" rx="1.7" fill="#ff7a48"/></svg>
+   <div class="llogo"><svg aria-hidden="true" viewBox="0 0 64 64"><defs><linearGradient id="sbB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#13305a"/><stop offset="1" stop-color="#050f22"/></linearGradient><linearGradient id="sbS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e3a6"/><stop offset=".5" stop-color="#d4a84b"/><stop offset="1" stop-color="#9c7428"/></linearGradient><linearGradient id="sbT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe9b4"/><stop offset="1" stop-color="#c99a3f"/></linearGradient><radialGradient id="sbG" cx=".5" cy=".35" r=".6"><stop offset="0" stop-color="#e8c26a" stop-opacity=".28"/><stop offset="1" stop-color="#e8c26a" stop-opacity="0"/></radialGradient></defs><rect x="1.5" y="1.5" width="61" height="61" rx="16" fill="url(#sbB)" stroke="url(#sbS)" stroke-width="2.5"/><circle cx="32" cy="30" r="24" fill="url(#sbG)"/><path d="M11 45V32l7.5-6.5L26 32v13z" fill="url(#sbT)" opacity=".5"/><path d="M38 45V31l7.5-6.5L53 31v14z" fill="url(#sbT)" opacity=".72"/><path d="M23 45V26.5l9-8 9 8V45z" fill="url(#sbT)"/><rect x="29.4" y="32" width="5.2" height="6.4" rx="1.2" fill="#0a1d3a"/><rect x="15.6" y="36" width="3.8" height="4.4" rx=".9" fill="#0a1d3a" opacity=".7"/><rect x="43.6" y="35" width="3.8" height="4.4" rx=".9" fill="#0a1d3a" opacity=".7"/><rect x="11" y="48.5" width="42" height="3.4" rx="1.7" fill="url(#sbS)"/></svg>
+
 </div>
    <h1>SBARC <span class="gm">MEP</span></h1>
    <p class="ltag">MEP &amp; ARC progress tracker · SBARC villas, Al Khafji</p>
