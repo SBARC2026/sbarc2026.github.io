@@ -318,6 +318,39 @@ body.locked #iosb{display:none!important}
 @media(max-width:600px){.btn.out span{display:none}.btn.out{width:46px;padding:0;justify-content:center}
  .menu{position:fixed;top:auto;bottom:max(10px,env(safe-area-inset-bottom));left:10px;right:10px;width:auto;transform-origin:bottom center}}
 @media(prefers-reduced-motion:reduce){.menu{animation:none}}
+/* phone app layout: compact header, top-right menu, bottom tab bar */
+.mtop,.tabbar{display:none}
+@media(max-width:700px){
+ body:not(.locked){padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+ .hd{padding-top:max(16px,env(safe-area-inset-top));padding-bottom:18px}
+ .hd .kick{font-size:12px;padding-right:52px}
+ .hd .sub{display:none}
+ .hd h1.brand{font-size:34px;margin:8px 0 14px}
+ .bmark{width:42px;height:42px}
+ .tb .num{font-size:24px}.tb>div{padding:9px 11px}.tb label,.tb small{font-size:12px}
+ .acts{margin-top:12px;gap:8px}
+ .acts>.btn,.mwrap>.btn{display:none}
+ .chip{font-size:12.5px}
+ .mtop{display:grid;place-items:center;position:absolute;top:0;right:0;width:44px;height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+ .mtop svg{width:22px;height:22px}
+ .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:34;padding:6px;border-radius:22px;background:rgba(7,29,43,.92);box-shadow:0 18px 40px -12px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08) inset;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+ body.locked .tabbar{display:none}
+ .tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;border:0;border-radius:16px;background:none;color:#a9c4d6;font:600 12px Barlow,sans-serif;cursor:pointer}
+ .tab svg{width:22px;height:22px}
+ .tab:active{background:rgba(255,255,255,.08)}
+ .tab.main{color:#fff;background:var(--grad);box-shadow:0 10px 22px -10px rgba(236,106,69,.9)}
+ .tab.dirty::after{content:"";position:absolute;top:8px;right:calc(50% - 20px);width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #ec6a45}
+ .menu{bottom:calc(84px + env(safe-area-inset-bottom))}
+ #iosb{bottom:calc(84px + env(safe-area-inset-bottom))}
+ .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+ #pop{bottom:calc(84px + env(safe-area-inset-bottom))!important}
+ #mepwrap{max-height:calc(100dvh - 112px - env(safe-area-inset-bottom))}
+ .sum{grid-template-columns:1fr 1fr!important;gap:10px}
+ .sum .card{padding:12px;gap:10px;align-items:flex-start;flex-direction:column}
+ .sum .card:first-child{grid-column:1/-1;flex-direction:row;align-items:center}
+ .sum .card .num{font-size:28px}.sum .ring{width:44px;height:44px}.sum p{font-size:12.5px}
+ .meters{grid-template-columns:1fr 1fr;gap:10px}.m .num{font-size:28px}.m h3{font-size:13.5px}
+}
 /* brand: SBARC mark and Outfit display type */
 h1,h2,h3,.num,.vo,td.tt b,.mh,.ihead b,.m h3{font-family:Outfit,Barlow,system-ui,sans-serif}
 h1,h2,.num{letter-spacing:-.01em}
@@ -349,7 +382,8 @@ body.locked #login{position:relative;overflow:hidden;isolation:isolate}
 </head>
 <body class="locked">
 <header class="hd band">
- <div class="wrap">
+ <div class="wrap" style="position:relative">
+  <button type="button" class="mtop" id="mtop" aria-label="Settings menu"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="19" cy="12" r="2.1"/></svg></button>
   <div class="hd-in">
    <div>
     <div class="kick" id="kick">SBARC · Al Khafji · Clusters 05-4 &amp; 05-8</div>
@@ -551,6 +585,12 @@ body.locked #login{position:relative;overflow:hidden;isolation:isolate}
  </form>
 </div>
 <div id="iosb" hidden role="region" aria-label="Install on iPhone"><img src="icon-180.png" alt=""><p><b>Install SBARC MEP</b>Add it to your iPhone home screen</p><a href="install.html">How</a><button type="button" id="iosx" aria-label="Hide">×</button></div>
+<nav class="tabbar" id="tabbar" aria-label="Quick actions">
+ <button type="button" id="tbsave" class="tab main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg><span>Save</span></button>
+ <button type="button" id="tbpdf" class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><path d="M7 14h10v7H7z"/></svg><span>PDF</span></button>
+ <button type="button" id="tbfil" class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><span>Filters</span></button>
+ <button type="button" id="tbmore" class="tab"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2.1"/><circle cx="12" cy="12" r="2.1"/><circle cx="19" cy="12" r="2.1"/></svg><span>More</span></button>
+</nav>
 <div class="toast" id="toast"></div>
 
 <script>/** @license
@@ -1034,7 +1074,7 @@ function render(){migrate();document.querySelectorAll('#cchips .chip2').forEach(
  const d=$('#date').value;$('#note').value=S.notes[d]||'';
  applyDisc();
  renderLog();
- const c=$('#chip');c.textContent=dirty?'Unsaved changes':'All changes saved';c.classList.toggle('dirty',dirty);
+ const c=$('#chip');c.textContent=dirty?'Unsaved changes':'All changes saved';c.classList.toggle('dirty',dirty);{const t=$('#tbsave');if(t)t.classList.toggle('dirty',dirty)}
  $('#undo').disabled=!undo.length;
 }
 
@@ -1342,7 +1382,11 @@ $('#out').addEventListener('click',()=>signOut('Signed out.'));
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mn.hidden){close();mb.focus()}});
  const so=()=>{if(dirty&&!confirmOut()){return}close();signOut('Signed out.')};
  let outArm=0;function confirmOut(){if(Date.now()-outArm<3000)return true;outArm=Date.now();toast('You have unsaved changes — tap Sign out again to leave without saving');return false}
- $('#hout').addEventListener('click',so);$('#mout').addEventListener('click',so)}
+ $('#hout').addEventListener('click',so);$('#mout').addEventListener('click',so);
+ const openMenu=e=>{e.stopPropagation();mb.click()};$('#mtop').addEventListener('click',openMenu);$('#tbmore').addEventListener('click',openMenu)}
+$('#tbsave').addEventListener('click',()=>$('#save').click());
+$('#tbpdf').addEventListener('click',()=>$('#pdf').click());
+$('#tbfil').addEventListener('click',()=>{const c=document.querySelector('.chiprow');if(c)c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
 async function busy(btn,fn){btn.disabled=true;try{await fn()}catch(e){toast(e.message&&e.message.length>20?e.message:why(e))}finally{btn.disabled=false}}
 $('#pwbtn').addEventListener('click',e=>busy(e.target,async()=>{const p1=$('#pw1').value,p2=$('#pw2').value;
  if(p1.length<8)throw new Error('The new password needs at least 8 characters.');if(p1!==p2)throw new Error('The two new passwords do not match.');
