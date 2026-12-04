@@ -468,6 +468,49 @@ body.locked #login{position:relative;overflow-x:clip;overflow-y:visible;isolatio
 .lhead .ltag{margin:10px 0 0;color:#C9D4E3}
 @media (max-height:820px) and (min-width:861px){.lhead .lg{height:56px}.lhead .logos{margin-bottom:16px}.lhead h1.brand2{font-size:clamp(52px,5.6vw,84px)}}
 @media(max-width:860px){.lhead .logos{justify-content:center;margin-bottom:16px}.lhead .lg{height:56px}.lhead .eyebrow{justify-content:center}.lhead h1.brand2{font-size:clamp(48px,15vw,78px)}}
+
+/* ===== cluster colours ===== */
+.chip2.cc{display:inline-flex;align-items:center;gap:8px}
+.chip2 .cdot{width:10px;height:10px;border-radius:50%;background:var(--cc);box-shadow:0 0 0 3px color-mix(in srgb,var(--cc) 22%,transparent),0 0 10px color-mix(in srgb,var(--cc) 60%,transparent);flex:none}
+.chip2.cc.on{background:linear-gradient(150deg,color-mix(in srgb,var(--cc) 92%,#fff 8%),color-mix(in srgb,var(--cc) 70%,#0a1a33));border-color:var(--cc);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25);box-shadow:0 8px 20px -8px color-mix(in srgb,var(--cc) 80%,transparent)}
+.chip2.cc.on .cdot{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.3)}
+.cpill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 8px;border-radius:999px;font-weight:700;font-size:12.5px;letter-spacing:.02em;white-space:nowrap;color:color-mix(in srgb,var(--cc) 72%,#0b1b2e);background:color-mix(in srgb,var(--cc) 14%,transparent);border:1px solid color-mix(in srgb,var(--cc) 40%,transparent)}
+.cpill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cc)}
+@media (prefers-color-scheme:dark){.cpill{color:color-mix(in srgb,var(--cc) 75%,#fff)}}
+#mepwrap td.v.cv{box-shadow:inset 4px 0 0 var(--cc),2px 0 4px -2px rgba(0,0,0,.18)}
+tr.cgrp td{padding:0!important;background:linear-gradient(90deg,color-mix(in srgb,var(--cc) 16%,var(--panel)),var(--panel) 70%)!important;border-top:2px solid var(--cc)!important;height:auto}
+tr.cgrp .gin{position:sticky;left:0;display:flex;align-items:center;gap:12px;padding:10px 16px;width:max-content}
+tr.cgrp .gin>*{flex:none}
+@media(max-width:700px){tr.cgrp .gin{gap:8px;padding:9px 12px}tr.cgrp .gmeta{display:none}tr.cgrp .gbar{width:70px}}
+.gdot{width:12px;height:12px;border-radius:50%;background:var(--cc);box-shadow:0 0 0 4px color-mix(in srgb,var(--cc) 22%,transparent),0 0 14px var(--cc);flex:none}
+.gin b,.cgrpc b{font:800 15px/1 'Outfit',system-ui,sans-serif;letter-spacing:.02em;color:color-mix(in srgb,var(--cc) 60%,var(--ink,#0b1b2e))}
+.gmeta{font-size:12.5px;color:var(--mut);white-space:nowrap}
+.gbar{width:120px;height:6px;border-radius:6px;background:color-mix(in srgb,var(--cc) 15%,transparent);overflow:hidden;flex:none}
+.gbar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,color-mix(in srgb,var(--cc) 70%,#fff),var(--cc))}
+.gtot{font:800 15px/1 'Outfit',system-ui,sans-serif;color:var(--cc);font-variant-numeric:tabular-nums}
+.cgrpc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:12px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--cc) 35%,transparent);background:linear-gradient(120deg,color-mix(in srgb,var(--cc) 18%,var(--panel)),var(--panel));margin-top:8px}
+.cgrpc .gbar{flex:1;min-width:80px}
+.vc{border-left:4px solid var(--cc,var(--line))!important}
+/* cluster overview tiles */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:22px 0 18px}
+.ct{position:relative;display:grid;grid-template-columns:52px 1fr;grid-template-rows:auto auto auto;column-gap:12px;align-items:center;text-align:left;padding:14px;border-radius:18px;cursor:pointer;color:var(--fg,inherit);
+ background:linear-gradient(155deg,color-mix(in srgb,var(--cc) 12%,var(--panel)) 0%,var(--panel) 60%);border:1px solid color-mix(in srgb,var(--cc) 30%,var(--line));
+ box-shadow:0 10px 24px -16px color-mix(in srgb,var(--cc) 70%,transparent);transition:transform .18s,box-shadow .18s,opacity .18s,border-color .18s;overflow:hidden}
+.ct::after{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--cc),color-mix(in srgb,var(--cc) 40%,transparent))}
+.ct:hover{transform:translateY(-2px);box-shadow:0 16px 30px -16px color-mix(in srgb,var(--cc) 85%,transparent)}
+.ct.on{border-color:var(--cc);box-shadow:0 0 0 2px var(--cc),0 18px 34px -16px color-mix(in srgb,var(--cc) 90%,transparent);background:linear-gradient(155deg,color-mix(in srgb,var(--cc) 26%,var(--panel)),var(--panel) 75%)}
+.ct.dim{opacity:.5}
+.cring{grid-row:1/4;width:52px;height:52px;transform:rotate(-90deg)}
+.cring .bg{fill:none;stroke:color-mix(in srgb,var(--cc) 16%,transparent);stroke-width:5}
+.cring .fg{fill:none;stroke:var(--cc);stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--cc) 70%,transparent))}
+.ctp{position:absolute;left:14px;top:14px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;white-space:nowrap;font:800 14px/1 'Outfit',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.ctp small{font-size:9px;font-weight:700}
+.ctn{font:800 18px/1.05 'Outfit',system-ui,sans-serif;letter-spacing:.02em;color:color-mix(in srgb,var(--cc) 65%,var(--ink,#0b1b2e))}
+.ctm{font-size:12px;color:var(--mut)}
+.cts{display:flex;gap:10px;font-size:11.5px;color:var(--mut);margin-top:2px}
+.cts b{color:var(--fg,inherit);font-weight:700}
+@media (prefers-color-scheme:dark){.ctn,.gin b,.cgrpc b{color:color-mix(in srgb,var(--cc) 70%,#fff)}}
+@media(max-width:600px){.cgrid{grid-template-columns:repeat(2,1fr);gap:10px}.ct{padding:12px;grid-template-columns:46px 1fr;column-gap:10px}.cring{width:46px;height:46px}.ctp{width:46px;height:46px;left:12px;top:12px;font-size:12.5px}.ctn{font-size:16px}.cts{flex-direction:column;gap:0}}
 </style>
 </head>
 <body class="locked">
@@ -519,6 +562,7 @@ body.locked #login{position:relative;overflow-x:clip;overflow-y:visible;isolatio
   <div class="sum" id="sum"></div>
   <div class="meters" id="meters"></div>
 
+  <div class="cgrid" id="cgrid" role="group" aria-label="Clusters overview"></div>
   <div class="chiprow" role="group" aria-label="Cluster"><span>Cluster</span><div id="cchips" style="display:contents"></div></div>
   <div class="chiprow" role="group" aria-label="Discipline"><span>Discipline</span><div id="dchips" style="display:contents"></div></div>
   <div class="bar">
@@ -1126,6 +1170,8 @@ const tgt=(r,d)=>{const n=days(r,d);return 'Target '+esc(fmt(r.g))+(ovr(r)>=100?
 const status=r=>{if(r.p.some(x=>x<0))return'blocked';const o=ovr(r);return o>=100?'done':o===0?'none':'prog'};
 const stats=rows=>{const n=rows.length||1;const a=ACTS.map((_,k)=>{const q=rows.filter(r=>r.p[k]>=0);return q.length?q.reduce((s,r)=>s+r.p[k],0)/q.length:0});const d=ACTS.map((_,k)=>rows.filter(r=>r.p[k]>=100).length);
  return{a,d,o:rows.length?Math.round(rows.reduce((s,r)=>s+ovr(r),0)/rows.length):0,ready:rows.filter(r=>ready(r)&&status(r)!=='done').length,hold:rows.filter(r=>status(r)==='blocked').length,none:rows.filter(r=>status(r)==='none').length,done:rows.filter(r=>status(r)==='done').length}};
+const CC={'05-1':'#34C38F','05-2':'#4F8CFF','05-3':'#A47CFF','05-4':'#FF7B5C','05-5':'#2EC4D6','05-6':'#F2689A','05-7':'#F4B740','05-8':'#E5484D','05-9':'#9BCB4C','05-10':'#D46CE3'};
+const ccol=c=>CC[c]||'#E0B95C';
 const crank=c=>{const m=String(c).match(/05-0?(\d+)/);const n=m?+m[1]:99;return n===1||n===7?0:n===8?1:n===4?2:2+n};
 const shown=()=>S.rows.map((r,i)=>({r,i})).sort((x,y)=>crank(x.r.c)-crank(y.r.c)||x.i-y.i).filter(({r})=>(!F.q||r.v.toLowerCase().includes(F.q))&&(!F.cs.length||F.cs.includes(r.c))&&(!F.z||r.z===F.z)&&(!F.sub||(r.u||[]).includes(F.sub))&&(!F.s||(F.s==='late'?late(r):F.s==='ready'?ready(r)&&status(r)!=='done':status(r)===F.s)));
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
@@ -1133,11 +1179,18 @@ const cls=x=>x<0?'na':x>=100?'done':x>0?'part':'zero';
 const ring=p=>`<svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--nabg)" stroke-width="5"/><circle cx="18" cy="18" r="15" fill="none" stroke="${p>=100?'var(--teal)':'var(--coral)'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(p/100*94.25).toFixed(1)} 95" transform="rotate(-90 18 18)"/></svg>`;
 
 function opts(){const cl=[...new Set(S.rows.map(r=>r.c))].sort((a,b)=>crank(a)-crank(b)||a.localeCompare(b));
- $('#cchips').innerHTML=['',...cl].map(c=>`<button type="button" class="chip2${(c?F.cs.includes(c):!F.cs.length)?' on':''}" aria-pressed="${c?F.cs.includes(c):!F.cs.length}" data-cl="${esc(c)}">${c?esc(c):'All'}</button>`).join('');
+ $('#cchips').innerHTML=['',...cl].map(c=>`<button type="button" class="chip2${c?' cc':''}${(c?F.cs.includes(c):!F.cs.length)?' on':''}" aria-pressed="${c?F.cs.includes(c):!F.cs.length}" data-cl="${esc(c)}"${c?` style="--cc:${ccol(c)}"`:''}>${c?`<i class="cdot"></i>${esc(c)}`:'All'}</button>`).join('');
 for(const[id,k]of[['#fc','c'],['#fz','z']]){const sel=$(id),cur=sel.value,first=sel.options[0].outerHTML;
  sel.innerHTML=first+[...new Set(S.rows.map(r=>r[k]))].sort().map(x=>`<option>${esc(x)}</option>`).join('');sel.value=cur}}
 
-function render(){migrate();syncChips();
+function cstat(rows){const n=rows.length,m=f=>n?Math.round(rows.reduce((s,r)=>s+f(r),0)/n):0;const ar=rows.map(aov).filter(x=>x!=null);return{n,t:m(tot),o:m(ovr),a:ar.length?Math.round(ar.reduce((s,x)=>s+x,0)/ar.length):null}}
+function grpHead(c,rows){const s=cstat(rows);return`<span class="gdot"></span><b>Cluster ${esc(c)}</b><span class="gmeta">${s.n} villas · MEP ${s.o}% · ARC ${s.a==null?'—':s.a+'%'}</span><span class="gbar"><i style="width:${s.t}%"></i></span><span class="gtot">${s.t}%</span>`}
+function grpRow(list,n){const c=list[n].r.c;if(n&&list[n-1].r.c===c)return'';const rows=list.filter(x=>x.r.c===c).map(x=>x.r);return`<tr class="cgrp" style="--cc:${ccol(c)}"><td colspan="27"><div class="gin">${grpHead(c,rows)}</div></td></tr>`}
+function grpCard(list,n){const c=list[n].r.c;if(n&&list[n-1].r.c===c)return'';const rows=list.filter(x=>x.r.c===c).map(x=>x.r);return`<div class="cgrpc" style="--cc:${ccol(c)}">${grpHead(c,rows)}</div>`}
+function renderCgrid(){const g=$('#cgrid');if(!g)return;const cl=[...new Set(S.rows.map(r=>r.c))].sort((a,b)=>crank(a)-crank(b)||a.localeCompare(b,undefined,{numeric:true}));
+ g.innerHTML=cl.map(c=>{const s=cstat(S.rows.filter(r=>r.c===c)),on=F.cs.includes(c),dim=F.cs.length&&!on;const L=2*Math.PI*21;
+ return`<button type="button" class="ct${on?' on':''}${dim?' dim':''}" data-cl="${esc(c)}" style="--cc:${ccol(c)}" aria-pressed="${on}"><svg viewBox="0 0 52 52" class="cring"><circle cx="26" cy="26" r="21" class="bg"/><circle cx="26" cy="26" r="21" class="fg" stroke-dasharray="${(s.t/100*L).toFixed(1)} ${L.toFixed(1)}"/></svg><span class="ctp">${s.t}<small>%</small></span><span class="ctn">${esc(c)}</span><span class="ctm">${s.n} villas</span><span class="cts"><span>MEP <b>${s.o}%</b></span><span>ARC <b>${s.a==null?'—':s.a+'%'}</b></span></span></button>`}).join('')}
+function render(){migrate();syncChips();renderCgrid();
  const all=stats(S.rows),list=shown(),st=stats(list.map(x=>x.r));
  $('#kick').textContent=S.project+' · '+S.scope;$('#tbO').textContent=all.o+'%';$('#tbN').textContent=S.rows.length;$('#tbS').textContent=fmt(S.saved);
  $('#sum').innerHTML=`<div class="card">${ring(st.o)}<div><div class="num">${st.o}%</div><p>Overall progress${list.length<S.rows.length?' (filtered)':''}</p></div></div>
@@ -1145,8 +1198,8 @@ function render(){migrate();syncChips();
  <div class="card"><div class="num" style="color:var(--coral)">${list.length-st.ready-st.hold-st.none-st.done}</div><p>Villas in progress</p></div>
  <div class="card"><div class="num" style="color:var(--red)">${st.hold+st.none}</div><p>On hold (✗) or not started<br>${st.hold} on hold · ${st.none} not started</p></div>`;
  $('#meters').innerHTML=ACTS.map((a,k)=>{const p=Math.round(st.a[k]);return`<div class="card m" data-mk="${k}"><h3>${a}</h3><div class="num">${p}%</div><div class="track"><i class="${p>=100?'full':''}" style="width:${p}%"></i></div><small>${st.d[k]} of ${list.length} villas complete</small></div>`}).join('');
- $('#tb').innerHTML=list.map(({r,i},n)=>{const o=ovr(r);return`<tr>
-  <td class="v"><button data-e="${i}" aria-label="Edit villa ${esc(r.v)}"><small>${n+1}</small>${esc(r.v)}</button></td><td>${esc(r.c)}</td><td>${esc(r.t)}</td><td>${esc(r.z)}</td>
+ $('#tb').innerHTML=list.map(({r,i},n)=>{const o=ovr(r);return`${grpRow(list,n)}<tr style="--cc:${ccol(r.c)}">
+  <td class="v cv"><button data-e="${i}" aria-label="Edit villa ${esc(r.v)}"><small>${n+1}</small>${esc(r.v)}</button></td><td><span class="cpill">${esc(r.c)}</span></td><td>${esc(r.t)}</td><td>${esc(r.z)}</td>
   ${r.f.map((f,j)=>`<td class="tk ${f?'y':'n'}" data-i="${i}" data-j="${j}" title="${FIX[j]}: tap to toggle">${f?'✓':'✗'}</td>`).join('')}
   ${r.p.map((x,k)=>`<td class="pc ${cls(x)}" data-i="${i}" data-k="${k}"><i style="width:${v0(x)}%"></i><span>${x<0?'✗':x+'%'}</span>${subTag(r,k)}</td>`).join('')}
   <td class="ov"><b>${o}%</b><div class="track"><i class="${o>=100?'full':''}" style="width:${o}%"></i></div></td>
@@ -1155,7 +1208,7 @@ function render(){migrate();syncChips();
   ${(t=>`<td class="tt"><b style="color:${t>=100?'var(--teal)':'inherit'}">${t}%</b><div class="track"><i class="${t>=100?'full':''}" style="width:${t}%"></i></div></td>`)(tot(r))}
   <td class="rm" data-e="${i}"><span class="rmc">${esc(r.n||'')}</span>${r.g?`${r.n?'<br>':''}<span class="tg ${late(r)?'late':''}">${tgt(r)}</span>`:''}${!r.n&&!r.g?'<span style="opacity:.5">Add remark</span>':''}</td></tr>`}).join('');
  $('#empty').hidden=list.length>0;
- $('#cards').innerHTML=list.map(({r,i},n)=>{const o=ovr(r);return`<div class="vc"><div class="vh"><button class="vn" data-e="${i}"><small>${n+1}</small>${esc(r.v)}</button><span class="vm">${esc(r.c)} · ${esc(r.t)} · ${esc(r.z)}</span><span class="vo" style="color:${o>=100?'var(--teal)':'inherit'}">${o}%</span></div>
+ $('#cards').innerHTML=list.map(({r,i},n)=>{const o=ovr(r);return`${grpCard(list,n)}<div class="vc" style="--cc:${ccol(r.c)}"><div class="vh"><button class="vn" data-e="${i}"><small>${n+1}</small>${esc(r.v)}</button><span class="vm"><span class="cpill">${esc(r.c)}</span> ${esc(r.t)} · ${esc(r.z)}</span><span class="vo" style="color:${o>=100?'var(--teal)':'inherit'}">${o}%</span></div>
   <div class="vs">${r.f.map((f,j)=>`<button class="tk ${f?'y':'n'}" data-i="${i}" data-j="${j}">${FIX[j]} ${f?'✓':'✗'}</button>`).join('')}</div>
   <div class="va">${r.p.map((x,k)=>`<button class="pc ca ${cls(x)}" data-i="${i}" data-k="${k}"><i style="width:${v0(x)}%"></i><em>${ACTS[k]}</em><b>${x<0?'✗ On hold':x+'%'}</b>${subTag(r,k)?`<span style="position:relative">${subTag(r,k)}</span>`:''}</button>`).join('')}</div>
   <div class="vr" data-e="${i}">${esc(r.n||'')}${r.g?`${r.n?'<br>':''}<span class="tg ${late(r)?'late':''}">${tgt(r)}</span>`:''}${!r.n&&!r.g?'<span style="opacity:.6">+ Add remark / target</span>':''}</div></div>`}).join('')||'<div class="empty">No villas match these filters.</div>';
@@ -1254,6 +1307,7 @@ const onGrid=e=>{
  const ed=e.target.closest('[data-e]');if(ed)openDlg(+ed.dataset.e)};
 $('#tb').addEventListener('click',onGrid);$('#cards').addEventListener('click',onGrid);
 $('#cchips').addEventListener('click',e=>{const b=e.target.closest('[data-cl]');if(!b)return;const c=b.dataset.cl;F.cs=!c?[]:F.cs.includes(c)?F.cs.filter(x=>x!==c):[...F.cs,c];F.c=F.cs.length===1?F.cs[0]:'';$('#fc').value=F.c;render()});
+$('#cgrid').addEventListener('click',e=>{const b=e.target.closest('[data-cl]');if(!b)return;const c=b.dataset.cl;F.cs=F.cs.includes(c)?F.cs.filter(x=>x!==c):[...F.cs,c];F.c=F.cs.length===1?F.cs[0]:'';$('#fc').value=F.c;render()});
 function syncChips(){document.querySelectorAll('#cchips .chip2').forEach(x=>{const c=x.dataset.cl,on=c?F.cs.includes(c):!F.cs.length;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})}
 $('#dchips').addEventListener('click',e=>{const b=e.target.closest('[data-disc]');if(!b)return;DISC=b.dataset.disc;try{localStorage.setItem('sbarc-disc',DISC)}catch(_){}applyDisc();closePop()});
 
@@ -1343,7 +1397,7 @@ function makePdf(jsPDF,rows,d,note,flt){
   headStyles:{fillColor:NAVY,textColor:WHITE,fontStyle:'bold',fontSize:fs-.7},alternateRowStyles:{fillColor:SOFT},
   columnStyles:Object.fromEntries(cols.map((c,i)=>[i,{cellWidth:c.w,...(c.b?{fontStyle:'bold'}:{}),...(c.mut?{textColor:MUT}:{}),...(c.tot?{fontSize:fs+1.2}:{})}])),
   didParseCell:c=>{const col=cols[c.column.index];if(c.section==='head'){if(col.tot)c.cell.styles.fillColor=DEEP;return}
-   const r=rows[c.row.index];if(col.sub!=null&&subOf(r,col.sub))c.cell.styles.cellPadding={top:1.5,bottom:1.5,left:4.6,right:.4};
+   const r=rows[c.row.index];if(col.h==='Cluster'){const hx=ccol(r.c),q=k=>parseInt(hx.slice(k,k+2),16)*.78|0;c.cell.styles.textColor=[q(1),q(3),q(5)];c.cell.styles.fontStyle='bold'}if(col.sub!=null&&subOf(r,col.sub))c.cell.styles.cellPadding={top:1.5,bottom:1.5,left:4.6,right:.4};
    if(!col.x)return;const x=col.x(r),t=tint(x);if(t)c.cell.styles.fillColor=t;c.cell.styles.textColor=x==null||x===0?MUT:x<0?RED:INK;if(x>=100)c.cell.styles.fontStyle='bold'},
   didDrawCell:c=>{const i=c.column.index,col=cols[i],{x,y,width:w,height:h}=c.cell;
    if(c.section==='head'&&i>0){D([40,82,110]);doc.setLineWidth(.3);doc.line(x,y+1.5,x,y+h-1.5);return}
