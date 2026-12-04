@@ -216,6 +216,85 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
 @media(max-width:820px){.hd-in,.log{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){#pop{left:8px!important;right:8px;bottom:8px;top:auto!important;width:auto}.sum .num{font-size:34px}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
+
+/* ===== premium layer ===== */
+:root{--glow:0 1px 0 rgba(255,255,255,.6) inset,0 10px 30px -12px rgba(13,53,80,.28),0 2px 6px -2px rgba(13,53,80,.12);--grad:linear-gradient(135deg,#ff8a5c,#ec6a45 55%,#d9522f)}
+body{background:radial-gradient(1200px 500px at 100% -10%,light-dark(rgba(20,160,140,.08),rgba(20,160,140,.12)),transparent 60%),var(--bg)}
+/* login */
+body.locked #login{background:radial-gradient(900px 520px at 12% 8%,rgba(236,106,69,.30),transparent 60%),radial-gradient(800px 520px at 95% 95%,rgba(20,160,140,.26),transparent 60%),linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/26px 26px,#06192a;padding:clamp(20px,4vw,48px) 16px}
+.lwrap{width:min(1100px,100%);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:"head card" "inst card";gap:22px 48px;align-items:center}
+.lhead{grid-area:head;color:#fff;align-self:end}
+.lhead .llogo{width:84px;height:84px;border-radius:22px;margin:0 0 18px;box-shadow:0 18px 40px -10px rgba(236,106,69,.55),0 0 0 1px rgba(255,255,255,.15)}
+.lhead h1{font-size:clamp(46px,6.4vw,78px);letter-spacing:-.5px;background:linear-gradient(180deg,#fff 30%,#bcd3e2);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0}
+.ltag{margin:8px 0 22px;color:#a9c4d6;font-size:17px}
+.feats{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.feats li{display:flex;align-items:center;gap:12px;color:#e3eef5;font-weight:500}
+.feats span{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#ffb398;flex:none}
+.feats svg{width:18px;height:18px}
+.lcard{grid-area:card;width:100%;text-align:left;padding:32px 28px;border-radius:24px;background:light-dark(rgba(255,255,255,.97),rgba(17,31,42,.92));box-shadow:0 30px 80px -20px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);position:relative;overflow:hidden}
+.lcard::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#14a08c,#2f6fb0 45%,#ec6a45)}
+.lcard h2{font-size:34px;margin:0}.lsub{margin:4px 0 20px;color:var(--mut)}
+.lcard .ok{background:var(--grad);box-shadow:0 12px 24px -10px rgba(236,106,69,.7);font-size:17px}
+.lcard input:not([type=checkbox]){transition:border-color .15s,box-shadow .15s}
+.lcard input:not([type=checkbox]):focus{border-color:#2f6fb0;box-shadow:0 0 0 4px rgba(47,111,176,.18);outline:none}
+.icard{grid-area:inst;align-self:start;color:#fff;padding:18px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.icard[hidden]{display:none}
+.ihead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:12px}.ihead b{font:700 22px "Barlow Condensed",sans-serif}.ihead span{color:#a9c4d6;font-size:14px}
+.itabs{display:flex;gap:4px;padding:4px;border-radius:12px;background:rgba(0,0,0,.25);margin-bottom:12px}
+.itabs button{flex:1;min-height:40px;border:0;border-radius:9px;background:none;color:#c6d8e4;font:700 15px Barlow,sans-serif;cursor:pointer}
+.itabs button[aria-selected=true]{background:#fff;color:#0d3550;box-shadow:0 4px 12px -4px rgba(0,0,0,.4)}
+.ipanel ol{margin:0;padding-left:22px;display:grid;gap:7px;color:#e3eef5;font-size:15px}
+.ipanel[hidden]{display:none}
+.kk{display:inline-flex;align-items:center;gap:5px;padding:0 8px;border-radius:7px;background:rgba(236,106,69,.22);color:#ffc2ad;font-weight:700;white-space:nowrap}.kk svg{width:14px;height:14px}
+.irow{display:flex;align-items:center;gap:14px;margin-top:12px;flex-wrap:wrap}
+.ibtn{min-height:42px;padding:0 18px;border:0;border-radius:11px;background:var(--grad);color:#fff;font:700 15px Barlow,sans-serif;cursor:pointer}
+.ibtn[hidden]{display:none}
+.iguide{display:inline-block;margin-top:10px;color:#ffb398;font-weight:700;text-decoration:none}.irow .iguide{margin-top:0}
+@media(max-width:860px){.lwrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "card" "inst";gap:18px}
+ .lhead{text-align:center;align-self:auto}.lhead .llogo{width:68px;height:68px;margin:0 auto 10px;display:block}.lhead h1{font-size:44px}.ltag{margin:4px 0 0;font-size:15px}.feats{display:none}.lcard{padding:26px 20px}}
+/* header */
+.hd{background:radial-gradient(700px 300px at 85% -20%,rgba(236,106,69,.35),transparent 60%),radial-gradient(600px 260px at 0% 120%,rgba(20,160,140,.25),transparent 60%),linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(160deg,#0b3148,#071d2b);border-bottom:4px solid transparent;border-image:linear-gradient(90deg,#14a08c,#2f6fb0 45%,#ec6a45) 1}
+.hd h1{background:linear-gradient(180deg,#fff 35%,#bcd3e2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tb{border:0;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.07);box-shadow:0 0 0 1px rgba(255,255,255,.18) inset;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tb>div{border-color:rgba(255,255,255,.14)}
+.btn{border-radius:999px;border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.06);transition:background .15s,transform .15s}
+.btn:hover{background:rgba(255,255,255,.14)}
+.btn.pri{background:var(--grad);border-color:transparent;box-shadow:0 10px 22px -10px rgba(236,106,69,.8)}
+/* cards and meters */
+.card{border:1px solid light-dark(rgba(13,53,80,.08),rgba(255,255,255,.06));border-radius:18px;box-shadow:var(--glow)}
+.sum .card{padding:16px 18px;transition:transform .15s}
+.sum .card:first-child{background:linear-gradient(150deg,#0b3148,#0d3550);color:#fff;border:0}
+.sum .card:first-child p{color:#a9c4d6}.sum .card:first-child .num{color:#fff}
+.m .num{font-size:38px}
+.track{height:9px;background:light-dark(#e8edf1,#1a2833)}
+.track i{background:linear-gradient(90deg,#ff9a6e,#ec6a45)}
+.track i.full{background:linear-gradient(90deg,#3fcdb3,#14a08c)}
+.mh{color:var(--ink);font-size:20px;display:flex;align-items:center;gap:10px}
+.mh::after{content:"";flex:1;height:1px;background:var(--line)}
+/* chips and filters */
+.chip2{box-shadow:0 2px 6px -3px rgba(13,53,80,.25);transition:background .15s,color .15s}
+.chip2.on{background:linear-gradient(160deg,#0b3148,#0d3550);box-shadow:0 8px 18px -8px rgba(13,53,80,.7)}
+.bar input,.bar select,.ghost{border-radius:12px;box-shadow:0 2px 6px -4px rgba(13,53,80,.25)}
+/* table */
+.scroll{border-radius:18px;box-shadow:var(--glow);border-color:light-dark(rgba(13,53,80,.1),rgba(255,255,255,.06))}
+thead th{background:linear-gradient(180deg,#0f3d5c,#0d3550)}
+#mepwrap thead th.tt,#mepwrap thead th.tg2{background:linear-gradient(180deg,#0a2b42,#071d2b)!important}
+td.pc i{border-radius:7px}
+td.done i{background:linear-gradient(90deg,light-dark(#c9eee6,#0f3b35),light-dark(#dff6f1,#12443d))}
+td.part i{background:linear-gradient(90deg,light-dark(#fbd2c3,#4a261b),light-dark(#fde6dd,#552d20))}
+tbody tr:nth-child(even) td:not(.na):not(.tt){background-color:light-dark(#fafcfd,#0f1c26)}
+tbody tr:nth-child(even) td.v{background:light-dark(#fafcfd,#0f1c26)}
+td.tt{background:light-dark(#eaf1f7,#12212c)}
+/* popover, modals, toast */
+#pop{border-radius:18px;box-shadow:0 30px 70px -20px rgba(0,0,0,.45),0 0 0 1px rgba(13,53,80,.08)}
+.ok{background:var(--grad);box-shadow:0 8px 18px -8px rgba(236,106,69,.7)}
+.chips button.sel{background:linear-gradient(160deg,#0b3148,#0d3550)}
+.modal form{border-radius:22px;box-shadow:0 40px 90px -25px rgba(0,0,0,.6)}
+.toast{border-radius:14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45)}
+@media(prefers-reduced-motion:reduce){.btn,.chip2,.sum .card{transition:none}}
+body.locked #iosb{display:none!important}
+.sum{grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}
+.sum .card{gap:12px}.sum .num{font-size:36px}
 </style>
 </head>
 <body class="locked">
@@ -313,18 +392,48 @@ textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:
  </form>
 </div>
 <div id="login">
- <div class="lcard">
-  <img src="icon-192.png" alt="" class="llogo">
-  <h1>SBARC MEP</h1>
-  <p>MEP &amp; ARC progress tracker</p>
-  <form id="lf">
-   <label>Username<input id="lu" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
-   <label>Password<input id="lp" type="password" autocomplete="current-password" required></label>
-   <label class="rem"><input type="checkbox" id="lr" checked> Keep me signed in on this device</label>
-   <button class="ok" id="lbtn">Sign in</button>
-   <p class="lerr" id="lerr" role="alert"></p>
-  </form>
-  <button type="button" class="ghost instb" hidden>Install app on this device</button>
+ <div class="lwrap">
+  <div class="lhead">
+   <img src="icon-180.png" alt="" class="llogo">
+   <h1>SBARC MEP</h1>
+   <p class="ltag">MEP &amp; ARC progress tracker · SBARC villas, Al Khafji</p>
+   <ul class="feats">
+    <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>Live progress for every villa</li>
+    <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span>Edit and save from phone or PC</li>
+    <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><path d="M7 14h10v7H7z"/></svg></span>Print PDF reports in one tap</li>
+   </ul>
+  </div>
+  <div class="lcard">
+   <h2>Sign in</h2>
+   <p class="lsub">Use the username and password from your admin.</p>
+   <form id="lf">
+    <label>Username<input id="lu" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label>Password<input id="lp" type="password" autocomplete="current-password" required></label>
+    <label class="rem"><input type="checkbox" id="lr" checked> Keep me signed in on this device</label>
+    <button class="ok" id="lbtn">Sign in</button>
+    <p class="lerr" id="lerr" role="alert"></p>
+   </form>
+  </div>
+  <div class="icard" id="icard">
+   <div class="ihead"><b>Install the app</b><span>Opens full screen from your home screen</span></div>
+   <div class="itabs" role="tablist" aria-label="Device">
+    <button type="button" role="tab" data-it="ios" aria-selected="true">iPhone</button>
+    <button type="button" role="tab" data-it="and" aria-selected="false">Android</button>
+    <button type="button" role="tab" data-it="pc" aria-selected="false">Computer</button>
+   </div>
+   <div class="ipanel" data-ip="ios">
+    <ol><li>Open this page in <b>Safari</b></li><li>Tap <span class="kk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v8h14v-8"/></svg>Share</span></li><li>Tap <span class="kk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>Add to Home Screen</span> → <b>Add</b></li></ol>
+    <a class="iguide" href="install.html#ios">Illustrated guide →</a>
+   </div>
+   <div class="ipanel" data-ip="and" hidden>
+    <ol><li>Open this page in <b>Chrome</b></li><li>Tap <b>Install</b> below, or menu <span class="kk">⋮</span> → <b>Install app</b></li><li>The icon appears on your home screen</li></ol>
+    <div class="irow"><button type="button" class="ibtn instb">Install now</button><a class="iguide" href="install.html#android">Guide →</a></div>
+   </div>
+   <div class="ipanel" data-ip="pc" hidden>
+    <ol><li>Open this page in <b>Chrome</b> or <b>Edge</b></li><li>Click <b>Install</b> below, or the install icon in the address bar</li><li>Pin SBARC MEP to your taskbar</li></ol>
+    <div class="irow"><button type="button" class="ibtn instb">Install now</button><a class="iguide" href="install.html#computer">Guide →</a></div>
+   </div>
+  </div>
  </div>
 </div>
 <div class="modal" id="acc">
@@ -1197,6 +1306,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!dirty&&S
 let deferred=null;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+{const its=[...document.querySelectorAll('.itabs [data-it]')],showIt=k=>{its.forEach(t=>t.setAttribute('aria-selected',t.dataset.it===k));document.querySelectorAll('.ipanel').forEach(p=>p.hidden=p.dataset.ip!==k)};
+ its.forEach(t=>t.addEventListener('click',()=>showIt(t.dataset.it)));showIt(isIOS?'ios':/android/i.test(navigator.userAgent)?'and':'pc');if(standalone)$('#icard').hidden=true}
 try{if(isIOS&&!standalone&&!localStorage.getItem('sbarc-iosb'))$('#iosb').hidden=false}catch(e){if(isIOS&&!standalone)$('#iosb').hidden=false}
 $('#iosx').addEventListener('click',()=>{$('#iosb').hidden=true;try{localStorage.setItem('sbarc-iosb','1')}catch(e){}});
 document.querySelectorAll('.instb').forEach(b=>{b.hidden=standalone;b.addEventListener('click',async()=>{
