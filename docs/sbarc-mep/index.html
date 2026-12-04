@@ -121,7 +121,20 @@ td.rm{text-align:left;white-space:normal;min-width:320px;max-width:380px;font-si
 .ca em,.ca b{position:relative;font-style:normal}.ca em{font-size:12px;color:var(--mut)}.ca b{font-size:16px}
 .ca.na{background:var(--nabg)}.ca.na b{color:var(--red);font-size:14px}
 .vr{margin-top:10px;font-size:13px;color:var(--mut);cursor:pointer;line-height:1.35}
-@media(max-width:700px){.scroll{display:none}#cards{display:grid}}
+@media(max-width:700px){#cards{display:none!important}
+ #mepwrap table{font-size:13px}
+ #mepwrap th,#mepwrap td{padding:0 4px;height:40px}
+ #mepwrap thead th{font-size:11px;padding:6px 4px}
+ #mepwrap td.pc{min-width:58px;font-size:12.5px}
+ #mepwrap td.pc i{top:6px;bottom:6px}
+ #mepwrap td.v button{font-size:13px;gap:4px;min-height:40px}
+ #mepwrap td.v small{width:1.3em;font-size:11px}
+ #mepwrap td.tk{font-size:15px}
+ #mepwrap td.ov{min-width:70px}
+ #mepwrap td.tt{min-width:76px}#mepwrap td.tt b{font-size:17px}
+ #mepwrap td.rm{min-width:200px;font-size:12px}
+ #mepwrap .sb{font-size:9.5px;padding:0 4px;line-height:14px}
+ #mepwrap{max-height:calc(100dvh - 12px);border-radius:10px}}
 body.locked>header,body.locked>main{display:none}
 #login{display:none}
 body.locked #login{display:flex;min-height:100vh;min-height:100dvh;align-items:center;justify-content:center;padding:24px 16px;background:#0a2738;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:26px 26px}
