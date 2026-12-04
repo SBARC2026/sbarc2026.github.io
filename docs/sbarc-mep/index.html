@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SBARC</title>
 <meta name="theme-color" content="#0a1a33">
+<script>window.SBARC_BUILD="32";(function(){try{fetch(location.pathname+"?b="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/SBARC_BUILD="(\d+)"/);if(m&&m[1]!==window.SBARC_BUILD&&!sessionStorage.getItem("sbarc-up"+m[1])){sessionStorage.setItem("sbarc-up"+m[1],"1");if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(x){x.update()})});location.replace(location.pathname+"?v="+m[1])}}).catch(function(){})}catch(e){}})();</script>
 <script>try{var sk=localStorage.getItem("sbarc-skin");if(sk&&sk!=="navy")document.documentElement.setAttribute("data-skin",sk);if(sk==="pearl"||sk==="ivory"||sk==="marble")document.documentElement.setAttribute("data-tone","light")}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -854,6 +855,7 @@ body.pfsopen .tabbar{display:none}
 .plan::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(120% 90% at 50% 45%,transparent 60%,rgba(2,6,14,.55) 100%)}
 .plan .pkpi,.plan .pzoom,.plan .ptip,.plan .plegend{z-index:4}
 .plegend{position:relative}
+.mver{padding:8px 14px 4px;font-size:11.5px;color:var(--mut);text-align:right}
 </style>
 </head>
 <body class="locked">
@@ -897,6 +899,7 @@ body.pfsopen .tabbar{display:none}
      <label class="mi" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 7.9"/><path d="M12 21v-9M9 18l3 3 3-3"/></svg><span>Restore backup</span><input type="file" id="imp" accept=".json,application/json" hidden></label>
      <div class="msep"></div>
      <button class="mi danger" id="mout" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l5-5-5-5M15 12H3"/></svg><span>Sign out</span></button>
+     <div class="mver">SBARC version 32</div>
     </div>
    </div>
    <button class="btn icn out" id="hout" title="Sign out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l5-5-5-5M15 12H3"/></svg><span>Sign out</span></button>
