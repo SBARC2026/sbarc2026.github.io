@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-<script id="state" type="application/json">{"project":"SBARC · Al Khafji","scope":"Clusters 05-1, 05-4, 05-7 & 05-8","saved":"","updated":"","hist":{},"notes":{},"rows":[]}</script>
+<script id="state" type="application/json">{"project":"SBARC · Al Khafji","scope":"All 10 clusters · 05-1 to 05-10","saved":"","updated":"","hist":{},"notes":{},"rows":[]}</script>
 <style>
 /* VOICE: site-office precise — a progress board an engineer trusts and a PM prints.
    IDEA: an MEP drawing sheet — blueprint-grid header with a title block, the schedule below.
@@ -594,8 +594,7 @@ body.locked #login{position:relative;overflow-x:clip;overflow-y:visible;isolatio
    <div class="lmapin"><img src="zone3.webp" alt="Zone 3 site plan showing all SBARC villas, with the tracked clusters highlighted" width="2472" height="1981"></div>
    <figcaption>
     <b>Zone 3 site plan</b><span class="dim">10 clusters · 102 villas</span>
-    <span class="lg"><i class="t"></i>Tracked villas · 05-2 · 05-3 · 05-4 · 05-8</span>
-    <span class="lg"><i class="o"></i>Other villas</span>
+    <span class="lg"><i class="t"></i>All 102 villas tracked · 05-1 to 05-10</span>
     <span class="lg"><i class="b"></i>Zone boundary</span>
    </figcaption>
   </figure>
@@ -1128,7 +1127,7 @@ const tgt=(r,d)=>{const n=days(r,d);return 'Target '+esc(fmt(r.g))+(ovr(r)>=100?
 const status=r=>{if(r.p.some(x=>x<0))return'blocked';const o=ovr(r);return o>=100?'done':o===0?'none':'prog'};
 const stats=rows=>{const n=rows.length||1;const a=ACTS.map((_,k)=>{const q=rows.filter(r=>r.p[k]>=0);return q.length?q.reduce((s,r)=>s+r.p[k],0)/q.length:0});const d=ACTS.map((_,k)=>rows.filter(r=>r.p[k]>=100).length);
  return{a,d,o:rows.length?Math.round(rows.reduce((s,r)=>s+ovr(r),0)/rows.length):0,ready:rows.filter(r=>ready(r)&&status(r)!=='done').length,hold:rows.filter(r=>status(r)==='blocked').length,none:rows.filter(r=>status(r)==='none').length,done:rows.filter(r=>status(r)==='done').length}};
-const crank=c=>{const m=String(c).match(/05-0?(\d+)/);const n=m?+m[1]:99;return n===1||n===7?0:n===8?1:n===4?2:3};
+const crank=c=>{const m=String(c).match(/05-0?(\d+)/);const n=m?+m[1]:99;return n===1||n===7?0:n===8?1:n===4?2:2+n};
 const shown=()=>S.rows.map((r,i)=>({r,i})).sort((x,y)=>crank(x.r.c)-crank(y.r.c)||x.i-y.i).filter(({r})=>(!F.q||r.v.toLowerCase().includes(F.q))&&(!F.c||r.c===F.c)&&(!F.z||r.z===F.z)&&(!F.sub||(r.u||[]).includes(F.sub))&&(!F.s||(F.s==='late'?late(r):F.s==='ready'?ready(r)&&status(r)!=='done':status(r)===F.s)));
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
 const cls=x=>x<0?'na':x>=100?'done':x>0?'part':'zero';
