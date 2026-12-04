@@ -293,6 +293,33 @@ td.tt{background:light-dark(#eaf1f7,#12212c)}
 .toast{border-radius:14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45)}
 @media(prefers-reduced-motion:reduce){.btn,.chip2,.sum .card{transition:none}}
 body.locked #iosb{display:none!important}
+/* sign-in: full site plan showcase */
+#login::before{display:none!important}
+#login::after{background:radial-gradient(120% 100% at 50% 40%,transparent 55%,rgba(3,14,24,.75) 100%)!important}
+body.locked #login{align-items:center;overflow-x:clip;overflow-y:visible}
+.lwrap{width:min(1320px,100%);grid-template-columns:minmax(0,430px) minmax(0,1fr);grid-template-areas:"head map" "card map" "inst map";gap:16px 44px;align-items:start}
+.lhead{align-self:auto}.lhead .llogo{width:68px;height:68px;margin:0 0 12px}
+.lhead h1{font-size:clamp(40px,4.6vw,60px)}.ltag{margin:6px 0 0;font-size:15.5px}
+.feats{display:none}
+.lcard{padding:26px 24px}.lcard h2{font-size:28px}.lsub{margin:2px 0 16px}
+.icard{padding:16px}
+.lmap{grid-area:map;align-self:start;position:sticky;top:clamp(16px,3vh,32px);margin:0;display:flex;flex-direction:column;gap:14px;min-width:0}
+.lmapin{position:relative;border-radius:28px;padding:clamp(10px,1.6vw,22px);background:radial-gradient(80% 70% at 50% 45%,rgba(20,160,140,.14),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));box-shadow:0 0 0 1px rgba(255,255,255,.09) inset,0 40px 90px -30px rgba(0,0,0,.7)}
+.lmapin::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(63,224,196,.55),rgba(59,130,200,.25) 45%,rgba(255,122,72,.5));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.lmap img{display:block;width:100%;height:auto;max-height:calc(100vh - 190px);max-height:calc(100dvh - 190px);object-fit:contain;animation:mapfloat 10s ease-in-out infinite alternate}
+@keyframes mapfloat{from{transform:translateY(-5px) scale(1)}to{transform:translateY(5px) scale(1.012)}}
+.lmap figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;color:#a9c4d6;font-size:13.5px;padding:0 6px}
+.lmap figcaption b{color:#fff;font:700 16px Outfit,Barlow,sans-serif}
+.lmap .dim{color:#7f9bb0;margin-right:auto}
+.lg{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.lg i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.lg .t{background:#3fe0c4;box-shadow:0 0 10px 2px rgba(63,224,196,.6)}
+.lg .o{background:#4f8fd6;box-shadow:0 0 8px 1px rgba(79,143,214,.5)}
+.lg .b{background:#ff7a48;box-shadow:0 0 8px 1px rgba(255,122,72,.55);height:4px;border-radius:2px;width:16px}
+@media(max-width:1100px){.lwrap{grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:16px 28px}}
+@media(max-width:860px){.lwrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "map" "card" "inst";gap:16px}.lmap{position:static}
+ .lmap img{max-height:46vh}.lmapin{border-radius:22px;padding:8px}.lmap figcaption{justify-content:center;font-size:12.5px;gap:6px 12px}.lmap .dim{margin-right:0}}
+@media(prefers-reduced-motion:reduce){.lmap img{animation:none}}
 /* header actions: settings menu + sign out */
 .acts{align-items:center}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -367,7 +394,7 @@ h1,h2,.num{letter-spacing:-.01em}
 @media(max-width:600px){.bmark{width:44px;height:44px}.hd h1.brand{gap:10px}}
 .sum .card .num{font-size:32px}.sum .ring{width:50px;height:50px}.sum p{font-size:13px}
 /* login background: Zone 3 site plan as a night blueprint */
-body.locked #login{position:relative;overflow:hidden;isolation:isolate}
+body.locked #login{position:relative;overflow-x:clip;overflow-y:visible;isolation:isolate}
 #login::before{content:"";position:absolute;inset:-6%;z-index:-1;background:url(zone3.webp) 88% 55%/auto 118% no-repeat;opacity:.7;animation:plandrift 70s ease-in-out infinite alternate;transform-origin:60% 45%}
 #login::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 50% 50%,transparent 45%,rgba(4,16,27,.85) 100%),linear-gradient(90deg,rgba(6,25,42,.86),rgba(6,25,42,.55) 38%,rgba(6,25,42,.12) 62%,rgba(6,25,42,.3))}
 @keyframes plandrift{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.1) translate(-1.5%,1%)}}
@@ -500,6 +527,15 @@ body.locked #login{position:relative;overflow:hidden;isolation:isolate}
     <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><path d="M7 14h10v7H7z"/></svg></span>Print PDF reports in one tap</li>
    </ul>
   </div>
+  <figure class="lmap">
+   <div class="lmapin"><img src="zone3.webp" alt="Zone 3 site plan showing all SBARC villas, with the tracked clusters highlighted" width="2472" height="1981"></div>
+   <figcaption>
+    <b>Zone 3 site plan</b><span class="dim">10 clusters · 102 villas</span>
+    <span class="lg"><i class="t"></i>Tracked villas · 05-2 · 05-3 · 05-4 · 05-8</span>
+    <span class="lg"><i class="o"></i>Other villas</span>
+    <span class="lg"><i class="b"></i>Zone boundary</span>
+   </figcaption>
+  </figure>
   <div class="lcard">
    <h2>Sign in</h2>
    <p class="lsub">Use the username and password from your admin.</p>
@@ -511,7 +547,6 @@ body.locked #login{position:relative;overflow:hidden;isolation:isolate}
     <p class="lerr" id="lerr" role="alert"></p>
    </form>
   </div>
-  <div class="lplan" style="grid-area:auto"><b>Zone 3 site plan</b><span>·</span><i></i><span>Tracked clusters 05-2 · 05-3 · 05-4 · 05-8</span></div>
   <div class="icard" id="icard">
    <div class="ihead"><b>Install the app</b><span>Opens full screen from your home screen</span></div>
    <div class="itabs" role="tablist" aria-label="Device">
