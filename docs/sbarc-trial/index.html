@@ -724,6 +724,58 @@ tr.cgrp .gin>*{flex:none}
 .tgrow input{max-width:170px}
 .sumbig{width:100%;padding:14px!important;font-size:16px!important}
 @media(max-width:700px){.blk{padding:10px 16px}.blk-row{grid-template-columns:1fr}.imp-sum{grid-template-columns:1fr 1fr}.trialbar{font-size:10.5px;letter-spacing:.06em}}
+
+/* ===== trial 2 ===== */
+.pmode{margin-left:auto;display:flex;gap:4px;background:var(--nabg);padding:4px;border-radius:999px}
+.pmode button{border:0;background:none;color:var(--mut);font:700 13px Barlow,sans-serif;padding:6px 14px;border-radius:999px;cursor:pointer}
+.pmode button.on{background:linear-gradient(160deg,var(--navym,#13305a),var(--navyd,#050f22));color:#fff}
+.plan{position:relative;border-radius:22px;overflow:hidden;background:radial-gradient(90% 80% at 50% 40%,#12305a,#050f22);box-shadow:0 30px 60px -30px rgba(5,15,34,.8),0 0 0 1px color-mix(in srgb,var(--gold2,#e0b95c) 30%,transparent)}
+.planscroll{overflow:auto;max-height:78vh;scrollbar-width:thin}
+.planin{position:relative;width:100%;transition:width .25s}
+.planin img{display:block;width:100%;height:auto;filter:grayscale(1) brightness(.5) contrast(1.1)}
+#plansvg{position:absolute;inset:0;width:100%;height:100%}
+.pv{cursor:pointer;outline:none}
+.pv polygon{stroke:rgba(255,255,255,.55);stroke-width:3;opacity:.92;transition:opacity .2s,stroke-width .2s;filter:drop-shadow(0 0 6px rgba(0,0,0,.4))}
+.pv:hover polygon,.pv:focus polygon{stroke:#fff;stroke-width:6;opacity:1}
+.pv.off polygon{opacity:.16}.pv.off text{opacity:.25}
+.pv text{fill:#fff;text-anchor:middle;font-family:Outfit,system-ui,sans-serif;pointer-events:none;paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:4px}
+.pl1{font-size:16px;font-weight:600;opacity:.9}.pl2{font-size:21px;font-weight:800}
+.psnag{fill:#ff9f1c;stroke:#fff;stroke-width:3}.phold{fill:#fff;stroke:#d2453b;stroke-width:4}
+.pzoom{position:absolute;top:12px;right:12px;z-index:2;display:grid;gap:6px}
+.pzoom button{width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(5,15,34,.75);color:#fff;font-size:22px;cursor:pointer;backdrop-filter:blur(6px)}
+.plegend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 18px;color:rgba(255,255,255,.75);font-size:12.5px;background:rgba(5,15,34,.6);border-top:1px solid rgba(255,255,255,.08)}
+.plegend .grad{display:inline-block;width:120px;height:8px;border-radius:8px;background:linear-gradient(90deg,#ec6a45,#e0b95c,#34c38f)}
+.lg2{display:inline-flex;align-items:center;gap:6px}.lg2 b{width:12px;height:12px;border-radius:3px;display:inline-block}.lg2 b.dot{border-radius:50%;border:2px solid #fff}
+.dxs{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.dxs h3{margin:0 0 8px;font:800 16px Outfit,system-ui,sans-serif}
+.snlist{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.sn{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.sn.done{opacity:.6}.sn.done .snb b{text-decoration:line-through}
+.snck{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid color-mix(in srgb,var(--teal) 70%,var(--line));background:none;color:#fff;font-weight:900;cursor:pointer;padding:0}
+.sn.done .snck{background:var(--teal);border-color:var(--teal)}
+.snb{flex:1;min-width:0;display:grid;gap:2px}.snb b{font-weight:600;font-size:14.5px}.snb small{color:var(--mut);font-size:12px}
+.snph{display:flex;gap:6px;margin-top:4px}.snph img{width:54px;height:40px;object-fit:cover;border-radius:6px;cursor:pointer;background:var(--nabg)}
+.snpb,.sndel{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:9px;min-width:32px;height:32px;cursor:pointer;color:var(--ink);font-size:15px}
+.sndel.arm{color:#c0392b;border-color:#c0392b;font-size:12px;font-weight:700;padding:0 8px}
+.snempty{color:var(--mut);font-size:14px;list-style:none}
+.snadd{display:grid;grid-template-columns:1fr 170px;gap:8px}
+.snadd #snt{grid-column:1/-1}.snadd #snok{grid-column:2}
+.phgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.phb{border:0;padding:0;background:none;cursor:pointer;display:grid;gap:3px;text-align:left}
+.phb img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--nabg)}
+.phb small{color:var(--mut);font-size:11.5px}
+.phadd{aspect-ratio:4/3;border:2px dashed color-mix(in srgb,var(--gold2,#e0b95c) 60%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--gold2,#e0b95c) 8%,transparent);color:var(--ink);font:700 13px Barlow,sans-serif;cursor:pointer;display:grid;place-content:center;gap:2px}
+.phadd span{font-size:26px;line-height:1;color:var(--gold3,#c49a3f)}
+.phstat{margin:8px 0 0;color:var(--mut);font-size:13px}
+.phvf{width:min(980px,100%)!important;padding:14px!important}
+#phimg{width:100%;max-height:72vh;object-fit:contain;border-radius:12px;background:#000;min-height:120px}
+#phcap{margin:8px 2px 0;color:var(--mut);font-size:14px}
+.blk-bar.snbar i{background:linear-gradient(90deg,#ffc46b,#ff9f1c)}
+.blk-chip em{font-style:normal;margin-left:4px;opacity:.7}
+.snsum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:6px 0 10px}
+.snsum div{background:var(--nabg);border-radius:14px;padding:10px 12px}.snsum b{display:block;font:800 24px/1 Outfit,system-ui,sans-serif;color:var(--ink)}.snsum span{font-size:12px;color:var(--mut)}
+#dlg form{max-height:calc(100dvh - 40px);overflow:auto}
+@media(max-width:700px){.pmode{margin-left:0}.planin img{min-height:240px}.snadd{grid-template-columns:1fr}.snadd #snok{grid-column:1}.plegend .grad{width:80px}}
 </style>
 </head>
 <body class="locked">
@@ -784,7 +836,12 @@ tr.cgrp .gin>*{flex:none}
   <div class="meters" id="meters"></div>
   <div class="sech"><h2>What is holding villas</h2><span class="sechs">Delay reasons set on each villa</span></div>
   <div class="blk" id="blk"></div>
+  <div class="sech"><h2>Open snags</h2><span class="sechs">By trade · tap a villa to see its snags and photos</span></div>
+  <div class="blk" id="snp"></div>
 
+  <div class="sech"><h2>Site plan</h2><span class="sechs">Villas coloured by progress · tap a villa to open it</span><div class="pmode" role="group" aria-label="Colour by"><button type="button" data-pm="t" class="on">Overall</button><button type="button" data-pm="m">MEP</button><button type="button" data-pm="a">ARC</button></div></div>
+  <div class="plan"><div class="pzoom"><button type="button" data-pz="1" aria-label="Zoom in">＋</button><button type="button" data-pz="-1" aria-label="Zoom out">−</button></div><div class="planscroll"><div class="planin" id="planin"><img src="zone3.webp" alt="" width="2472" height="1981"><svg id="plansvg" viewBox="0 0 2472 1981" aria-label="Site plan with villas"></svg></div></div>
+   <div class="plegend"><span>0%</span><i class="grad"></i><span>100%</span><span class="lg2"><b style="background:#14a08c"></b>Complete</span><span class="lg2"><b style="background:#d2453b"></b>On hold</span><span class="lg2"><b style="background:#8a97a5"></b>Not started</span><span class="lg2"><b class="dot" style="background:#ff9f1c"></b>Open snags</span><span class="lg2"><b class="dot" style="background:#fff"></b>Delay reason</span></div></div>
   <div class="sech"><h2>Clusters</h2><span class="sechs">Tap to select one or more</span><button type="button" class="secall" id="call">Show all</button></div>
   <div class="cgrid" id="cgrid" role="group" aria-label="Clusters overview"></div>
   <div class="chiprow" role="group" aria-label="Cluster"><span>Cluster</span><div id="cchips" style="display:contents"></div></div>
@@ -842,6 +899,11 @@ tr.cgrp .gin>*{flex:none}
   <div class="row2"><label>Target date<input id="dg" type="date"></label><label>ARC open items<input id="doi" type="number" min="0" inputmode="numeric"></label></div>
   <label>Hold / delay reason<select id="dhr"><option value="">None</option><option>Material</option><option>Manpower</option><option>Design / RFI</option><option>Access / handover</option><option>MEP clash</option><option>Client / consultant</option><option>Other</option></select></label>
   <label>Remarks<textarea id="dn" placeholder="Pending items, subcontractor, issues…"></textarea></label>
+  <div id="dlgx" hidden>
+   <div class="dxs"><h3 id="snh">Snags</h3><ul id="snlist" class="snlist"></ul>
+    <div id="snform"><div id="snadd" class="snadd"><input id="snt" placeholder="Describe the snag, e.g. crack in living room ceiling"><select id="sntr" aria-label="Trade"><option>Civil</option><option>Finishing</option><option>Painting</option><option>Gypsum</option><option>Tiling / marble</option><option>Doors / joinery</option><option>Aluminium / windows</option><option>MEP – HVAC</option><option>MEP – Plumbing</option><option>MEP – Electrical</option><option>External works</option><option>Other</option></select><input id="snown" placeholder="Owner / subcontractor"><button type="button" class="ok" id="snok">Add snag</button></div></div></div>
+   <div class="dxs"><h3 id="phh">Photos</h3><div id="phgrid" class="phgrid"></div><p id="phstat" class="phstat" hidden></p></div>
+  </div>
   <div class="mact"><button type="button" class="ghost del" id="ddel">Delete villa</button><button type="button" class="ghost" id="dx">Cancel</button><button class="ok">Save</button></div>
  </form>
 </div>
@@ -941,6 +1003,8 @@ tr.cgrp .gin>*{flex:none}
   <label>WhatsApp message<textarea id="sumtxt" rows="9"></textarea></label>
   <div class="mact"><button type="button" class="ghost" id="sumx">Close</button><button type="button" class="ghost" id="sumcp">Copy text</button><button type="button" class="ok" id="sumwa">Send on WhatsApp</button></div>
  </form></div>
+<div class="modal" id="phv"><form onsubmit="return false" class="phvf"><img id="phimg" alt="Villa photo"><p id="phcap"></p><div class="mact"><button type="button" class="ghost del" id="phdel">Remove photo</button><button type="button" class="ok" id="phx">Close</button></div></form></div>
+<input type="file" id="phfile" accept="image/*" multiple hidden>
 <div class="modal" id="ig">
  <form onsubmit="return false">
   <h2>Install SBARC</h2>
@@ -1572,6 +1636,80 @@ $('#impbtn').addEventListener('click',()=>{const m=$('#menu');if(m)m.hidden=true
 $('#tgbtn').addEventListener('click',()=>{const m=$('#menu');if(m)m.hidden=true;openTg()});
 $('#teambtn').addEventListener('click',()=>{const m=$('#menu');if(m)m.hidden=true;$('#accbtn').click()});
 
+const PLAN_P={"R4-04":[1659,449,1622,515,1661,537,1698,471],"R2-07":[1452,459,1424,511,1476,540,1505,488],"R6-04":[1508,490,1478,542,1531,571,1560,519],"R2-06":[1582,506,1553,559,1605,588,1634,536],"R2-05":[1689,512,1660,564,1712,594,1741,541],"R4-11":[652,545,616,611,654,633,691,567],"R6-08":[694,569,665,621,717,651,746,598],"R1-02":[1404,545,1367,611,1406,633,1443,567],"R2-08":[1446,569,1417,622,1469,651,1498,598],"R2-19":[579,595,550,647,602,676,632,624],"R2-21":[684,636,655,689,707,718,736,665],"R5-19":[530,682,501,733,553,763,583,711],"R4-07":[1361,622,1324,687,1363,709,1400,644],"R5-18":[803,630,774,683,826,712,855,660],"R2-16":[750,673,736,697,742,706,747,698,750,708,736,710,734,701,721,726,772,755,802,703],"R6-06":[890,679,861,732,912,761,942,709],"R4-05":[1544,653,1508,718,1547,740,1583,674],"R3-08":[499,737,470,789,522,818,552,766],"R5-20":[637,750,608,802,661,831,690,779],"R1-06":[974,727,952,766,1017,803,1039,764],"R2-18":[879,747,850,799,902,828,932,776],"R1-05":[1304,722,1283,761,1348,798,1370,759],"R1-07":[950,769,928,808,993,845,1015,805],"R2-12":[1281,764,1251,816,1304,845,1333,793],"R3-07":[1074,783,1045,836,1096,865,1126,813],"R1-08":[784,797,748,862,787,884,823,819],"R4-09":[926,811,904,850,970,887,992,848],"R4-10":[835,825,817,855,835,863,816,868,814,860,798,889,834,911,873,848],"R6-05":[1013,925,1012,985,1072,985,1072,926],"R2-22":[1013,1033,1014,1092,1073,1091,1073,1032],"R5-23":[761,1043,704,1059,720,1117,777,1101],"R2-15":[1076,926,1076,985,1135,986,1135,926],"R3-06":[1462,1002,1402,1003,1403,1062,1462,1062],"R3-09":[1209,1050,1149,1051,1150,1110,1209,1110],"R2-27":[1376,1067,1377,1126,1436,1125,1436,1066],"R4-13":[1135,1114,1135,1159,1210,1158,1209,1114],"R6-02":[1424,1154,1425,1213,1484,1213,1484,1153],"R2-24":[994,1158,995,1218,1054,1217,1053,1158],"R4-03":[1384,1169,1310,1170,1310,1214,1385,1214],"R2-03":[1547,1143,1488,1144,1488,1203,1548,1203],"R6-11":[841,1185,784,1201,800,1258,857,1242],"R1-12":[577,1239,540,1304,579,1326,616,1261],"R2-28":[1742,908,1696,946,1734,993,1780,955],"R5-08":[1608,926,1572,956,1578,962,1568,972,1600,1010,1647,972],"R5-09":[1637,985,1590,1023,1629,1069,1675,1031],"R5-11":[1600,1053,1554,1091,1592,1138,1638,1100],"R2-04":[1551,1152,1552,1212,1611,1211,1610,1152],"R5-06":[1851,963,1805,1001,1843,1047,1889,1009],"R5-07":[1791,990,1744,1028,1783,1074,1829,1036],"R5-10":[1683,1040,1637,1079,1676,1125,1722,1086],"R4-02":[1736,1079,1678,1127,1707,1162,1764,1114],"R5-12":[1327,1097,1267,1098,1268,1157,1327,1157],"R5-24":[684,1229,627,1244,643,1302,700,1286],"R6-01":[1894,901,1848,940,1886,986,1932,948],"R4-01":[1538,979,1527,988,1560,1007,1552,1019,1514,999,1480,1027,1509,1062,1566,1014],"R3-01":[1991,856,1962,907,2014,937,2044,885],"R3-11":[1681,876,1635,915,1673,961,1719,923],"R5-13":[1267,1035,1267,1094,1327,1093,1326,1034],"R4-16":[843,1134,771,1154,783,1197,855,1177],"R6-10":[990,1158,931,1159,931,1218,991,1218],"R5-04":[1936,824,1907,876,1959,906,1988,853],"R5-05":[1853,853,1807,892,1846,938,1892,899],"R1-01":[1569,1016,1511,1064,1540,1099,1598,1051],"R5-21":[1136,1031,1077,1032,1077,1091,1136,1091],"R2-02":[1730,836,1683,874,1721,920,1768,882],"R5-15":[1486,854,1457,906,1506,933,1538,883],"R2-14":[1174,864,1144,916,1197,945,1226,893],"R2-23":[867,1126,867,1186,927,1185,926,1126],"R4-08":[1433,850,1417,879,1424,884,1429,879,1431,885,1448,879,1451,888,1417,891,1415,882,1397,915,1436,937,1472,872],"R5-22":[926,1053,866,1054,867,1113,926,1113],"R3-10":[533,1187,504,1239,556,1268,586,1216],"R2-26":[745,1211,688,1227,704,1285,761,1269],"R5-01":[1378,819,1349,871,1401,900,1430,848],"R6-03":[1339,1004,1339,1063,1399,1062,1398,1003],"R1-11":[585,1095,564,1134,629,1170,651,1131],"R4-15":[562,1137,540,1176,605,1212,627,1173],"R3-03":[1844,751,1815,803,1868,832,1896,780],"R3-02":[2018,654,1980,720,2048,758,2086,692],"R3-04":[1798,805,1752,843,1790,889,1837,851],"R2-13":[1326,862,1297,914,1349,944,1378,891],"R5-16":[945,887,915,939,967,969,997,917],"R6-09":[950,1033,950,1093,1010,1092,1009,1033],"R5-03":[1875,696,1846,748,1899,777,1928,725],"R2-11":[1522,791,1493,843,1545,872,1574,820],"R3-05":[1250,819,1221,872,1273,900,1302,849],"R2-25":[832,1062,775,1078,790,1135,848,1119],"R2-09":[1579,689,1550,742,1602,771,1631,719],"R5-17":[1129,814,1100,867,1152,896,1181,844],"R2-17":[876,849,847,901,899,930,929,878],"R4-14":[696,1046,653,1058,673,1130,716,1118],"R1-04":[1499,734,1462,799,1501,821,1538,756],"R4-06":[1456,711,1420,776,1459,798,1495,732],"R6-07":[737,751,708,803,760,832,790,780],"R1-09":[602,813,580,852,645,889,667,850],"R2-10":[1658,567,1629,620,1681,649,1710,597],"R5-14":[1630,645,1600,697,1653,726,1682,674],"R2-01":[1403,645,1374,698,1426,727,1455,675],"R4-12":[661,708,640,747,705,783,726,744],"R2-20":[537,799,508,852,560,881,589,829],"R1-03":[1502,629,1466,694,1505,716,1541,650],"R5-02":[2007,772,2087,772,2087,852,2007,852],"R1-10":[1083,1163,1163,1163,1163,1243,1083,1243]};
+
+/* ===================== TRIAL 2: site plan · snags · photos ===================== */
+/* ---- site plan ---- */
+let PMODE='t',PZOOM=1;
+const pval=r=>PMODE==='m'?ovr(r):PMODE==='a'?aov(r):tot(r);
+function pcol(r){const v=pval(r);if(v==null)return'#5b6b7a';if(r.p.some(x=>x<0)&&PMODE!=='a')return'#d2453b';if(v>=100)return'#14a08c';if(v<=0)return'#8a97a5';
+ const t=v/100,a=[236,106,69],b=[224,185,92],c=[52,195,143];const m=(x,y,k)=>Math.round(x+(y-x)*k);const q=t<.5?[0,1,2].map(i=>m(a[i],b[i],t*2)):[0,1,2].map(i=>m(b[i],c[i],(t-.5)*2));return`rgb(${q})`}
+function renderPlan(list){const svg=$('#plansvg');if(!svg)return;const vis=new Set(list.map(x=>x.r.v));
+ svg.innerHTML=S.rows.map((r,i)=>{const p=PLAN_P[r.v];if(!p)return'';let cx=0,cy=0;const n=p.length/2;for(let k=0;k<p.length;k+=2){cx+=p[k];cy+=p[k+1]}cx/=n;cy/=n;const v=pval(r),on=vis.has(r.v);
+  return`<g class="pv${on?'':' off'}" data-e="${i}" tabindex="0" role="button" aria-label="Villa ${esc(r.v)} ${v==null?'':v+'%'}"><polygon points="${p.join(',')}" style="fill:${pcol(r)}"/><text x="${cx}" y="${cy-4}" class="pl1">${esc(r.v)}</text><text x="${cx}" y="${cy+19}" class="pl2">${v==null?'—':v+'%'}</text>${r.hr?`<circle cx="${cx+34}" cy="${cy-32}" r="10" class="phold"/>`:''}${(r.sn||[]).some(s=>!s.done)?`<circle cx="${cx-34}" cy="${cy-32}" r="10" class="psnag"/>`:''}</g>`}).join('')}
+document.addEventListener('click',e=>{const g=e.target.closest('#plansvg .pv');if(g)openDlg(+g.dataset.e);const m=e.target.closest('[data-pm]');if(m){PMODE=m.dataset.pm;document.querySelectorAll('[data-pm]').forEach(x=>x.classList.toggle('on',x===m));render()}
+ const z=e.target.closest('[data-pz]');if(z){PZOOM=Math.min(3,Math.max(1,PZOOM+(+z.dataset.pz)*.5));$('#planin').style.width=(PZOOM*100)+'%'}});
+document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('#plansvg .pv');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openDlg(+g.dataset.e)}});
+
+/* ---- snags ---- */
+const TRADES=['Civil','Finishing','Painting','Gypsum','Tiling / marble','Doors / joinery','Aluminium / windows','MEP – HVAC','MEP – Plumbing','MEP – Electrical','External works','Other'];
+const sid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const syncOI=r=>{if(r.sn&&r.sn.length)r.oi=r.sn.filter(s=>!s.done).length};
+function renderDlgExtra(){const box=$('#dlgx');if(!box)return;if(dlgI<0){box.hidden=true;return}box.hidden=false;const r=S.rows[dlgI],sn=r.sn||[],open=sn.filter(s=>!s.done).length,canE=!!(SES&&SES.role!=='viewer');
+ $('#snh').textContent=`Snags · ${open} open${sn.length>open?` · ${sn.length-open} closed`:''}`;
+ $('#snlist').innerHTML=sn.length?sn.map(s=>`<li class="sn${s.done?' done':''}"><button type="button" class="snck" data-snt="${s.id}" ${canE?'':'disabled'} aria-label="${s.done?'Reopen':'Close'} snag">${s.done?'✓':''}</button><div class="snb"><b>${esc(s.t)}</b><small>${esc(s.tr||'')}${s.own?' · '+esc(s.own):''} · ${fmtS(s.d)}${s.done&&s.cd?' · closed '+fmtS(s.cd):''}</small>${(r.ph||[]).filter(p=>p.s===s.id).length?`<span class="snph">${(r.ph||[]).filter(p=>p.s===s.id).map(p=>`<img data-ph="${p.id}" alt="Snag photo">`).join('')}</span>`:''}</div>${canE?`<button type="button" class="snpb" data-snp="${s.id}" title="Add photo to this snag" aria-label="Add photo to this snag">📷</button><button type="button" class="sndel" data-snd="${s.id}" aria-label="Delete snag">×</button>`:''}</li>`).join(''):'<li class="snempty">No snags recorded for this villa.</li>';
+ $('#snadd').hidden=!canE;
+ const ph=(r.ph||[]);$('#phh').textContent=`Photos · ${ph.length}`;
+ $('#phgrid').innerHTML=ph.map(p=>`<button type="button" class="phb" data-pv="${p.id}"><img data-ph="${p.id}" alt="Villa photo ${fmtS(p.d)}"><small>${fmtS(p.d)}${p.s?' · snag':''}</small></button>`).join('')+(canE?`<button type="button" class="phadd" id="phaddb"><span>＋</span>Add photo</button>`:'');
+ if(!ph.length&&!canE)$('#phgrid').innerHTML='<p class="snempty">No photos yet.</p>';
+ loadThumbs(box)}
+$('#snform').addEventListener('click',e=>{if(!e.target.closest('#snok'))return;const t=$('#snt').value.trim();if(!t){$('#snt').focus();return}const r=S.rows[dlgI];
+ change(()=>{r.sn=r.sn||[];r.sn.push({id:sid(),t,tr:$('#sntr').value,own:$('#snown').value.trim(),d:today(),done:0});syncOI(r)});$('#snt').value='';$('#snown').value='';renderDlgExtra()});
+$('#dlgx').addEventListener('click',e=>{const r=S.rows[dlgI];if(!r)return;
+ const ck=e.target.closest('[data-snt]');if(ck){change(()=>{const s=r.sn.find(x=>x.id===ck.dataset.snt);s.done=s.done?0:1;s.cd=s.done?today():'';syncOI(r)});renderDlgExtra();return}
+ const dl=e.target.closest('[data-snd]');if(dl){if(!confirmSoft(dl))return;change(()=>{r.sn=r.sn.filter(x=>x.id!==dl.dataset.snd);syncOI(r)});renderDlgExtra();return}
+ const sp=e.target.closest('[data-snp]');if(sp){PHFOR=sp.dataset.snp;$('#phfile').click();return}
+ if(e.target.closest('#phaddb')){PHFOR='';$('#phfile').click();return}
+ const pv=e.target.closest('[data-pv]');if(pv){openPhoto(pv.dataset.pv);return}
+ const im=e.target.closest('.snph img');if(im){openPhoto(im.dataset.ph)}});
+function confirmSoft(b){if(b.dataset.arm){return true}b.dataset.arm=1;b.textContent='Delete?';b.classList.add('arm');setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent='×';b.classList.remove('arm')}},2500);return false}
+function renderSnags(list){const el=$('#snp');if(!el)return;const rows=list.map(x=>x.r);const all=[];rows.forEach(r=>(r.sn||[]).forEach(s=>{if(!s.done)all.push({r,s})}));
+ const closed=rows.reduce((t,r)=>t+(r.sn||[]).filter(s=>s.done).length,0);
+ if(!all.length){el.innerHTML=`<div class="blk-empty"><b>${closed?`All ${closed} recorded snags are closed.`:'No snags recorded yet.'}</b> Open a villa and add snags with a trade, an owner and a photo — they appear here by trade.</div>`;return}
+ const by={};all.forEach(o=>{(by[o.s.tr||'Other']=by[o.s.tr||'Other']||[]).push(o)});const ks=Object.keys(by).sort((a,b)=>by[b].length-by[a].length),mx=Math.max(...ks.map(k=>by[k].length));
+ el.innerHTML=`<div class="snsum"><div><b>${all.length}</b><span>open snags</span></div><div><b>${new Set(all.map(o=>o.r.v)).size}</b><span>villas affected</span></div><div><b>${closed}</b><span>closed</span></div></div>`+ks.map(k=>`<div class="blk-row"><div class="blk-h"><b>${esc(k)}</b><span>${by[k].length} open</span></div><div class="blk-bar snbar"><i style="width:${by[k].length/mx*100}%"></i></div><div class="blk-v">${[...new Map(by[k].map(o=>[o.r.v,o.r])).values()].map(r=>`<button type="button" class="blk-chip" style="--cc:${ccol(r.c)}" data-e="${S.rows.indexOf(r)}">${esc(r.v)} <em>${by[k].filter(o=>o.r===r).length}</em></button>`).join('')}</div></div>`).join('')}
+
+/* ---- photos (encrypted, stored in the repository) ---- */
+const PHDIR='docs/sbarc-trial/photos';let PHFOR='';const PHC=new Map();
+const phApi=id=>`https://api.github.com/repos/${REPO}/contents/${PHDIR}/${id}.bin`;
+async function shrink(file,max,q){let bm;try{bm=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){bm=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=URL.createObjectURL(file)})}
+ const s=Math.min(1,max/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+ const b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));return new Uint8Array(await b.arrayBuffer())}
+async function putBin(id,bytesB64,msg){const p=await fetch(phApi(id),{method:'PUT',headers:{Authorization:'Bearer '+SES.tok,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify({message:msg,content:bytesB64,branch:BRANCH})});if(!p.ok)throw new Error(p.status===401||p.status===403?'token':'net')}
+async function addPhoto(file){if(!SES||!SES.tok){toast('Your account can view only — photos need edit access');return}const r=S.rows[dlgI];if(!r)return;
+ const st=$('#phstat');st.hidden=false;st.textContent='Preparing photo…';
+ try{const key=await aes(SES.dek),big=await shrink(file,1600,.74),th=await shrink(file,360,.62),id=(r.v+'-'+sid()).replace(/[^A-Za-z0-9-]/g,'');
+  st.textContent='Uploading photo (encrypted)…';await putBin(id,await seal(key,big),`Photo ${r.v}`);await putBin(id+'.t',await seal(key,th),`Photo ${r.v} (thumb)`);
+  PHC.set(id+'.t',URL.createObjectURL(new Blob([th],{type:'image/jpeg'})));PHC.set(id,URL.createObjectURL(new Blob([big],{type:'image/jpeg'})));
+  change(()=>{r.ph=r.ph||[];r.ph.push({id,d:today(),by:SES.u,...(PHFOR?{s:PHFOR}:{})})});renderDlgExtra();toast('Photo added — press Save today to keep it with the villa')}
+ catch(e){toast(e.message==='token'?'Upload refused — ask the admin to check the GitHub token':'Could not upload the photo — check the connection and try again')}
+ finally{st.hidden=true}}
+$('#snt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#snok').click()}});
+$('#phfile').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';for(const f of fs)await addPhoto(f)});
+async function getPhoto(id){if(PHC.has(id))return PHC.get(id);let buf=null;
+ try{const r=await fetch(`photos/${id}.bin`,{cache:'force-cache'});if(r.ok)buf=new Uint8Array(await r.arrayBuffer())}catch(e){}
+ if(!buf&&SES&&SES.tok){try{const r=await fetch(phApi(id)+'?ref='+BRANCH,{headers:{Authorization:'Bearer '+SES.tok,Accept:'application/vnd.github.raw'}});if(r.ok)buf=new Uint8Array(await r.arrayBuffer())}catch(e){}}
+ if(!buf)return null;const pt=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},await aes(SES.dek),buf.slice(12)));
+ const u=URL.createObjectURL(new Blob([pt],{type:'image/jpeg'}));PHC.set(id,u);return u}
+function loadThumbs(root){root.querySelectorAll('img[data-ph]').forEach(async im=>{if(im.src)return;const u=await getPhoto(im.dataset.ph+'.t');if(u)im.src=u;else im.closest('.phb,.snph')&&im.classList.add('miss')})}
+async function openPhoto(id){const r=S.rows[dlgI],p=(r.ph||[]).find(x=>x.id===id);const v=$('#phv');v.classList.add('on');$('#phimg').removeAttribute('src');$('#phcap').textContent='Loading…';
+ const sn=p&&p.s&&(r.sn||[]).find(s=>s.id===p.s);
+ const u=await getPhoto(id);if(u)$('#phimg').src=u;$('#phcap').textContent=u?`${r.v} · ${fmt(p.d)}${p.by?' · '+p.by:''}${sn?' · snag: '+sn.t:''}`:'Photo not available yet — it can take a minute after upload.';
+ $('#phdel').hidden=!(SES&&SES.role!=='viewer');$('#phdel').dataset.id=id;$('#phdel').textContent='Remove photo';delete $('#phdel').dataset.arm}
+$('#phx').addEventListener('click',()=>$('#phv').classList.remove('on'));
+$('#phv').addEventListener('click',e=>{if(e.target.id==='phv')$('#phv').classList.remove('on')});
+$('#phdel').addEventListener('click',e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Tap again to remove';return}const r=S.rows[dlgI];change(()=>{r.ph=(r.ph||[]).filter(x=>x.id!==b.dataset.id)});$('#phv').classList.remove('on');renderDlgExtra()});
+
 function cstat(rows){const n=rows.length,m=f=>n?Math.round(rows.reduce((s,r)=>s+f(r),0)/n):0;const ar=rows.map(aov).filter(x=>x!=null);return{n,t:m(tot),o:m(ovr),a:ar.length?Math.round(ar.reduce((s,x)=>s+x,0)/ar.length):null}}
 function grpHead(c,rows){const s=cstat(rows);return`<span class="gdot"></span><b>Cluster ${esc(c)}</b><span class="gmeta">${s.n} villas · MEP ${s.o}% · ARC ${s.a==null?'—':s.a+'%'}</span><span class="gbar"><i style="width:${s.t}%"></i></span><span class="gtot">${s.t}%</span>`}
 function grpRow(list,n){const c=list[n].r.c;if(n&&list[n-1].r.c===c)return'';const rows=list.filter(x=>x.r.c===c).map(x=>x.r);return`<tr class="cgrp" style="--cc:${ccol(c)}"><td colspan="${18+ARCS.length}"><div class="gin">${grpHead(c,rows)}</div></td></tr>`}
@@ -1616,7 +1754,7 @@ function render(){migrate();syncChips();renderCgrid();
   <div class="kpi">${R(S1.o,64,6,'kr2 m')}<div class="kv"><span class="kl">MEP &amp; AC</span><b>${S1.o}<small>%</small></b><span class="ks">${S1.d[S1.d.length-1]} villas AC done</span></div></div>
   <div class="kpi">${R(A1.o,64,6,'kr2 a')}<div class="kv"><span class="kl">Finishing</span><b>${A1.o}<small>%</small></b><span class="ks">${A1.oi} open items</span></div></div>
   <div class="kpi st"><span class="kl">Villa status</span><div class="sbar">${seg.map(([k,_,n])=>n?`<i class="${k}" style="flex:${n}"></i>`:'').join('')}</div><ul>${seg.map(([k,l,n])=>`<li><i class="${k}"></i><span>${l}</span><b>${n}</b></li>`).join('')}</ul></div>`;}
- renderBlk(list);
+ renderBlk(list);renderPlan(list);renderSnags(list);if($('#dlg').classList.contains('on'))renderDlgExtra();
  const d=$('#date').value;$('#note').value=S.notes[d]||'';
  applyDisc();
  renderLog();
@@ -1714,7 +1852,7 @@ $('#dchips').addEventListener('click',e=>{const b=e.target.closest('[data-disc]'
 /* villa dialog */
 function openDlg(i){dlgI=i;const r=i>=0?S.rows[i]:{v:'',t:'',c:F.c||'',z:F.z||''};
  $('#dt').textContent=i>=0?'Edit villa '+r.v:'Add villa';$('#dv').value=r.v;$('#dty').value=r.t;$('#dc').value=r.c;$('#dz').value=r.z;$('#dg').value=r.g||'';$('#dn').value=r.n||'';$('#doi').value=r.oi!=null?r.oi:'';$('#dhr').value=r.hr||'';
- $('#ddel').hidden=i<0;$('#dlg').classList.add('on');$('#dv').focus()}
+ $('#ddel').hidden=i<0;$('#dlg').classList.add('on');renderDlgExtra();$('#dv').focus()}
 $('#add').addEventListener('click',()=>openDlg(-1));
 $('#dx').addEventListener('click',()=>$('#dlg').classList.remove('on'));
 $('#df').addEventListener('submit',e=>{e.preventDefault();const o={v:$('#dv').value.trim(),t:$('#dty').value.trim(),c:$('#dc').value.trim(),z:$('#dz').value.trim().toUpperCase(),g:$('#dg').value,n:$('#dn').value.trim(),oi:$('#doi').value===''?null:Math.max(0,parseInt($('#doi').value,10)||0),hr:$('#dhr').value};
