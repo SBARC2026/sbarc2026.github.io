@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install SBARC</title>
+<meta name="theme-color" content="#0a1a33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SBARC">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, step-by-step help a site engineer can follow with one hand.
+   IDEA: the same drawing-sheet header as the app, then a phone-sized instruction card per device.
+   PICTURE: a drawn phone screen showing exactly where the Share button and "Add to Home Screen" are.
+   COLOUR and TYPE: drawing-navy header, coral accents for the buttons to tap; Barlow Condensed + Barlow.
+   LAYOUT: header → device tabs → numbered steps beside the phone drawing → open-app button. */
+:root{color-scheme:light dark;--bg:light-dark(#eef2f5,#0a141c);--panel:light-dark(#fff,#111f2a);--ink:light-dark(#0f1d2a,#e6edf2);--mut:light-dark(#5a6b7a,#8fa2b2);--line:light-dark(#dbe2e8,#22323f);--navy:#0d3550;--coral:#ec6a45;--teal:#14a08c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Outfit,Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+.hd{background:#0a2738;color:#fff;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:26px 26px;padding:28px max(5vw,16px) 30px;border-bottom:4px solid var(--coral)}
+.hd-in{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:18px}
+.hd img{width:72px;height:72px;border-radius:18px;flex:none}
+.hd h1{font-size:clamp(34px,6vw,48px)}.hd p{margin:4px 0 0;color:#c6d8e4}
+main{max-width:980px;margin:0 auto;padding:24px max(5vw,16px) 48px}
+.tabs{display:flex;gap:6px;padding:5px;border-radius:14px;background:var(--panel);border:1px solid var(--line);width:max-content;max-width:100%;overflow-x:auto}
+.tabs button{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:none;font:700 16px Barlow,sans-serif;color:var(--mut);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--navy);color:#fff}
+.panel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center;margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
+.panel[hidden]{display:none}
+h2{font-size:30px;margin-bottom:6px}
+.lead{margin:0 0 16px;color:var(--mut)}
+ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px}
+ol li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;font-size:17px}
+ol li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 19px "Barlow Condensed",sans-serif}
+.k{display:inline-flex;align-items:center;gap:6px;padding:1px 10px;border-radius:8px;background:light-dark(#fde1d7,#4a261b);color:light-dark(#9a3a1c,#ffc2ad);font-weight:700;white-space:nowrap}
+.k svg{width:16px;height:16px}
+.note{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:light-dark(#eef3f7,#152634);color:var(--mut);font-size:15px}
+.fig{display:flex;justify-content:center}
+.fig svg{width:min(240px,100%);height:auto}
+.open{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:12px;background:var(--coral);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
+.copy{min-height:50px;padding:0 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:700 16px Barlow,sans-serif;cursor:pointer}
+.link{font-size:14px;color:var(--mut);overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media(max-width:700px){.panel{grid-template-columns:minmax(0,1fr);padding:20px}.fig{order:-1}.fig svg{width:190px}}
+</style>
+</head>
+<body>
+<header class="hd"><div class="hd-in"><img src="icon-180.png" alt=""><div><h1>Install SBARC</h1><p>Put the progress tracker on your home screen. It opens full screen, like an app.</p></div></div></header>
+<main>
+ <div class="tabs" role="tablist" aria-label="Device">
+  <button role="tab" id="t-ios" aria-controls="p-ios" aria-selected="true">iPhone / iPad</button>
+  <button role="tab" id="t-and" aria-controls="p-and" aria-selected="false">Android</button>
+  <button role="tab" id="t-pc" aria-controls="p-pc" aria-selected="false">Computer</button>
+ </div>
+
+ <section class="panel" id="p-ios" role="tabpanel" aria-labelledby="t-ios">
+  <div>
+   <h2>iPhone and iPad</h2>
+   <p class="lead">Apple only allows installing from the browser's Share menu, so it takes four taps.</p>
+   <ol>
+    <li><span>Open <b>sbarc2026.github.io/sbarc-mep</b> in <b>Safari</b>.</span></li>
+    <li><span>Tap the <span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v8h14v-8"/></svg>Share</span> button at the bottom of the screen (at the top on iPad).</span></li>
+    <li><span>Scroll down the list and tap <span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>Add to Home Screen</span>.</span></li>
+    <li><span>Tap <span class="k">Add</span> at the top right. The <b>SBARC</b> icon appears on your home screen.</span></li>
+   </ol>
+   <p class="note">Don't see "Add to Home Screen"? Scroll to the bottom of the Share list and tap <b>Edit Actions</b> to add it. In Chrome on iPhone (iOS 16.4 or later) the same option is in Chrome's Share menu.</p>
+  </div>
+  <div class="fig" aria-hidden="true">
+   <svg viewBox="0 0 220 420">
+    <defs><linearGradient id="sc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2738"/><stop offset="1" stop-color="#0d3550"/></linearGradient></defs>
+    <rect x="6" y="6" width="208" height="408" rx="34" fill="#1b2a36"/><rect x="14" y="14" width="192" height="392" rx="27" fill="url(#sc)"/>
+    <rect x="80" y="22" width="60" height="16" rx="8" fill="#000"/>
+    <rect x="28" y="56" width="164" height="18" rx="5" fill="rgba(255,255,255,.12)"/><text x="110" y="69" text-anchor="middle" font-size="9.5" fill="#c6d8e4" font-family="Barlow,sans-serif">sbarc2026.github.io/sbarc-mep</text>
+    <rect x="28" y="88" width="164" height="150" rx="12" fill="#fff"/><text x="44" y="116" font-size="17" font-weight="700" fill="#0f1d2a" font-family="Barlow Condensed,sans-serif">SBARC</text>
+    <g fill="#d4f1eb"><rect x="44" y="130" width="60" height="16" rx="4"/><rect x="112" y="130" width="64" height="16" rx="4"/></g><g fill="#fde1d7"><rect x="44" y="154" width="60" height="16" rx="4"/><rect x="112" y="178" width="64" height="16" rx="4"/></g><g fill="#eceff2"><rect x="112" y="154" width="64" height="16" rx="4"/><rect x="44" y="178" width="60" height="16" rx="4"/><rect x="44" y="202" width="132" height="16" rx="4"/></g>
+    <rect x="28" y="250" width="164" height="96" rx="14" fill="#fff"/>
+    <g font-family="Barlow,sans-serif" font-size="11" fill="#0f1d2a"><text x="44" y="276">Copy</text><text x="44" y="300">Add to Reading List</text></g>
+    <rect x="34" y="310" width="152" height="28" rx="8" fill="#fde1d7" stroke="#ec6a45" stroke-width="2"/><text x="44" y="329" font-family="Barlow,sans-serif" font-size="11.5" font-weight="700" fill="#9a3a1c">Add to Home Screen</text><g stroke="#9a3a1c" stroke-width="1.8" fill="none"><rect x="162" y="316" width="16" height="16" rx="3"/><path d="M170 320v8M166 324h8"/></g>
+    <rect x="14" y="362" width="192" height="44" fill="rgba(255,255,255,.08)"/>
+    <circle cx="110" cy="384" r="17" fill="#ec6a45"/><g stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M110 376v13M105 380l5-5 5 5"/><path d="M103 385v7h14v-7"/></g>
+    <g fill="#8fa2b2"><circle cx="46" cy="384" r="3"/><circle cx="78" cy="384" r="3"/><circle cx="142" cy="384" r="3"/><circle cx="174" cy="384" r="3"/></g>
+   </svg>
+  </div>
+ </section>
+
+ <section class="panel" id="p-and" role="tabpanel" aria-labelledby="t-and" hidden>
+  <div>
+   <h2>Android</h2>
+   <p class="lead">Chrome can install it directly.</p>
+   <ol>
+    <li><span>Open <b>sbarc2026.github.io/sbarc-mep</b> in <b>Chrome</b>.</span></li>
+    <li><span>Tap the <span class="k">Install app</span> button in the SBARC header, or Chrome's menu <span class="k">⋮</span> at the top right.</span></li>
+    <li><span>Tap <span class="k">Install</span> (or <b>Add to Home screen</b> → <b>Install</b>).</span></li>
+    <li><span>The <b>SBARC</b> icon appears on your home screen and in your app list.</span></li>
+   </ol>
+   <p class="note">Samsung Internet works too: menu → <b>Add page to</b> → <b>Home screen</b>.</p>
+  </div>
+  <div class="fig" aria-hidden="true">
+   <svg viewBox="0 0 220 420"><rect x="6" y="6" width="208" height="408" rx="30" fill="#1b2a36"/><rect x="14" y="14" width="192" height="392" rx="24" fill="#0d3550"/>
+    <rect x="28" y="40" width="140" height="20" rx="10" fill="rgba(255,255,255,.12)"/><g fill="#fff"><circle cx="186" cy="44" r="2.6"/><circle cx="186" cy="51" r="2.6"/><circle cx="186" cy="58" r="2.6"/></g><circle cx="186" cy="51" r="13" fill="none" stroke="#ec6a45" stroke-width="2.5"/>
+    <rect x="70" y="74" width="126" height="120" rx="10" fill="#fff"/><g font-family="Barlow,sans-serif" font-size="11" fill="#0f1d2a"><text x="82" y="98">New tab</text><text x="82" y="122">Bookmarks</text></g>
+    <rect x="76" y="132" width="114" height="26" rx="7" fill="#fde1d7" stroke="#ec6a45" stroke-width="2"/><text x="84" y="149" font-family="Barlow,sans-serif" font-size="11.5" font-weight="700" fill="#9a3a1c">Install app</text>
+    <text x="82" y="180" font-family="Barlow,sans-serif" font-size="11" fill="#0f1d2a">Settings</text>
+    <rect x="28" y="216" width="164" height="150" rx="12" fill="#fff"/><text x="44" y="244" font-size="17" font-weight="700" fill="#0f1d2a" font-family="Barlow Condensed,sans-serif">SBARC</text>
+    <g fill="#d4f1eb"><rect x="44" y="258" width="60" height="16" rx="4"/><rect x="112" y="282" width="64" height="16" rx="4"/></g><g fill="#fde1d7"><rect x="112" y="258" width="64" height="16" rx="4"/><rect x="44" y="306" width="60" height="16" rx="4"/></g><g fill="#eceff2"><rect x="44" y="282" width="60" height="16" rx="4"/><rect x="112" y="306" width="64" height="16" rx="4"/><rect x="44" y="330" width="132" height="16" rx="4"/></g>
+   </svg>
+  </div>
+ </section>
+
+ <section class="panel" id="p-pc" role="tabpanel" aria-labelledby="t-pc" hidden>
+  <div>
+   <h2>Computer</h2>
+   <p class="lead">Install it in Chrome or Edge so it opens in its own window.</p>
+   <ol>
+    <li><span>Open <b>sbarc2026.github.io/sbarc-mep</b> in <b>Chrome</b> or <b>Edge</b>.</span></li>
+    <li><span>Click the <span class="k">Install</span> icon at the right end of the address bar, or the <span class="k">Install app</span> button in the SBARC header.</span></li>
+    <li><span>Click <span class="k">Install</span>. SBARC appears in your Start menu and can be pinned to the taskbar.</span></li>
+   </ol>
+   <p class="note">On Windows you can also use the SBARC-MEP.exe installer you already have.</p>
+  </div>
+  <div class="fig" aria-hidden="true">
+   <svg viewBox="0 0 260 200"><rect x="4" y="10" width="252" height="160" rx="10" fill="#1b2a36"/><rect x="12" y="18" width="236" height="144" rx="5" fill="#eef2f5"/>
+    <rect x="12" y="18" width="236" height="22" rx="5" fill="#dbe2e8"/><rect x="40" y="23" width="160" height="12" rx="6" fill="#fff"/><text x="48" y="32" font-size="7.5" fill="#5a6b7a" font-family="Barlow,sans-serif">sbarc2026.github.io/sbarc-mep</text>
+    <circle cx="210" cy="29" r="9" fill="#fde1d7" stroke="#ec6a45" stroke-width="2"/><g stroke="#9a3a1c" stroke-width="1.6" fill="none"><rect x="205" y="24" width="10" height="10" rx="2"/><path d="M210 26v6M207 29l3 3 3-3"/></g>
+    <rect x="24" y="50" width="212" height="22" fill="#0a2738"/><text x="32" y="65" font-size="11" font-weight="700" fill="#fff" font-family="Barlow Condensed,sans-serif">SBARC</text>
+    <g fill="#d4f1eb"><rect x="24" y="82" width="64" height="12" rx="3"/><rect x="96" y="100" width="64" height="12" rx="3"/></g><g fill="#fde1d7"><rect x="96" y="82" width="64" height="12" rx="3"/><rect x="168" y="100" width="64" height="12" rx="3"/></g><g fill="#dbe2e8"><rect x="168" y="82" width="64" height="12" rx="3"/><rect x="24" y="100" width="64" height="12" rx="3"/><rect x="24" y="118" width="208" height="12" rx="3"/></g>
+    <rect x="100" y="170" width="60" height="14" fill="#1b2a36"/><rect x="76" y="184" width="108" height="6" rx="3" fill="#1b2a36"/></svg>
+  </div>
+ </section>
+
+ <div class="open">
+  <a class="btn" href="./">Open SBARC</a>
+  <button class="copy" id="copy" type="button">Copy this page's link</button>
+  <span class="link">sbarc2026.github.io/sbarc-mep/install.html</span>
+ </div>
+</main>
+<script>
+{
+const tabs=[...document.querySelectorAll('[role=tab]')];
+const show=id=>{tabs.forEach(t=>{const on=t.id===id;t.setAttribute('aria-selected',on);document.getElementById(t.getAttribute('aria-controls')).hidden=!on})};
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(t.id));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();show(n.id)}})});
+const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(location.hash==='#android'||(!ios&&/android/i.test(ua)))show('t-and');else if(location.hash==='#computer'||(!ios&&!/android|mobile/i.test(ua)))show('t-pc');
+document.getElementById('copy').addEventListener('click',async e=>{const u=location.origin+location.pathname;try{await navigator.clipboard.writeText(u);e.target.textContent='Link copied'}catch(_){e.target.textContent=u}setTimeout(()=>e.target.textContent="Copy this page's link",2500)});
+}
+</script>
+</body>
+</html>

@@ -1585,7 +1585,7 @@ function makePdf(jsPDF,rows,d,note,flt){
    if(!col.x)return;const x=col.x(r),t=tint(x);if(t)c.cell.styles.fillColor=t;c.cell.styles.textColor=x==null||x===0?MUT:x<0?RED:INK;if(x>=100)c.cell.styles.fontStyle='bold'},
   didDrawCell:c=>{const i=c.column.index,col=cols[i],{x,y,width:w,height:h}=c.cell;
    if(c.section==='head'&&i>0){D([40,82,110]);doc.setLineWidth(.3);doc.line(x,y+1.5,x,y+h-1.5);return}
-   if(c.section!=='body')return;const r=rows[c.row.index];
+   if(c.section!=='body')return;const r=rows[c.row.index];if(!r)return;
    if(i===0){D(LINE);doc.setLineWidth(.15);doc.line(12,y+h,12+cols.reduce((t,q)=>t+q.w,0),y+h)}
    if(col.tot){D(NAVY);doc.setLineWidth(.6);doc.line(x,y,x,y+h)}
    if(col.sub!=null){const su=subOf(r,col.sub);if(su){F(su==='Oriental'?[47,111,176]:[168,100,31]);doc.roundedRect(x+.6,y+h/2-1.6,3.2,3.2,.6,.6,'F');T(WHITE);font('bold',5.2);doc.text(su[0],x+2.2,y+h/2+.8,{align:'center'})}}},
