@@ -1,7 +1,7 @@
 {
- "name": "SBARC MEP",
- "short_name": "SBARC MEP",
- "description": "Daily MEP & AC progress tracker for SBARC villas",
+ "name": "SBARC",
+ "short_name": "SBARC",
+ "description": "Daily MEP & ARC progress for the SBARC villas",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
@@ -19,7 +19,7 @@
    "type": "image/png"
   },
   {
-   "src": "icon-512.png",
+   "src": "icon-512-mask.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
