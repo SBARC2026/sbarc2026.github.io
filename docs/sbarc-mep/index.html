@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SBARC</title>
 <meta name="theme-color" content="#0a1a33">
-<script>window.SBARC_BUILD="35";(function(){try{fetch(location.pathname+"?b="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/SBARC_BUILD="(\d+)"/);if(m&&m[1]!==window.SBARC_BUILD&&!sessionStorage.getItem("sbarc-up"+m[1])){sessionStorage.setItem("sbarc-up"+m[1],"1");if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(x){x.update()})});location.replace(location.pathname+"?v="+m[1])}}).catch(function(){})}catch(e){}})();</script>
+<script>window.SBARC_BUILD="36";(function(){try{fetch(location.pathname+"?b="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/SBARC_BUILD="(\d+)"/);if(m&&m[1]!==window.SBARC_BUILD&&!sessionStorage.getItem("sbarc-up"+m[1])){sessionStorage.setItem("sbarc-up"+m[1],"1");if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(x){x.update()})});location.replace(location.pathname+"?v="+m[1])}}).catch(function(){})}catch(e){}})();</script>
 <script>try{var sk=localStorage.getItem("sbarc-skin");if(sk&&sk!=="navy")document.documentElement.setAttribute("data-skin",sk);if(sk==="pearl"||sk==="ivory"||sk==="marble")document.documentElement.setAttribute("data-tone","light")}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -882,6 +882,53 @@ body.pfsopen .tabbar{display:none}
 .bl{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--nabg),color-mix(in srgb,var(--nabg) 50%,transparent));width:85%}.bl.s{width:55%}
 .bt{font:700 11px Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold3,#c49a3f)}
 @media(max-width:700px){.vtabs{display:flex}.vt{flex:1;justify-content:center;padding:11px 10px}.bldhero{flex-direction:column;align-items:flex-start;padding:20px}.bldhero h2{font-size:24px}.bldgrid{grid-template-columns:1fr 1fr}}
+
+/* buildings */
+.bkpis{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:14px}
+.bring{flex:none;width:60px;height:60px}.kpi.hero .bring{width:112px;height:112px}.bring .rb{stroke:light-dark(rgba(13,53,80,.08),rgba(255,255,255,.1))}.kpi.hero .bring .rb{stroke:rgba(255,255,255,.1)}
+.kpi.bact{flex-direction:column;align-items:flex-start;justify-content:center;gap:8px}.kpi.bact .ok{padding:11px 16px;font-size:14px}
+.bcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+.bcard{position:relative;display:grid;grid-template-columns:58px 1fr;column-gap:12px;align-items:center;text-align:left;padding:14px;border-radius:18px;cursor:pointer;color:var(--ink);background:linear-gradient(155deg,color-mix(in srgb,var(--bc) 10%,var(--panel)),var(--panel) 60%);border:1px solid color-mix(in srgb,var(--bc) 28%,var(--line));box-shadow:var(--glow);transition:transform .18s}
+.bcard:hover{transform:translateY(-2px)}
+.bcard .bring{grid-row:1/4;width:58px;height:58px}
+.bct{position:absolute;left:14px;top:14px;width:58px;height:58px;display:flex;align-items:center;justify-content:center;font:800 15px Outfit,system-ui,sans-serif}.bct small{font-size:9px}
+.bcn{font:800 22px/1 Outfit,system-ui,sans-serif;letter-spacing:.03em}.bcz{font-size:12px;color:var(--mut)}
+.bcs{display:flex;gap:10px;font-size:11.5px;color:var(--mut)}.bcs b{color:var(--ink)}
+.bchr{grid-column:1/-1;margin-top:8px;font-size:11px;font-weight:700;color:#b3261e}
+.bmx{overflow:auto;max-height:78vh;border-radius:20px;background:var(--panel);border:1px solid light-dark(rgba(13,53,80,.08),rgba(255,255,255,.07));box-shadow:var(--glow)}
+.bmt{border-collapse:separate;border-spacing:0;font-size:12px;min-width:100%}
+.bmt th,.bmt td{padding:3px 2px;text-align:center;border-bottom:1px solid var(--line)}
+.bmt thead th{position:sticky;background:var(--panel);z-index:2;color:var(--mut)}
+.bgh th{top:0;font:800 10.5px Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold3,#b8892f)!important;padding:10px 4px 4px;border-bottom:2px solid color-mix(in srgb,var(--gold2,#e0b95c) 50%,transparent)}
+.bgh th.mg{color:#2f6fb0!important;border-bottom-color:color-mix(in srgb,#3b82f6 50%,transparent)}
+.bch th{top:31px;height:118px;vertical-align:bottom;padding-bottom:8px}
+.bch th span{writing-mode:vertical-rl;transform:rotate(180deg);font:600 11.5px Barlow,sans-serif;white-space:nowrap;color:var(--ink)}
+.bmt .msep{border-left:2px dashed color-mix(in srgb,var(--mut) 35%,transparent)}
+.bsn{position:sticky;left:0;z-index:1;background:var(--panel);text-align:left!important;min-width:96px;box-shadow:2px 0 6px -4px rgba(0,0,0,.2)}
+thead .bsn{z-index:3;top:0;vertical-align:bottom;padding:10px!important;font:700 12px Barlow,sans-serif}
+.bsn button{all:unset;cursor:pointer;display:grid;padding:6px 10px;position:relative}.bsn b{font:800 17px Outfit,system-ui,sans-serif;color:var(--ink)}.bsn small{font-size:11px;color:var(--mut)}
+.bhold{position:absolute;right:4px;top:6px;font-style:normal;font-size:9px;color:#d2453b}
+.bcb{all:unset;cursor:pointer;display:block;padding:2px}.bcb:disabled{cursor:default}
+.bc{display:inline-grid;place-items:center;width:30px;height:24px;border-radius:7px;font:800 11px/1 Outfit,system-ui,sans-serif;font-style:normal}
+.bc.ok{background:#14a08c;color:#fff}.bc.no{background:#d2453b;color:#fff}.bc.pr{background:#f0a73a;color:#3a2405;font-size:9.5px}.bc.na{color:var(--mut);background:var(--nabg)}
+.bcb:not(:disabled):hover .bc{outline:2px solid var(--gold2,#e0b95c);outline-offset:1px}
+.bsum{min-width:70px;padding:4px 8px!important}.bp{display:block;font:700 13px Outfit,system-ui,sans-serif}.bbar{display:block;height:4px;border-radius:4px;background:var(--nabg);overflow:hidden;margin-top:3px}.bbar i{display:block;height:100%}
+.btot{display:inline-block;min-width:52px;padding:5px 8px;border-radius:999px;background:var(--bc);color:#fff;font:800 13.5px Outfit,system-ui,sans-serif}
+thead .bsum{top:0;vertical-align:bottom;padding:10px 6px!important;font:700 11px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.blegend{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:14px 0 4px;color:var(--mut);font-size:13px}.blegend span{display:inline-flex;align-items:center;gap:7px}
+.bpop{position:fixed;z-index:120;width:270px;padding:12px;border-radius:16px;background:var(--panel);box-shadow:0 30px 60px -20px rgba(0,0,0,.55),0 0 0 1px var(--line)}
+.bpop[hidden]{display:none}.bpt{font:700 13px Barlow,sans-serif;color:var(--mut);margin-bottom:8px}
+.bpg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.bpg button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:9px 4px;font:700 13.5px Outfit,system-ui,sans-serif;cursor:pointer}
+.bpg button.on{outline:2px solid var(--gold2,#e0b95c)}.bpg .b100{grid-column:1/-1;background:#14a08c;color:#fff;border:0}.bpg .b0{grid-column:1/3;background:color-mix(in srgb,#d2453b 12%,var(--panel));color:#b3261e}.bpg .bna{color:var(--mut);font-size:11.5px}
+.bdsum{display:flex;gap:18px;margin:-4px 0 6px;color:var(--mut)}.bdsum b{font:800 18px Outfit,system-ui,sans-serif;color:var(--ink)}
+.row3{display:grid;grid-template-columns:90px 1fr 110px;gap:10px}
+.bdh{margin:14px 0 6px;font:800 16px Outfit,system-ui,sans-serif}.bdh small{font:500 12px Barlow,sans-serif;color:var(--mut)}
+.bdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.bdgr{border:1px solid var(--line);border-radius:14px;padding:8px 10px}.bdgr h4{margin:0 0 4px;font:800 11px Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold3,#b8892f)}.bdgr h4.mg{color:#2f6fb0}
+.bdr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0;font-size:13.5px}
+#bld form{max-height:calc(100dvh - 40px);overflow:auto}
+@media(max-width:1100px){.bkpis{grid-template-columns:1fr 1fr}.bkpis .hero{grid-column:1/-1}}
+@media(max-width:700px){.bcards{grid-template-columns:1fr 1fr}.bcard{grid-template-columns:48px 1fr;padding:12px}.bcard .bring,.bct{width:48px;height:48px}.bct{left:12px;top:12px;font-size:13px}.bcn{font-size:19px}.bcs{flex-direction:column;gap:0}.row3{grid-template-columns:1fr 1fr}.row3 label:first-child{display:none}.bmx{max-height:70vh}}
 </style>
 </head>
 <body class="locked">
@@ -925,7 +972,7 @@ body.pfsopen .tabbar{display:none}
      <label class="mi" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 7.9"/><path d="M12 21v-9M9 18l3 3 3-3"/></svg><span>Restore backup</span><input type="file" id="imp" accept=".json,application/json" hidden></label>
      <div class="msep"></div>
      <button class="mi danger" id="mout" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l5-5-5-5M15 12H3"/></svg><span>Sign out</span></button>
-     <div class="mver">SBARC version 35</div>
+     <div class="mver">SBARC version 36</div>
     </div>
    </div>
    <button class="btn icn out" id="hout" title="Sign out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l5-5-5-5M15 12H3"/></svg><span>Sign out</span></button>
@@ -939,9 +986,8 @@ body.pfsopen .tabbar{display:none}
  <div class="wrap">
   <div class="vtabs" role="tablist" aria-label="Section"><button type="button" role="tab" class="vt on" data-vt="v" aria-selected="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Villas<em id="vtn1"></em></button><button type="button" role="tab" class="vt" data-vt="b" aria-selected="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6M7 7h1M10 7h1M7 11h1M10 11h1M7 15h1M10 15h1"/></svg>Buildings<em>14</em></button></div>
   <section id="bldview" class="bldview" hidden>
-   <div class="bldhero"><div class="bldico"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6M7 7h1M10 7h1M7 11h1M10 11h1M7 15h1M10 15h1"/></svg></div>
-    <div><span class="kl">Amenity buildings</span><h2>Buildings tracker</h2><p>This tab will track the 14 SBARC buildings with the same daily progress, PDF, photos and snags as the villas. The building list and activities will be added from the data you send.</p></div></div>
-   <div class="bldgrid" id="bldgrid"></div>
+   <div id="bldempty" class="bldhero"><div class="bldico"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6"/></svg></div><div><span class="kl">Amenity buildings</span><h2>Buildings tracker</h2><p>No building data yet.</p></div></div>
+   <div id="bldbody"></div>
   </section>
   <div id="vilview">
   <div class="sum" id="sum"></div>
@@ -1119,6 +1165,15 @@ body.pfsopen .tabbar{display:none}
  </form></div>
 <div class="modal" id="phv"><form onsubmit="return false" class="phvf"><img id="phimg" alt="Villa photo"><p id="phcap"></p><div class="mact"><button type="button" class="ghost del" id="phdel">Remove photo</button><button type="button" class="ok" id="phx">Close</button></div></form></div>
 <input type="file" id="phfile" accept="image/*" multiple hidden>
+<div class="modal" id="bld"><form onsubmit="return false" class="wide">
+  <h2 id="bdt">Building</h2><div class="bdsum" id="bdsum"></div>
+  <div class="row3"><label>Code<input id="bdc" disabled></label><label>Name<input id="bdn" placeholder="e.g. Community centre"></label><label>Zone<input id="bdz"></label></div>
+  <div class="hrpick"><span class="hrl">Hold / delay reasons <small>choose all that apply</small></span><div id="bdhr" class="hrchips"><label class="hrc"><input type="checkbox" value="Material"><span>Material</span></label><label class="hrc"><input type="checkbox" value="Manpower"><span>Manpower</span></label><label class="hrc"><input type="checkbox" value="Design / RFI"><span>Design / RFI</span></label><label class="hrc"><input type="checkbox" value="Access / handover"><span>Access / handover</span></label><label class="hrc"><input type="checkbox" value="MEP clash"><span>MEP clash</span></label><label class="hrc"><input type="checkbox" value="Client / consultant"><span>Client / consultant</span></label><label class="hrc"><input type="checkbox" value="Inspection / WIR"><span>Inspection / WIR</span></label><label class="hrc"><input type="checkbox" value="Rework / snags"><span>Rework / snags</span></label><label class="hrc"><input type="checkbox" value="Subcontractor"><span>Subcontractor</span></label><label class="hrc"><input type="checkbox" value="Equipment"><span>Equipment</span></label><label class="hrc"><input type="checkbox" value="Other"><span>Other</span></label></div></div>
+  <label>Remarks<textarea id="bdr" rows="2" placeholder="Pending items, subcontractor, issues..."></textarea></label>
+  <h3 class="bdh">Activities <small>tap to update</small></h3><div class="bdg" id="bdg"></div>
+  <div class="mact"><button type="button" class="ghost" id="bdx">Close</button><button type="button" class="ok" id="bdok">Save building</button></div>
+ </form></div>
+<div class="bpop" id="bpop" hidden role="dialog" aria-label="Set progress"><div class="bpt" id="bpopt"></div><div class="bpg"><button type="button" data-bv="100" class="b100">✓ Done</button><button type="button" data-bv="10">10%</button><button type="button" data-bv="20">20%</button><button type="button" data-bv="30">30%</button><button type="button" data-bv="40">40%</button><button type="button" data-bv="50">50%</button><button type="button" data-bv="60">60%</button><button type="button" data-bv="70">70%</button><button type="button" data-bv="80">80%</button><button type="button" data-bv="90">90%</button><button type="button" data-bv="0" class="b0">✕ Not started</button><button type="button" data-bv="na" class="bna">– Not in scope</button></div></div>
 <div class="modal" id="ig">
  <form onsubmit="return false">
   <h2>Install SBARC</h2>
@@ -1854,6 +1909,76 @@ $('#phx').addEventListener('click',()=>$('#phv').classList.remove('on'));
 $('#phv').addEventListener('click',e=>{if(e.target.id==='phv')$('#phv').classList.remove('on')});
 $('#phdel').addEventListener('click',e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Tap again to remove';return}const r=S.rows[dlgI];change(()=>{r.ph=(r.ph||[]).filter(x=>x.id!==b.dataset.id)});$('#phv').classList.remove('on');renderDlgExtra()});
 
+
+/* ===================== BUILDINGS ===================== */
+const BG=[['Civil',['Blockwork','Roof WP']],['Render',['Render','Plaster']],['Paint',['Putty','Paint']],['Ceiling',['Suspension','Tape & joint','Gypsum paint','Feature ceiling']],
+ ['Wet area',['Wet-area plaster','Wet area WP','Wall tiling','Floor finishes','Partitions','Joinery']],['Flooring',['Internal','Carpet / sports','External','Staircase']],
+ ['Aluminium',['Pergola','Car shade / walkway','Handrail','Windows','Screens / louvers']],
+ ['Other',['Cage ladder','Metalwork','Wooden handrail','Kitchen','Internal doors','External doors','Shower / mirror','Epoxy','Sanitary','Signage / bins','Specialist']],
+ ['Electrical',['1st fix ELV','2nd fix power','3rd fix'],1],['Plumbing',['1st fix','3rd fix'],1],['HVAC',['1st fix','2nd fix','3rd fix'],1],['Fire',['Fire fighting'],1],['Mech',['Mech. plant'],1]];
+const BCOLS=[];BG.forEach(([g,cs,m])=>cs.forEach(c=>BCOLS.push({g,c,m:!!m})));const BNF=BCOLS.filter(x=>!x.m).length;
+const bavg=a=>{const q=a.filter(x=>x!=null);return q.length?Math.round(q.reduce((s,x)=>s+x,0)/q.length):null};
+const bF=b=>bavg(b.v.slice(0,BNF)),bM=b=>bavg(b.v.slice(BNF)),bT=b=>bavg(b.v);
+let BSORT='t',BEDIT=null;
+function bstatAll(){const L=(S.bld||[]);return{t:bavg(L.map(bT))??0,f:bavg(L.map(bF))??0,m:bavg(L.map(bM))??0,n:L.length,done:L.filter(b=>bT(b)>=100).length,hold:L.filter(b=>(b.hr||[]).length).length}}
+function bcell(v){if(v==null)return'<i class="bc na">–</i>';if(v>=100)return'<i class="bc ok">✓</i>';if(v<=0)return'<i class="bc no">✕</i>';return`<i class="bc pr">${v}%</i>`}
+const bcol=v=>v==null?'#8a97a5':v>=100?'#14a08c':v<=0?'#d2453b':v>=50?'#e0a93c':'#ec6a45';
+function bRing(p,sz,sw,col){const r=(sz-sw)/2,c=2*Math.PI*r;return`<svg viewBox="0 0 ${sz} ${sz}" class="bring"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke-width="${sw}" class="rb"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke-width="${sw}" stroke="${col}" stroke-linecap="round" stroke-dasharray="${(p/100*c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${sz/2} ${sz/2})"/></svg>`}
+function renderBld(){const v=$('#bldview');if(!v)return;const L=S.bld||[];
+ if(!L.length){$('#bldbody').innerHTML='';$('#bldempty').hidden=false;return}$('#bldempty').hidden=true;
+ const s=bstatAll(),can=!!(SES&&SES.role!=='viewer');
+ const order=L.map((b,i)=>({b,i})).sort((x,y)=>BSORT==='n'?x.b.c.localeCompare(y.b.c):BSORT==='f'?(bF(y.b)??-1)-(bF(x.b)??-1):BSORT==='m'?(bM(y.b)??-1)-(bM(x.b)??-1):(bT(y.b)??-1)-(bT(x.b)??-1));
+ const head=`<tr class="bgh"><th class="bsn" rowspan="2">Building</th>${BG.map(([g,cs,m])=>`<th colspan="${cs.length}" class="${m?'mg':''}${g==='Electrical'?' msep':''}">${g}</th>`).join('')}<th rowspan="2" class="bsum">Finishes</th><th rowspan="2" class="bsum">MEP</th><th rowspan="2" class="bsum">Total</th></tr><tr class="bch">${BCOLS.map((c,k)=>`<th class="${c.m?'mg':''}${k===BNF?' msep':''}"><span>${esc(c.c)}</span></th>`).join('')}</tr>`;
+ const body=order.map(({b,i})=>{const t=bT(b),f=bF(b),m=bM(b);return`<tr><td class="bsn"><button type="button" data-be="${i}"><b>${esc(b.c)}</b><small>${esc(b.n||'')}${b.n?' · ':''}${esc(b.z||'')}</small>${(b.hr||[]).length?'<em class="bhold" title="Delay reasons">❚❚</em>':''}</button></td>${b.v.map((x,k)=>`<td class="${k===BNF?'msep':''}"><button type="button" class="bcb" data-bc="${i}:${k}" ${can?'':'disabled'} aria-label="${esc(b.c)} ${esc(BCOLS[k].c)}: ${x==null?'not in scope':x+'%'}">${bcell(x)}</button></td>`).join('')}<td class="bsum"><span class="bp">${f??'—'}%</span><span class="bbar"><i style="width:${f||0}%;background:#14a08c"></i></span></td><td class="bsum"><span class="bp">${m??'—'}%</span><span class="bbar"><i style="width:${m||0}%;background:#3b82f6"></i></span></td><td class="bsum"><span class="btot" style="--bc:${bcol(t)}">${t??'—'}%</span></td></tr>`}).join('');
+ $('#bldbody').innerHTML=`<div class="bkpis"><div class="kpi hero">${bRing(s.t,112,10,'var(--gold2,#e0b95c)')}<div class="kv"><span class="kl">Buildings progress</span><b>${s.t}<small>%</small></b><span class="ks">Finishes + MEP · ${s.n} buildings</span></div></div>
+  <div class="kpi">${bRing(s.f,60,6,'#14a08c')}<div class="kv"><span class="kl">Finishes</span><b>${s.f}<small>%</small></b><span class="ks">${BNF} activities</span></div></div>
+  <div class="kpi">${bRing(s.m,60,6,'#3b82f6')}<div class="kv"><span class="kl">MEP</span><b>${s.m}<small>%</small></b><span class="ks">${BCOLS.length-BNF} activities</span></div></div>
+  <div class="kpi bact"><span class="kl">Report</span><button type="button" class="ok" id="bpdf">Download buildings PDF</button><span class="ks">${S.bupd?`Data from ${esc(S.bupd)}`:''}</span></div></div>
+ <div class="sech"><h2>Buildings</h2><span class="sechs">Tap a building to open it</span></div>
+ <div class="bcards">${order.map(({b,i})=>{const t=bT(b)??0,f=bF(b),m=bM(b);return`<button type="button" class="bcard" data-be="${i}" style="--bc:${bcol(t)}">${bRing(t,58,5,bcol(t))}<span class="bct">${t}<small>%</small></span><span class="bcn">${esc(b.c)}</span><span class="bcz">${esc(b.n||b.z||'')}</span><span class="bcs"><span>Fin <b>${f??'—'}%</b></span><span>MEP <b>${m??'—'}%</b></span></span>${(b.hr||[]).length?`<span class="bchr">${b.hr.map(esc).join(' · ')}</span>`:''}</button>`}).join('')}</div>
+ <div class="sech"><h2>Activity matrix</h2><span class="sechs">${can?'Tap any cell to update it':'View only'}</span><div class="pmode" role="group" aria-label="Sort by">${[['t','Total'],['f','Finishes'],['m','MEP'],['n','Name']].map(([k,l])=>`<button type="button" data-bs="${k}" class="${BSORT===k?'on':''}">${l}</button>`).join('')}</div></div>
+ <div class="bmx"><table class="bmt"><thead>${head}</thead><tbody>${body}</tbody></table></div>
+ <div class="blegend"><span>${bcell(100)} Completed</span><span>${bcell(50)} In progress</span><span>${bcell(0)} Not started</span><span>${bcell(null)} Not in scope</span></div>`}
+/* cell popover */
+function bpop(btn){const [i,k]=btn.dataset.bc.split(':').map(Number),b=S.bld[i],p=$('#bpop');BEDIT=[i,k];
+ $('#bpopt').textContent=`${b.c} · ${BCOLS[k].g} · ${BCOLS[k].c}`;const cur=b.v[k];
+ p.querySelectorAll('[data-bv]').forEach(x=>x.classList.toggle('on',String(cur)===x.dataset.bv||(cur==null&&x.dataset.bv==='na')));
+ p.hidden=false;const r=btn.getBoundingClientRect(),pw=p.offsetWidth,ph=p.offsetHeight;let x=r.left+r.width/2-pw/2,y=r.bottom+8;if(y+ph>innerHeight-10)y=r.top-ph-8;p.style.left=Math.max(8,Math.min(innerWidth-pw-8,x))+'px';p.style.top=Math.max(8,y)+'px'}
+document.addEventListener('click',e=>{const c=e.target.closest('.bcb');if(c){e.stopPropagation();bpop(c);return}
+ const v=e.target.closest('[data-bv]');if(v&&BEDIT){const [i,k]=BEDIT,val=v.dataset.bv==='na'?null:+v.dataset.bv;$('#bpop').hidden=true;change(()=>{S.bld[i].v[k]=val});BEDIT=null;return}
+ if(!e.target.closest('#bpop'))$('#bpop').hidden=true;
+ const s=e.target.closest('[data-bs]');if(s){BSORT=s.dataset.bs;renderBld();return}
+ const be=e.target.closest('[data-be]');if(be){openBld(+be.dataset.be);return}
+ if(e.target.closest('#bpdf'))bldPdf()});
+addEventListener('scroll',()=>{const p=$('#bpop');if(p&&!p.hidden)p.hidden=true},{passive:true});
+/* building editor */
+let BDI=-1;
+function openBld(i){BDI=i;const b=S.bld[i],can=!!(SES&&SES.role!=='viewer');$('#bdt').textContent=`Building ${b.c}`;$('#bdc').value=b.c;$('#bdn').value=b.n||'';$('#bdz').value=b.z||'';$('#bdr').value=b.rm||'';
+ const s=new Set(b.hr||[]);document.querySelectorAll('#bdhr input').forEach(c=>c.checked=s.has(c.value));
+ const t=bT(b),f=bF(b),m=bM(b);$('#bdsum').innerHTML=`<span>Total <b style="color:${bcol(t)}">${t??'—'}%</b></span><span>Finishes <b>${f??'—'}%</b></span><span>MEP <b>${m??'—'}%</b></span>`;
+ $('#bdg').innerHTML=BG.map(([g,cs,mm])=>{const st=BCOLS.findIndex(x=>x.g===g&&x.c===cs[0]);return`<div class="bdgr"><h4 class="${mm?'mg':''}">${g}</h4>${cs.map((c,j)=>{const k=st+j,x=b.v[k];return`<div class="bdr"><span>${esc(c)}</span><button type="button" class="bcb" data-bc="${i}:${k}" ${can?'':'disabled'}>${bcell(x)}</button></div>`}).join('')}</div>`}).join('');
+ document.querySelectorAll('#bld input,#bld textarea,#bld select').forEach(x=>x.disabled=!can);$('#bdok').hidden=!can;
+ $('#bld').classList.add('on')}
+$('#bdx').addEventListener('click',()=>$('#bld').classList.remove('on'));
+$('#bdok').addEventListener('click',()=>{const b=S.bld[BDI];if(!b)return;change(()=>{b.n=$('#bdn').value.trim();b.z=$('#bdz').value.trim();b.rm=$('#bdr').value.trim();b.hr=[...document.querySelectorAll('#bdhr input:checked')].map(c=>c.value)});$('#bld').classList.remove('on');toast('Building updated — press Save today to keep it')});
+/* PDF */
+function bldPdf(){if(!window.jspdf){toast('PDF engine still loading — try again');return}const {jsPDF}=window.jspdf,doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a3'}),W=420,d=$('#date').value||today(),s=bstatAll();
+ const NAVY=[10,26,51],GOLD=[224,185,92];doc.setFillColor(...NAVY);doc.rect(0,0,W,34,'F');doc.setFillColor(...GOLD);doc.rect(0,34,W,1.2,'F');
+ doc.setTextColor(...GOLD);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('SBARC · AL KHAFJI',14,12);doc.setTextColor(255,255,255);doc.setFontSize(24);doc.text('Buildings progress',14,25);
+ doc.setFontSize(10);doc.setTextColor(200,210,225);doc.setFont('helvetica','normal');doc.text(`${fmt(d)} · ${s.n} buildings · Finishes ${s.f}% · MEP ${s.m}%`,110,25);
+ doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(26);doc.text(s.t+'%',W-14,25,{align:'right'});doc.setFontSize(8);doc.setTextColor(...GOLD);doc.text('TOTAL',W-14,12,{align:'right'});
+ const L=(S.bld||[]).slice().sort((a,b)=>(bT(b)??-1)-(bT(a)??-1));
+ doc.autoTable({startY:42,margin:{left:8,right:8},theme:'grid',head:[[{content:'Building',rowSpan:2},...BG.map(([g,cs])=>({content:g.toUpperCase(),colSpan:cs.length})),{content:'Fin.',rowSpan:2},{content:'MEP',rowSpan:2},{content:'Total',rowSpan:2}],BCOLS.map(c=>c.c)],
+  body:L.map(b=>[b.c+(b.z?' '+b.z:''),...b.v.map(x=>x==null?'–':x>=100?'✓':x<=0?'x':x+'%'),(bF(b)??'—')+'%',(bM(b)??'—')+'%',(bT(b)??'—')+'%']),
+  styles:{fontSize:6.2,cellPadding:1.1,halign:'center',valign:'middle',lineColor:[226,231,236],lineWidth:.15,textColor:[17,28,40]},headStyles:{fillColor:NAVY,textColor:[255,255,255],fontSize:5.6,fontStyle:'bold'},
+  columnStyles:{0:{halign:'left',fontStyle:'bold',cellWidth:16}},
+  didParseCell:h=>{if(h.section==='head'&&h.row.index===1){h.cell.styles.fontSize=5;h.cell.styles.minCellHeight=18}
+   if(h.section!=='body')return;const c=h.column.index;if(c>=1&&c<=BCOLS.length){const x=L[h.row.index].v[c-1];if(x==null){h.cell.styles.textColor=[160,170,180]}else if(x>=100){h.cell.styles.fillColor=[212,241,235];h.cell.styles.textColor=[20,130,110];h.cell.text=['OK']}else if(x<=0){h.cell.styles.fillColor=[251,224,221];h.cell.styles.textColor=[190,50,40]}else{h.cell.styles.fillColor=[253,236,205];h.cell.styles.textColor=[150,95,10];h.cell.styles.fontStyle='bold'}}
+   if(c>BCOLS.length){h.cell.styles.fontStyle='bold';if(c===BCOLS.length+3){h.cell.styles.fillColor=[253,240,214]}}}});
+ doc.setFontSize(7.5);doc.setTextColor(100,114,128);doc.setFont('helvetica','normal');doc.text('OK = completed · % = in progress · x = not started · – = not in scope'+(S.bupd?` · data from ${S.bupd}`:''),8,doc.lastAutoTable.finalY+6);
+ const blob=doc.output('blob'),name=`SBARC-Buildings-${d}.pdf`;
+ (async()=>{try{const file=new File([blob],name,{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[file]})&&matchMedia('(pointer:coarse)').matches){await navigator.share({files:[file],title:'SBARC buildings'});return}}catch(e){if(e&&e.name==='AbortError')return}fileDl(blob,name);toast('Buildings PDF downloaded')})()}
+
 function cstat(rows){const n=rows.length,m=f=>n?Math.round(rows.reduce((s,r)=>s+f(r),0)/n):0;const ar=rows.map(aov).filter(x=>x!=null);return{n,t:m(tot),o:m(ovr),a:ar.length?Math.round(ar.reduce((s,x)=>s+x,0)/ar.length):null}}
 function grpHead(c,rows){const s=cstat(rows);return`<span class="gdot"></span><b>Cluster ${esc(c)}</b><span class="gmeta">${s.n} villas · MEP ${s.o}% · ARC ${s.a==null?'—':s.a+'%'}</span><span class="gbar"><i style="width:${s.t}%"></i></span><span class="gtot">${s.t}%</span>`}
 function grpRow(list,n){const c=list[n].r.c;if(n&&list[n-1].r.c===c)return'';const rows=list.filter(x=>x.r.c===c).map(x=>x.r);return`<tr class="cgrp" style="--cc:${ccol(c)}"><td colspan="${18+ARCS.length}"><div class="gin">${grpHead(c,rows)}</div></td></tr>`}
@@ -1898,7 +2023,7 @@ function render(){{const n=document.getElementById('vtn1');if(n)n.textContent=S.
   <div class="kpi">${R(S1.o,64,6,'kr2 m')}<div class="kv"><span class="kl">MEP &amp; AC</span><b>${S1.o}<small>%</small></b><span class="ks">${S1.d[S1.d.length-1]} villas AC done</span></div></div>
   <div class="kpi">${R(A1.o,64,6,'kr2 a')}<div class="kv"><span class="kl">Finishing</span><b>${A1.o}<small>%</small></b><span class="ks">${A1.oi} open items</span></div></div>
   <div class="kpi st"><span class="kl">Villa status</span><div class="sbar">${seg.map(([k,_,n])=>n?`<i class="${k}" style="flex:${n}"></i>`:'').join('')}</div><ul>${seg.map(([k,l,n])=>`<li><i class="${k}"></i><span>${l}</span><b>${n}</b></li>`).join('')}</ul></div>`;}
- renderBlk(list);renderPlan(list);planKpi(list);renderSnags(list);if($('#dlg').classList.contains('on'))renderDlgExtra();
+ renderBlk(list);renderBld();{const n=document.querySelector('[data-vt="b"] em');if(n)n.textContent=(S.bld||[]).length||'—'}renderPlan(list);planKpi(list);renderSnags(list);if($('#dlg').classList.contains('on'))renderDlgExtra();
  const d=$('#date').value;$('#note').value=S.notes[d]||'';
  applyDisc();
  renderLog();
@@ -2018,7 +2143,7 @@ function build(){return SRC.replace(/(<script id="state" type="application\/json
 $('#save').addEventListener('click',async()=>{
  const d=$('#date').value||today(),st=stats(S.rows),nt=$('#note').value.trim();
  if(nt)S.notes[d]=nt;
- S.hist[d]={o:st.o,a:st.a.map(Math.round),r:st.ready,cl:clSnap()};try{if(usr){const id=await usr.id();if(id)S.hist[d].by=id}}catch(_){}S.saved=d;S.updated=new Date().toISOString();
+ S.hist[d]={o:st.o,a:st.a.map(Math.round),r:st.ready,cl:clSnap()};if(S.bld&&S.bld.length){S.bh=S.bh||{};const b=bstatAll();S.bh[d]={t:b.t,f:b.f,m:b.m}}try{if(usr){const id=await usr.id();if(id)S.hist[d].by=id}}catch(_){}S.saved=d;S.updated=new Date().toISOString();
  if(!art){await ghSave();return}
  $('#save').disabled=true;$('#chip').textContent='Saving…';
  try{try{localStorage.removeItem(KEY)}catch(e){}await art.publish(build());toast('Saved')}
@@ -2317,7 +2442,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#thsheet').hidd
 })();</script>
 <script>
 /* buildings tab */
-(()=>{const g=document.getElementById('bldgrid');g.innerHTML=Array.from({length:14},(_,k)=>`<div class="bldph"><span class="bn">B${String(k+1).padStart(2,'0')}</span><span class="bl"></span><span class="bl s"></span><span class="bt">Awaiting data</span></div>`).join('');
+(()=>{
  const set=v=>{document.querySelectorAll('.vtabs .vt').forEach(b=>{const on=b.dataset.vt===v;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});document.getElementById('bldview').hidden=v!=='b';document.getElementById('vilview').hidden=v==='b';try{sessionStorage.setItem('sbarc-vt',v)}catch(e){}};
  document.querySelector('.vtabs').addEventListener('click',e=>{const b=e.target.closest('[data-vt]');if(b){set(b.dataset.vt);window.scrollTo({top:0,behavior:'smooth'})}});
  try{const v=sessionStorage.getItem('sbarc-vt');if(v)set(v)}catch(e){}})();
