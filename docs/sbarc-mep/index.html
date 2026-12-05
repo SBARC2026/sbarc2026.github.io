@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SBARC</title>
 <meta name="theme-color" content="#0a1a33">
-<script>window.SBARC_BUILD="34";(function(){try{fetch(location.pathname+"?b="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/SBARC_BUILD="(\d+)"/);if(m&&m[1]!==window.SBARC_BUILD&&!sessionStorage.getItem("sbarc-up"+m[1])){sessionStorage.setItem("sbarc-up"+m[1],"1");if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(x){x.update()})});location.replace(location.pathname+"?v="+m[1])}}).catch(function(){})}catch(e){}})();</script>
+<script>window.SBARC_BUILD="35";(function(){try{fetch(location.pathname+"?b="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/SBARC_BUILD="(\d+)"/);if(m&&m[1]!==window.SBARC_BUILD&&!sessionStorage.getItem("sbarc-up"+m[1])){sessionStorage.setItem("sbarc-up"+m[1],"1");if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(x){x.update()})});location.replace(location.pathname+"?v="+m[1])}}).catch(function(){})}catch(e){}})();</script>
 <script>try{var sk=localStorage.getItem("sbarc-skin");if(sk&&sk!=="navy")document.documentElement.setAttribute("data-skin",sk);if(sk==="pearl"||sk==="ivory"||sk==="marble")document.documentElement.setAttribute("data-tone","light")}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -864,6 +864,24 @@ body.pfsopen .tabbar{display:none}
 .hrc input:checked+span{background:color-mix(in srgb,#d2453b 14%,var(--panel));border-color:#d2453b;color:#b3261e}
 .hrc input:checked+span::before{content:"✓ "}
 .hrc input:focus-visible+span{outline:2px solid var(--gold2,#e0b95c);outline-offset:2px}
+
+.vtabs{display:inline-flex;gap:6px;padding:6px;margin:4px 0 18px;border-radius:18px;background:var(--panel);border:1px solid light-dark(rgba(13,53,80,.08),rgba(255,255,255,.07));box-shadow:var(--glow)}
+.vt{display:inline-flex;align-items:center;gap:9px;border:0;background:none;color:var(--mut);font:700 15px Outfit,system-ui,sans-serif;padding:11px 20px;border-radius:13px;cursor:pointer;transition:all .2s}
+.vt em{font-style:normal;font:700 12px Barlow,sans-serif;padding:2px 8px;border-radius:999px;background:var(--nabg);color:var(--mut)}
+.vt.on{background:linear-gradient(160deg,var(--navym,#13305a),var(--navyd,#050f22));color:#fff;box-shadow:0 10px 24px -14px rgba(5,15,34,.8),0 0 0 1px color-mix(in srgb,var(--gold2,#e0b95c) 35%,transparent) inset}
+.vt.on svg{color:var(--gold2,#e0b95c)}.vt.on em{background:color-mix(in srgb,var(--gold2,#e0b95c) 25%,transparent);color:#f3d9a4}
+.bldview[hidden],#vilview[hidden]{display:none}
+.bldhero{display:flex;gap:20px;align-items:center;padding:26px 28px;border-radius:24px;background:linear-gradient(150deg,var(--navym,#13305a),var(--navyd,#050f22));color:#fff;box-shadow:0 0 0 1px color-mix(in srgb,var(--gold2,#e0b95c) 30%,transparent) inset,0 24px 50px -26px rgba(5,15,34,.7)}
+.bldico{flex:none;width:72px;height:72px;border-radius:20px;display:grid;place-items:center;color:var(--gold2,#e0b95c);background:rgba(255,255,255,.06);box-shadow:0 0 0 1px color-mix(in srgb,var(--gold2,#e0b95c) 35%,transparent) inset}
+.bldhero .kl{color:color-mix(in srgb,var(--gold2,#e0b95c) 80%,#fff)}
+.bldhero h2{margin:4px 0 6px;font:800 30px/1.1 Outfit,system-ui,sans-serif;background:linear-gradient(180deg,#fff 40%,var(--gold1,#f7e3a6));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.bldhero p{margin:0;color:rgba(255,255,255,.72);max-width:640px;font-size:15px}
+.bldgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:18px}
+.bldph{display:grid;gap:9px;padding:16px;border-radius:18px;background:var(--panel);border:1px dashed color-mix(in srgb,var(--gold2,#e0b95c) 45%,var(--line))}
+.bn{font:800 20px Outfit,system-ui,sans-serif;color:var(--ink)}
+.bl{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--nabg),color-mix(in srgb,var(--nabg) 50%,transparent));width:85%}.bl.s{width:55%}
+.bt{font:700 11px Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold3,#c49a3f)}
+@media(max-width:700px){.vtabs{display:flex}.vt{flex:1;justify-content:center;padding:11px 10px}.bldhero{flex-direction:column;align-items:flex-start;padding:20px}.bldhero h2{font-size:24px}.bldgrid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body class="locked">
@@ -907,7 +925,7 @@ body.pfsopen .tabbar{display:none}
      <label class="mi" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 7.9"/><path d="M12 21v-9M9 18l3 3 3-3"/></svg><span>Restore backup</span><input type="file" id="imp" accept=".json,application/json" hidden></label>
      <div class="msep"></div>
      <button class="mi danger" id="mout" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l5-5-5-5M15 12H3"/></svg><span>Sign out</span></button>
-     <div class="mver">SBARC version 34</div>
+     <div class="mver">SBARC version 35</div>
     </div>
    </div>
    <button class="btn icn out" id="hout" title="Sign out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l5-5-5-5M15 12H3"/></svg><span>Sign out</span></button>
@@ -919,6 +937,13 @@ body.pfsopen .tabbar{display:none}
 
 <main class="band">
  <div class="wrap">
+  <div class="vtabs" role="tablist" aria-label="Section"><button type="button" role="tab" class="vt on" data-vt="v" aria-selected="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Villas<em id="vtn1"></em></button><button type="button" role="tab" class="vt" data-vt="b" aria-selected="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6M7 7h1M10 7h1M7 11h1M10 11h1M7 15h1M10 15h1"/></svg>Buildings<em>14</em></button></div>
+  <section id="bldview" class="bldview" hidden>
+   <div class="bldhero"><div class="bldico"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6M7 7h1M10 7h1M7 11h1M10 11h1M7 15h1M10 15h1"/></svg></div>
+    <div><span class="kl">Amenity buildings</span><h2>Buildings tracker</h2><p>This tab will track the 14 SBARC buildings with the same daily progress, PDF, photos and snags as the villas. The building list and activities will be added from the data you send.</p></div></div>
+   <div class="bldgrid" id="bldgrid"></div>
+  </section>
+  <div id="vilview">
   <div class="sum" id="sum"></div>
   <div class="sech"><h2>Site plan</h2><span class="sechs">Villas coloured by progress · tap a villa to open it</span><div class="pmode" role="group" aria-label="Colour by"><button type="button" data-pm="t" class="on">Overall</button><button type="button" data-pm="m">MEP</button><button type="button" data-pm="a">ARC</button></div></div>
   <div class="plan"><div class="pkpi" id="pkpi"></div><div class="pzoom"><button type="button" data-pz="1" aria-label="Zoom in">＋</button><button type="button" data-pz="-1" aria-label="Zoom out">−</button><button type="button" id="pfs" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div><div class="planscroll"><div class="planin" id="planin"><svg id="plansvg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="400 380 1800 1000" width="1800" height="1000" aria-label="Site plan with villas" preserveAspectRatio="xMidYMid meet"></svg></div></div>
@@ -967,6 +992,7 @@ body.pfsopen .tabbar{display:none}
     <p class="foot">The PDF prints the villas currently shown, so filter by cluster or zone first if you only need part of the site. Starting figures are taken from your 29 Nov sheet.</p>
    </div>
   </section>
+ </div>
  </div>
 </main>
 
@@ -1835,7 +1861,7 @@ function grpCard(list,n){const c=list[n].r.c;if(n&&list[n-1].r.c===c)return'';co
 function renderCgrid(){const g=$('#cgrid');if(!g)return;{const a=$('#call');if(a){a.hidden=!F.cs.length;a.textContent='Show all clusters'}}const cl=[...new Set(S.rows.map(r=>r.c))].sort((a,b)=>crank(a)-crank(b)||a.localeCompare(b,undefined,{numeric:true}));
  g.innerHTML=cl.map(c=>{const s=cstat(S.rows.filter(r=>r.c===c)),on=F.cs.includes(c),dim=F.cs.length&&!on;const L=2*Math.PI*21;
  return`<button type="button" class="ct${on?' on':''}${dim?' dim':''}" data-cl="${esc(c)}" style="--cc:${ccol(c)}" aria-pressed="${on}"><svg viewBox="0 0 52 52" class="cring"><circle cx="26" cy="26" r="21" class="bg"/><circle cx="26" cy="26" r="21" class="fg" stroke-dasharray="${(s.t/100*L).toFixed(1)} ${L.toFixed(1)}"/></svg><span class="ctp">${s.t}<small>%</small></span><span class="ctn">${esc(c)}</span><span class="ctm">${s.n} villas</span><span class="cts"><span>MEP <b>${s.o}%</b></span><span>ARC <b>${s.a==null?'—':s.a+'%'}</b></span></span>${fcLine(c)}</button>`}).join('')}
-function render(){migrate();syncChips();renderCgrid();
+function render(){{const n=document.getElementById('vtn1');if(n)n.textContent=S.rows.length}migrate();syncChips();renderCgrid();
  const all=stats(S.rows),list=shown(),st=stats(list.map(x=>x.r));
  $('#kick').textContent=S.project+' · '+S.scope;$('#tbO').textContent=all.o+'%';$('#tbN').textContent=S.rows.length;$('#tbS').textContent=fmt(S.saved);
  $('#sum').innerHTML=`<div class="card">${ring(st.o)}<div><div class="num">${st.o}%</div><p>Overall progress${list.length<S.rows.length?' (filtered)':''}</p></div></div>
@@ -2289,5 +2315,12 @@ $('#thbtn').addEventListener('click',thOpen);$('#thx').addEventListener('click',
 $('#thsheet').addEventListener('click',e=>{if(e.target.id==='thsheet')thClose();const b=e.target.closest('[data-sk]');if(b)setSkin(b.dataset.sk)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#thsheet').hidden)thClose()});
 })();</script>
+<script>
+/* buildings tab */
+(()=>{const g=document.getElementById('bldgrid');g.innerHTML=Array.from({length:14},(_,k)=>`<div class="bldph"><span class="bn">B${String(k+1).padStart(2,'0')}</span><span class="bl"></span><span class="bl s"></span><span class="bt">Awaiting data</span></div>`).join('');
+ const set=v=>{document.querySelectorAll('.vtabs .vt').forEach(b=>{const on=b.dataset.vt===v;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});document.getElementById('bldview').hidden=v!=='b';document.getElementById('vilview').hidden=v==='b';try{sessionStorage.setItem('sbarc-vt',v)}catch(e){}};
+ document.querySelector('.vtabs').addEventListener('click',e=>{const b=e.target.closest('[data-vt]');if(b){set(b.dataset.vt);window.scrollTo({top:0,behavior:'smooth'})}});
+ try{const v=sessionStorage.getItem('sbarc-vt');if(v)set(v)}catch(e){}})();
+</script>
 </body>
 </html>
