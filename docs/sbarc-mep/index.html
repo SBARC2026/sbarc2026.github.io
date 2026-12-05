@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob: data: https://api.github.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <script>if(window.top!==window.self){try{window.top.location=window.self.location}catch(e){document.documentElement.style.display='none'}}</script>
-<script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e});</script><script>window.SBARC_BUILD="51";(function(){try{fetch(location.pathname+"?b="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/SBARC_BUILD="(\d+)"/);if(m&&m[1]!==window.SBARC_BUILD&&!sessionStorage.getItem("sbarc-up"+m[1])){sessionStorage.setItem("sbarc-up"+m[1],"1");if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(x){x.update()})});location.replace(location.pathname+"?v="+m[1]+location.hash)}}).catch(function(){})}catch(e){}})();</script>
+<script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e});</script><script>window.SBARC_BUILD="52";(function(){try{fetch(location.pathname+"?b="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/SBARC_BUILD="(\d+)"/);if(m&&m[1]!==window.SBARC_BUILD&&!sessionStorage.getItem("sbarc-up"+m[1])){sessionStorage.setItem("sbarc-up"+m[1],"1");if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(x){x.update()})});location.replace(location.pathname+"?v="+m[1]+location.hash)}}).catch(function(){})}catch(e){}})();</script>
 <script>try{var sk=localStorage.getItem("sbarc-skin");if(sk&&sk!=="navy")document.documentElement.setAttribute("data-skin",sk);if(sk==="pearl"||sk==="ivory"||sk==="marble")document.documentElement.setAttribute("data-tone","light")}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3042,13 +3042,13 @@ function axRender(){const o=AXR;if(!o){$('#axres').innerHTML='';return}const li=
  const sm=o.same+o.hist.length;$('#axres').innerHTML=o.tot?`<div class="axk"><div><b>${o.tot}</b><span>in Aconex</span></div><div class="g"><b>${o.nw.length}</b><span>new</span></div><div class="b"><b>${o.up.length}</b><span>updated</span></div><div><b>${sm}</b><span>no change</span></div>${o.od?`<div class="r"><b>${o.od}</b><span>overdue at consultant</span></div>`:''}</div>
  ${o.up.length?`<h4>Updated</h4><ul class="axl">${li(o.up,x=>`<li><b>${esc(x.w.u||'')}</b><span>${esc(x.r.no)}</span><em>${esc(x.ch.join(' · '))}</em></li>`)}</ul>`:''}
  ${o.nw.length?`<h4>New from Aconex</h4><ul class="axl">${li(o.nw,x=>`<li><b>${esc(x.u||'—')}</b><span>${esc(x.r.no)}</span><em>${esc(x.st)}${x.r.code?' · code '+x.r.code:''}</em></li>`)}</ul>`:''}
- ${o.miss.length?`<p class="axw">${o.miss.length} request${o.miss.length>1?'s':''} name no villa or building in the title — added without a unit; open them to set it.</p>`:''}`:`<p class="axw">No Aconex inspection requests found in what was pasted.</p>`;
+ ${o.ho?'<p class="axw" style="color:var(--mut)">History-only check: existing requests get their code history; no new requests are added.</p>':''}${o.miss.length?`<p class="axw">${o.miss.length} request${o.miss.length>1?'s':''} name no villa or building in the title — added without a unit; open them to set it.</p>`:''}`:`<p class="axw">No Aconex inspection requests found in what was pasted.</p>`;
  $('#axok').disabled=$('#axsave').disabled=!(o.nw.length||o.up.length||o.tot)}
-function axApply(){const o=AXR;if(!o)return 0;const now=new Date(),by=SES?SES.u:'';
+function axApply(){const o=AXR;if(!o)return 0;if(o.ho){o.hist=o.hist.concat(o.up.map(x=>({r:x.r,w:x.w})));o.up=[]}const now=new Date(),by=SES?SES.u:'';
  const mH=(w,h)=>{const a=w.hist||[];(h||[]).forEach(e=>{const i=a.findIndex(x=>x.r===e.r);if(i<0)a.push(e);else if(e.c&&(a[i].c!==e.c||(e.d||'')>(a[i].d||'')))a[i]=e});a.sort((p,q)=>p.r.localeCompare(q.r));if(a.length)w.hist=a};const td=today();
  change(()=>{S.wir=S.wir||[];o.hist.forEach(x=>{const w=S.wir.find(y=>(y.ax||'').toUpperCase()===x.r.no);if(w)mH(w,x.r.hist)});o.up.forEach(x=>{const w=S.wir.find(y=>(y.ax||'').toUpperCase()===x.r.no);if(!w)return;if((w.code||'')!==(x.r.code||'')&&x.r.code){(w.ch=w.ch||[]).push({d:td,f:w.code||'',t:x.r.code,r:x.r.rev});if(w.ch.length>12)w.ch=w.ch.slice(-12)}mH(w,x.r.hist);w.st=x.st;if(x.r.code)w.code=x.r.code;else delete w.code;if(x.r.done)w.id2=x.r.done;w.rev=x.r.rev;if(x.r.od&&!x.r.code)w.od=1;else delete w.od;w.src='aconex'});
   o.nw.forEach(x=>{const r=x.r;S.wir.push({ref:r.no.split('-').slice(-2).join('-'),u:x.u,act:r.title.slice(0,140),rd:r.din||today(),st:x.st,ax:r.no,rev:r.rev,...(r.hist&&r.hist.length?{hist:r.hist}:{}),...(r.code?{code:r.code}:{}),...(r.done?{id2:r.done}:{}),...(r.od&&!r.code?{od:1}:{}),src:'aconex'})});
-  S.axs={t:new Date(now.getTime()-now.getTimezoneOffset()*6e4).toISOString().slice(0,16),nw:o.nw.length,up:o.up.length,tot:o.tot,od:o.od,by}});
+  if(!o.ho)S.axs={t:new Date(now.getTime()-now.getTimezoneOffset()*6e4).toISOString().slice(0,16),nw:o.nw.length,up:o.up.length,tot:o.tot,od:o.od,by}});
  const n=o.nw.length+o.up.length;$('#axd').classList.remove('on');toast(`Aconex sync: ${o.nw.length} new · ${o.up.length} updated`);AXR=null;return n}
 document.addEventListener('click',e=>{if(e.target.closest('#axbtn')){if(!isEd())return;$('#axtx').value='';AXR=null;axRender();$('#axd').classList.add('on');setTimeout(()=>$('#axtx').focus(),50)}});
 $('#axread').addEventListener('click',()=>{AXR=axParse($('#axtx').value);axRender()});
@@ -3059,11 +3059,11 @@ $('#axsave').addEventListener('click',()=>{axApply();setTimeout(()=>{const b=$('
 
 
 /* Aconex results handed over in the address (#ax=…, gzip+base64url) — preview only, never auto-saved */
-async function axHash(){const m=/[#&]ax=([A-Za-z0-9_-]+)/.exec(location.hash);if(!m)return;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+async function axHash(){const m=/[#&]ax=([A-Za-z0-9_-]+)/.exec(location.hash);if(!m)return;const HO=/[#&]ho=1/.test(location.hash);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
  if(!isEd()){toast('Sign in with an editing account to sync Aconex');return}
  try{const b64=m[1].replace(/-/g,'+').replace(/_/g,'/'),bin=atob(b64),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
   const txt=await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).text();if(txt.length>3e6)throw new Error('too big');
-  const tab=document.querySelector('.vtabs [data-vt="w"]');if(tab)tab.click();$('#axtx').value=txt;AXR=axParse(txt);axRender();$('#axd').classList.add('on')}catch(e){toast('Could not read the Aconex results')}}
+  const tab=document.querySelector('.vtabs [data-vt="w"]');if(tab)tab.click();$('#axtx').value='';AXR=axParse(txt);if(HO){AXR.tot=AXR.up.length+AXR.hist.length+AXR.same;AXR.nw=[];AXR.miss=[];AXR.od=0;AXR.ho=1}axRender();$('#axd').classList.add('on')}catch(e){toast('Could not read the Aconex results')}}
 afterOpen=(f=>function(l){f(l);axHash()})(afterOpen);
 addEventListener('hashchange',()=>{if(SES)axHash()});
 
@@ -3356,7 +3356,7 @@ const norm=u=>String(u||'').trim().toLowerCase();
 async function fetchFile(){
  const h={Accept:'application/vnd.github+json'};if(SES&&SES.tok)h.Authorization='Bearer '+SES.tok;
  try{const r=await fetch(API+'?ref='+BRANCH+'&t='+Date.now(),{headers:h,cache:'no-store'});
-  if(r.ok){const j=await r.json();const f=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\s/g,'')))));return{f,sha:j.sha,live:true}}}catch(e){}
+  if(r.ok){const j=await r.json();let f;if(j.content&&j.encoding!=='none')f=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\s/g,'')))));else{const r2=await fetch(API+'?ref='+BRANCH+'&t='+Date.now(),{headers:{...h,Accept:'application/vnd.github.raw+json'},cache:'no-store'});if(!r2.ok)throw new Error('raw');f=await r2.json()}return{f,sha:j.sha,live:true}}}catch(e){}
  try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(r.ok)return{f:await r.json(),sha:null,live:false}}catch(e){}
  try{const f=JSON.parse(localStorage.getItem(FK)||'null');if(f)return{f,sha:null,live:false,cached:true}}catch(e){}
  return null}
