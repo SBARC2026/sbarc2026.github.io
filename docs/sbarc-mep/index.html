@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SBARC</title>
 <meta name="theme-color" content="#0a1a33">
-<script>window.SBARC_BUILD="37";(function(){try{fetch(location.pathname+"?b="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/SBARC_BUILD="(\d+)"/);if(m&&m[1]!==window.SBARC_BUILD&&!sessionStorage.getItem("sbarc-up"+m[1])){sessionStorage.setItem("sbarc-up"+m[1],"1");if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(x){x.update()})});location.replace(location.pathname+"?v="+m[1])}}).catch(function(){})}catch(e){}})();</script>
+<script>window.SBARC_BUILD="39";(function(){try{fetch(location.pathname+"?b="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/SBARC_BUILD="(\d+)"/);if(m&&m[1]!==window.SBARC_BUILD&&!sessionStorage.getItem("sbarc-up"+m[1])){sessionStorage.setItem("sbarc-up"+m[1],"1");if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(x){x.update()})});location.replace(location.pathname+"?v="+m[1])}}).catch(function(){})}catch(e){}})();</script>
 <script>try{var sk=localStorage.getItem("sbarc-skin");if(sk&&sk!=="navy")document.documentElement.setAttribute("data-skin",sk);if(sk==="pearl"||sk==="ivory"||sk==="marble")document.documentElement.setAttribute("data-tone","light")}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -705,7 +705,7 @@ tr.cgrp .gin>*{flex:none}
 .ct .fb{all:unset;display:inline-block;font:800 10.5px/1.5 Barlow,sans-serif;padding:1px 8px;border-radius:999px;margin-right:6px;vertical-align:1px}
 .ct .fb.ok{background:color-mix(in srgb,var(--teal) 16%,transparent);color:var(--teal)}.ct .fb.bh{background:color-mix(in srgb,#d2453b 14%,transparent);color:#c0392b}
 .modal form.wide{width:min(860px,100%)}
-#imp form,#sumd form,#tgd form{max-height:calc(100dvh - 40px);overflow:auto}
+#rimp form,#sumd form,#tgd form{max-height:calc(100dvh - 40px);overflow:auto}
 .imp-note{color:var(--mut);font-size:14px;margin:0}
 .imp-keep{display:flex!important;align-items:center;gap:8px;margin:14px 0 0;font-size:14px;font-weight:600}.imp-keep input{width:18px;height:18px}
 .imp-warn{background:color-mix(in srgb,#d2453b 10%,transparent);color:#b3261e;border-radius:12px;padding:10px 12px;margin:6px 0;font-size:14px}
@@ -929,6 +929,63 @@ thead .bsum{top:0;vertical-align:bottom;padding:10px 6px!important;font:700 11px
 #bld form{max-height:calc(100dvh - 40px);overflow:auto}
 @media(max-width:1100px){.bkpis{grid-template-columns:1fr 1fr}.bkpis .hero{grid-column:1/-1}}
 @media(max-width:700px){.bcards{grid-template-columns:1fr 1fr}.bcard{grid-template-columns:48px 1fr;padding:12px}.bcard .bring,.bct{width:48px;height:48px}.bct{left:12px;top:12px;font-size:13px}.bcn{font-size:19px}.bcs{flex-direction:column;gap:0}.row3{grid-template-columns:1fr 1fr}.row3 label:first-child{display:none}.bmx{max-height:70vh}}
+
+/* batch 3 */
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hcard{padding:18px 20px 12px;border-radius:22px;background:var(--panel);border:1px solid light-dark(rgba(13,53,80,.08),rgba(255,255,255,.07));box-shadow:var(--glow)}
+.hhead{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;margin-bottom:8px}
+.hstat b{display:block;font:800 26px/1 Outfit,system-ui,sans-serif;color:var(--ink)}.hstat b.up{color:var(--teal)}.hstat b.dn{color:#d2453b}.hstat span{font-size:12px;color:var(--mut)}
+.hleg{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px}
+.hleg button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel);color:var(--mut);border-radius:999px;padding:6px 12px;font:700 12.5px Barlow,sans-serif;cursor:pointer}
+.hleg button i{width:10px;height:10px;border-radius:50%;background:var(--hc);opacity:.35}.hleg button.on{color:var(--ink);border-color:color-mix(in srgb,var(--hc) 50%,var(--line))}.hleg button.on i{opacity:1}
+.hsvg{width:100%;height:280px;display:block}
+.hg{stroke:var(--line);stroke-width:1}.hy,.hx{fill:var(--mut);font:600 12px Barlow,sans-serif}.hy{text-anchor:end}.hx{text-anchor:middle}
+.hl{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}.hd{stroke:var(--panel);stroke-width:2}.hv{font:800 13px Outfit,system-ui,sans-serif}
+.hnote{margin:4px 0 0;color:var(--mut);font-size:13px}
+.scg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.scc{padding:18px;border-radius:22px;background:var(--panel);border:1px solid light-dark(rgba(13,53,80,.08),rgba(255,255,255,.07));box-shadow:var(--glow)}
+.scc.lead{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--gold2,#e0b95c) 60%,transparent),var(--glow)}
+.sch{display:flex;align-items:center;gap:10px}.sch b{font:800 20px Outfit,system-ui,sans-serif}.sch em{font-style:normal;font:800 10.5px Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--grad,linear-gradient(135deg,#f7e3a6,#e0b95c));color:#0a1a33}
+.scbig{position:relative;width:76px;height:76px;margin:10px 0}.scbig .bring{width:76px;height:76px}.scbig span{position:absolute;inset:0;display:grid;place-items:center;font:800 18px Outfit,system-ui,sans-serif}.scbig small{font-size:10px}
+.scs{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:12.5px;color:var(--mut)}.scs b{display:block;font:800 16px Outfit,system-ui,sans-serif;color:var(--ink)}.scs b.red{color:#d2453b}
+.scacts{display:grid;gap:5px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.scacts div,.hoit{display:grid;grid-template-columns:150px 1fr 44px;align-items:center;gap:10px;font-size:13px}
+.scacts i,.hoit i{height:6px;border-radius:6px;background:var(--nabg);overflow:hidden}.scacts i b,.hoit i b{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#34c38f,#14a08c)}
+.scacts em,.hoit em{font-style:normal;font-weight:700;text-align:right;color:var(--ink)}
+.hoitems{display:grid;gap:6px}
+.hogrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.hoc{display:flex!important;align-items:center;gap:8px;margin:0!important;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:13.5px;cursor:pointer}
+.hoc input{width:18px;height:18px;accent-color:var(--teal)}.hoc:has(input:checked){background:color-mix(in srgb,var(--teal) 10%,var(--panel));border-color:color-mix(in srgb,var(--teal) 40%,var(--line))}
+.hook{font-style:normal;font:800 11px Barlow,sans-serif;padding:2px 8px;border-radius:999px;background:var(--teal);color:#fff;vertical-align:2px}
+.wirview[hidden]{display:none}
+.wkpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.wk{display:grid;gap:2px;text-align:left;padding:16px 18px;border-radius:18px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;box-shadow:var(--glow)}
+.wk b{font:800 30px/1 Outfit,system-ui,sans-serif}.wk span{font-size:12.5px;color:var(--mut)}
+.wk.rq b{color:#3b82f6}.wk.ap b{color:var(--teal)}.wk.ac b{color:#c88a1a}.wk.rj b{color:#d2453b}.wk.on{box-shadow:0 0 0 2px currentColor,var(--glow)}.wk.rq.on{color:#3b82f6}.wk.ap.on{color:var(--teal)}.wk.ac.on{color:#c88a1a}.wk.rj.on{color:#d2453b}.wk.tot{cursor:default}
+.wbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0 12px}.wbar input{flex:1;min-width:200px}.wbar .pmode{margin:0}
+.wlist{display:grid;gap:6px}
+.wr{display:grid;grid-template-columns:110px 1fr 130px 170px 170px;align-items:center;gap:10px;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.wr:hover{border-color:color-mix(in srgb,var(--gold2,#e0b95c) 60%,var(--line))}
+.wref{font:800 14px Outfit,system-ui,sans-serif}.wu{display:grid}.wu b{font-weight:700}.wu small,.wd small{color:var(--mut);font-size:12px}.wd{display:grid;font-size:13px}.wd small.late{color:#d2453b;font-weight:700}
+.wst{justify-self:start;padding:4px 10px;border-radius:999px;font:700 12px Barlow,sans-serif}
+.wst.rq{background:color-mix(in srgb,#3b82f6 14%,transparent);color:#2563eb}.wst.ap{background:color-mix(in srgb,#14a08c 15%,transparent);color:#0f8a78}.wst.ac{background:color-mix(in srgb,#f0a73a 18%,transparent);color:#a86b06}.wst.rj{background:color-mix(in srgb,#d2453b 14%,transparent);color:#b3261e}.wst.cx{background:var(--nabg);color:var(--mut)}
+.wax{font-size:12px;color:var(--mut);text-align:right}
+.wlist.sm .wr{grid-template-columns:90px 1fr auto;padding:8px 10px}
+.hlog{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-height:260px;overflow:auto}
+.hlog li{display:grid;grid-template-columns:150px 1fr auto;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;background:var(--nabg);font-size:13px}
+.hlw{color:var(--mut);font-size:12px}.hlu{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:4px 10px;font:700 12px Barlow,sans-serif;cursor:pointer}
+.bplan .planin{width:100%}
+.bvil{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.14);stroke-width:1.5}
+.bpv{cursor:pointer;outline:none}.bpglow{opacity:.18}.bpv:hover .bpglow,.bpv:focus-visible .bpglow{opacity:.4}
+.bpb{stroke:rgba(255,255,255,.1)}
+.bpc{fill:#fff;text-anchor:middle;font:800 21px Outfit,system-ui,sans-serif;letter-spacing:.04em}.bpp{fill:rgba(255,255,255,.75);text-anchor:middle;font:700 15px Outfit,system-ui,sans-serif}
+.bimap{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;margin:10px 0}.bimap label{font-size:12px;margin:0}.bimap select{padding:5px 6px}
+@media(max-width:900px){.wkpis{grid-template-columns:repeat(2,1fr)}.wk.tot{grid-column:1/-1}.wr{grid-template-columns:1fr auto;grid-template-areas:"r s" "u u" "d a"}.wref{grid-area:r}.wu{grid-area:u}.wd{grid-area:d}.wst{grid-area:s;justify-self:end}.wax{grid-area:a}}
+@media(max-width:700px){.hsvg{height:200px}.hleg{margin-left:0}.scacts div,.hoit{grid-template-columns:110px 1fr 40px;font-size:12px}.hogrid,.row2{grid-template-columns:1fr}.hlog li{grid-template-columns:1fr auto}.hlw{grid-column:1/-1}.bplan .planin{width:200%}}
+.imp-chk input.pre{background:color-mix(in srgb,var(--teal) 8%,var(--panel))}.prel{grid-column:2;font-size:10.5px;color:var(--teal)}
+#bplansvg{display:block;width:100%!important;height:auto!important;aspect-ratio:2250/1700}
+.bplan .planscroll{max-height:none}
+.scbig span{display:flex!important;align-items:center;justify-content:center;white-space:nowrap}
 </style>
 </head>
 <body class="locked">
@@ -960,6 +1017,8 @@ thead .bsum{top:0;vertical-align:bottom;padding:10px 6px!important;font:700 11px
      <button class="mi" id="ref" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg><span>Refresh data</span></button>
      <div class="msep"></div>
      <button class="mi" id="impbtn" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg><span>Import daily report (PDF)</span><em class="newb">New</em></button>
+     <button class="mi" id="wkbtn" role="menuitem"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 14h4M7 17h7"/></svg><span>Weekly report</span><em class="newb">New</em></button>
+     <button class="mi" id="langbtn" role="menuitem"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><span id="langlbl">العربية</span></button>
      <button class="mi" id="sumbtn" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M5.6 5.6l1.4 1.4M3 12h2M19 12h2M17 7l1.4-1.4"/><path d="M7 16a5 5 0 1 1 10 0"/><path d="M3 20h18"/></svg><span>Morning summary</span><em class="newb">New</em></button>
      <button class="mi" id="tgbtn" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Cluster targets</span><em class="newb">New</em></button>
      <button class="mi" id="teambtn" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.6-5.5 6.5-5.5s5.5 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5c2.3 0 4 1.5 4.6 4"/></svg><span>Team logins</span></button>
@@ -972,7 +1031,7 @@ thead .bsum{top:0;vertical-align:bottom;padding:10px 6px!important;font:700 11px
      <label class="mi" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 7.9"/><path d="M12 21v-9M9 18l3 3 3-3"/></svg><span>Restore backup</span><input type="file" id="imp" accept=".json,application/json" hidden></label>
      <div class="msep"></div>
      <button class="mi danger" id="mout" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l5-5-5-5M15 12H3"/></svg><span>Sign out</span></button>
-     <div class="mver">SBARC version 37</div>
+     <div class="mver">SBARC version 38</div>
     </div>
    </div>
    <button class="btn icn out" id="hout" title="Sign out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l5-5-5-5M15 12H3"/></svg><span>Sign out</span></button>
@@ -984,10 +1043,20 @@ thead .bsum{top:0;vertical-align:bottom;padding:10px 6px!important;font:700 11px
 
 <main class="band">
  <div class="wrap">
-  <div class="vtabs" role="tablist" aria-label="Section"><button type="button" role="tab" class="vt on" data-vt="v" aria-selected="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Villas<em id="vtn1"></em></button><button type="button" role="tab" class="vt" data-vt="b" aria-selected="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6M7 7h1M10 7h1M7 11h1M10 11h1M7 15h1M10 15h1"/></svg>Buildings<em>14</em></button></div>
+  <div class="vtabs" role="tablist" aria-label="Section"><button type="button" role="tab" class="vt on" data-vt="v" aria-selected="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Villas<em id="vtn1"></em></button><button type="button" role="tab" class="vt" data-vt="b" aria-selected="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6M7 7h1M10 7h1M7 11h1M10 11h1M7 15h1M10 15h1"/></svg>Buildings<em>14</em></button><button type="button" role="tab" class="vt" data-vt="w" aria-selected="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Inspections<em>0</em></button></div>
   <section id="bldview" class="bldview" hidden>
    <div id="bldempty" class="bldhero"><div class="bldico"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6"/></svg></div><div><span class="kl">Amenity buildings</span><h2>Buildings tracker</h2><p>No building data yet.</p></div></div>
    <div id="bldbody"></div>
+   <div id="bldx" class="bldx">
+    <div class="sech"><h2>Buildings on the site plan</h2><span class="sechs">Tap a building to open it</span><button type="button" class="secall" id="bimpbtn" style="display:inline-block">Import buildings report (PDF)</button></div>
+    <div class="plan bplan"><div class="planscroll"><div class="planin"><svg id="bplansvg" viewBox="150 200 2250 1700" width="2250" height="1700" preserveAspectRatio="xMidYMid meet" aria-label="Buildings on the site plan"></svg></div></div></div>
+    <div class="sech"><h2>Handover readiness</h2><span class="sechs">Checklist per building</span></div>
+    <div class="blk" id="bhand"></div>
+   </div>
+  </section>
+  <section id="wirview" class="wirview" hidden>
+   <div class="sech" style="margin-top:4px"><h2>Inspections (WIR)</h2><span class="sechs">Work inspection requests · ready to link with Aconex</span></div>
+   <div id="wirbody"></div>
   </section>
   <div id="vilview">
   <div class="sum" id="sum"></div>
@@ -1000,6 +1069,12 @@ thead .bsum{top:0;vertical-align:bottom;padding:10px 6px!important;font:700 11px
   <div class="blk" id="blk"></div>
   <div class="sech"><h2>Open snags</h2><span class="sechs">By trade · tap a villa to see its snags and photos</span></div>
   <div class="blk" id="snp"></div>
+  <div class="sech"><h2>Progress over time</h2><span class="sechs">From each day the team saves</span></div>
+  <div class="hcard" id="hchart"></div>
+  <div class="sech"><h2>Handover readiness</h2><span class="sechs">Checklist per villa · open a villa to tick items</span></div>
+  <div class="blk" id="hand"></div>
+  <div class="sech"><h2>Subcontractors</h2><span class="sechs">Scorecard from the MEP cells each one is assigned</span></div>
+  <div id="subsc"></div>
 
   <div class="sech"><h2>Clusters</h2><span class="sechs">Tap to select one or more</span><button type="button" class="secall" id="call">Show all</button></div>
   <div class="cgrid" id="cgrid" role="group" aria-label="Clusters overview"></div>
@@ -1064,6 +1139,7 @@ thead .bsum{top:0;vertical-align:bottom;padding:10px 6px!important;font:700 11px
     <div id="snform"><div id="snadd" class="snadd"><input id="snt" placeholder="Describe the snag, e.g. crack in living room ceiling"><select id="sntr" aria-label="Trade"><option>Civil</option><option>Finishing</option><option>Painting</option><option>Gypsum</option><option>Tiling / marble</option><option>Doors / joinery</option><option>Aluminium / windows</option><option>MEP – HVAC</option><option>MEP – Plumbing</option><option>MEP – Electrical</option><option>External works</option><option>Other</option></select><input id="snown" placeholder="Owner / subcontractor"><button type="button" class="ok" id="snok">Add snag</button></div></div></div>
    <div class="dxs"><h3 id="phh">Photos</h3><div id="phgrid" class="phgrid"></div><p id="phstat" class="phstat" hidden></p></div>
   </div>
+  <div id="dlgx3"></div>
   <div class="mact"><button type="button" class="ghost del" id="ddel">Delete villa</button><button type="button" class="ghost" id="dx">Cancel</button><button class="ok">Save</button></div>
  </form>
 </div>
@@ -1147,7 +1223,7 @@ thead .bsum{top:0;vertical-align:bottom;padding:10px 6px!important;font:700 11px
   <div class="mact"><button type="button" class="ghost del" id="out">Sign out</button><button type="button" class="ghost" id="accx">Close</button></div>
  </form>
 </div>
-<div class="modal" id="imp"><form onsubmit="return false" class="wide">
+<div class="modal" id="rimp"><form onsubmit="return false" class="wide">
   <h2>Import daily report</h2><p class="imp-note" style="margin-top:-6px">Reads the colour table of every cluster in the SBARC daily report and updates the finishing items. Nothing is saved until you press <b>Save today</b>.</p>
   <div id="impbody"></div>
   <div class="mact"><button type="button" class="ghost" id="impx">Cancel</button><button type="button" class="ok" id="impok" disabled>Apply</button></div>
@@ -1171,9 +1247,30 @@ thead .bsum{top:0;vertical-align:bottom;padding:10px 6px!important;font:700 11px
   <div class="hrpick"><span class="hrl">Hold / delay reasons <small>choose all that apply</small></span><div id="bdhr" class="hrchips"><label class="hrc"><input type="checkbox" value="Material"><span>Material</span></label><label class="hrc"><input type="checkbox" value="Manpower"><span>Manpower</span></label><label class="hrc"><input type="checkbox" value="Design / RFI"><span>Design / RFI</span></label><label class="hrc"><input type="checkbox" value="Access / handover"><span>Access / handover</span></label><label class="hrc"><input type="checkbox" value="MEP clash"><span>MEP clash</span></label><label class="hrc"><input type="checkbox" value="Client / consultant"><span>Client / consultant</span></label><label class="hrc"><input type="checkbox" value="Inspection / WIR"><span>Inspection / WIR</span></label><label class="hrc"><input type="checkbox" value="Rework / snags"><span>Rework / snags</span></label><label class="hrc"><input type="checkbox" value="Subcontractor"><span>Subcontractor</span></label><label class="hrc"><input type="checkbox" value="Equipment"><span>Equipment</span></label><label class="hrc"><input type="checkbox" value="Other"><span>Other</span></label></div></div>
   <label>Remarks<textarea id="bdr" rows="2" placeholder="Pending items, subcontractor, issues..."></textarea></label>
   <h3 class="bdh">Activities <small>tap to update</small></h3><div class="bdg" id="bdg"></div>
+  <div id="bdx2"></div><input type="file" id="bphfile" accept="image/*" multiple hidden>
   <div class="mact"><button type="button" class="ghost" id="bdx">Close</button><button type="button" class="ok" id="bdok">Save building</button></div>
  </form></div>
 <div class="bpop" id="bpop" hidden role="dialog" aria-label="Set progress"><div class="bpt" id="bpopt"></div><div class="bpg"><button type="button" data-bv="100" class="b100">✓ Done</button><button type="button" data-bv="10">10%</button><button type="button" data-bv="20">20%</button><button type="button" data-bv="30">30%</button><button type="button" data-bv="40">40%</button><button type="button" data-bv="50">50%</button><button type="button" data-bv="60">60%</button><button type="button" data-bv="70">70%</button><button type="button" data-bv="80">80%</button><button type="button" data-bv="90">90%</button><button type="button" data-bv="0" class="b0">✕ Not started</button><button type="button" data-bv="na" class="bna">– Not in scope</button></div></div>
+<div class="modal" id="wird"><form onsubmit="return false">
+  <h2 id="wt">Inspection request</h2>
+  <div class="row2"><label>WIR reference<input id="wref"></label><label>Aconex document no.<input id="wax" placeholder="e.g. SBARC-WIR-000123"></label></div>
+  <div class="row2"><label>Villa / building<select id="wunit"></select></label><label>Activity<select id="wact"></select></label></div>
+  <div class="row2"><label>Requested on<input type="date" id="wrd"></label><label>Inspected on<input type="date" id="wid"></label></div>
+  <label>Status<select id="wstat"></select></label>
+  <label>Consultant comments<textarea id="wnote" rows="3"></textarea></label>
+  <div class="mact"><button type="button" class="ghost del" id="wdel">Delete</button><button type="button" class="ghost" id="wx">Cancel</button><button type="button" class="ok" id="wok">Save WIR</button></div>
+ </form></div>
+<div class="modal" id="wkd"><form onsubmit="return false">
+  <h2>Weekly report</h2><p class="imp-note" style="margin-top:-6px">This week against last week: clusters, movers, villas and buildings to push, site health.</p>
+  <button type="button" class="ok sumbig" id="wkpdf">Download / share weekly PDF</button>
+  <label>WhatsApp message<textarea id="wktxt" rows="10"></textarea></label>
+  <div class="mact"><button type="button" class="ghost" id="wkx">Close</button><button type="button" class="ghost" id="wkcp">Copy text</button><button type="button" class="ok" id="wkwa">Send on WhatsApp</button></div>
+ </form></div>
+<div class="modal" id="bimp"><form onsubmit="return false" class="wide">
+  <h2>Import buildings report</h2><p class="imp-note" style="margin-top:-6px">Reads the buildings matrix (ticks, crosses, in-progress and not-in-scope cells). Nothing is saved until you press <b>Save today</b>.</p>
+  <div id="bimpbody"></div>
+  <div class="mact"><button type="button" class="ghost" id="bimpx">Cancel</button><button type="button" class="ok" id="bimpok" disabled>Apply</button></div>
+ </form><input type="file" id="bimpfile" accept="application/pdf" hidden></div>
 <div class="modal" id="ig">
  <form onsubmit="return false">
   <h2>Install SBARC</h2>
@@ -1752,13 +1849,13 @@ function impRender(){const chk=[];IMP.res.forEach(x=>x.cells.forEach((cl,k)=>{if
  {const kb=$('#impkeep');if(kb)kb.addEventListener('change',()=>{IMP.keep=kb.checked;impRender()})}
  $('#impok').disabled=!ch.length;$('#impok').textContent=ch.length?`Apply ${ch.length} changes`:'Nothing to apply'}
 $('#impfile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
- $('#impbody').innerHTML='<div class="imp-load"><span class="spin"></span><p id="impprog">Opening report…</p></div>';$('#impok').disabled=true;$('#imp').classList.add('on');
+ $('#impbody').innerHTML='<div class="imp-load"><span class="spin"></span><p id="impprog">Opening report…</p></div>';$('#impok').disabled=true;$('#rimp').classList.add('on');
  try{const mats=await readReport(f,t=>{const p=$('#impprog');if(p)p.textContent=t});if(!mats.length)throw new Error('No cluster tables found in this PDF. Use the SBARC daily report that has the colour matrix per cluster.');
   IMP=mapReport(mats);IMP.file=f.name;IMP.keep=true;impRender()}
  catch(err){$('#impbody').innerHTML=`<p class="imp-warn">${esc(err.message||'Could not read this PDF')}</p>`}});
-$('#impx').addEventListener('click',()=>$('#imp').classList.remove('on'));
+$('#impx').addEventListener('click',()=>$('#rimp').classList.remove('on'));
 $('#impok').addEventListener('click',()=>{const ch=IMP&&IMP.ch;if(!ch||!ch.length)return;change(()=>{ch.forEach(c=>{const r=S.rows[c.i];if(c.k==='c'){r.c=c.nv;return}r.a=r.a||ARCS.map(()=>null);while(r.a.length<ARCS.length)r.a.push(null);r.a[c.k]=c.nv})});
- $('#imp').classList.remove('on');toast(`${ch.length} values updated from ${IMP.file} — check, then press Save today`)});
+ $('#rimp').classList.remove('on');toast(`${ch.length} values updated from ${IMP.file} — check, then press Save today`)});
 
 /* ---- morning summary ---- */
 function summaryPdf(){const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'}),W=210,d=$('#date').value||today(),R=S.rows;
@@ -2073,6 +2170,186 @@ function bldPdf(){if(!window.jspdf){toast('PDF engine still loading — try agai
  const blob=doc.output('blob'),name=`SBARC-Buildings-${d}.pdf`;
  (async()=>{try{const file=new File([blob],name,{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[file]})&&matchMedia('(pointer:coarse)').matches){await navigator.share({files:[file],title:'SBARC buildings'});return}}catch(e){if(e&&e.name==='AbortError')return}fileDl(blob,name);toast('Buildings PDF downloaded')})()}
 
+
+/* ===================== BATCH 3: history · weekly · buildings plan · WIR · handover · subs · change log ===================== */
+const isEd=()=>!!(SES&&SES.role!=='viewer');
+const wavg=(arr)=>{const q=arr.filter(x=>x!=null);return q.length?Math.round(q.reduce((s,x)=>s+x,0)/q.length):null};
+/* ---------- history snapshot additions (called on save) ---------- */
+function snapExtra(d){const h=S.hist[d];if(!h)return;h.t=stot(S.rows);h.ao=astats(S.rows).o;h.vt={};S.rows.forEach(r=>h.vt[r.v]=tot(r));h.sub=subStats().reduce((o,s)=>(o[s.n]=s.avg,o),{});
+ if(S.bld&&S.bld.length){S.bh=S.bh||{};const b=bstatAll();S.bh[d]={t:b.t,f:b.f,m:b.m,b:Object.fromEntries(S.bld.map(x=>[x.c,bT(x)]))}}}
+function histSeries(){const ds=Object.keys(S.hist||{}).sort(),n=S.rows.length||1,sz={};S.rows.forEach(r=>sz[r.c]=(sz[r.c]||0)+1);
+ const pts=ds.map(d=>{const h=S.hist[d];let t=h.t;if(t==null&&h.cl){let s=0,w=0;for(const c in h.cl){s+=h.cl[c]*(sz[c]||0);w+=sz[c]||0}t=w?Math.round(s/w):null}return{d,t:t??null,m:h.o??null,a:h.ao??null,b:S.bh&&S.bh[d]?S.bh[d].t:null}});
+ const t0=today();if(!S.hist[t0]){const bs=S.bld&&S.bld.length?bstatAll().t:null;pts.push({d:t0,t:stot(S.rows),m:stats(S.rows).o,a:astats(S.rows).o,b:bs,now:1})}return pts}
+/* ---------- 1. progress chart ---------- */
+let CHS={t:1,m:1,a:1,b:1};
+function renderChart(){const el=$('#hchart');if(!el)return;const P=histSeries(),SER=[['t','Overall','#e0b95c'],['m','MEP & AC','#ec6a45'],['a','Finishing','#14a08c'],['b','Buildings','#3b82f6']];
+ const W=1000,H=300,L=44,R=16,T=18,B=40,n=P.length;if(n<1){el.innerHTML='';return}
+ const x=i=>n===1?L+(W-L-R)/2:L+(W-L-R)*i/(n-1),y=v=>T+(H-T-B)*(1-v/100);
+ let g='';[0,25,50,75,100].forEach(v=>{g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" class="hg"/><text x="${L-8}" y="${y(v)+4}" class="hy">${v}%</text>`});
+ const step=Math.max(1,Math.ceil(n/8));P.forEach((p,i)=>{if(i%step===0||i===n-1)g+=`<text x="${x(i)}" y="${H-14}" class="hx">${p.now?'Now':fmtS(p.d)}</text>`});
+ SER.forEach(([k,l,c])=>{if(!CHS[k])return;const q=P.map((p,i)=>p[k]==null?null:[x(i),y(p[k])]);let d='',open=false;q.forEach(pt=>{if(!pt){open=false;return}d+=(open?'L':'M')+pt[0].toFixed(1)+' '+pt[1].toFixed(1);open=true});
+  g+=`<path d="${d}" class="hl" style="stroke:${c}"/>`;q.forEach((pt,i)=>{if(pt)g+=`<circle cx="${pt[0]}" cy="${pt[1]}" r="${i===n-1?5:3.5}" style="fill:${c}" class="hd"><title>${l} · ${P[i].now?'now':fmt(P[i].d)}: ${P[i][k]}%</title></circle>`});
+  const lastI=P.map(p=>p[k]).lastIndexOf(P.map(p=>p[k]).filter(v=>v!=null).slice(-1)[0]);if(lastI>=0&&P[lastI][k]!=null)g+=`<text x="${Math.min(W-R-2,x(lastI)+8)}" y="${y(P[lastI][k])-8}" class="hv" style="fill:${c}">${P[lastI][k]}%</text>`});
+ const first=P.find(p=>p.t!=null),last=[...P].reverse().find(p=>p.t!=null),dd=first&&last?last.t-first.t:0,days=first&&last?Math.max(1,Math.round((Date.parse(last.d)-Date.parse(first.d))/864e5)):0;
+ el.innerHTML=`<div class="hhead"><div class="hstat"><b>${last?last.t:0}%</b><span>overall now</span></div><div class="hstat"><b class="${dd>=0?'up':'dn'}">${dd>=0?'+':''}${dd}%</b><span>since ${first?fmtS(first.d):'—'}</span></div><div class="hstat"><b>${days?(dd/days).toFixed(1):'—'}%</b><span>per day on average</span></div>
+ <div class="hleg">${SER.map(([k,l,c])=>`<button type="button" data-hk="${k}" class="${CHS[k]?'on':''}" style="--hc:${c}"><i></i>${l}</button>`).join('')}</div></div>
+ <svg viewBox="0 0 ${W} ${H}" class="hsvg" preserveAspectRatio="none" role="img" aria-label="Progress over time">${g}</svg>${n<3?'<p class="hnote">The chart fills in as the team presses <b>Save today</b> each day.</p>':''}`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hk]');if(b){CHS[b.dataset.hk]=CHS[b.dataset.hk]?0:1;renderChart()}});
+/* ---------- 6. subcontractors ---------- */
+function subStats(){const subs={};S.rows.forEach(r=>(r.u||[]).forEach((u,k)=>{if(!u)return;const s=subs[u]=subs[u]||{n:u,cells:0,sum:0,done:0,hold:0,v:new Set(),act:{}};const x=r.p[k];s.cells++;s.v.add(r.v);if(x<0)s.hold++;else{s.sum+=x;if(x>=100)s.done++}const a=s.act[k]=s.act[k]||{c:0,s:0,d:0};a.c++;if(x>=0){a.s+=x;if(x>=100)a.d++}}));
+ return Object.values(subs).map(s=>({...s,villas:s.v.size,avg:s.cells-s.hold?Math.round(s.sum/(s.cells-s.hold)):0})).sort((a,b)=>b.avg-a.avg)}
+function renderSubs(){const el=$('#subsc');if(!el)return;const L=subStats();if(!L.length){el.innerHTML='<div class="blk-empty"><b>No subcontractors assigned yet.</b> Tap an MEP cell and choose Oriental or Arkan to start the scorecard.</div>';return}
+ const ds=Object.keys(S.hist||{}).sort().filter(d=>S.hist[d].sub);const rate=n=>{if(ds.length<2)return null;const a=S.hist[ds[0]].sub[n],b=S.hist[ds[ds.length-1]].sub[n],dd=Math.max(1,(Date.parse(ds[ds.length-1])-Date.parse(ds[0]))/864e5);return a==null||b==null?null:((b-a)/dd)};
+ el.innerHTML=`<div class="scg">${L.map((s,i)=>{const r=rate(s.n);return`<div class="scc${i===0?' lead':''}"><div class="sch"><b>${esc(s.n)}</b>${i===0&&L.length>1?'<em>Leading</em>':''}</div>
+  <div class="scbig">${bRing(s.avg,76,7,s.n==='Oriental'?'#a47cff':'#2ec4d6')}<span>${s.avg}<small>%</small></span></div>
+  <div class="scs"><span><b>${s.villas}</b>villas</span><span><b>${s.done}</b>of ${s.cells} items done</span><span><b class="${s.hold?'red':''}">${s.hold}</b>on hold</span><span><b>${r==null?'—':(r>=0?'+':'')+r.toFixed(1)+'%'}</b>per day</span></div>
+  <div class="scacts">${ACTS.map((a,k)=>{const x=s.act[k];return x?`<div><span>${esc(a)}</span><i><b style="width:${x.c?Math.round(x.s/x.c):0}%"></b></i><em>${x.c?Math.round(x.s/x.c):0}%</em></div>`:''}).join('')}</div></div>`}).join('')}</div>`}
+/* ---------- 5. handover ---------- */
+const HO=['Testing & commissioning','Snags closed','Final cleaning','Authority approvals','As-built & O&M docs','Client walkthrough'];
+const hoN=o=>HO.filter((_,k)=>o.ho&&o.ho[k]).length;
+function hoBlock(o,kind,i){const can=isEd(),n=hoN(o);return`<div class="dxs"><h3>Handover readiness · ${n}/${HO.length}${n===HO.length?' <em class="hook">Ready</em>':''}</h3><div class="hogrid">${HO.map((h,k)=>`<label class="hoc"><input type="checkbox" data-ho="${kind}:${i}:${k}" ${o.ho&&o.ho[k]?'checked':''} ${can?'':'disabled'}><span>${esc(h)}</span></label>`).join('')}</div></div>`}
+document.addEventListener('change',e=>{const c=e.target.closest('[data-ho]');if(!c)return;const [kind,i,k]=c.dataset.ho.split(':'),o=kind==='v'?S.rows[+i]:S.bld[+i];change(()=>{o.ho=o.ho||{};if(c.checked)o.ho[k]=1;else delete o.ho[k]});kind==='v'?renderDlgExtra():renderBldExtra()});
+function renderHand(elId,list,kind){const el=$(elId);if(!el)return;const n=list.length,ready=list.filter(o=>hoN(o)===HO.length),prep=list.filter(o=>{const x=hoN(o);return x>0&&x<HO.length});
+ el.innerHTML=`<div class="snsum"><div><b>${ready.length}</b><span>ready to hand over</span></div><div><b>${prep.length}</b><span>in preparation</span></div><div><b>${n-ready.length-prep.length}</b><span>not started</span></div></div>
+ <div class="hoitems">${HO.map((h,k)=>{const d=list.filter(o=>o.ho&&o.ho[k]).length;return`<div class="hoit"><span>${esc(h)}</span><i><b style="width:${n?d/n*100:0}%"></b></i><em>${d}/${n}</em></div>`}).join('')}</div>
+ ${ready.length?`<div class="blk-v" style="margin-top:10px">${ready.map(o=>kind==='v'?`<button type="button" class="blk-chip" style="--cc:${ccol(o.c)}" data-e="${S.rows.indexOf(o)}">${esc(o.v)} ✓</button>`:`<button type="button" class="blk-chip" style="--cc:#14a08c" data-be="${S.bld.indexOf(o)}">${esc(o.c)} ✓</button>`).join('')}</div>`:''}`}
+/* ---------- 4. WIR ---------- */
+const WST=['Requested','Re-submitted','Approved','Approved with comments','Rejected','Cancelled'];
+const wOpen=w=>w.st==='Requested'||w.st==='Re-submitted';
+const wCls=s=>({Requested:'rq','Re-submitted':'rq',Approved:'ap','Approved with comments':'ac',Rejected:'rj',Cancelled:'cx'}[s]||'rq');
+let WF={st:'',q:'',t:''},WEI=-1;
+function unitActs(u){if(!u)return[];if(S.bld&&S.bld.find(b=>b.c===u))return BCOLS.map(c=>c.g+' · '+c.c);return[...ACTS,...ARCS]}
+function nextRef(){let n=0;(S.wir||[]).forEach(w=>{const m=/(\d+)$/.exec(w.ref||'');if(m)n=Math.max(n,+m[1])});return'WIR-'+String(n+1).padStart(4,'0')}
+function renderWir(){const el=$('#wirbody');if(!el)return;const L=S.wir||[],can=isEd();const age=w=>Math.max(0,Math.round((Date.now()-Date.parse(w.rd||today()))/864e5));
+ const cnt=s=>L.filter(w=>s==='open'?wOpen(w):w.st===s).length;
+ const F2=L.map((w,i)=>({w,i})).filter(({w})=>(!WF.st||(WF.st==='open'?wOpen(w):w.st===WF.st))&&(!WF.t||(WF.t==='b'?!!(S.bld||[]).find(b=>b.c===w.u):!(S.bld||[]).find(b=>b.c===w.u)))&&(!WF.q||[w.ref,w.u,w.act,w.ax,w.note].join(' ').toLowerCase().includes(WF.q.toLowerCase()))).sort((a,b)=>(wOpen(b.w)-wOpen(a.w))||String(b.w.rd).localeCompare(String(a.w.rd)));
+ el.innerHTML=`<div class="wkpis">${[['open','Awaiting inspection','rq'],['Approved','Approved','ap'],['Approved with comments','With comments','ac'],['Rejected','Rejected','rj']].map(([k,l,c])=>`<button type="button" class="wk ${c}${WF.st===k?' on':''}" data-wf="${k}"><b>${cnt(k)}</b><span>${l}</span></button>`).join('')}<div class="wk tot"><b>${L.length}</b><span>WIRs total</span></div></div>
+ <div class="wbar"><input type="search" id="wq" placeholder="Search ref, villa, activity, Aconex no." value="${esc(WF.q)}"><div class="pmode"><button type="button" data-wt="" class="${!WF.t?'on':''}">All</button><button type="button" data-wt="v" class="${WF.t==='v'?'on':''}">Villas</button><button type="button" data-wt="b" class="${WF.t==='b'?'on':''}">Buildings</button></div>
+  ${can?'<button type="button" class="ok" id="wnew">＋ New WIR</button>':''}<button type="button" class="ghost" id="wcsv">Export CSV</button></div>
+ ${F2.length?`<div class="wlist">${F2.map(({w,i})=>`<button type="button" class="wr" data-wi="${i}"><span class="wref">${esc(w.ref)}</span><span class="wu"><b>${esc(w.u)}</b><small>${esc(w.act||'')}</small></span><span class="wd">${fmtS(w.rd||today())}${wOpen(w)?`<small class="${age(w)>3?'late':''}">${age(w)} day${age(w)===1?'':'s'} open</small>`:w.id2?`<small>inspected ${fmtS(w.id2)}</small>`:''}</span><span class="wst ${wCls(w.st)}">${esc(w.st)}</span><span class="wax">${w.ax?'Aconex '+esc(w.ax):''}</span></button>`).join('')}</div>`:`<div class="blk-empty"><b>${L.length?'No WIRs match this filter.':'No inspection requests yet.'}</b> ${can?'Press <b>New WIR</b> to log a request; it can later be linked to its Aconex number.':''}</div>`}`;
+ const q=$('#wq');if(q)q.addEventListener('input',()=>{WF.q=q.value;const p=q.selectionStart;renderWir();const q2=$('#wq');q2.focus();q2.setSelectionRange(p,p)})}
+document.addEventListener('click',e=>{const f=e.target.closest('[data-wf]');if(f){WF.st=WF.st===f.dataset.wf?'':f.dataset.wf;renderWir();return}
+ const t=e.target.closest('[data-wt]');if(t){WF.t=t.dataset.wt;renderWir();return}
+ if(e.target.closest('#wnew')){openWir(-1);return}const wi=e.target.closest('[data-wi]');if(wi){openWir(+wi.dataset.wi);return}
+ const wn=e.target.closest('[data-wnew]');if(wn){openWir(-1,wn.dataset.wnew);return}
+ if(e.target.closest('#wcsv')){const rows=[['Ref','Unit','Activity','Requested','Inspected','Status','Aconex no.','Comments']].concat((S.wir||[]).map(w=>[w.ref,w.u,w.act,w.rd,w.id2||'',w.st,w.ax||'',w.note||'']));fileDl(new Blob(['﻿'+rows.map(r=>r.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(',')).join('\r\n')],{type:'text/csv'}),`SBARC-WIR-log-${today()}.csv`);toast('WIR log exported')}});
+function unitOpts(sel){const v=S.rows.map(r=>r.v).sort(),b=(S.bld||[]).map(x=>x.c);return`<optgroup label="Villas">${v.map(x=>`<option${x===sel?' selected':''}>${esc(x)}</option>`).join('')}</optgroup>${b.length?`<optgroup label="Buildings">${b.map(x=>`<option${x===sel?' selected':''}>${esc(x)}</option>`).join('')}</optgroup>`:''}`}
+function fillActs(u,sel){$('#wact').innerHTML=unitActs(u).map(a=>`<option${a===sel?' selected':''}>${esc(a)}</option>`).join('')}
+function openWir(i,unit){WEI=i;const w=i>=0?S.wir[i]:{ref:nextRef(),u:unit||S.rows[0].v,act:'',rd:today(),st:'Requested'},can=isEd();
+ $('#wt').textContent=i>=0?`WIR ${w.ref}`:'New inspection request';$('#wref').value=w.ref;$('#wunit').innerHTML=unitOpts(w.u);fillActs(w.u,w.act);$('#wrd').value=w.rd||'';$('#wid').value=w.id2||'';
+ $('#wstat').innerHTML=WST.map(s=>`<option${s===w.st?' selected':''}>${s}</option>`).join('');$('#wax').value=w.ax||'';$('#wnote').value=w.note||'';
+ document.querySelectorAll('#wird input,#wird select,#wird textarea').forEach(x=>x.disabled=!can);$('#wok').hidden=!can;$('#wdel').hidden=!(can&&i>=0);delete $('#wdel').dataset.arm;$('#wdel').textContent='Delete';$('#wird').classList.add('on')}
+$('#wunit').addEventListener('change',()=>fillActs($('#wunit').value));
+$('#wx').addEventListener('click',()=>$('#wird').classList.remove('on'));
+$('#wok').addEventListener('click',()=>{const o={ref:$('#wref').value.trim()||nextRef(),u:$('#wunit').value,act:$('#wact').value,rd:$('#wrd').value,id2:$('#wid').value,st:$('#wstat').value,ax:$('#wax').value.trim(),note:$('#wnote').value.trim(),by:SES&&SES.u};
+ change(()=>{S.wir=S.wir||[];if(WEI>=0)S.wir[WEI]={...S.wir[WEI],...o};else S.wir.push(o)});$('#wird').classList.remove('on');toast('WIR saved — press Save today to keep it');if($('#dlg').classList.contains('on'))renderDlgExtra();if($('#bld').classList.contains('on'))renderBldExtra()});
+$('#wdel').addEventListener('click',e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Tap again to delete';return}change(()=>{S.wir.splice(WEI,1)});$('#wird').classList.remove('on')});
+function wirBlock(u){const L=(S.wir||[]).map((w,i)=>({w,i})).filter(x=>x.w.u===u);return`<div class="dxs"><h3>Inspections (WIR) · ${L.filter(x=>wOpen(x.w)).length} open</h3>${L.length?`<div class="wlist sm">${L.map(({w,i})=>`<button type="button" class="wr" data-wi="${i}"><span class="wref">${esc(w.ref)}</span><span class="wu"><small>${esc(w.act||'')}</small></span><span class="wst ${wCls(w.st)}">${esc(w.st)}</span></button>`).join('')}</div>`:'<p class="snempty">No inspection requests for this unit.</p>'}${isEd()?`<button type="button" class="ghost" data-wnew="${esc(u)}">＋ New WIR for ${esc(u)}</button>`:''}</div>`}
+/* ---------- 7. change log ---------- */
+let BASE=null;
+const _chg0=change;change=function(fn){if(!BASE)BASE=JSON.parse(JSON.stringify(S));_chg0(fn)};
+const lv=x=>x==null?'—':Array.isArray(x)?(x.length?x.join(', '):'—'):x===-1?'Hold':typeof x==='number'?x+'%':String(x);
+function logDiff(){if(!BASE)return;const out=[],ts=new Date().toISOString(),by=SES&&SES.u||'';const push=(t,u,f,k,o,n)=>{if(JSON.stringify(o??null)!==JSON.stringify(n??null))out.push({ts,by,t,u,f,k,o:o??null,n:n??null})};
+ const bv=Object.fromEntries((BASE.rows||[]).map(r=>[r.v,r]));S.rows.forEach(r=>{const b=bv[r.v];if(!b)return;
+  ACTS.forEach((a,k)=>{push('v',r.v,a,['p',k],b.p[k],r.p[k]);push('v',r.v,a+' subcontractor',['u',k],(b.u||[])[k]||'',(r.u||[])[k]||'')});
+  ARCS.forEach((a,k)=>push('v',r.v,a,['a',k],(b.a||[])[k],(r.a||[])[k]));
+  push('v',r.v,'Delay reasons',['hr'],HRS(b),HRS(r));push('v',r.v,'Remarks',['n'],b.n||'',r.n||'');push('v',r.v,'Target date',['g'],b.g||'',r.g||'');push('v',r.v,'Cluster',['c'],b.c,r.c);
+  HO.forEach((h,k)=>push('v',r.v,'Handover · '+h,['ho',k],!!(b.ho&&b.ho[k])?'Done':'',!!(r.ho&&r.ho[k])?'Done':''))});
+ const bb=Object.fromEntries((BASE.bld||[]).map(x=>[x.c,x]));(S.bld||[]).forEach(x=>{const b=bb[x.c];if(!b)return;BCOLS.forEach((c,k)=>push('b',x.c,c.g+' · '+c.c,['v',k],b.v[k],x.v[k]));
+  push('b',x.c,'Delay reasons',['hr'],b.hr||[],x.hr||[]);push('b',x.c,'Remarks',['rm'],b.rm||'',x.rm||'');push('b',x.c,'Name',['n'],b.n||'',x.n||'');HO.forEach((h,k)=>push('b',x.c,'Handover · '+h,['ho',k],!!(b.ho&&b.ho[k])?'Done':'',!!(x.ho&&x.ho[k])?'Done':''))});
+ if(out.length){S.log=(S.log||[]).concat(out).slice(-3000)}BASE=JSON.parse(JSON.stringify(S))}
+function histBlock(t,u){const L=(S.log||[]).map((e,i)=>({e,i})).filter(x=>x.e.t===t&&x.e.u===u).reverse().slice(0,40),can=isEd();
+ return`<div class="dxs"><h3>Change history</h3>${L.length?`<ul class="hlog">${L.map(({e,i})=>`<li><span class="hlw">${new Date(e.ts).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}${e.by?' · '+esc(e.by):''}</span><span class="hlf"><b>${esc(e.f)}</b> ${esc(lv(e.o))} → <b>${esc(lv(e.n))}</b></span>${can?`<button type="button" class="hlu" data-undo="${i}">Undo</button>`:''}</li>`).join('')}</ul>`:'<p class="snempty">No saved changes yet — changes are recorded each time the team presses Save today.</p>'}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-undo]');if(!b)return;const en=S.log[+b.dataset.undo];if(!en)return;const o=en.t==='v'?S.rows.find(r=>r.v===en.u):(S.bld||[]).find(x=>x.c===en.u);if(!o){toast('Unit not found');return}
+ change(()=>{const [f,k]=en.k;if(f==='ho'){o.ho=o.ho||{};if(en.o)o.ho[k]=1;else delete o.ho[k];return}if(k!=null){o[f]=o[f]||[];o[f][k]=en.o}else o[f]=Array.isArray(en.o)?[...en.o]:en.o});
+ toast(`Undone: ${en.f} back to ${lv(en.o)} — press Save today to keep it`);en.t==='v'?renderDlgExtra():renderBldExtra()});
+/* ---------- villa dialog: extra sections ---------- */
+const _rde0=renderDlgExtra;renderDlgExtra=function(){_rde0();const x=$('#dlgx3');if(!x)return;if(dlgI<0){x.innerHTML='';return}const r=S.rows[dlgI];x.innerHTML=hoBlock(r,'v',dlgI)+wirBlock(r.v)+histBlock('v',r.v)};
+/* ---------- 3. buildings: plan · snags · photos · extra ---------- */
+const BPOS={"AD":[931,1537],"WS":[662,1632],"UT":[888,1786],"CO":[1399,1295],"RG":[1263,1317],"MQ":[1502,1324],"IS":[263,1354],"SR":[1405,1436],"BA":[378,1491],"SC":[1593,308],"PA":[1793,429],"SG":[599,485],"CC":[2014,504],"HB":[2185,636]};
+function renderBPlan(){const svg=$('#bplansvg');if(!svg)return;const L=S.bld||[],R0=30,C=2*Math.PI*R0;
+ const vill=S.rows.map(r=>{const p=PLAN_P[r.v];return p?`<polygon points="${p.join(',')}" class="bvil"/>`:''}).join('');
+ svg.innerHTML=`<defs><filter id="bimf"><feColorMatrix type="saturate" values=".35"/><feComponentTransfer><feFuncR type="linear" slope=".5"/><feFuncG type="linear" slope=".52"/><feFuncB type="linear" slope=".62"/></feComponentTransfer></filter><radialGradient id="bdisc" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#1c3558"/><stop offset="1" stop-color="#060f20"/></radialGradient></defs><image href="zone3.webp" width="2472" height="1981" filter="url(#bimf)"/>${vill}`+
+ L.map((b,i)=>{const p=BPOS[b.c];if(!p)return'';const t=bT(b)??0,col=bcol(t),sn=(b.sn||[]).filter(s=>!s.done).length;return`<g class="bpv" data-be="${i}" tabindex="0" role="button" aria-label="Building ${esc(b.c)} ${t}%" transform="translate(${p[0]} ${p[1]})"><circle r="${R0+14}" class="bpglow" style="fill:${col}"/><circle r="${R0+9}" class="pmo"/><circle r="${R0+6}" fill="url(#bdisc)" class="bpb"/><circle r="${R0}" class="pmt"/>${t>0?`<circle r="${R0}" class="pma" style="stroke:${col}" stroke-dasharray="${(t/100*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90)"/>`:''}<text y="-3" class="bpc">${esc(b.c)}</text><text y="17" class="bpp">${t}%</text>${sn?`<g transform="translate(${R0+6} ${-R0-4})" class="psn"><circle r="14"/><text y="5">${sn}</text></g>`:''}${(b.hr||[]).length?`<g transform="translate(${-R0-6} ${-R0-4})" class="phr"><circle r="12"/><rect x="-4" y="-5" width="2.6" height="10" rx="1"/><rect x="1.4" y="-5" width="2.6" height="10" rx="1"/></g>`:''}</g>`}).join('')}
+document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.bpv');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openBld(+g.dataset.be)}});
+function renderBldExtra(){const x=$('#bdx2');if(!x||BDI<0||!S.bld[BDI])return;const b=S.bld[BDI],can=isEd(),sn=b.sn||[],open=sn.filter(s=>!s.done).length,ph=b.ph||[];
+ x.innerHTML=`<div class="dxs"><h3>Snags · ${open} open${sn.length>open?` · ${sn.length-open} closed`:''}</h3><ul class="snlist">${sn.length?sn.map(s=>`<li class="sn${s.done?' done':''}"><button type="button" class="snck" data-bsn="${s.id}" ${can?'':'disabled'}>${s.done?'✓':''}</button><div class="snb"><b>${esc(s.t)}</b><small>${esc(s.tr||'')}${s.own?' · '+esc(s.own):''} · ${fmtS(s.d)}</small></div>${can?`<button type="button" class="sndel" data-bsd="${s.id}">×</button>`:''}</li>`).join(''):'<li class="snempty">No snags recorded for this building.</li>'}</ul>
+ ${can?`<div class="snadd"><input id="bsnt" placeholder="Describe the snag"><select id="bsntr">${TRADES.map(t=>`<option>${t}</option>`).join('')}</select><input id="bsnown" placeholder="Owner / subcontractor"><button type="button" class="ok" id="bsnok">Add snag</button></div>`:''}</div>
+ <div class="dxs"><h3>Photos · ${ph.length}</h3><div class="phgrid">${ph.map(p=>`<button type="button" class="phb" data-bpv="${p.id}"><img data-ph="${p.id}" alt="Building photo"><small>${fmtS(p.d)}</small></button>`).join('')}${can?'<button type="button" class="phadd" id="bphadd"><span>＋</span>Add photo</button>':''}</div><p id="bphstat" class="phstat" hidden></p></div>`+hoBlock(b,'b',BDI)+wirBlock(b.c)+histBlock('b',b.c);
+ loadThumbs(x)}
+const _ob0=openBld;openBld=function(i){_ob0(i);renderBldExtra()};
+document.addEventListener('click',async e=>{const b=S.bld&&S.bld[BDI];if(!b||!e.target.closest('#bdx2'))return;
+ if(e.target.closest('#bsnok')){const t=$('#bsnt').value.trim();if(!t){$('#bsnt').focus();return}change(()=>{b.sn=b.sn||[];b.sn.push({id:sid(),t,tr:$('#bsntr').value,own:$('#bsnown').value.trim(),d:today(),done:0})});renderBldExtra();return}
+ const ck=e.target.closest('[data-bsn]');if(ck){change(()=>{const s=b.sn.find(x=>x.id===ck.dataset.bsn);s.done=s.done?0:1;s.cd=s.done?today():''});renderBldExtra();return}
+ const dl=e.target.closest('[data-bsd]');if(dl){if(!confirmSoft(dl))return;change(()=>{b.sn=b.sn.filter(x=>x.id!==dl.dataset.bsd)});renderBldExtra();return}
+ if(e.target.closest('#bphadd')){$('#bphfile').click();return}
+ const pv=e.target.closest('[data-bpv]');if(pv){const p=(b.ph||[]).find(x=>x.id===pv.dataset.bpv);const v=$('#phv');v.classList.add('on');$('#phimg').removeAttribute('src');$('#phcap').textContent='Loading…';const u=await getPhoto(p.id);if(u)$('#phimg').src=u;$('#phcap').textContent=u?`${b.c} · ${fmt(p.d)}${p.by?' · '+p.by:''}`:'Photo not available yet.';$('#phdel').hidden=true}});
+$('#bphfile').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';const b=S.bld[BDI];if(!b)return;if(!SES||!SES.tok){toast('Your account can view only — photos need edit access');return}const st=$('#bphstat');
+ for(const f of fs){st.hidden=false;st.textContent='Uploading photo (encrypted)…';try{const key=await aes(SES.dek),big=await shrink(f,1600,.74),th=await shrink(f,360,.62),id=('B'+b.c+'-'+sid()).replace(/[^A-Za-z0-9-]/g,'');await putBin(id,await seal(key,big),`Photo ${b.c}`);await putBin(id+'.t',await seal(key,th),`Photo ${b.c} (thumb)`);
+  PHC.set(id+'.t',URL.createObjectURL(new Blob([th],{type:'image/jpeg'})));PHC.set(id,URL.createObjectURL(new Blob([big],{type:'image/jpeg'})));change(()=>{b.ph=b.ph||[];b.ph.push({id,d:today(),by:SES.u})});renderBldExtra();toast('Photo added — press Save today to keep it')}catch(err){toast('Could not upload the photo — check the connection')}}st.hidden=true});
+/* ---------- 2. weekly report ---------- */
+function weekData(){const t0=today(),ds=Object.keys(S.hist||{}).sort(),lim=new Date(Date.now()-7*864e5).toISOString().slice(0,10);let base=[...ds].reverse().find(d=>d<=lim)||ds.find(d=>d<t0)||null;
+ const H=base?S.hist[base]:null,P=histSeries(),bp=P.find(p=>p.d===base);
+ const now={t:stot(S.rows),m:stats(S.rows).o,a:astats(S.rows).o,b:S.bld&&S.bld.length?bstatAll().t:null};
+ const prev=bp?{t:bp.t,m:bp.m,a:bp.a,b:bp.b}:{};
+ const cl=[...new Set(S.rows.map(r=>r.c))].sort((a,b)=>crank(a)-crank(b)||a.localeCompare(b,undefined,{numeric:true})).map(c=>{const s=cstat(S.rows.filter(r=>r.c===c));const p=H&&H.cl?H.cl[c]:null;return{c,t:s.t,d:p==null?null:s.t-p,n:s.n}});
+ const moved=H&&H.vt?S.rows.map(r=>({r,d:tot(r)-(H.vt[r.v]??tot(r))})).filter(x=>x.d>0).sort((a,b)=>b.d-a.d).slice(0,10):[];
+ const push=S.rows.filter(r=>tot(r)<100).sort((a,b)=>tot(b)-tot(a)).slice(0,10);
+ const held=S.rows.filter(r=>HRS(r).length||r.p.some(x=>x<0));
+ const bpush=(S.bld||[]).slice().sort((a,b)=>(bT(a)??0)-(bT(b)??0)).slice(0,5);
+ const wirOpen=(S.wir||[]).filter(wOpen).length,snags=S.rows.reduce((t,r)=>t+(r.sn||[]).filter(s=>!s.done).length,0)+(S.bld||[]).reduce((t,b)=>t+(b.sn||[]).filter(s=>!s.done).length,0);
+ return{base,now,prev,cl,moved,push,held,bpush,wirOpen,snags,ready:S.rows.filter(r=>hoN(r)===HO.length).length}}
+const dlt=(a,b)=>a==null||b==null?'':(a-b>=0?'+':'')+(a-b)+'%';
+function weeklyText(){const w=weekData();const slow=w.cl.filter(c=>c.d!=null).sort((a,b)=>a.d-b.d).slice(0,3);
+ return `*SBARC — weekly report ${fmt(today())}*${w.base?`\n_Compared with ${fmt(w.base)}_`:''}\nOverall: *${w.now.t}%* ${dlt(w.now.t,w.prev.t)}\nMEP: ${w.now.m}% ${dlt(w.now.m,w.prev.m)} · Finishing: ${w.now.a}% ${dlt(w.now.a,w.prev.a)}${w.now.b!=null?`\nBuildings: ${w.now.b}% ${dlt(w.now.b,w.prev.b)}`:''}\n\n*Clusters*\n${w.cl.map(c=>`${c.c}: ${c.t}%${c.d!=null?` (${c.d>=0?'+':''}${c.d}%)`:''}`).join('\n')}${slow.length?`\n\n*Slowest this week*\n${slow.map(c=>`${c.c}: ${c.d>=0?'+':''}${c.d}%`).join('\n')}`:''}\n\n*Top villas to push (closest to finish)*\n${w.push.map(r=>`${r.v} (${r.c}) ${tot(r)}%`).join('\n')}${w.bpush.length?`\n\n*Buildings needing a push*\n${w.bpush.map(b=>`${b.c} ${bT(b)}%`).join('\n')}`:''}\n\nOpen snags: ${w.snags} · WIRs awaiting inspection: ${w.wirOpen} · Villas on hold: ${w.held.length}`}
+function weeklyPdf(){const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'}),W=210,Hh=297,w=weekData();
+ pHead(doc,W,'SBARC  ·  WEEKLY REPORT','Week in review',`${fmt(today())}${w.base?'   ·   vs '+fmt(w.base):''}`,w.now.t);
+ const kp=[{l:'Overall',v:w.now.t+'%',s:w.base?dlt(w.now.t,w.prev.t)+' this week':'first week',c:PX.gold2},{l:'MEP & AC',v:w.now.m+'%',s:dlt(w.now.m,w.prev.m),c:[236,106,69]},{l:'Finishing',v:w.now.a+'%',s:dlt(w.now.a,w.prev.a),c:PX.teal}];if(w.now.b!=null)kp.push({l:'Buildings',v:w.now.b+'%',s:dlt(w.now.b,w.prev.b),c:PX.blue});
+ pKpis(doc,12,56,W-24,kp);let y=96;pTitle(doc,12,y,'Clusters','progress and change this week');
+ w.cl.forEach((c,i)=>{const yy=y+7+i*7.2,col=hx(ccol(c.c));doc.setFillColor(...col);doc.circle(14,yy+1.4,1.5,'F');doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(...PX.ink);doc.text(c.c,18,yy+2.4);doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(...PX.mut);doc.text(c.n+' villas',34,yy+2.4);pBar(doc,52,yy,96,3,c.t,col);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(...PX.ink);doc.text(c.t+'%',160,yy+2.6,{align:'right'});if(c.d!=null){doc.setTextColor(...(c.d>0?PX.teal:c.d<0?PX.red:PX.mut));doc.text((c.d>=0?'+':'')+c.d+'%',W-12,yy+2.6,{align:'right'})}});
+ y=y+7+w.cl.length*7.2+8;pTitle(doc,12,y,'Top 10 villas to push','closest to completion');
+ doc.autoTable({startY:y+5,margin:{left:12,right:W/2+2},theme:'plain',head:[['Villa','Cluster','Total']],body:w.push.map(r=>[r.v,r.c,tot(r)+'%']),styles:{fontSize:8,cellPadding:1.6,textColor:PX.ink},headStyles:{fillColor:PX.navy,textColor:[255,255,255]},alternateRowStyles:{fillColor:PX.soft}});
+ const y2=doc.lastAutoTable.finalY;doc.setFont('helvetica','bold');doc.setFontSize(13);doc.setTextColor(...PX.ink);doc.text(w.moved.length?'Biggest movers':'Buildings to push',W/2+4,y);doc.setFillColor(...PX.gold);doc.rect(W/2+4,y+2,10,.7,'F');
+ doc.autoTable({startY:y+5,margin:{left:W/2+4,right:12},theme:'plain',head:[w.moved.length?['Villa','Cluster','Change']:['Building','Zone','Total']],body:w.moved.length?w.moved.map(x=>[x.r.v,x.r.c,'+'+x.d+'%']):w.bpush.map(b=>[b.c,b.z||'',(bT(b)??0)+'%']),styles:{fontSize:8,cellPadding:1.6,textColor:PX.ink},headStyles:{fillColor:PX.navy,textColor:[255,255,255]},alternateRowStyles:{fillColor:PX.soft}});
+ y=Math.max(y2,doc.lastAutoTable.finalY)+10;if(y>250){doc.addPage();y=20}pTitle(doc,12,y,'Site health');
+ [['Open snags',w.snags,PX.amb],['WIRs awaiting inspection',w.wirOpen,PX.blue],['Villas on hold / delayed',w.held.length,PX.red],['Ready for handover',w.ready,PX.teal]].forEach(([l,v,c],i)=>{const x=12+i*47;doc.setFillColor(...mix([255,255,255],c,.1));doc.roundedRect(x,y+5,44,18,2.5,2.5,'F');doc.setFont('helvetica','bold');doc.setFontSize(16);doc.setTextColor(...c);doc.text(String(v),x+5,y+15);doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(...PX.mut);doc.text(l,x+5,y+20)});
+ pFoot(doc,W,Hh,`Weekly report  ·  ${fmt(today())}`);return doc}
+$('#wkbtn').addEventListener('click',()=>{const m=$('#menu');if(m)m.hidden=true;$('#wktxt').value=weeklyText();$('#wkd').classList.add('on')});
+$('#wkx').addEventListener('click',()=>$('#wkd').classList.remove('on'));
+$('#wkpdf').addEventListener('click',async()=>{if(!window.jspdf){toast('PDF engine still loading — try again');return}const blob=weeklyPdf().output('blob'),name=`SBARC-Weekly-${today()}.pdf`;try{const file=new File([blob],name,{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[file]})&&matchMedia('(pointer:coarse)').matches){await navigator.share({files:[file],title:'SBARC weekly report'});return}}catch(e){if(e&&e.name==='AbortError')return}fileDl(blob,name);toast('Weekly report downloaded')});
+$('#wkwa').addEventListener('click',()=>window.open('https://wa.me/?text='+encodeURIComponent($('#wktxt').value),'_blank','noopener'));
+$('#wkcp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#wktxt').value);toast('Copied')}catch(e){$('#wktxt').select()}});
+/* ---------- buildings report import ---------- */
+async function readBldReport(file,prog){await loadPdfjs();const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+ for(let p=1;p<=pdf.numPages;p++){prog(`Scanning page ${p} of ${pdf.numPages}…`);const page=await pdf.getPage(p);const I=await pageImg(page,2240);
+  const cls=(x,y)=>{const i=(y*I.w+x)*4;return rcls(I.d[i],I.d[i+1],I.d[i+2])};const s=I.w/1834;
+  const X0=Math.round(197*s);let cnt=0;for(let y=Math.round(390*s);y<Math.round(920*s);y+=2)if(cls(X0,y))cnt++;if(cnt<60){I.c.width=0;continue}
+  const cols=[240, 272, 308, 340, 377, 409, 445, 477, 510, 542, 577, 609, 641, 673, 706, 738, 774, 806, 839, 871, 907, 939, 970, 1003, 1035, 1071, 1103, 1135, 1168, 1200, 1232, 1264, 1297, 1329, 1361, 1393, 1444, 1476, 1508, 1544, 1575, 1611, 1644, 1676, 1712, 1749].map(x=>Math.round(x*I.w/2240));{let col=0;[412,563,713].forEach(ry=>{const y=Math.round(ry*s);cols.forEach(x=>{if(cls(x,y)||cls(x-6,y)||cls(x+6,y))col++})});if(col<cols.length*3*.5){I.c.width=0;throw new Error('The buildings table on page '+p+' does not match the expected layout.')}}
+  const rows=[412,450,488,525,563,600,638,676,713,751,789,826,864,901].map(v=>Math.round(v*s)),codes=[];
+  const out=rows.map(y=>cols.map(x=>{const c={G:0,R:0,O:0};for(let yy=y-10;yy<=y+10;yy+=3)for(let xx=x-10;xx<=x+10;xx+=3){const k=cls(xx,yy);if(k)c[k]++}const k=['G','R','O'].sort((a,b)=>c[b]-c[a])[0];if(c[k]<=4)return{k:'',v:null};if(k==='G')return{k,v:100};if(k==='R')return{k,v:0};
+   const cv=document.createElement('canvas');cv.width=112;cv.height=64;cv.getContext('2d').drawImage(I.c,x-14,y-8,28,16,0,0,112,64);return{k,v:null,img:cv.toDataURL('image/png')}}));
+  I.c.width=0;return{p,out}}
+ throw new Error('No buildings matrix found in this PDF. Use the SBARC buildings daily report page.')}
+let BIMP=null;
+function bimpRender(){const L=S.bld||[],ord=BIMP.ord;let ch=[],chk=[];
+ BIMP.out.forEach((row,ri)=>{const b=L.find(x=>x.c===ord[ri]);if(!b)return;row.forEach((c,k)=>{if(c.k==='O'){if(c.v==null&&!c.touched&&b.v[k]>0&&b.v[k]<100){c.v=b.v[k];c.pre=1}chk.push({ri,k,c,b});if(c.v==null)return}const nv=c.k===''?null:c.v;if(b.v[k]!==nv)ch.push({b,k,o:b.v[k],n:nv})})});
+ BIMP.ch=ch;const miss=chk.filter(x=>x.c.v==null).length;
+ $('#bimpbody').innerHTML=`<div class="imp-sum"><div><b>${BIMP.out.length}</b><span>buildings read</span></div><div><b>${ch.length}</b><span>values change</span></div><div><b>${chk.length}</b><span>in progress</span></div><div><b>${miss}</b><span>to fill</span></div></div>
+ <p class="imp-note">Buildings are matched in the report's order (sorted by progress) — check the codes. In-progress cells are pre-filled with today's value in the app; change only the ones whose picture shows a different %.</p>
+ <div class="bimap">${BIMP.out.map((_,ri)=>`<label>Row ${ri+1}<select data-bro="${ri}">${L.map(b=>`<option${b.c===ord[ri]?' selected':''}>${esc(b.c)}</option>`).join('')}</select></label>`).join('')}</div>
+ ${chk.length?`<h3>In-progress cells</h3><div class="imp-chk">${chk.map((o,n)=>`<label><img src="${o.c.img}" alt=""><span>${esc(o.b.c)} · ${esc(BCOLS[o.k].c)}</span><input type="number" min="1" max="99" inputmode="numeric" data-bn="${n}" value="${o.c.v??''}" placeholder="%" class="${o.c.pre?'pre':''}">${o.c.pre?'<small class="prel">same as now</small>':''}</label>`).join('')}</div>`:''}
+ <h3>Changes to apply</h3>${ch.length?`<div class="imp-tbl"><table><thead><tr><th>Building</th><th>Activity</th><th>Now</th><th>Report</th></tr></thead><tbody>${ch.map(c=>`<tr><td><b>${esc(c.b.c)}</b></td><td>${esc(BCOLS[c.k].g+' · '+BCOLS[c.k].c)}</td><td>${lv(c.o)}</td><td><b>${lv(c.n)}</b></td></tr>`).join('')}</tbody></table></div>`:'<p class="imp-note">Nothing to change yet.</p>'}`;
+ document.querySelectorAll('#bimpbody [data-bn]').forEach(inp=>inp.addEventListener('change',()=>{const v=parseInt(inp.value,10);const o=chk[+inp.dataset.bn];o.c.v=v>=1&&v<=99?v:null;o.c.touched=1;o.c.pre=0;const keep=[...document.querySelectorAll('#bimpbody [data-bn]')].map(x=>x.value);bimpRender();document.querySelectorAll('#bimpbody [data-bn]').forEach((x,j)=>x.value=keep[j]??x.value)}));
+ document.querySelectorAll('#bimpbody [data-bro]').forEach(s=>s.addEventListener('change',()=>{BIMP.ord[+s.dataset.bro]=s.value;BIMP.out.forEach(r=>r.forEach(c=>{if(c.pre){c.v=null;c.pre=0}}));bimpRender()}));
+ $('#bimpok').disabled=!ch.length||miss>0;$('#bimpok').textContent=miss?`Fill ${miss} percentage${miss>1?'s':''} first`:ch.length?`Apply ${ch.length} changes`:'Nothing to apply'}
+$('#bimpfile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('#bimpbody').innerHTML='<div class="imp-load"><span class="spin"></span><p id="bimpprog">Opening report…</p></div>';$('#bimpok').disabled=true;$('#bimp').classList.add('on');
+ try{const r=await readBldReport(f,t=>{const p=$('#bimpprog');if(p)p.textContent=t});const L=(S.bld||[]).slice().sort((a,b)=>(bT(b)??-1)-(bT(a)??-1));BIMP={out:r.out,ord:L.map(b=>b.c),file:f.name};bimpRender()}catch(err){$('#bimpbody').innerHTML=`<p class="imp-warn">${esc(err.message||'Could not read this PDF')}</p>`}});
+$('#bimpx').addEventListener('click',()=>$('#bimp').classList.remove('on'));
+$('#bimpok').addEventListener('click',()=>{const ch=BIMP&&BIMP.ch;if(!ch||!ch.length)return;change(()=>{ch.forEach(c=>{c.b.v[c.k]=c.n});S.bupd=BIMP.file});$('#bimp').classList.remove('on');toast(`${ch.length} building values updated — press Save today`)});
+document.addEventListener('click',e=>{if(e.target.closest('#bimpbtn')){if(!isEd()){toast('View-only account');return}$('#bimpfile').click()}});
+/* ---------- render hook ---------- */
+function renderBatch3(){renderChart();renderSubs();renderHand('#hand',S.rows,'v');renderHand('#bhand',S.bld||[],'b');renderBPlan();renderWir();const n=$('[data-vt="w"] em');if(n)n.textContent=(S.wir||[]).filter(wOpen).length||'0'}
+
 function cstat(rows){const n=rows.length,m=f=>n?Math.round(rows.reduce((s,r)=>s+f(r),0)/n):0;const ar=rows.map(aov).filter(x=>x!=null);return{n,t:m(tot),o:m(ovr),a:ar.length?Math.round(ar.reduce((s,x)=>s+x,0)/ar.length):null}}
 function grpHead(c,rows){const s=cstat(rows);return`<span class="gdot"></span><b>Cluster ${esc(c)}</b><span class="gmeta">${s.n} villas · MEP ${s.o}% · ARC ${s.a==null?'—':s.a+'%'}</span><span class="gbar"><i style="width:${s.t}%"></i></span><span class="gtot">${s.t}%</span>`}
 function grpRow(list,n){const c=list[n].r.c;if(n&&list[n-1].r.c===c)return'';const rows=list.filter(x=>x.r.c===c).map(x=>x.r);return`<tr class="cgrp" style="--cc:${ccol(c)}"><td colspan="${18+ARCS.length}"><div class="gin">${grpHead(c,rows)}</div></td></tr>`}
@@ -2117,7 +2394,7 @@ function render(){{const n=document.getElementById('vtn1');if(n)n.textContent=S.
   <div class="kpi">${R(S1.o,64,6,'kr2 m')}<div class="kv"><span class="kl">MEP &amp; AC</span><b>${S1.o}<small>%</small></b><span class="ks">${S1.d[S1.d.length-1]} villas AC done</span></div></div>
   <div class="kpi">${R(A1.o,64,6,'kr2 a')}<div class="kv"><span class="kl">Finishing</span><b>${A1.o}<small>%</small></b><span class="ks">${A1.oi} open items</span></div></div>
   <div class="kpi st"><span class="kl">Villa status</span><div class="sbar">${seg.map(([k,_,n])=>n?`<i class="${k}" style="flex:${n}"></i>`:'').join('')}</div><ul>${seg.map(([k,l,n])=>`<li><i class="${k}"></i><span>${l}</span><b>${n}</b></li>`).join('')}</ul></div>`;}
- renderBlk(list);renderBld();{const n=document.querySelector('[data-vt="b"] em');if(n)n.textContent=(S.bld||[]).length||'—'}renderPlan(list);planKpi(list);renderSnags(list);if($('#dlg').classList.contains('on'))renderDlgExtra();
+ renderBlk(list);renderBld();renderBatch3();{const n=document.querySelector('[data-vt="b"] em');if(n)n.textContent=(S.bld||[]).length||'—'}renderPlan(list);planKpi(list);renderSnags(list);if($('#dlg').classList.contains('on'))renderDlgExtra();
  const d=$('#date').value;$('#note').value=S.notes[d]||'';
  applyDisc();
  renderLog();
@@ -2237,7 +2514,7 @@ function build(){return SRC.replace(/(<script id="state" type="application\/json
 $('#save').addEventListener('click',async()=>{
  const d=$('#date').value||today(),st=stats(S.rows),nt=$('#note').value.trim();
  if(nt)S.notes[d]=nt;
- S.hist[d]={o:st.o,a:st.a.map(Math.round),r:st.ready,cl:clSnap()};if(S.bld&&S.bld.length){S.bh=S.bh||{};const b=bstatAll();S.bh[d]={t:b.t,f:b.f,m:b.m}}try{if(usr){const id=await usr.id();if(id)S.hist[d].by=id}}catch(_){}S.saved=d;S.updated=new Date().toISOString();
+ S.hist[d]={o:st.o,a:st.a.map(Math.round),r:st.ready,cl:clSnap()};snapExtra(d);logDiff();try{if(usr){const id=await usr.id();if(id)S.hist[d].by=id}}catch(_){}S.saved=d;S.updated=new Date().toISOString();
  if(!art){await ghSave();return}
  $('#save').disabled=true;$('#chip').textContent='Saving…';
  try{try{localStorage.removeItem(KEY)}catch(e){}await art.publish(build());toast('Saved')}
@@ -2455,9 +2732,50 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#thsheet').hidd
 <script>
 /* buildings tab */
 (()=>{
- const set=v=>{document.querySelectorAll('.vtabs .vt').forEach(b=>{const on=b.dataset.vt===v;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});document.getElementById('bldview').hidden=v!=='b';document.getElementById('vilview').hidden=v==='b';try{sessionStorage.setItem('sbarc-vt',v)}catch(e){}};
+ const set=v=>{document.querySelectorAll('.vtabs .vt').forEach(b=>{const on=b.dataset.vt===v;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});document.getElementById('bldview').hidden=v!=='b';document.getElementById('vilview').hidden=v!=='v';document.getElementById('wirview').hidden=v!=='w';try{sessionStorage.setItem('sbarc-vt',v)}catch(e){}};
  document.querySelector('.vtabs').addEventListener('click',e=>{const b=e.target.closest('[data-vt]');if(b){set(b.dataset.vt);window.scrollTo({top:0,behavior:'smooth'})}});
  try{const v=sessionStorage.getItem('sbarc-vt');if(v)set(v)}catch(e){}})();
+</script>
+<style>html[dir=rtl] .tblwrap,html[dir=rtl] table,html[dir=rtl] svg,html[dir=rtl] .planscroll,html[dir=rtl] .bmat,html[dir=rtl] .scroll,html[dir=rtl] .scroll *,html[dir=rtl] #cgrid>*{direction:ltr}html[dir=rtl] body{font-family:"Segoe UI",Tahoma,system-ui,sans-serif}</style><script>
+/* ===================== ARABIC ===================== */
+(()=>{const D={
+'All':'الكل','Villas':'الفلل','Buildings':'المباني','Inspections':'الفحوصات','Inspections (WIR)':'طلبات الفحص (WIR)','Overall':'الإجمالي','Overall progress':'التقدم الإجمالي','MEP & AC':'الكهروميكانيك والتكييف','MEP':'الكهروميكانيك','ARC':'التشطيبات','Finishing':'التشطيبات','Finishes':'التشطيبات','Total':'الإجمالي','Total %':'الإجمالي %',
+'Save today':'حفظ اليوم','Save':'حفظ','Download PDF':'تنزيل PDF','PDF':'PDF','Filters':'تصفية','More':'المزيد','Sign out':'تسجيل الخروج','Sign in':'تسجيل الدخول','Cancel':'إلغاء','Close':'إغلاق','Delete':'حذف','Apply':'تطبيق','Add':'إضافة','Undo':'تراجع','Settings':'الإعدادات','Theme':'المظهر',
+'Report date':'تاريخ التقرير','Villas tracked':'الفلل المتابعة','Last saved':'آخر حفظ','All changes saved':'تم حفظ كل التغييرات','Offline · last downloaded copy':'غير متصل · آخر نسخة','Unsaved changes':'تغييرات غير محفوظة',
+'Site plan':'المخطط العام','Villas coloured by progress · tap a villa to open it':'الفلل ملوّنة حسب التقدم · اضغط على فيلا لفتحها','Activities':'الأنشطة','Average completion of each work item':'متوسط إنجاز كل بند','Clusters':'المجموعات','Tap to select one or more':'اضغط لاختيار واحدة أو أكثر','Show all clusters':'عرض كل المجموعات',
+'What is holding villas':'ما يؤخر الفلل','Delay reasons set on each villa':'أسباب التأخير لكل فيلا','Open snags':'الملاحظات المفتوحة','By trade · tap a villa to see its snags and photos':'حسب التخصص · اضغط على فيلا لعرض ملاحظاتها وصورها',
+'Progress over time':'التقدم عبر الزمن','From each day the team saves':'من كل يوم يحفظه الفريق','Handover readiness':'جاهزية التسليم','Checklist per villa · open a villa to tick items':'قائمة لكل فيلا · افتح الفيلا لتحديد البنود','Checklist per building':'قائمة لكل مبنى','Subcontractors':'مقاولو الباطن','Scorecard from the MEP cells each one is assigned':'تقييم من بنود الكهروميكانيك المسندة لكل مقاول',
+'Villa status':'حالة الفلل','Complete':'مكتمل','Completed':'مكتمل','Ready for AC':'جاهز للتكييف','Ready for AC control':'جاهز لتحكم التكييف','In progress':'قيد التنفيذ','Not started':'لم يبدأ','On hold':'متوقف','Not in scope':'خارج النطاق','on hold':'متوقف','not started':'لم يبدأ','complete':'مكتمل','overall':'إجمالي','villas':'فلل','per day':'يومياً',
+'HVAC':'التكييف','Condensate drain':'تصريف التكثيف','Plumbing insulation':'عزل السباكة','Wiring':'التمديدات الكهربائية','AC control':'تحكم التكييف','Plaster':'اللياسة','Screed':'التسوية','Marble':'الرخام','Quartz':'الكوارتز','Ceiling gypsum':'أسقف الجبس','Porcelain':'البورسلان','Painting (ceiling)':'دهان الأسقف','Painting (walls)':'دهان الجدران','Windows':'النوافذ','Wall penetration':'فتحات الجدران','Floor tiles':'بلاط الأرضيات','Kitchen':'المطبخ','Internal doors':'الأبواب الداخلية','External doors':'الأبواب الخارجية','GRC':'GRC','Balcony waterproofing':'عزل البلكونة','Wooden handrail':'درابزين خشبي','Balcony handrail':'درابزين البلكونة','Pergolas':'البرجولات','Car shade':'مظلة السيارات','Cage ladder':'السلم القفصي',
+'Villa':'الفيلا','Cluster':'المجموعة','Type':'النوع','Zone':'المنطقة','Remarks / target':'ملاحظات / الموعد','Open items':'البنود المفتوحة','MEP overall':'إجمالي الكهروميكانيك','ARC overall':'إجمالي التشطيبات','Discipline':'التخصص','All zones':'كل المناطق','All subcontractors':'كل المقاولين','All statuses':'كل الحالات','Add villa':'إضافة فيلا','+ Add villa':'+ إضافة فيلا','Add remark':'إضافة ملاحظة','No villas match these filters.':'لا توجد فلل مطابقة.',
+'Villa no.':'رقم الفيلا','Target date':'الموعد المستهدف','ARC open items':'بنود التشطيب المفتوحة','Hold / delay reasons':'أسباب التوقف / التأخير','choose all that apply':'اختر كل ما ينطبق','Remarks':'ملاحظات','Delete villa':'حذف الفيلا','Snags':'الملاحظات','Photos':'الصور','Add snag':'إضافة ملاحظة','Add photo':'إضافة صورة','No snags recorded for this villa.':'لا توجد ملاحظات لهذه الفيلا.','No snags recorded for this building.':'لا توجد ملاحظات لهذا المبنى.',
+'Material':'المواد','Manpower':'العمالة','Design / RFI':'التصميم / الاستفسارات','Access / handover':'الوصول / الاستلام','MEP clash':'تعارض الكهروميكانيك','Client / consultant':'المالك / الاستشاري','Inspection / WIR':'الفحص / WIR','Rework / snags':'إعادة عمل / ملاحظات','Subcontractor':'مقاول الباطن','Equipment':'المعدات','Other':'أخرى',
+'Testing & commissioning':'الاختبار والتشغيل','Snags closed':'إغلاق الملاحظات','Final cleaning':'التنظيف النهائي','Authority approvals':'موافقات الجهات','As-built & O&M docs':'مخططات التنفيذ ودليل التشغيل','Client walkthrough':'جولة المالك','ready to hand over':'جاهز للتسليم','in preparation':'قيد التجهيز',
+'Change history':'سجل التغييرات','No saved changes yet — changes are recorded each time the team presses Save today.':'لا توجد تغييرات محفوظة بعد — تُسجَّل التغييرات عند كل حفظ.',
+'Weekly report':'التقرير الأسبوعي','Morning summary':'الملخص الصباحي','Import daily report (PDF)':'استيراد التقرير اليومي (PDF)','Import daily report':'استيراد التقرير اليومي','Cluster targets':'أهداف المجموعات','Team logins':'حسابات الفريق','Backup data':'نسخ احتياطي','Restore backup':'استعادة نسخة','New':'جديد',
+'Download / share weekly PDF':'تنزيل / مشاركة التقرير الأسبوعي','Download / share summary PDF':'تنزيل / مشاركة الملخص','WhatsApp message':'رسالة واتساب','Copy text':'نسخ النص','Send on WhatsApp':'إرسال عبر واتساب','This week against last week: clusters, movers, villas and buildings to push, site health.':'هذا الأسبوع مقابل الأسبوع الماضي: المجموعات، أكثر الفلل تقدماً، الفلل والمباني المطلوب دفعها، وحالة الموقع.',
+'Work inspection requests · ready to link with Aconex':'طلبات فحص الأعمال · جاهزة للربط مع أكونكس','Awaiting inspection':'بانتظار الفحص','Approved':'معتمد','With comments':'مع ملاحظات','Rejected':'مرفوض','WIRs total':'إجمالي الطلبات','New WIR':'طلب فحص جديد','Export CSV':'تصدير CSV','Requested':'مطلوب','Re-submitted':'أعيد التقديم','Approved with comments':'معتمد مع ملاحظات','Cancelled':'ملغى',
+'Inspection request':'طلب فحص','New inspection request':'طلب فحص جديد','WIR reference':'مرجع الطلب','Aconex document no.':'رقم مستند أكونكس','Villa / building':'الفيلا / المبنى','Activity':'النشاط','Requested on':'تاريخ الطلب','Inspected on':'تاريخ الفحص','Status':'الحالة','Consultant comments':'ملاحظات الاستشاري','Save WIR':'حفظ الطلب','No inspection requests yet.':'لا توجد طلبات فحص بعد.','No inspection requests for this unit.':'لا توجد طلبات فحص لهذه الوحدة.',
+'Buildings progress':'تقدم المباني','Activity matrix':'مصفوفة الأنشطة','Tap any cell to update it':'اضغط على أي خلية لتحديثها','Tap a building to open it':'اضغط على مبنى لفتحه','Download buildings PDF':'تنزيل تقرير المباني','Buildings on the site plan':'المباني على المخطط','Import buildings report (PDF)':'استيراد تقرير المباني (PDF)','Import buildings report':'استيراد تقرير المباني','Building':'المبنى','Code':'الرمز','Name':'الاسم','Save building':'حفظ المبنى','Amenity buildings':'مباني الخدمات','Fin':'تشطيب',
+'Civil':'المدني','Render':'اللياسة الخارجية','Paint':'الدهان','Ceiling':'الأسقف','Wet area':'المناطق الرطبة','Flooring':'الأرضيات','Aluminium':'الألمنيوم','Electrical':'الكهرباء','Plumbing':'السباكة','Fire':'الحريق','Mech':'الميكانيك',
+'Leading':'المتقدم','Now':'الآن','overall now':'الإجمالي الآن','per day on average':'متوسط يومي','Choose a theme':'اختر المظهر','Applies on this device only.':'يطبق على هذا الجهاز فقط.','Dark':'داكن','White':'فاتح',
+'Username':'اسم المستخدم','Password':'كلمة المرور','Keep me signed in on this device':'تذكرني على هذا الجهاز','Install the app':'ثبّت التطبيق','Install app':'تثبيت التطبيق','Site boundary':'حدود الموقع','Al Khafji':'الخفجي','Progress':'التقدم','Account':'الحساب','Users':'المستخدمون','View only':'عرض فقط','Can edit':'تعديل',
+'Set a target · forecast after 2 days of saves':'حدد هدفاً · التوقع بعد يومين من الحفظ','Save targets':'حفظ الأهداف','Total progress (MEP + ARC)':'التقدم الإجمالي (كهروميكانيك + تشطيبات)','Daily log':'السجل اليومي','Site note for this day':'ملاحظة الموقع لهذا اليوم','Tap a villa number to edit or delete it':'اضغط على رقم الفيلا لتعديلها أو حذفها',
+'Open a villa (tap its number) and choose a':'افتح فيلا (اضغط على رقمها) واختر','No delay reasons recorded.':'لا توجد أسباب تأخير.','No snags recorded yet.':'لا توجد ملاحظات بعد.','No subcontractors assigned yet.':'لم يتم تعيين مقاولي باطن بعد.','tap to update':'اضغط للتحديث','Delay reason':'سبب التأخير','Hold / delay reason':'سبب التوقف / التأخير',"ARC remaining works":"أعمال التشطيب المتبقية","Open a villa and add snags with a trade, an owner and a photo — they appear here by trade.":"افتح فيلا وأضف الملاحظات مع التخصص والمسؤول والصورة — وتظهر هنا حسب التخصص.","HVAC scope":"نطاق التكييف","Plumbing scope":"نطاق السباكة","Electrical scope":"نطاق الكهرباء","100% complete":"مكتمل 100%","✗ On hold / not released":"✗ متوقف / غير مُسلَّم","Date":"التاريخ","Change":"التغيير","Saved by":"حفظ بواسطة","Report":"التقرير","Blockwork":"البلوك","Roof WP":"عزل السطح","Putty":"المعجون","Suspension":"التعليق","Tape & joint":"شريط ومعجون","Gypsum paint":"دهان الجبس","Feature ceiling":"سقف ديكوري","Wet-area plaster":"لياسة المناطق الرطبة","Wet area WP":"عزل المناطق الرطبة","Wall tiling":"تبليط الجدران","Floor finishes":"تشطيب الأرضيات","Partitions":"القواطع","Joinery":"النجارة","Internal":"داخلي","Carpet / sports":"سجاد / رياضي","External":"خارجي","Staircase":"الدرج","Pergola":"البرجولة","Car shade / walkway":"مظلة سيارات / ممشى","Handrail":"الدرابزين","Screens / louvers":"الشاشات / اللوفرات","Metalwork":"الأعمال المعدنية","Shower / mirror":"الدش / المرآة","Epoxy":"الإيبوكسي","Sanitary":"الأدوات الصحية","Signage / bins":"اللافتات / الحاويات","Specialist":"أعمال خاصة","1st fix ELV":"التمديد الأول للتيار الخفيف","2nd fix power":"التمديد الثاني للكهرباء","3rd fix":"التركيب الثالث","1st fix":"التمديد الأول","2nd fix":"التمديد الثاني","Fire fighting":"مكافحة الحريق","Mech. plant":"المعدات الميكانيكية"};
+ const R=[[/^SBARC · Al Khafji · All (\d+) clusters · (.+)$/,'SBARC · الخفجي · كل المجموعات ($1) · $2'],[/^Press$/,'اضغط'],[/^(\d+) villas · MEP (\d+)% · ARC (\d+)%$/,'$1 فيلا · كهروميكانيك $2% · تشطيبات $3%'],[/^all (\d+) items$/,'كل البنود ($1)'],[/^The PDF prints the villas currently shown(.*)$/,'يطبع ملف PDF الفلل المعروضة حالياً، لذا صفِّ حسب المجموعة أولاً.'],[/^(\d+) activities$/,'$1 نشاط'],[/^(\d+) buildings$/,'$1 مبنى'],[/^(\d+) open items$/,'$1 بنود مفتوحة'],[/^(\d+) villas AC done$/,'$1 فيلا تكييف منجز'],[/^(\d+) villas ready$/,'$1 فيلا جاهزة'],[/^(\d+) of (\d+) villas inspected · (\d+) open items$/,'$1 من $2 فيلا تم فحصها · $3 بنود مفتوحة'],[/^to log a request; it can later be linked to its Aconex number\.$/,'لتسجيل طلب؛ ويمكن ربطه لاحقاً برقم أكونكس.'],[/^Cluster (05-\d+)$/,'المجموعة $1'],[/^(\d+) villas?$/,'$1 فيلا'],[/^(\d+) open$/,'$1 مفتوحة'],[/^Snags · (\d+) open(.*)$/,'الملاحظات · $1 مفتوحة'],[/^Photos · (\d+)$/,'الصور · $1'],[/^Handover readiness · (\d+)\/(\d+)$/,'جاهزية التسليم · $1/$2'],[/^Inspections \(WIR\) · (\d+) open$/,'طلبات الفحص · $1 مفتوحة'],
+  [/^· (\d+) open items$/,'· $1 بنود مفتوحة'],[/^Target (.+) · (\d+)d late$/,'الموعد $1 · متأخر $2 يوم'],[/^Target (.+) · (\d+)d left$/,'الموعد $1 · متبقي $2 يوم'],[/^Target (.+) · today$/,'الموعد $1 · اليوم'],[/^Target (.+)$/,'الموعد $1'],[/^Edit villa (.+)$/,'تعديل الفيلا $1'],[/^Building (.+)$/,'المبنى $1'],[/^New WIR for (.+)$/,'＋ طلب فحص لـ $1'],[/^＋ New WIR for (.+)$/,'＋ طلب فحص لـ $1'],
+  [/^of (\d+) items done$/,'من $1 بنداً منجزاً'],[/^since (.+)$/,'منذ $1'],[/^SBARC version (\d+)$/,'إصدار SBARC $1'],[/^(\d+) day(s)? open$/,'مفتوح منذ $1 يوم'],[/^MEP \+ ARC · (\d+) villas$/,'كهروميكانيك + تشطيبات · $1 فيلا'],[/^Finishes \+ MEP · (\d+) buildings$/,'تشطيبات + كهروميكانيك · $1 مبنى'],[/^Data from (.+)$/,'البيانات من $1']];
+ const ORIG=new WeakMap();let AR=false;
+ const tr=t=>{const s=t.trim();if(!s)return null;if(D[s])return t.replace(s,D[s]);for(const [re,to] of R)if(re.test(s))return t.replace(s,s.replace(re,to));return null};
+ function walk(root){if(!AR)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&!n.parentElement.closest('script,style,textarea,.noar')&&!(/^\s*(MEP|ARC)\s*$/.test(n.nodeValue)&&n.parentElement.closest('#cgrid'))?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});let n;const L=[];while(n=w.nextNode())L.push(n);
+  L.forEach(n=>{const o=ORIG.has(n)?ORIG.get(n):n.nodeValue;const x=tr(o);if(x!=null){if(!ORIG.has(n))ORIG.set(n,o);if(n.nodeValue!==x)n.nodeValue=x}});
+  (root.querySelectorAll?root:document).querySelectorAll('[placeholder]').forEach(e=>{const o=e.dataset.enph??e.placeholder;const x=tr(o);if(x!=null){e.dataset.enph=o;e.placeholder=x}})}
+ let pend=false;const mo=new MutationObserver(()=>{if(!AR||pend)return;pend=true;requestAnimationFrame(()=>{pend=false;mo.disconnect();walk(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:true})})});
+ function setLang(ar){AR=ar;try{localStorage.setItem('sbarc-lang',ar?'ar':'en')}catch(e){}document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';
+  const l=document.getElementById('langlbl');if(l){l.textContent=ar?'English':'العربية';l.classList.add('noar')}
+  if(ar){walk(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:true})}else{mo.disconnect();location.reload()}}
+ document.getElementById('langbtn').addEventListener('click',()=>{const m=document.getElementById('menu');if(m)m.hidden=true;setLang(!AR)});
+ try{if(localStorage.getItem('sbarc-lang')==='ar')setLang(true)}catch(e){}})();
 </script>
 </body>
 </html>
