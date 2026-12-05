@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SBARC</title>
 <meta name="theme-color" content="#0a1a33">
-<script>window.SBARC_BUILD="43";(function(){try{fetch(location.pathname+"?b="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/SBARC_BUILD="(\d+)"/);if(m&&m[1]!==window.SBARC_BUILD&&!sessionStorage.getItem("sbarc-up"+m[1])){sessionStorage.setItem("sbarc-up"+m[1],"1");if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(x){x.update()})});location.replace(location.pathname+"?v="+m[1]+location.hash)}}).catch(function(){})}catch(e){}})();</script>
+<script>window.SBARC_BUILD="44";(function(){try{fetch(location.pathname+"?b="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/SBARC_BUILD="(\d+)"/);if(m&&m[1]!==window.SBARC_BUILD&&!sessionStorage.getItem("sbarc-up"+m[1])){sessionStorage.setItem("sbarc-up"+m[1],"1");if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(x){x.update()})});location.replace(location.pathname+"?v="+m[1]+location.hash)}}).catch(function(){})}catch(e){}})();</script>
 <script>try{var sk=localStorage.getItem("sbarc-skin");if(sk&&sk!=="navy")document.documentElement.setAttribute("data-skin",sk);if(sk==="pearl"||sk==="ivory"||sk==="marble")document.documentElement.setAttribute("data-tone","light")}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1024,6 +1024,23 @@ thead .bsum{top:0;vertical-align:bottom;padding:10px 6px!important;font:700 11px
 .exzb{position:absolute;right:12px;top:12px;display:grid;gap:6px}.exzb button{width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(7,18,38,.85);color:#fff;font-size:20px;cursor:pointer}
 .exzn{cursor:pointer}.exzpop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--panel);border-radius:16px;padding:14px;box-shadow:0 10px 40px rgba(0,0,0,.4);display:grid;gap:10px;min-width:260px}.exzpop b{font:700 16px Barlow,sans-serif;color:var(--ink)}.exzpop div{display:flex;flex-wrap:wrap;gap:6px}.exzpop button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 12px;font:700 14px Barlow,sans-serif;cursor:pointer}.exzpop button.on{background:#14a08c;color:#fff;border-color:#14a08c}.exzpop .exzx{justify-self:end}
 .exleg{pointer-events:none}
+
+#meters[hidden]{display:none!important}.actrings{display:grid;gap:16px}
+.arc-g{padding:18px 18px 20px;border-radius:24px;background:radial-gradient(120% 140% at 0% 0%,#18365f 0%,#0b1d36 55%,#071426 100%);border:1px solid rgba(224,185,92,.28);box-shadow:0 18px 40px -18px rgba(5,15,30,.65),inset 0 1px 0 rgba(255,255,255,.06);position:relative;overflow:hidden}
+.arc-g::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(224,185,92,.07) 50%,transparent 60%);pointer-events:none}
+.arc-h{display:flex;align-items:baseline;gap:12px;margin:0 4px 14px}.arc-k{font:700 12px Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#e0b95c}.arc-h b{margin-left:auto;font:800 26px/1 Outfit,system-ui,sans-serif;color:#fff}
+.arc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
+.arc-c{display:grid;justify-items:center;text-align:center;gap:4px;padding:14px 8px 12px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);transition:transform .25s,border-color .25s,box-shadow .25s;animation:arcIn .6s both;animation-delay:var(--d)}
+.arc-c:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--rc) 55%,transparent);box-shadow:0 10px 26px -12px var(--rc)}
+.arc-c.full{background:linear-gradient(180deg,rgba(45,212,191,.12),rgba(45,212,191,.02));border-color:rgba(45,212,191,.28)}
+.arc-r{position:relative;width:94px;height:94px}.arc-r svg{width:100%;height:100%;overflow:visible}
+.arc-t{fill:none;stroke:rgba(255,255,255,.08);stroke-width:8}.arc-tk{fill:none;stroke:rgba(255,255,255,.14);stroke-width:8;opacity:.5}
+.arc-v{fill:none;stroke-width:8;stroke-linecap:round;filter:drop-shadow(0 0 5px var(--rc));animation:arcDraw 1.1s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+.arc-n{position:absolute;inset:0;display:grid;place-items:center;align-content:center}.arc-n b{font:800 24px/1 Outfit,system-ui,sans-serif;color:#fff;letter-spacing:-.02em}.arc-n small{font-size:12px;color:#c6d0de;margin-left:1px}.arc-n i{font-style:normal;font-size:11px;color:#2dd4bf;margin-top:3px}
+.arc-c h4{margin:6px 0 0;font:700 13.5px/1.2 Barlow,sans-serif;color:#eef2f7}.arc-c span{font-size:11.5px;color:#93a3b8}
+@keyframes arcDraw{from{stroke-dasharray:0 var(--c)}}@keyframes arcIn{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:700px){.arc-grid{grid-template-columns:repeat(3,1fr);gap:8px}.arc-g{padding:14px 12px 16px}.arc-r{width:76px;height:76px}.arc-n b{font-size:19px}.arc-c{padding:10px 4px}.arc-c h4{font-size:12px}.arc-c span{font-size:10.5px}}
+@media(prefers-reduced-motion:reduce){.arc-v,.arc-c{animation:none}}
 .rkk,.lak{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
 .rkb,.lakb{flex:1 1 120px;padding:12px 14px;border-radius:14px;background:light-dark(#f3f6f9,rgba(255,255,255,.05))}
 .rkb b,.lakb b{display:block;font:800 26px/1 Outfit,system-ui,sans-serif;color:var(--ink)}.rkb span,.lakb span{font-size:12px;color:var(--mut)}
@@ -1151,7 +1168,7 @@ thead .bsum{top:0;vertical-align:bottom;padding:10px 6px!important;font:700 11px
   <div class="plan"><div class="pkpi" id="pkpi"></div><div class="pzoom"><button type="button" data-pz="1" aria-label="Zoom in">＋</button><button type="button" data-pz="-1" aria-label="Zoom out">−</button><button type="button" id="pfs" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div><div class="planscroll"><div class="planin" id="planin"><svg id="plansvg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="400 380 1800 1000" width="1800" height="1000" aria-label="Site plan with villas" preserveAspectRatio="xMidYMid meet"></svg></div></div>
    <div id="ptip" class="ptip" hidden></div><div class="plegend"><span class="lgs"><em>Progress</em><span class="lgr">0%<i class="grad"></i>100%</span></span><span class="lg2"><b class="mk" style="--pc:#14a08c">✓</b>Complete</span><span class="lg2"><b class="mk" style="--pc:#d2453b"></b>On hold</span><span class="lg2"><b class="mk" style="--pc:#8a97a5"></b>Not started</span><span class="lg2"><b class="bd sn">3</b>Open snags</span><span class="lg2"><b class="bd hr">❚❚</b>Delay reason</span></div></div>
   <div class="sech"><h2>Activities</h2><span class="sechs">Average completion of each work item</span></div>
-  <div class="meters" id="meters"></div>
+  <div class="meters" id="meters" hidden></div><div id="actrings" class="actrings"></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#0f9b8e"/></linearGradient><linearGradient id="rgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a3e635"/><stop offset="1" stop-color="#16a34a"/></linearGradient><linearGradient id="rgC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#d99a1e"/></linearGradient><linearGradient id="rgD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fda4af"/><stop offset="1" stop-color="#e5484d"/></linearGradient></defs></svg>
   <div class="sech"><h2>What is holding villas</h2><span class="sechs">Delay reasons set on each villa</span></div>
   <div class="blk" id="blk"></div>
   <div class="sech"><h2>Material shortages</h2><span class="sechs">What is short, when it arrives and which villas it blocks</span><button type="button" class="secall" id="matadd" hidden>＋ Add</button></div>
@@ -2815,6 +2832,15 @@ function extPdf(){if(!window.jspdf){toast('PDF engine still loading — try agai
    didDrawCell:d=>{if(d.section==='body'&&d.column.index===6){const p=body[d.row.index][6],c=d.cell,bw=c.width-4,col=p>=100?PX.teal:p>=90?[52,170,120]:p>=50?PX.amb:[236,106,69];doc.setFillColor(...PX.line);doc.roundedRect(c.x+2,c.y+c.height/2+1,bw,1.6,.8,.8,'F');doc.setFillColor(...col);doc.roundedRect(c.x+2,c.y+c.height/2+1,bw*p/100,1.6,.8,.8,'F');doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(...col);doc.text(p+'%',c.x+c.width/2,c.y+c.height/2-.6,{align:'center'})}}});y=doc.lastAutoTable.finalY+10});
  pFoot(doc,W,H,`External works · ${fmt(today())}`);shareOrDl(doc.output('blob'),`SBARC-External-${today()}.pdf`,'SBARC external works')}
 briefExtra=(f=>function(){return f()+`\n\nExternal works: ${exTot()}%`})(briefExtra);
+
+
+/* premium activity rings */
+function aRing(p,lab,sub,k){const r=42,C=2*Math.PI*r,g=p>=100?'A':p>=70?'B':p>=40?'C':'D',col={A:'#2dd4bf',B:'#4ade80',C:'#fbbf24',D:'#fb7185'}[g];
+ return`<div class="arc-c${p>=100?' full':''}" style="--rc:${col};--d:${k*35}ms"><div class="arc-r"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${r}" class="arc-t"/><circle cx="50" cy="50" r="${r}" class="arc-tk" stroke-dasharray="1 ${(C/36-1).toFixed(2)}"/><circle cx="50" cy="50" r="${r}" class="arc-v" stroke="url(#rg${g})" stroke-dasharray="${(Math.min(p,100)/100*C).toFixed(1)} ${C.toFixed(1)}" style="--c:${C.toFixed(1)}" transform="rotate(-90 50 50)"/></svg><div class="arc-n"><b>${p}<small>%</small></b>${p>=100?'<i>✓</i>':''}</div></div><h4>${esc(lab)}</h4><span>${sub}</span></div>`}
+function renderRings(){const el=$('#actrings');if(!el)return;const rows=shown().map(x=>x.r),n=rows.length,st=stats(rows),as=astats(rows);
+ const mep=ACTS.map((a,k)=>aRing(Math.round(st.a[k]),a,`${st.d[k]}/${n} villas`,k)).join(''),arc=ARCS.map((a,k)=>aRing(as.a[k].p,a,`${as.a[k].d}/${as.a[k].n||n} villas`,k+5)).join('');
+ el.innerHTML=`<div class="arc-g"><div class="arc-h"><span class="arc-k">MEP & AC</span><b>${st.o}%</b></div><div class="arc-grid">${mep}</div></div><div class="arc-g"><div class="arc-h"><span class="arc-k">Finishes</span><b>${as.o}%</b></div><div class="arc-grid">${arc}</div></div>`}
+render=(f=>function(){f.apply(this,arguments);try{renderRings()}catch(e){}})(render);
 
 function cstat(rows){const n=rows.length,m=f=>n?Math.round(rows.reduce((s,r)=>s+f(r),0)/n):0;const ar=rows.map(aov).filter(x=>x!=null);return{n,t:m(tot),o:m(ovr),a:ar.length?Math.round(ar.reduce((s,x)=>s+x,0)/ar.length):null}}
 function grpHead(c,rows){const s=cstat(rows);return`<span class="gdot"></span><b>Cluster ${esc(c)}</b><span class="gmeta">${s.n} villas · MEP ${s.o}% · ARC ${s.a==null?'—':s.a+'%'}</span><span class="gbar"><i style="width:${s.t}%"></i></span><span class="gtot">${s.t}%</span>`}
