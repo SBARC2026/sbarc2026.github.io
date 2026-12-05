@@ -24,5 +24,11 @@
    "type": "image/png",
    "purpose": "maskable"
   }
+ ],
+ "id": "./",
+ "orientation": "any",
+ "categories": [
+  "business",
+  "productivity"
  ]
 }
