@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob: data: https://api.github.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <script>if(window.top!==window.self){try{window.top.location=window.self.location}catch(e){document.documentElement.style.display='none'}}</script>
-<script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e});</script><script>window.SBARC_BUILD="48";(function(){try{fetch(location.pathname+"?b="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/SBARC_BUILD="(\d+)"/);if(m&&m[1]!==window.SBARC_BUILD&&!sessionStorage.getItem("sbarc-up"+m[1])){sessionStorage.setItem("sbarc-up"+m[1],"1");if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(x){x.update()})});location.replace(location.pathname+"?v="+m[1]+location.hash)}}).catch(function(){})}catch(e){}})();</script>
+<script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e});</script><script>window.SBARC_BUILD="49";(function(){try{fetch(location.pathname+"?b="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/SBARC_BUILD="(\d+)"/);if(m&&m[1]!==window.SBARC_BUILD&&!sessionStorage.getItem("sbarc-up"+m[1])){sessionStorage.setItem("sbarc-up"+m[1],"1");if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(x){x.update()})});location.replace(location.pathname+"?v="+m[1]+location.hash)}}).catch(function(){})}catch(e){}})();</script>
 <script>try{var sk=localStorage.getItem("sbarc-skin");if(sk&&sk!=="navy")document.documentElement.setAttribute("data-skin",sk);if(sk==="pearl"||sk==="ivory"||sk==="marble")document.documentElement.setAttribute("data-tone","light")}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1123,6 +1123,11 @@ button.arc-c{font:inherit;color:inherit;cursor:pointer;width:100%}
 .lx-qr{display:grid;justify-items:center;gap:6px}.lx-qr canvas{width:200px;height:200px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.2)}.lx-qr small{color:var(--mut)}
 .lx-insgo{width:100%;min-height:52px;font-size:16px}
 @media(max-width:980px){.lx-ins{grid-column:1}}
+@font-face{font-family:'Cinzel';src:url(fonts/cinzel-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Cinzel';src:url(fonts/cinzel-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+.lx-word{font-family:'Cinzel',Georgia,'Times New Roman',serif!important;font-weight:600!important;letter-spacing:.06em!important;line-height:1!important}
+.brand>span:not(.bmark){font-family:'Cinzel',Georgia,'Times New Roman',serif!important;font-weight:600!important;letter-spacing:.08em!important;background:linear-gradient(100deg,#fff 0%,#fff 35%,#f7e3a6 48%,#e0b95c 55%,#fff 68%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:lxShine 9s ease-in-out infinite}
+.bmark img,.lx-ico img{object-fit:cover}
 /* ===== premium sign-in ===== */
 body.locked #login.lx{display:block!important;position:relative;min-height:100vh;min-height:100dvh;padding:0!important;background:#040b17!important;overflow:hidden;isolation:isolate;color:#fff}
 #login.lx::before,#login.lx::after{display:none!important}
@@ -1187,7 +1192,7 @@ body.locked #login.lx{display:block!important;position:relative;min-height:100vh
   <div class="hd-in">
    <div>
     <div class="kick" id="kick">SBARC · Al Khafji · Clusters 05-4 &amp; 05-8</div>
-    <h1 class="brand"><span class="bmark" aria-hidden="true"><img src="icon-192.png" alt=""></span><span>SBARC</span></h1>
+    <h1 class="brand"><span class="bmark" aria-hidden="true"><img src="mark-192.png" alt=""></span><span>SBARC</span></h1>
     <p class="sub">Tap any cell to update it. Press Save at the end of the day to log progress, then download the PDF to print.</p>
    </div>
    <div class="tb">
@@ -1339,7 +1344,7 @@ body.locked #login.lx{display:block!important;position:relative;min-height:100vh
   <section class="lx-hero">
    <div class="logos"><span class="lg lg-kharafi"><img src="lg-kharafi.png" alt="Mohammed Abdulmohsin Al-Kharafi &amp; Sons"></span><span class="lg lg-gcd"><img src="lg-gcd.png" alt="Gulf Coast Development"></span><span class="lg lg-sterling"><img src="lg-sterling.png" alt="Sterling Ark"></span></div>
    <div class="lx-eye"><i></i>Al Khafji · Residential community</div>
-   <h1 class="lx-brand"><span class="lx-ico"><img src="icon-192.png" alt=""></span><span class="lx-word">SBARC</span></h1>
+   <h1 class="lx-brand"><span class="lx-ico"><img src="mark-192.png" alt=""></span><span class="lx-word">SBARC</span></h1>
    <p class="lx-tag">Every villa, building and external work on one live site plan — updated daily by the team.</p>
    <div class="lx-stats"><div><b>102</b><span>Villas</span></div><div><b>14</b><span>Buildings</span></div><div><b>10</b><span>Clusters</span></div><div><b>25</b><span>External works</span></div></div>
    <ul class="lx-feats"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>Live site plan</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Voice &amp; photo updates</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><path d="M7 14h10v7H7z"/></svg>One-tap PDF reports</li></ul>
