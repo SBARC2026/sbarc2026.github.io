@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SBARC</title>
 <meta name="theme-color" content="#0a1a33">
-<script>window.SBARC_BUILD="33";(function(){try{fetch(location.pathname+"?b="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/SBARC_BUILD="(\d+)"/);if(m&&m[1]!==window.SBARC_BUILD&&!sessionStorage.getItem("sbarc-up"+m[1])){sessionStorage.setItem("sbarc-up"+m[1],"1");if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(x){x.update()})});location.replace(location.pathname+"?v="+m[1])}}).catch(function(){})}catch(e){}})();</script>
+<script>window.SBARC_BUILD="34";(function(){try{fetch(location.pathname+"?b="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/SBARC_BUILD="(\d+)"/);if(m&&m[1]!==window.SBARC_BUILD&&!sessionStorage.getItem("sbarc-up"+m[1])){sessionStorage.setItem("sbarc-up"+m[1],"1");if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(x){x.update()})});location.replace(location.pathname+"?v="+m[1])}}).catch(function(){})}catch(e){}})();</script>
 <script>try{var sk=localStorage.getItem("sbarc-skin");if(sk&&sk!=="navy")document.documentElement.setAttribute("data-skin",sk);if(sk==="pearl"||sk==="ivory"||sk==="marble")document.documentElement.setAttribute("data-tone","light")}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -856,6 +856,14 @@ body.pfsopen .tabbar{display:none}
 .plan .pkpi,.plan .pzoom,.plan .ptip,.plan .plegend{z-index:4}
 .plegend{position:relative}
 .mver{padding:8px 14px 4px;font-size:11.5px;color:var(--mut);text-align:right}
+.hrpick{display:grid;gap:8px;margin:4px 0 2px}.hrl{font-weight:600;font-size:14px}.hrl small{color:var(--mut);font-weight:500;margin-left:4px}
+.hrchips{display:flex;flex-wrap:wrap;gap:8px}
+.hrc{display:inline-flex!important;align-items:center;margin:0!important;cursor:pointer}
+.hrc input{position:absolute;opacity:0;width:1px;height:1px}
+.hrc span{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font:600 13.5px Barlow,sans-serif;color:var(--ink);transition:all .15s}
+.hrc input:checked+span{background:color-mix(in srgb,#d2453b 14%,var(--panel));border-color:#d2453b;color:#b3261e}
+.hrc input:checked+span::before{content:"✓ "}
+.hrc input:focus-visible+span{outline:2px solid var(--gold2,#e0b95c);outline-offset:2px}
 </style>
 </head>
 <body class="locked">
@@ -899,7 +907,7 @@ body.pfsopen .tabbar{display:none}
      <label class="mi" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 7.9"/><path d="M12 21v-9M9 18l3 3 3-3"/></svg><span>Restore backup</span><input type="file" id="imp" accept=".json,application/json" hidden></label>
      <div class="msep"></div>
      <button class="mi danger" id="mout" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l5-5-5-5M15 12H3"/></svg><span>Sign out</span></button>
-     <div class="mver">SBARC version 33</div>
+     <div class="mver">SBARC version 34</div>
     </div>
    </div>
    <button class="btn icn out" id="hout" title="Sign out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l5-5-5-5M15 12H3"/></svg><span>Sign out</span></button>
@@ -977,7 +985,7 @@ body.pfsopen .tabbar{display:none}
   <div class="row2"><label>Villa no.<input id="dv" required></label><label>Type<input id="dty" placeholder="R2"></label></div>
   <div class="row2"><label>Cluster<input id="dc" placeholder="05-4"></label><label>Zone<input id="dz" placeholder="ZONE D"></label></div>
   <div class="row2"><label>Target date<input id="dg" type="date"></label><label>ARC open items<input id="doi" type="number" min="0" inputmode="numeric"></label></div>
-  <label>Hold / delay reason<select id="dhr"><option value="">None</option><option>Material</option><option>Manpower</option><option>Design / RFI</option><option>Access / handover</option><option>MEP clash</option><option>Client / consultant</option><option>Other</option></select></label>
+  <div class="hrpick"><span class="hrl">Hold / delay reasons <small>choose all that apply</small></span><div id="dhr" class="hrchips" role="group" aria-label="Hold / delay reasons"><label class="hrc"><input type="checkbox" value="Material"><span>Material</span></label><label class="hrc"><input type="checkbox" value="Manpower"><span>Manpower</span></label><label class="hrc"><input type="checkbox" value="Design / RFI"><span>Design / RFI</span></label><label class="hrc"><input type="checkbox" value="Access / handover"><span>Access / handover</span></label><label class="hrc"><input type="checkbox" value="MEP clash"><span>MEP clash</span></label><label class="hrc"><input type="checkbox" value="Client / consultant"><span>Client / consultant</span></label><label class="hrc"><input type="checkbox" value="Inspection / WIR"><span>Inspection / WIR</span></label><label class="hrc"><input type="checkbox" value="Rework / snags"><span>Rework / snags</span></label><label class="hrc"><input type="checkbox" value="Subcontractor"><span>Subcontractor</span></label><label class="hrc"><input type="checkbox" value="Equipment"><span>Equipment</span></label><label class="hrc"><input type="checkbox" value="Other"><span>Other</span></label></div></div>
   <label>Remarks<textarea id="dn" placeholder="Pending items, subcontractor, issues…"></textarea></label>
   <div id="dlgx" hidden>
    <div class="dxs"><h3 id="snh">Snags</h3><ul id="snlist" class="snlist"></ul>
@@ -1572,10 +1580,12 @@ const RPT_T={"DW":14,"PW":17,"H":20,"T1":{"2":[0,0,0,1,1,1,1,0,0,1,0,0,1,1,0,13,
 const RPT_TPL=[["05-9",["R2-22","R2-23","R2-24","R3-09","R5-21","R5-22","R6-09","R6-10","R1-10","R4-13"]],["05-10",["R2-25","R2-26","R3-10","R6-11","R1-11","R1-12","R4-14","R4-15","R4-16","R5-23","R5-24"]],["05-5",["R2-08","R2-06","R2-09","R2-07","R5-14","R2-05","R6-04","R2-10","R1-02","R1-03","R4-05","R4-04"]],["05-6",["R3-02","R3-01","R3-03","R5-02","R5-03","R5-04"]],["05-1",["R5-19","R2-19","R4-11","R4-12","R2-21","R5-20","R2-20","R3-08","R6-08","R1-09"]],["05-7",["R5-08","R5-06","R5-09","R5-07","R6-01","R5-10","R5-05","R2-02","R2-28","R4-02","R3-11","R3-04"]],["05-4",["R2-11","R5-15","R4-08","R5-01","R1-04","R2-01","R2-13","R4-06","R1-05","R4-07","R2-12","R3-05"]],["05-8",["R5-13","R2-03","R2-04","R1-01","R3-06","R4-01","R4-03","R6-02","R2-27","R5-11","R6-03","R5-12"]],["05-3",["R5-16","R1-06","R1-07","R2-14","R2-15","R3-07","R4-09","R5-17","R6-05"]],["05-2",["R2-18","R6-06","R5-18","R1-08","R4-10","R2-17","R6-07","R2-16"]]];
 
 /* ===================== TRIAL FEATURES ===================== */
-const HOLDR=['Material','Manpower','Design / RFI','Access / handover','MEP clash','Client / consultant','Other'];
+const HOLDR=["Material", "Manpower", "Design / RFI", "Access / handover", "MEP clash", "Client / consultant", "Inspection / WIR", "Rework / snags", "Subcontractor", "Equipment", "Other"];
+const HRS=r=>Array.isArray(r.hr)?r.hr:(r.hr?[r.hr]:[]);
+const hrTags=r=>HRS(r).map(x=>`<span class="hrtag">${esc(x)}</span>`).join('');
 /* ---- hold reasons: blockers panel ---- */
-function renderBlk(list){const el=$('#blk');if(!el)return;const rows=list.map(x=>x.r).filter(r=>r.hr);
- const by={};rows.forEach(r=>{(by[r.hr]=by[r.hr]||[]).push(r)});
+function renderBlk(list){const el=$('#blk');if(!el)return;const rows=list.map(x=>x.r).filter(r=>HRS(r).length);
+ const by={};rows.forEach(r=>HRS(r).forEach(k=>{(by[k]=by[k]||[]).push(r)}));
  const ks=Object.keys(by).sort((a,b)=>by[b].length-by[a].length);
  if(!ks.length){el.innerHTML=`<div class="blk-empty"><b>No delay reasons recorded.</b> Open a villa (tap its number) and choose a <i>Hold / delay reason</i> — this panel then shows what is holding the site.</div>`;return}
  const mx=Math.max(...ks.map(k=>by[k].length));
@@ -1693,7 +1703,7 @@ function summaryPdf(){const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',
  const colH=Math.ceil(items.length/2);items.forEach(([l,p],n)=>{const col=n<colH?0:1,row=n%colH,x=14+col*93,yy=y+row*4.7;doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...INK);doc.text(l,x,yy+2.5);doc.setFillColor(...LINE);doc.roundedRect(x+42,yy,36,2.2,1.1,1.1,'F');doc.setFillColor(...(p>=100?TEAL:CORAL));if(p>0)doc.roundedRect(x+42,yy,36*p/100,2.2,1.1,1.1,'F');doc.setFont('helvetica','bold');doc.text(p+'%',x+88,yy+2.5,{align:'right'})});
  y+=colH*4.7+5;
  /* blockers */
- const hr={};R.filter(r=>r.hr).forEach(r=>{(hr[r.hr]=hr[r.hr]||[]).push(r.v)});const hk=Object.keys(hr).sort((a,b)=>hr[b].length-hr[a].length);
+ const hr={};R.forEach(r=>HRS(r).forEach(k=>{(hr[k]=hr[k]||[]).push(r.v)}));const hk=Object.keys(hr).sort((a,b)=>hr[b].length-hr[a].length);
  if(y>262){doc.addPage();y=20}
  doc.setTextColor(...INK);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text('What is holding villas',14,y);y+=6;doc.setFontSize(8.5);
  if(!hk.length){doc.setFont('helvetica','normal');doc.setTextColor(...MUT);doc.text('No delay reasons recorded.',14,y);y+=6}
@@ -1702,7 +1712,7 @@ function summaryPdf(){const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',
  doc.setFontSize(7.5);doc.setTextColor(...MUT);doc.text(`SBARC progress tracker · generated ${new Date().toLocaleString('en-GB')}`,14,290);
  return doc}
 function summaryText(){const d=$('#date').value||today(),R=S.rows,S1=stats(R),A1=astats(R);const cl=[...new Set(R.map(r=>r.c))].sort((a,b)=>crank(a)-crank(b)||a.localeCompare(b,undefined,{numeric:true}));
- const hr={};R.filter(r=>r.hr).forEach(r=>hr[r.hr]=(hr[r.hr]||0)+1);
+ const hr={};R.forEach(r=>HRS(r).forEach(k=>hr[k]=(hr[k]||0)+1));
  return `*SBARC — morning summary ${fmt(d)}*\nOverall: *${stot(R)}%* · MEP ${S1.o}% · ARC ${A1.o}%\nVillas: ${S1.done} complete · ${S1.hold} on hold · ${R.length} total\n\n*Clusters*\n${cl.map(c=>{const s=cstat(R.filter(r=>r.c===c)),f=fcast(c);return`${c}: ${s.t}%${f.st==='behind'?' ⚠ behind':f.st==='ok'?' ✓ on track':''}`}).join('\n')}${Object.keys(hr).length?`\n\n*Holding villas*\n${Object.entries(hr).map(([k,n])=>`${k}: ${n}`).join('\n')}`:''}`}
 $('#sumbtn').addEventListener('click',()=>{const m=$('#menu');if(m)m.hidden=true;$('#sumtxt').value=summaryText();$('#sumd').classList.add('on')});
 $('#sumx').addEventListener('click',()=>$('#sumd').classList.remove('on'));
@@ -1733,7 +1743,7 @@ function renderPlan(list){const svg=$('#plansvg');if(!svg)return;{const pl=$('.p
    <g class="pm" transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)})" filter="url(#pshadow)"><circle r="${R0+8}" class="pmo"/><circle r="${R0+5}" class="pmb"/><circle r="${R0}" class="pmt"/>${v>0?`<circle r="${R0}" class="pma" stroke-dasharray="${(Math.min(v,100)/100*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90)"/>`:''}
     ${done?`<path d="M-9 1l6 6 12-13" class="pck"/>`:`<text y="6.5" class="pmv">${v==null?'—':v}<tspan class="pmp" dx="1" dy="-6">%</tspan></text>`}</g>
    ${sn?`<g transform="translate(${(cx+R0+4).toFixed(1)} ${(cy-R0-2).toFixed(1)})" class="psn"><circle r="13"/><text y="5">${sn}</text></g>`:''}
-   ${r.hr?`<g transform="translate(${(cx-R0-4).toFixed(1)} ${(cy-R0-2).toFixed(1)})" class="phr"><circle r="11"/><rect x="-4" y="-5" width="2.6" height="10" rx="1"/><rect x="1.4" y="-5" width="2.6" height="10" rx="1"/></g>`:''}
+   ${HRS(r).length?`<g transform="translate(${(cx-R0-4).toFixed(1)} ${(cy-R0-2).toFixed(1)})" class="phr"><circle r="11"/><rect x="-4" y="-5" width="2.6" height="10" rx="1"/><rect x="1.4" y="-5" width="2.6" height="10" rx="1"/></g>`:''}
   </g>`}).join('')+`<g class="plabels">${S.rows.map(r=>{const L=labelPos()[r.v];if(!L)return'';const w=L.w;return`<g class="pnl${vis.has(r.v)?'':' off'}" transform="translate(${L.x.toFixed(1)} ${L.y.toFixed(1)})"><rect x="${(-w/2).toFixed(1)}" y="-11" width="${w.toFixed(1)}" height="22" rx="11"/><text y="5.5">${esc(r.v)}</text></g>`}).join('')}</g>`}
 const CTAG={"05-5":[1550,614],"05-1":[600,712],"05-2":[813,757],"05-4":[1389,795],"05-6":[1919,797],"05-3":[1037,889],"05-7":[1689,1005],"05-8":[1477,1103],"05-9":[1034,1128],"05-10":[690,1177]};
 let LPOS=null;
@@ -1748,7 +1758,7 @@ function labelPos(){if(LPOS)return LPOS;const R0=24,B=31,ctr={};Object.keys(PLAN
 function planKpi(list){const el=$('#pkpi');if(!el)return;const L=list.map(x=>x.r),n=L.length,done=L.filter(r=>tot(r)>=100).length,hold=L.filter(r=>r.p.some(x=>x<0)).length,sn=L.reduce((t,r)=>t+(r.sn||[]).filter(s=>!s.done).length,0);
  el.innerHTML=`<span><b>${stot(L)}%</b>overall</span><span><b>${n}</b>villas</span><span><b>${done}</b>complete</span><span><b>${hold}</b>on hold</span>${sn?`<span><b>${sn}</b>snags</span>`:''}`}
 function planTip(g){const t=$('#ptip');if(!g){t.hidden=true;return}const r=S.rows[+g.dataset.e];if(!r){t.hidden=true;return}const o=ovr(r),a=aov(r),tt=tot(r),sn=(r.sn||[]).filter(s=>!s.done).length;
- t.innerHTML=`<div class="tth"><span class="cpill" style="--cc:${ccol(r.c)}">${esc(r.c)}</span><b>${esc(r.v)}</b><em>${esc(r.t)}</em></div><div class="ttr"><span>Overall</span><b>${tt}%</b></div><div class="ttbar"><i style="width:${tt}%;background:${pcol(r)}"></i></div><div class="ttg"><span>MEP <b>${o}%</b></span><span>ARC <b>${a==null?'—':a+'%'}</b></span></div>${sn||r.hr?`<div class="ttf">${sn?`<span class="ttsn">${sn} open snag${sn>1?'s':''}</span>`:''}${r.hr?`<span class="tthr">${esc(r.hr)}</span>`:''}</div>`:''}<small>Click to open</small>`;
+ t.innerHTML=`<div class="tth"><span class="cpill" style="--cc:${ccol(r.c)}">${esc(r.c)}</span><b>${esc(r.v)}</b><em>${esc(r.t)}</em></div><div class="ttr"><span>Overall</span><b>${tt}%</b></div><div class="ttbar"><i style="width:${tt}%;background:${pcol(r)}"></i></div><div class="ttg"><span>MEP <b>${o}%</b></span><span>ARC <b>${a==null?'—':a+'%'}</b></span></div>${sn||HRS(r).length?`<div class="ttf">${sn?`<span class="ttsn">${sn} open snag${sn>1?'s':''}</span>`:''}${HRS(r).map(x=>`<span class="tthr">${esc(x)}</span>`).join('')}</div>`:''}<small>Click to open</small>`;
  const pr=$('.plan').getBoundingClientRect(),b=g.querySelector('.pm').getBoundingClientRect();t.hidden=false;const tw=t.offsetWidth,th=t.offsetHeight;
  let x=b.left-pr.left+b.width/2-tw/2,y=b.top-pr.top-th-12;if(y<8)y=b.bottom-pr.top+12;x=Math.max(8,Math.min(pr.width-tw-8,x));t.style.left=x+'px';t.style.top=y+'px'}
 document.addEventListener('click',e=>{if(!e.target.closest('#pfs'))return;const pl=$('.plan'),on=!pl.classList.contains('fs');pl.classList.toggle('fs',on);document.body.classList.toggle('pfsopen',on);planTip(null);if(on&&PZOOM<1.6){PZOOM=1.6;$('#planin').style.width='160%'}else if(!on){PZOOM=matchMedia('(max-width:700px)').matches?2.4:1;$('#planin').style.width=''}pl.classList.toggle('zin',PZOOM>1);requestAnimationFrame(()=>{const sc=$('.planscroll');sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2;sc.scrollTop=(sc.scrollHeight-sc.clientHeight)/2})});
@@ -1841,9 +1851,9 @@ function render(){migrate();syncChips();renderCgrid();
   ${ARCS.map((_,k)=>{const x=av(r,k);return`<td class="pc ${acls(x)}${k?'':' a0'}" data-i="${i}" data-k="${k}" data-m="a"><i style="width:${x>0?x:0}%"></i><span>${alab(x)}</span></td>`}).join('')}
   <td class="ov">${(a=>`<b>${a==null?'—':a+'%'}</b><div class="track"><i class="${a>=100?'full':''}" style="width:${a||0}%"></i></div>`)(aov(r))}</td><td class="oi" data-e="${i}">${r.oi!=null?esc(r.oi):'—'}</td>
   ${(t=>`<td class="tt"><b style="color:${t>=100?'var(--teal)':'inherit'}">${t}%</b><div class="track"><i class="${t>=100?'full':''}" style="width:${t}%"></i></div></td>`)(tot(r))}
-  <td class="rm" data-e="${i}"><span class="rmc">${esc(r.n||'')}</span>${r.g?`${r.n?'<br>':''}<span class="tg ${late(r)?'late':''}">${tgt(r)}</span>`:''}${r.hr?`<span class="hrtag">${esc(r.hr)}</span>`:''}${!r.n&&!r.g&&!r.hr?'<span style="opacity:.5">Add remark</span>':''}</td></tr>`}).join('');
+  <td class="rm" data-e="${i}"><span class="rmc">${esc(r.n||'')}</span>${r.g?`${r.n?'<br>':''}<span class="tg ${late(r)?'late':''}">${tgt(r)}</span>`:''}${hrTags(r)}${!r.n&&!r.g&&!HRS(r).length?'<span style="opacity:.5">Add remark</span>':''}</td></tr>`}).join('');
  $('#empty').hidden=list.length>0;
- $('#cards').innerHTML=list.map(({r,i},n)=>{const o=ovr(r);return`${grpCard(list,n)}<div class="vc" style="--cc:${ccol(r.c)}"><div class="vh"><button class="vn" data-e="${i}"><small>${n+1}</small>${esc(r.v)}</button><span class="vm"><span class="cpill">${esc(r.c)}</span> ${esc(r.t)} · ${esc(r.z)}${r.hr?` <span class="hrtag">${esc(r.hr)}</span>`:''}</span><span class="vo" style="color:${o>=100?'var(--teal)':'inherit'}">${o}%</span></div>
+ $('#cards').innerHTML=list.map(({r,i},n)=>{const o=ovr(r);return`${grpCard(list,n)}<div class="vc" style="--cc:${ccol(r.c)}"><div class="vh"><button class="vn" data-e="${i}"><small>${n+1}</small>${esc(r.v)}</button><span class="vm"><span class="cpill">${esc(r.c)}</span> ${esc(r.t)} · ${esc(r.z)}${HRS(r).length?' '+hrTags(r):''}</span><span class="vo" style="color:${o>=100?'var(--teal)':'inherit'}">${o}%</span></div>
   <div class="vs">${r.f.map((f,j)=>`<button class="tk ${f?'y':'n'}" data-i="${i}" data-j="${j}">${FIX[j]} ${f?'✓':'✗'}</button>`).join('')}</div>
   <div class="va">${r.p.map((x,k)=>`<button class="pc ca ${cls(x)}" data-i="${i}" data-k="${k}"><i style="width:${v0(x)}%"></i><em>${ACTS[k]}</em><b>${x<0?'✗ On hold':x+'%'}</b>${subTag(r,k)?`<span style="position:relative">${subTag(r,k)}</span>`:''}</button>`).join('')}</div>
   <div class="vr" data-e="${i}">${esc(r.n||'')}${r.g?`${r.n?'<br>':''}<span class="tg ${late(r)?'late':''}">${tgt(r)}</span>`:''}${!r.n&&!r.g?'<span style="opacity:.6">+ Add remark / target</span>':''}</div></div>`}).join('')||'<div class="empty">No villas match these filters.</div>';
@@ -1959,11 +1969,11 @@ $('#dchips').addEventListener('click',e=>{const b=e.target.closest('[data-disc]'
 
 /* villa dialog */
 function openDlg(i){dlgI=i;const r=i>=0?S.rows[i]:{v:'',t:'',c:F.c||'',z:F.z||''};
- $('#dt').textContent=i>=0?'Edit villa '+r.v:'Add villa';$('#dv').value=r.v;$('#dty').value=r.t;$('#dc').value=r.c;$('#dz').value=r.z;$('#dg').value=r.g||'';$('#dn').value=r.n||'';$('#doi').value=r.oi!=null?r.oi:'';$('#dhr').value=r.hr||'';
+ $('#dt').textContent=i>=0?'Edit villa '+r.v:'Add villa';$('#dv').value=r.v;$('#dty').value=r.t;$('#dc').value=r.c;$('#dz').value=r.z;$('#dg').value=r.g||'';$('#dn').value=r.n||'';$('#doi').value=r.oi!=null?r.oi:'';{const s=new Set(HRS(r));document.querySelectorAll('#dhr input').forEach(c=>c.checked=s.has(c.value))}
  $('#ddel').hidden=i<0;$('#dlg').classList.add('on');renderDlgExtra();$('#dv').focus()}
 $('#add').addEventListener('click',()=>openDlg(-1));
 $('#dx').addEventListener('click',()=>$('#dlg').classList.remove('on'));
-$('#df').addEventListener('submit',e=>{e.preventDefault();const o={v:$('#dv').value.trim(),t:$('#dty').value.trim(),c:$('#dc').value.trim(),z:$('#dz').value.trim().toUpperCase(),g:$('#dg').value,n:$('#dn').value.trim(),oi:$('#doi').value===''?null:Math.max(0,parseInt($('#doi').value,10)||0),hr:$('#dhr').value};
+$('#df').addEventListener('submit',e=>{e.preventDefault();const o={v:$('#dv').value.trim(),t:$('#dty').value.trim(),c:$('#dc').value.trim(),z:$('#dz').value.trim().toUpperCase(),g:$('#dg').value,n:$('#dn').value.trim(),oi:$('#doi').value===''?null:Math.max(0,parseInt($('#doi').value,10)||0),hr:[...document.querySelectorAll('#dhr input:checked')].map(c=>c.value)};
  if(!o.v)return;change(()=>{const t=dlgI>=0?Object.assign(S.rows[dlgI],o):(S.rows.push({...o,f:[1,1,1],p:[0,0,0,0,0]}),S.rows[S.rows.length-1]);if(!t.g)delete t.g;if(!t.n)delete t.n;if(t.oi==null)delete t.oi});
  opts();$('#dlg').classList.remove('on');toast(dlgI>=0?'Villa updated':'Villa added')});
 let delArm=0;
