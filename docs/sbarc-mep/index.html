@@ -5387,6 +5387,38 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[da
 function waNudge(){try{const k='sbarc-wa-day',d=today();if(localStorage.getItem(k)===d||!SES||!(S.rows||[]).length)return;localStorage.setItem(k,d);const t=document.createElement('div');t.className='wanudge';t.innerHTML=`<span>☀️ Good morning — send today's summary on WhatsApp?</span><button type="button" class="sxb gold" data-wasend="1">Send</button><button type="button" class="sxb" data-wax="1">Later</button>`;document.body.appendChild(t);t.addEventListener('click',ev=>{if(ev.target.closest('[data-wasend],[data-wax]'))t.remove()});setTimeout(()=>{try{t.remove()}catch(x){}},20000)}catch(e){}}
 render=(f=>function(){const r=f.apply(this,arguments);clearTimeout(window._wan);window._wan=setTimeout(waNudge,2500);return r})(render);
 
+/* ===== Management link: summary + map for senior management, no login =====
+   S.mgk (inside the encrypted data) encrypts mgmt.json, published on every save; the key travels only in the link's #fragment. */
+const MPATH=PATH.replace(/data\.json$/,'mgmt.json'),MAPI=`https://api.github.com/repos/${REPO}/contents/${MPATH}`;
+const MGKEYS=['project','scope','saved','updated','rows','bld','hist','ext','ovr','dr','wir','trk','ncr','cdx','bupd'];
+function mgSnap(){const o={};MGKEYS.forEach(k=>{if(S[k]!==undefined)o[k]=S[k]});o.rows=(o.rows||[]).map(r=>{const x={...r};return x});o.hist=Object.fromEntries(Object.entries(S.hist||{}).map(([d,h])=>[d,{t:h.t,vt:h.vt,o:h.o,a:h.a}]));o._at=new Date().toISOString();return o}
+async function mgPublish(){if(!S.mgk||!SES||!SES.tok)return false;const ct=await seal(await aes(unb64u(S.mgk)),te.encode(JSON.stringify(mgSnap()))),body=btoa(JSON.stringify({v:1,ct})),h={Authorization:'Bearer '+SES.tok,Accept:'application/vnd.github+json','Content-Type':'application/json'};
+ for(let k=0;k<2;k++){let sha=null;const g=await fetch(MAPI+'?ref='+BRANCH+'&t='+Date.now(),{headers:h,cache:'no-store'});if(g.ok)sha=(await g.json()).sha;const p=await fetch(MAPI,{method:'PUT',headers:h,body:JSON.stringify({message:'Management view '+today(),content:body,branch:BRANCH,...(sha?{sha}:{})})});if(p.ok)return true;if(p.status!==409&&p.status!==422)return false}return false}
+ghSave=(f=>async function(){const r=await f.apply(this,arguments);try{if(!dirty&&S.mgk)setTimeout(()=>mgPublish().catch(()=>{}),2500)}catch(e){}return r})(ghSave);
+const mgUrl=()=>location.origin+location.pathname+'#mgmt='+S.mgk;
+/* admin panel: create / copy / share / turn off the link */
+openAcc=(f=>function(){const r=f.apply(this,arguments);try{if(SES&&SES.role==='admin'){const host=$('#accadm');let b=$('#mgbox');if(!b){b=document.createElement('div');b.id='mgbox';b.className='mgbox';host.appendChild(b)}
+ b.innerHTML=S.mgk?`<h4>Management link</h4><p>Opens the summary and project map only, read-only, no password. Updated on every Save.</p><input id="mgurl" readonly value="${esc(mgUrl())}"><div class="mgb"><button type="button" class="drbtn pri" data-mgcopy="1">Copy link</button><button type="button" class="drbtn" data-mgwa="1">Send on WhatsApp</button><button type="button" class="drbtn" data-mgnew="1">New link (old one stops)</button><button type="button" class="drbtn" data-mgoff="1">Turn off</button></div>`
+  :`<h4>Management link</h4><p>A read-only link for senior management: summary and project map only, no password.</p><div class="mgb"><button type="button" class="drbtn pri" data-mgnew="1">Create management link</button></div>`}}catch(e){}return r})(openAcc);
+document.addEventListener('click',e=>{if(!e.target.closest)return;
+ if(e.target.closest('[data-mgnew]')){if(S.mgk&&!confirm('Make a new link? The old link will stop working after the next Save.'))return;change(()=>{S.mgk=b64u(rnd(32))});toast('Management link ready — press Save so it goes live');openAcc(false);return}
+ if(e.target.closest('[data-mgoff]')){if(!confirm('Turn off the management link?'))return;change(()=>{delete S.mgk});toast('Link turned off — press Save');openAcc(false);return}
+ if(e.target.closest('[data-mgcopy]')){const i=$('#mgurl');try{navigator.clipboard.writeText(i.value).then(()=>toast('Link copied'))}catch(x){i.select();document.execCommand('copy');toast('Link copied')}return}
+ if(e.target.closest('[data-mgwa]')){open('https://wa.me/?text='+encodeURIComponent('SBARC · Project summary (live, read-only):\n'+mgUrl()),'_blank','noopener');return}});
+/* public management view */
+async function mgPublic(){const m=location.hash.match(/[#&]mgmt=([A-Za-z0-9_-]+)/);if(!m)return;document.body.classList.add('mgv');
+ let ov=document.getElementById('mgov');if(!ov){ov=document.createElement('div');ov.id='mgov';document.body.appendChild(ov)}ov.innerHTML=`<div class="vpload"><i></i><b>SBARC</b><span>Opening the project summary…</span></div>`;
+ let f=null;try{const r=await fetch(MAPI+'?ref='+BRANCH+'&t='+Date.now(),{headers:{Accept:'application/vnd.github.raw+json'},cache:'no-store'});if(r.ok)f=await r.json()}catch(e){}
+ if(!f)try{const r=await fetch('mgmt.json?t='+Date.now(),{cache:'no-store'});if(r.ok)f=await r.json()}catch(e){}
+ try{if(!f||!f.ct)throw 0;const snap=JSON.parse(td.decode(await unseal(await aes(unb64u(m[1])),f.ct)));Object.keys(snap).forEach(k=>{S[k]=snap[k]});
+  const at=snap._at?new Date(snap._at):null;ov.innerHTML=`<header class="mgh"><div><b>SBARC</b><span>AL KHAFJI · PROJECT SUMMARY</span></div><em>Read-only · updated ${at?esc(at.toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):'—'}</em></header><div id="mgslot"></div>`;
+  const sv=$('#sumview');$('#mgslot').appendChild(sv);sv.hidden=false;renderSummary()}
+ catch(e){ov.innerHTML=`<div class="vpload err"><b>SBARC</b><span>This management link is not active, or it was replaced by a new one.</span></div>`}}
+/* in the management view nothing opens editing screens */
+document.addEventListener('click',e=>{if(!document.body.classList.contains('mgv')||!e.target.closest)return;const bad=e.target.closest('[data-sgo],[data-sov],[data-smb],[data-smz],[data-scl],#smed,[data-mpopen],[data-vped],[data-vpqr],[data-ccqr],.vcf [data-vqr],.vcf .pri');if(bad){e.preventDefault();e.stopImmediatePropagation()}},true);
+try{mgPublic()}catch(e){}
+window.mgBuild=async()=>({k:S.mgk,f:{v:1,ct:await seal(await aes(unb64u(S.mgk)),te.encode(JSON.stringify(mgSnap())))}});
+
 /* init */
 if(!Object.keys(S.hist).length){const st=stats(S.rows);S.hist['2026-11-29']={o:st.o,a:st.a.map(Math.round),r:st.ready};if(!S.saved)S.saved='2026-11-29'}
 $('#date').value=today();
@@ -5500,6 +5532,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#thsheet').hidd
 .wanudge{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:450;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;padding:12px 14px;border-radius:18px;background:rgba(8,18,40,.95);border:1px solid rgba(37,211,102,.5);box-shadow:0 18px 50px rgba(0,0,0,.45);color:#eef2ff;font-weight:600;font-size:14px;animation:vpin .35s ease;max-width:calc(100vw - 24px)}
 .wanudge .sxb{padding:8px 14px}.wanudge .sxb.gold{background:linear-gradient(135deg,#25d366,#128c7e);color:#fff!important}
 body.mobon .wanudge{bottom:96px}
+#mgov{position:fixed;inset:0;z-index:340;overflow:auto;background:radial-gradient(900px 500px at 100% 0%,rgba(224,185,92,.14),transparent 60%),linear-gradient(180deg,#0b1d3b,#060f22);color:#eef2ff;padding:14px}
+body.mgv{overflow:hidden}
+.mgh{max-width:1400px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(224,185,92,.3)}
+.mgh b{display:block;font:700 26px Cinzel,Georgia,serif;letter-spacing:2px;color:#fff}.mgh span{font-size:10.5px;letter-spacing:2.4px;color:#e0b95c;font-weight:800}.mgh em{font-style:normal;font-size:12px;color:#9fb0cf;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12)}
+#mgslot{max-width:1400px;margin:0 auto}
+body.mgv .sxview,body.mgv .sxed,body.mgv [data-mpopen],body.mgv .sxk em{display:none!important}
+body.mgv .sxk{cursor:default}
+.mgbox{margin-top:16px;padding:14px;border-radius:14px;border:1px solid rgba(224,185,92,.4);background:rgba(224,185,92,.06)}.mgbox h4{margin:0 0 4px}.mgbox p{margin:0 0 10px;font-size:13px;opacity:.8}.mgbox input{width:100%;margin-bottom:8px;font-size:12px}.mgb{display:flex;flex-wrap:wrap;gap:6px}
 </style><script>
 /* ===================== ARABIC ===================== */
 (()=>{const D={
