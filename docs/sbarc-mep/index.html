@@ -4476,16 +4476,16 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   try{const nf={...FILE,users:FILE.users.map(y=>{if(y.u!==u)return y;const z={...y};if(t)z.sc=t==='cl'?{t:'cl',cl}:{t:'mep'};else delete z.sc;return z})};await putFile(nf,`Access for ${u}`);d.classList.remove('on');toast(`Access updated for ${u}`);openAcc(false)}catch(er){toast(why(er))}}}});
 
 /* Weekly meeting: subcontractors, responsibilities and agenda */
-const MSUBS=[['Sadeer','#e0b95c','Finishing: porcelain, quartz, blockwork, painting, gypsum ceilings, shower units, mirrors, doors'],['Oriental','#3b82f6','All MEP services in villas and buildings, sanitary fixtures, grilles, lighting fixtures'],['MAK','#0b1f3f','Marble (Al-Kharafi)'],['MMR','#14b8a6','Aluminium handrails, pergolas, car shade and walkway'],['Iwamco','#8b5cf6','Aluminium windows'],['Al-Hudaybiyah','#f97316','Cage ladders and internal (wooden) handrails'],['Unassigned','#94a3b8','Not yet given to a subcontractor']];
+const MSUBS=[['Sadeer','#e0b95c','Finishing: porcelain, quartz, blockwork, painting, gypsum ceilings, shower units, mirrors, doors'],['Oriental','#3b82f6','All MEP services in villas and buildings, sanitary fixtures, grilles, lighting fixtures'],['MAK','#0b1f3f','Marble (Al-Kharafi)'],['MMR','#14b8a6','Aluminium handrails, pergolas, car shade and walkway'],['Uamco','#8b5cf6','Aluminium windows'],['Al-Hudaybiyah','#f97316','Cage ladders and internal (wooden) handrails'],['Unassigned','#94a3b8','Not yet given to a subcontractor']];
 const MSUBC=Object.fromEntries(MSUBS.map(x=>[x[0],x[1]]));
 function subDefault(name,mep){const n=String(name||'');if(mep)return'Oriental';
- if(/sanitary|grille|lighting|elec|plumb|hvac|fire|mech/i.test(n))return'Oriental';if(/cage ladder|wooden handrail/i.test(n))return'Al-Hudaybiyah';if(/^windows$|windows|screens|louver/i.test(n))return'Iwamco';
+ if(/sanitary|grille|lighting|elec|plumb|hvac|fire|mech/i.test(n))return'Oriental';if(/cage ladder|wooden handrail/i.test(n))return'Al-Hudaybiyah';if(/^windows$|windows|screens|louver/i.test(n))return'Uamco';
  if(/handrail|pergola|car shade|walkway/i.test(n))return'MMR';if(/marble|staircase/i.test(n))return'MAK';
  if(/porcelain|quartz|paint|putty|gypsum|ceiling|suspension|tape|block|shower|mirror|door|feature/i.test(n))return'Sadeer';return'Unassigned'}
 const MTACT=()=>[...ACTS.map((a,k)=>({id:'p'+k,n:a,src:'v',k,mep:1})),...ARCS.map((a,k)=>({id:'a'+k,n:a,src:'v',k,mep:k>=ARCF,arc:1})),...BCOLS.map((c,k)=>({id:'b'+k,n:c.g+' · '+c.c,short:c.c,src:'b',k,mep:c.m}))];
-const subOfAct=a=>((S.subm||{})[a.id])||subDefault(a.src==='b'?(a.mep?'mep':a.short+' '+a.n):a.n,a.mep);
+const subOfAct=a=>(((S.subm||{})[a.id]||'').replace('Iwamco','Uamco'))||subDefault(a.src==='b'?(a.mep?'mep':a.short+' '+a.n):a.n,a.mep);
 function subOfText(t,no){t=String(t||'');const d=((no||'').match(/-WIR-([A-Z]+)-/)||[])[1]||'';if(d==='ELE'||d==='MEC'||/hvac|plumb|electric|sanitary|lighting|grille|duct|cable|conduit|drain pipe|water supply|fire fighting|socket|switch/i.test(t))return'Oriental';
- if(/cage ladder|wooden handrail|internal handrail/i.test(t))return'Al-Hudaybiyah';if(/window|glazing/i.test(t))return'Iwamco';if(/handrail|pergola|walkway|car shade/i.test(t))return'MMR';if(/marble/i.test(t))return'MAK';
+ if(/cage ladder|wooden handrail|internal handrail/i.test(t))return'Al-Hudaybiyah';if(/window|glazing/i.test(t))return'Uamco';if(/handrail|pergola|walkway|car shade/i.test(t))return'MMR';if(/marble/i.test(t))return'MAK';
  if(/porcelain|quartz|paint|putty|gypsum|ceiling|suspension|block|shower|mirror|door/i.test(t))return'Sadeer';return''}
 function mtData(){const A=MTACT(),R=S.rows||[],B=S.bld||[];const subs={};MSUBS.forEach(([n])=>subs[n]={n,acts:[],vv:[],bv:[],rem:0,vrows:{},cd:[],ncr:[]});
  A.forEach(a=>{const sb=subs[subOfAct(a)]||subs.Unassigned;let vals=[];if(a.src==='v')R.forEach(r=>{const x=a.arc?av(r,a.k):(r.p||[])[a.k];if(x==null||x<0&&a.arc)return;const v=Math.max(0,x);vals.push(v);sb.vv.push(v);if(v<100){sb.rem++;(sb.vrows[r.v]=sb.vrows[r.v]||{r,s:0,n:0,m:[]});}const q=sb.vrows[r.v];if(q){q.s+=v;q.n++;if(v<100)q.m.push(a.n+' '+v+'%')}});
