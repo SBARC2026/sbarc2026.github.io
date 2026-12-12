@@ -5371,7 +5371,6 @@ async function briefSeal(obj){const pub=await crypto.subtle.importKey('jwk',BRIE
  return{v:1,alg:'ECDH-P256+SHA256+A256GCM',epk:b64(epk),iv:b64(iv),ct:b64(ct)}}
 async function briefPublish(){if(!SES||!SES.tok)return false;const body=btoa(unescape(encodeURIComponent(JSON.stringify(await briefSeal(briefData()))))),h={Authorization:'Bearer '+SES.tok,Accept:'application/vnd.github+json','Content-Type':'application/json'};
  for(let k=0;k<2;k++){let sha=null;const g=await fetch(BAPI+'?ref='+BRANCH+'&t='+Date.now(),{headers:h,cache:'no-store'});if(g.ok)sha=(await g.json()).sha;const p=await fetch(BAPI,{method:'PUT',headers:h,body:JSON.stringify({message:'Morning brief '+today(),content:body,branch:BRANCH,...(sha?{sha}:{})})});if(p.ok)return true;if(p.status!==409&&p.status!==422)return false}return false}
-ghSave=(f=>async function(){const r=await f.apply(this,arguments);try{if(!dirty)setTimeout(()=>briefPublish().catch(()=>{}),1500)}catch(e){}return r})(ghSave);
 window.briefSeal=briefSeal;window.briefData=briefData;
 
 /* ===== WhatsApp daily summary: one tap builds the brief and opens WhatsApp ===== */
