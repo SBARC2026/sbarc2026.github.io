@@ -1593,6 +1593,10 @@ body.vpon{overflow:hidden}
 @media print{body.vpon>*:not(#vpp){display:none!important}#vpp{position:static;background:#0b1d3b}.vpf{display:none}}
 
 .sxrow{align-items:start}
+.vpload{display:grid;justify-items:center;gap:12px;margin-top:30vh;text-align:center}.vpload b{font-size:44px;font-weight:900;background:linear-gradient(135deg,#fff,#f3d27a);-webkit-background-clip:text;background-clip:text;color:transparent}.vpload span{color:#9fb0cf}
+.vpload i{width:46px;height:46px;border-radius:50%;border:4px solid rgba(224,185,92,.2);border-top-color:#e0b95c;animation:sxspin .9s linear infinite}
+body.vppub .vpf{position:sticky}
+@media print{#vpp,#vpp *{-webkit-print-color-adjust:exact;print-color-adjust:exact}#vpp{overflow:visible;height:auto}}
 .ccb{width:min(620px,95vw)!important}.ccs{grid-template-columns:repeat(3,1fr)!important}
 .ccf{margin:10px 0 0;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.07);border-left:4px solid #e0b95c}.ccf b{display:block;color:#fff;font-size:14px}.ccf span{font-size:12.5px;color:#b8c4dd}.ccf.late,.ccf.behind{border-left-color:#ef4444}.ccf.ok,.ccf.done{border-left-color:#22c55e}
 .vcl small{color:#9fb0cf;font-size:11px;margin-left:4px}
@@ -5002,11 +5006,11 @@ document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest
 /* QR labels */
 const villaUrl=v=>location.origin+location.pathname+'#v='+encodeURIComponent(v);
 function qrMods(txt){const q=qrcode(0,'M');q.addData(txt);q.make();const n=q.getModuleCount(),m=[];for(let r=0;r<n;r++){m.push([]);for(let c=0;c<n;c++)m[r].push(q.isDark(r,c))}return m}
-function qrLabelPdf(idx){if(!window.jspdf){toast('PDF engine still loading — try again');return}const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4',orientation:'portrait'}),W=210,H=297,cols=3,rows=4,cw=62,chh=68,mx=(W-cols*cw)/2,my=(H-rows*chh)/2;let k=0;
+async function qrLabelPdf(idx){if(!window.jspdf){toast('PDF engine still loading — try again');return}const K=await vpKeyMap(idx);const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4',orientation:'portrait'}),W=210,H=297,cols=3,rows=4,cw=62,chh=68,mx=(W-cols*cw)/2,my=(H-rows*chh)/2;let k=0;
  idx.forEach(i=>{const r=S.rows[i];if(!r)return;if(k&&k%(cols*rows)===0)doc.addPage();const p=k%(cols*rows),x=mx+(p%cols)*cw,y=my+Math.floor(p/cols)*chh;k++;
   doc.setDrawColor(224,185,92);doc.setLineWidth(.5);doc.roundedRect(x+2,y+2,cw-4,chh-4,4,4);doc.setFillColor(11,31,63);doc.roundedRect(x+2,y+2,cw-4,11,4,4,'F');doc.rect(x+2,y+8,cw-4,5,'F');
   doc.setTextColor(224,185,92);doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.text('SBARC · AL KHAFJI',x+cw/2,y+9,{align:'center'});
-  const M=qrMods(villaUrl(r.v)),n=M.length,sz=38,cs=sz/n,qx=x+(cw-sz)/2,qy=y+15;doc.setFillColor(11,31,63);for(let a=0;a<n;a++)for(let b=0;b<n;b++)if(M[a][b])doc.rect(qx+b*cs,qy+a*cs,cs+.02,cs+.02,'F');
+  const M=qrMods(villaUrl2(r.v,K[r.v])),n=M.length,sz=38,cs=sz/n,qx=x+(cw-sz)/2,qy=y+15;doc.setFillColor(11,31,63);for(let a=0;a<n;a++)for(let b=0;b<n;b++)if(M[a][b])doc.rect(qx+b*cs,qy+a*cs,cs+.02,cs+.02,'F');
   doc.setTextColor(11,31,63);doc.setFontSize(17);doc.text(r.v,x+cw/2,y+60,{align:'center'});doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(100,116,139);doc.text(`Cluster ${r.c} · scan for the villa passport`,x+cw/2,y+64.5,{align:'center'})});
  shareOrDl(doc.output('blob'),idx.length===1?`SBARC-QR-${S.rows[idx[0]].v}.pdf`:`SBARC-QR-labels-${idx.length}-villas.pdf`)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-qrall]');if(!b)return;const L=[...new Set([...document.querySelectorAll('#tb tr')].filter(tr=>tr.style.display!=='none').map(tr=>tr.querySelector('[data-e]')).filter(Boolean).map(x=>+x.dataset.e))];if(!L.length){toast('No villas shown');return}qrLabelPdf(L)});
@@ -5076,34 +5080,68 @@ document.addEventListener('mousemove',e=>{const sv=e.target.closest&&e.target.cl
  const D=JSON.parse(sv.dataset.sxtr),r=sv.getBoundingClientRect(),vb=sv.viewBox.baseVal,x=(e.clientX-r.left)/r.width*vb.width;let k=0,bd=1e9;D.forEach((d,i)=>{const dd=Math.abs(d[2]-x);if(dd<bd){bd=dd;k=i}});const d=D[k],cr=sv.querySelector('.sxcross'),hv=sv.querySelector('.sxhov');cr.setAttribute('x1',d[2]);cr.setAttribute('x2',d[2]);cr.style.opacity=1;hv.setAttribute('cx',d[2]);hv.setAttribute('cy',d[3]);hv.style.opacity=1;
  const tp=sv.parentNode.querySelector('.sxtip'),pv=k?Math.round((d[1]-D[k-1][1])*10)/10:null;tp.hidden=false;tp.innerHTML=`<b>${d[1]}%</b><span>${fmt(d[0])}</span>${pv!=null?`<em class="${pv>=0?'up':'dn'}">${pv>=0?'+':''}${pv} pts</em>`:''}`;tp.style.left=(d[2]/vb.width*r.width)+'px';tp.style.top=(d[3]/vb.height*r.height)+'px'});
 
-/* ===== Villa passport page (opens when a villa QR is scanned) ===== */
-function vPassport(i){const r=S.rows[i];if(!r)return;const t=tot(r),m=ovr(r),f=aov(r),{W,cd,nc,dr}=vItems(r),ncO=nc.filter(ncrOpen),hold=(r.p||[]).some(x=>x<0);
- let can=false;try{can=isEd()&&(!SCP()||SCP().t==='mep'||(SCP().cl||[]).includes(r.c))}catch(e){}
- const eng=(()=>{try{return(FILE.users||[]).filter(u=>u.sc&&u.sc.t==='cl'&&(u.sc.cl||[]).includes(r.c)).map(u=>u.u).join(', ')}catch(e){return''}})()||(()=>{try{return Object.entries(smEngMap()).filter(([e,c])=>c.includes(r.c)).map(x=>'Eng. '+x[0]).join(', ')}catch(e){return''}})();
- const mep=[...ACTS.map((a,k)=>[a,(r.p||[])[k]]),...ARCS.slice(ARCF).map((a,k)=>[a,av(r,ARCF+k)])].filter(x=>x[1]!=null),fin=ARCS.slice(0,ARCF).map((a,k)=>[a,av(r,k)]).filter(x=>x[1]!=null);
- const bar=([a,x])=>`<div class="vpa ${x<0?'hold':x>=100?'done':''}"><span>${esc(a)}</span><i><em style="width:${Math.max(0,x)}%"></em></i><b>${x<0?'Hold':x+'%'}</b></div>`;
- const D=(dr&&dr[0])||null,DST={D:['Delivered','d'],F:['Fixed','f'],M:['Missing','m']};
- const hs=Object.keys(S.hist||{}).sort().filter(d=>S.hist[d].vt&&S.hist[d].vt[r.v]!=null).map(d=>[d,Math.round(S.hist[d].vt[r.v])]).slice(-30);
- let spark='';if(hs.length>1){const Wd=600,Hd=110,mn=Math.min(...hs.map(x=>x[1]))-2,mx=Math.max(...hs.map(x=>x[1]))+2,X=k=>8+k*(Wd-16)/(hs.length-1),Y=v=>Hd-14-(v-mn)/((mx-mn)||1)*(Hd-28);const pts=hs.map((x,k)=>X(k).toFixed(1)+','+Y(x[1]).toFixed(1)).join(' ');spark=`<svg viewBox="0 0 ${Wd} ${Hd}" class="vpsp"><defs><linearGradient id="vpg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0b95c" stop-opacity=".45"/><stop offset="1" stop-color="#e0b95c" stop-opacity="0"/></linearGradient></defs><polygon points="${X(0)},${Hd-14} ${pts} ${X(hs.length-1)},${Hd-14}" fill="url(#vpg)"/><polyline points="${pts}" fill="none" stroke="#f3d27a" stroke-width="3" stroke-linejoin="round"/><text x="8" y="${Hd-2}">${fmtS(hs[0][0])} · ${hs[0][1]}%</text><text x="${Wd-8}" y="${Hd-2}" text-anchor="end">${fmtS(hs[hs.length-1][0])} · ${hs[hs.length-1][1]}%</text></svg>`}
- const C=2*Math.PI*62;
- let d=$('#vpp');if(!d){d=document.createElement('div');d.id='vpp';document.body.appendChild(d)}
- d.innerHTML=`<div class="vpw"><header class="vph"><div class="vpbr"><span>SBARC · AL KHAFJI</span><em>VILLA PASSPORT</em></div><button type="button" class="vpx" aria-label="Close">✕</button>
-  <div class="vphm"><div><span class="vpk">CLUSTER ${esc(r.c)}${r.t?' · TYPE '+esc(r.t):''}</span><h1>${esc(r.v)}</h1><p>${eng?esc(eng)+' · ':''}${esc(fmt(today()))}</p><div class="vptags">${t>=100?'<span class="ok">Complete</span>':''}${hold?'<span class="hd">On hold</span>':''}${cd.length?`<span class="cd">${cd.length} code C/D</span>`:''}${ncO.length?`<span class="nc">${ncO.length} NCR open</span>`:''}${!hold&&t<100&&!cd.length&&!ncO.length?'<span class="ok">No open issues</span>':''}</div></div>
+/* ===== Villa passport page: one snapshot, one renderer (logged-in view and public QR view) ===== */
+function vpSnap(i){const r=S.rows[i];if(!r)return null;const {W,cd,nc,dr}=vItems(r),hold=(r.p||[]).some(x=>x<0);
+ const eng=(()=>{try{return Object.entries(smEngMap()).filter(([e,c])=>c.includes(r.c)).map(x=>'Eng. '+x[0]).join(', ')}catch(e){return''}})()||(()=>{try{return(FILE.users||[]).filter(u=>u.sc&&u.sc.t==='cl'&&(u.sc.cl||[]).includes(r.c)).map(u=>u.u).join(', ')}catch(e){return''}})();
+ const D=(dr&&dr[0])||null,td=today();
+ return{v:r.v,c:r.c,ty:r.t||'',eng,t:tot(r),m:ovr(r),f:aov(r),hold,n:r.n||'',at:td,
+  hs:Object.keys(S.hist||{}).sort().filter(d=>S.hist[d].vt&&S.hist[d].vt[r.v]!=null).map(d=>[d,Math.round(S.hist[d].vt[r.v])]).slice(-30),
+  mep:[...ACTS.map((a,k)=>[a,(r.p||[])[k]]),...ARCS.slice(ARCF).map((a,k)=>[a,av(r,ARCF+k)])].filter(x=>x[1]!=null),
+  fin:ARCS.slice(0,ARCF).map((a,k)=>[a,av(r,k)]).filter(x=>x[1]!=null),
+  cd:cd.sort((a,b)=>b.age-a.age).map(x=>({no:x.no,t:vrT(x.t),code:x.code,age:x.age})),
+  nc:nc.map(n=>({no:n.no,t:vrT(n.t||''),o:!!ncrOpen(n),a:n.d?dDays(n.d,td):null})),
+  dr:D?{dl:D.dl,ms:D.ms,req:D.req,d:D.d.map(x=>[x.room,x.type,x.st])}:null,
+  W:W.map(w=>[w.ref||w.ax||'',w.act||'',w.st||'',w.code||''])}}
+function vpRender(s,i,pub){const e=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);const fd=d=>{try{return new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}catch(x){return d}},fs=d=>{try{return new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})}catch(x){return d}};
+ const ncO=s.nc.filter(n=>n.o),t=s.t,C=2*Math.PI*62,DST={D:['Delivered','d'],F:['Fixed','f'],M:['Missing','m']};
+ const bar=([a,x])=>`<div class="vpa ${x<0?'hold':x>=100?'done':''}"><span>${e(a)}</span><i><em style="width:${Math.max(0,x)}%"></em></i><b>${x<0?'Hold':x+'%'}</b></div>`;
+ let spark='';const hs=s.hs||[];if(hs.length>1){const Wd=600,Hd=110,mn=Math.min(...hs.map(x=>x[1]))-2,mx=Math.max(...hs.map(x=>x[1]))+2,X=k=>8+k*(Wd-16)/(hs.length-1),Y=v=>Hd-14-(v-mn)/((mx-mn)||1)*(Hd-28);const pts=hs.map((x,k)=>X(k).toFixed(1)+','+Y(x[1]).toFixed(1)).join(' ');spark=`<svg viewBox="0 0 ${Wd} ${Hd}" class="vpsp"><defs><linearGradient id="vpg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0b95c" stop-opacity=".45"/><stop offset="1" stop-color="#e0b95c" stop-opacity="0"/></linearGradient></defs><polygon points="${X(0)},${Hd-14} ${pts} ${X(hs.length-1)},${Hd-14}" fill="url(#vpg)"/><polyline points="${pts}" fill="none" stroke="#f3d27a" stroke-width="3" stroke-linejoin="round"/><text x="8" y="${Hd-2}">${fs(hs[0][0])} · ${hs[0][1]}%</text><text x="${Wd-8}" y="${Hd-2}" text-anchor="end">${fs(hs[hs.length-1][0])} · ${hs[hs.length-1][1]}%</text></svg>`}
+ let can=false;if(!pub)try{const r=S.rows[i];can=isEd()&&(!SCP()||SCP().t==='mep'||(SCP().cl||[]).includes(r.c))}catch(x){}
+ let d=document.getElementById('vpp');if(!d){d=document.createElement('div');d.id='vpp';document.body.appendChild(d)}
+ d.innerHTML=`<div class="vpw"><header class="vph"><div class="vpbr"><span>SBARC · AL KHAFJI</span><em>VILLA PASSPORT</em></div>${pub?'':'<button type="button" class="vpx" aria-label="Close">✕</button>'}
+  <div class="vphm"><div><span class="vpk">CLUSTER ${e(s.c)}${s.ty?' · TYPE '+e(s.ty):''}</span><h1>${e(s.v)}</h1><p>${s.eng?e(s.eng)+' · ':''}${pub?'as of '+e(fd(s.at)):e(fd(s.at))}</p><div class="vptags">${t>=100?'<span class="ok">Complete</span>':''}${s.hold?'<span class="hd">On hold</span>':''}${s.cd.length?`<span class="cd">${s.cd.length} code C/D</span>`:''}${ncO.length?`<span class="nc">${ncO.length} NCR open</span>`:''}${!s.hold&&t<100&&!s.cd.length&&!ncO.length?'<span class="ok">No open issues</span>':''}</div></div>
   <div class="vpring"><svg viewBox="0 0 150 150"><defs><linearGradient id="vprg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c2"/><stop offset="1" stop-color="#c99a3a"/></linearGradient></defs><circle cx="75" cy="75" r="62" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="13"/><circle class="sxarc" cx="75" cy="75" r="62" fill="none" stroke="url(#vprg)" stroke-width="13" stroke-linecap="round" stroke-dasharray="${(t/100*C).toFixed(1)} ${C.toFixed(1)}" style="--len:${(t/100*C).toFixed(1)};--C:${C.toFixed(1)}" transform="rotate(-90 75 75)"/></svg><b>${t}%</b><span>overall</span></div></div>
-  <div class="vpst"><div><b>${m}%</b><span>MEP & AC</span></div><div><b>${f??'—'}${f!=null?'%':''}</b><span>Finishing</span></div><div><b>${W.length}</b><span>Inspections</span></div><div><b>${D?D.dl+'/'+D.req:'—'}</b><span>Doors delivered</span></div></div></header>
-  ${r.n?`<section class="vpc vpn"><h3>Site remarks</h3><p>${esc(r.n)}</p></section>`:''}
+  <div class="vpst"><div><b>${s.m}%</b><span>MEP & AC</span></div><div><b>${s.f??'—'}${s.f!=null?'%':''}</b><span>Finishing</span></div><div><b>${s.W.length}</b><span>Inspections</span></div><div><b>${s.dr?s.dr.dl+'/'+s.dr.req:'—'}</b><span>Doors delivered</span></div></div></header>
+  ${s.n?`<section class="vpc vpn"><h3>Site remarks</h3><p>${e(s.n)}</p></section>`:''}
   ${spark?`<section class="vpc"><h3>Progress history</h3>${spark}</section>`:''}
-  <div class="vp2"><section class="vpc"><h3>MEP & AC <small>${m}%</small></h3>${mep.map(bar).join('')||'<p class="vpnone">No MEP activities</p>'}</section>
-  <section class="vpc"><h3>Finishing <small>${f??'—'}${f!=null?'%':''}</small></h3>${fin.map(bar).join('')||'<p class="vpnone">No finishing activities</p>'}</section></div>
-  <section class="vpc"><h3>Open code C / D <small>${cd.length}</small></h3>${cd.length?cd.sort((a,b)=>b.age-a.age).map(x=>`<div class="vrow"><span class="vcc ${x.code}">${x.code}</span><p><b>${esc(x.no)}</b><small>${esc(vrT(x.t))}</small></p><em class="${x.age>90?'old':x.age>30?'mid':''}"><b>${x.age}</b>days</em></div>`).join(''):'<p class="vpnone">None ✓</p>'}</section>
-  <section class="vpc"><h3>NCRs <small>${ncO.length} open · ${nc.length} total</small></h3>${nc.length?nc.map(n=>{const o=ncrOpen(n),a=n.d?dDays(n.d,today()):null;return`<div class="vrow ${o?'':'vpcl'}"><span class="vcc N">NCR</span><p><b>${esc(n.no)}</b><small>${esc(vrT(n.t||''))}</small></p><em class="${o&&a>90?'old':o&&a>30?'mid':''}">${o?(a!=null?`<b>${a}</b>days`:'open'):'<b>✓</b>closed'}</em></div>`}).join(''):'<p class="vpnone">None ✓</p>'}</section>
-  ${D?`<section class="vpc"><h3>Doors <small>${D.dl} delivered · ${D.ms} missing of ${D.req}</small></h3><div class="vpdr">${D.d.map(x=>{const s=DST[x.st]||[x.st||'—',''];return`<div class="${s[1]}"><b>${esc(x.room)}</b><span>${esc(x.type)}</span><em>${s[0]}</em></div>`}).join('')}</div></section>`:''}
-  <section class="vpc"><h3>Inspections (WIR) <small>${W.length}</small></h3>${W.length?`<div class="vpw2">${W.map(w=>`<div><b>${esc(w.ref||w.ax||'')}</b><span>${esc(w.act||'')}</span><em class="${/approved/i.test(w.st||'')?'ok':/reject|revise/i.test(w.st||'')?'bad':''}">${esc(w.st||'—')}${w.code?' · '+esc(w.code):''}</em></div>`).join('')}</div>`:'<p class="vpnone">No inspections recorded</p>'}</section>
-  <footer class="vpf"><button type="button" class="sxb gold" data-vppdf="${i}">Download passport PDF</button><button type="button" class="sxb" data-vpqr="${i}">QR label</button>${can?`<button type="button" class="sxb" data-vped="${i}">Update this villa</button>`:''}<button type="button" class="sxb" data-vpcl="1">Close</button></footer></div>`;
- d.classList.add('on');d.scrollTop=0;document.body.classList.add('vpon')}
-function vpClose(){const d=$('#vpp');if(d)d.classList.remove('on');document.body.classList.remove('vpon')}
-document.addEventListener('click',e=>{if(!e.target.closest)return;if(e.target.closest('#vpp .vpx,[data-vpcl]')){vpClose();return}let b=e.target.closest('[data-vppdf]');if(b){passportPdf([+b.dataset.vppdf]);return}b=e.target.closest('[data-vpqr]');if(b){qrLabelPdf([+b.dataset.vpqr]);return}b=e.target.closest('[data-vped]');if(b){const i=+b.dataset.vped;vpClose();if(document.body.classList.contains('mobon')){MOB.tab='v';MOB.vv=i;mobRender()}else openDlg(i);return}b=e.target.closest('[data-vpopen]');if(b){const v=$('#vcm');if(v)v.classList.remove('on');vPassport(+b.dataset.vpopen)}});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('vpon'))vpClose()});
+  <div class="vp2"><section class="vpc"><h3>MEP & AC <small>${s.m}%</small></h3>${s.mep.map(bar).join('')||'<p class="vpnone">No MEP activities</p>'}</section>
+  <section class="vpc"><h3>Finishing <small>${s.f??'—'}${s.f!=null?'%':''}</small></h3>${s.fin.map(bar).join('')||'<p class="vpnone">No finishing activities</p>'}</section></div>
+  <section class="vpc"><h3>Open code C / D <small>${s.cd.length}</small></h3>${s.cd.length?s.cd.map(x=>`<div class="vrow"><span class="vcc ${e(x.code)}">${e(x.code)}</span><p><b>${e(x.no)}</b><small>${e(x.t)}</small></p><em class="${x.age>90?'old':x.age>30?'mid':''}"><b>${x.age}</b>days</em></div>`).join(''):'<p class="vpnone">None ✓</p>'}</section>
+  <section class="vpc"><h3>NCRs <small>${ncO.length} open · ${s.nc.length} total</small></h3>${s.nc.length?s.nc.map(n=>`<div class="vrow ${n.o?'':'vpcl'}"><span class="vcc N">NCR</span><p><b>${e(n.no)}</b><small>${e(n.t)}</small></p><em class="${n.o&&n.a>90?'old':n.o&&n.a>30?'mid':''}">${n.o?(n.a!=null?`<b>${n.a}</b>days`:'open'):'<b>✓</b>closed'}</em></div>`).join(''):'<p class="vpnone">None ✓</p>'}</section>
+  ${s.dr?`<section class="vpc"><h3>Doors <small>${s.dr.dl} delivered · ${s.dr.ms} missing of ${s.dr.req}</small></h3><div class="vpdr">${s.dr.d.map(x=>{const q=DST[x[2]]||[x[2]||'—',''];return`<div class="${q[1]}"><b>${e(x[0])}</b><span>${e(x[1])}</span><em>${q[0]}</em></div>`}).join('')}</div></section>`:''}
+  <section class="vpc"><h3>Inspections (WIR) <small>${s.W.length}</small></h3>${s.W.length?`<div class="vpw2">${s.W.map(w=>`<div><b>${e(w[0])}</b><span>${e(w[1])}</span><em class="${/approved/i.test(w[2])?'ok':/reject|revise/i.test(w[2])?'bad':''}">${e(w[2]||'—')}${w[3]?' · '+e(w[3]):''}</em></div>`).join('')}</div>`:'<p class="vpnone">No inspections recorded</p>'}</section>
+  <footer class="vpf">${pub?`<button type="button" class="sxb gold" data-vpprint="1">Save as PDF</button><button type="button" class="sxb" data-vplogin="1">Staff login</button>`:`<button type="button" class="sxb gold" data-vppdf="${i}">Download passport PDF</button><button type="button" class="sxb" data-vpqr="${i}">QR label</button>${can?`<button type="button" class="sxb" data-vped="${i}">Update this villa</button>`:''}<button type="button" class="sxb" data-vpcl="1">Close</button>`}</footer></div>`;
+ d.classList.add('on');d.scrollTop=0;document.body.classList.add('vpon');document.body.classList.toggle('vppub',!!pub)}
+function vPassport(i){const s=vpSnap(i);if(s)vpRender(s,i,false)}
+function vpClose(){const d=document.getElementById('vpp');if(d)d.classList.remove('on');document.body.classList.remove('vpon','vppub')}
+document.addEventListener('click',e=>{if(!e.target.closest)return;if(e.target.closest('#vpp .vpx,[data-vpcl],[data-vplogin]')){vpClose();try{history.replaceState(null,'',location.pathname)}catch(x){}return}if(e.target.closest('[data-vpprint]')){print();return}let b=e.target.closest('[data-vppdf]');if(b){passportPdf([+b.dataset.vppdf]);return}b=e.target.closest('[data-vpqr]');if(b){qrLabelPdf([+b.dataset.vpqr]);return}b=e.target.closest('[data-vped]');if(b){const i=+b.dataset.vped;vpClose();if(document.body.classList.contains('mobon')){MOB.tab='v';MOB.vv=i;mobRender()}else openDlg(i);return}b=e.target.closest('[data-vpopen]');if(b){const v=document.getElementById('vcm');if(v)v.classList.remove('on');vPassport(+b.dataset.vpopen)}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('vpon')&&!document.body.classList.contains('vppub'))vpClose()});
+
+/* ===== Public passports: scan the villa QR and the passport opens with no login =====
+   S.ppk is a secret kept inside the encrypted project data. Each villa gets its own key (HMAC of S.ppk and the villa number);
+   that key is only inside that villa's QR code (in the #fragment, never sent to any server). On every save the app publishes
+   passports.json with each villa's passport encrypted under its own key, so a QR opens only its own villa. */
+const PPATH=PATH.replace(/data\.json$/,'passports.json'),PAPI=`https://api.github.com/repos/${REPO}/contents/${PPATH}`;
+const b64u=u=>b64(u).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),unb64u=s=>unb64(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4));
+async function vpKeyRaw(v){const k=await crypto.subtle.importKey('raw',unb64(S.ppk),{name:'HMAC',hash:'SHA-256'},false,['sign']);return new Uint8Array(await crypto.subtle.sign('HMAC',k,te.encode('villa:'+String(v).toUpperCase())))}
+function vpEnsureKey(){if(S.ppk)return false;S.ppk=b64(rnd(32));return true}
+async function vpKeyMap(idx){const made=vpEnsureKey();if(made){dirty=true;try{render()}catch(e){}toast('QR codes are ready — press Save once so they open without login')}const K={};for(const i of idx){const r=S.rows[i];if(r)K[r.v]=b64u(await vpKeyRaw(r.v))}return K}
+async function vpBuild(){const out={v:1,at:new Date().toISOString(),p:{}};for(let i=0;i<(S.rows||[]).length;i++){const s=vpSnap(i);if(!s)continue;const raw=await vpKeyRaw(s.v);out.p[s.v.toUpperCase()]=await seal(await aes(raw),te.encode(JSON.stringify(s)))}return out}
+async function vpPublish(){if(!S.ppk||!SES||!SES.tok)return;const out=await vpBuild();
+ const h={Authorization:'Bearer '+SES.tok,Accept:'application/vnd.github+json','Content-Type':'application/json'},body=btoa(unescape(encodeURIComponent(JSON.stringify(out))));
+ for(let k=0;k<2;k++){let sha=null;const g=await fetch(PAPI+'?ref='+BRANCH+'&t='+Date.now(),{headers:h,cache:'no-store'});if(g.ok)sha=(await g.json()).sha;
+  const p=await fetch(PAPI,{method:'PUT',headers:h,body:JSON.stringify({message:'Villa passports '+today(),content:body,branch:BRANCH,...(sha?{sha}:{})})});if(p.ok)return true;if(p.status!==409&&p.status!==422)return false}return false}
+ghSave=(f=>async function(){if(SES&&SES.tok&&S.rows&&S.rows.length)vpEnsureKey();const r=await f.apply(this,arguments);try{if(!dirty)vpPublish().catch(()=>{})}catch(e){}return r})(ghSave);
+/* the QR link: #v=<villa>&k=<that villa's key> */
+const villaUrl2=(v,k)=>location.origin+location.pathname+'#v='+encodeURIComponent(v)+(k?'&k='+k:'');
+async function vpPublic(){const m=location.hash.match(/[#&]v=([^&]+)/),k=location.hash.match(/[#&]k=([^&]+)/);if(!m||!k)return;const v=decodeURIComponent(m[1]).toUpperCase();document.body.classList.add('vppub');
+ let d=document.getElementById('vpp');if(!d){d=document.createElement('div');d.id='vpp';document.body.appendChild(d)}d.innerHTML=`<div class="vpw"><div class="vpload"><i></i><b>${v.replace(/[<>&"]/g,'')}</b><span>Opening the villa passport…</span></div></div>`;d.classList.add('on');document.body.classList.add('vpon');
+ let f=null;try{const r=await fetch(PAPI+'?ref='+BRANCH+'&t='+Date.now(),{headers:{Accept:'application/vnd.github.raw+json'},cache:'no-store'});if(r.ok)f=await r.json()}catch(e){}
+ if(!f)try{const r=await fetch('passports.json?t='+Date.now(),{cache:'no-store'});if(r.ok)f=await r.json()}catch(e){}
+ try{if(!f||!f.p||!f.p[v])throw 0;const s=JSON.parse(td.decode(await unseal(await aes(unb64u(decodeURIComponent(k[1]))),f.p[v])));vpRender(s,null,true)}
+ catch(e){d.innerHTML=`<div class="vpw"><div class="vpload err"><b>${v.replace(/[<>&"]/g,'')}</b><span>This passport is not published yet, or the QR code is out of date.</span><button type="button" class="sxb gold" data-vplogin="1">Staff login</button></div></div>`}}
+try{vpPublic()}catch(e){}
+window.vpKeyMap=vpKeyMap;window.vpBuild=vpBuild;window.qrLabelPdf=qrLabelPdf;window.vpIdx=v=>(S.rows||[]).findIndex(r=>r.v===v);
 
 /* init */
 if(!Object.keys(S.hist).length){const st=stats(S.rows);S.hist['2026-11-29']={o:st.o,a:st.a.map(Math.round),r:st.ready};if(!S.saved)S.saved='2026-11-29'}
