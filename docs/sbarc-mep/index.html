@@ -1344,6 +1344,21 @@ button.smcr:hover{background:var(--nabg)}.smhd{font-size:11px;letter-spacing:.06
 .qtrk .axk{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.qtrk h4{margin:16px 0 8px}
 .qct{display:grid;gap:4px}.qcr{display:grid;grid-template-columns:1fr 2.2fr .7fr .7fr .9fr .9fr;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;font-size:13px}.qcr.qhd{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);border-bottom:1px solid var(--line);border-radius:0}
 .qbar{display:flex;align-items:center;gap:8px}.qbar i{display:block;height:8px;border-radius:6px;background:linear-gradient(90deg,#f87171,#ef4444);min-width:2px}.qbar em{font-style:normal;font-weight:800}.qcr .r{color:#ef4444;font-weight:700}.qcr .g{color:#16a34a;font-weight:700}.qcr .o{color:#d97706;font-weight:700}
+.qnd2{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.qcat{border-radius:16px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--qc);overflow:hidden}
+.qcat summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start}
+.qcat summary::-webkit-details-marker{display:none}
+.qcat summary .qcp{grid-row:span 3;font:800 28px/1 var(--fd,inherit);color:var(--qc);min-width:64px}
+.qcat summary .qcp small{display:block;font:600 11px/1.3 inherit;color:var(--mut);margin-top:4px}
+.qcat summary b{font-size:14px}
+.qcat summary .qca{font-size:12.5px;line-height:1.45;color:var(--ink)}
+.qcat summary .qca:before{content:"To close: ";font-weight:700;color:var(--qc)}
+.qcat summary .qcs{font-size:11.5px;color:var(--mut)}
+.qcat[open] summary{border-bottom:1px solid var(--line)}
+.qcl{max-height:360px;overflow:auto;padding:6px 10px 10px}
+.qcl div{display:grid;grid-template-columns:1fr auto;gap:8px;padding:7px 6px;border-bottom:1px dashed var(--line);font-size:12px}
+.qcl div:last-child{border-bottom:0}.qcl div span{color:var(--mut)}.qcl div em{font-style:normal;font-weight:700;color:var(--qc);white-space:nowrap}
+.qtr{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}.qtr i{font-style:normal;font-size:11.5px;padding:4px 9px;border-radius:999px;background:var(--bg2,rgba(0,0,0,.05));border:1px solid var(--line)}.qtr i b{margin-left:4px}
 .qnl{display:grid;gap:8px}.qn{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;padding:10px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--nc)}.qn.op{--nc:#ef4444}.qn.cl{--nc:#22c55e}
 .qns{font-size:11px;font-weight:800;text-align:center;padding:3px 6px;border-radius:999px;background:color-mix(in srgb,var(--nc) 15%,transparent);color:var(--nc)}.qnm b{display:block;font-size:13px}.qnm span{display:block;font-size:13px}.qnm small,.qnd small{font-size:11px;color:var(--mut)}.qnd{text-align:right}.qnd b{display:block;font-size:12.5px}
 .qnew{margin-bottom:12px}
@@ -3216,11 +3231,11 @@ $('#axsave').addEventListener('click',()=>{axApply();setTimeout(()=>{const b=$('
 
 
 /* Aconex results handed over in the address (#ax=…, gzip+base64url) — preview only, never auto-saved */
-async function axHash(){const m=/[#&]ax=([A-Za-z0-9_-]+)/.exec(location.hash);if(!m)return;const HO=/[#&]ho=1/.test(location.hash),TK=/[#&]trk=1/.test(location.hash),NC=/[#&]ncr=1/.test(location.hash);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+async function axHash(){const m=/[#&]ax=([A-Za-z0-9_-]+)/.exec(location.hash);if(!m)return;const HO=/[#&]ho=1/.test(location.hash),TK=/[#&]trk=1/.test(location.hash),NC=/[#&]ncr=1/.test(location.hash),QA=/[#&]qa=1/.test(location.hash);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
  if(!isEd()){toast('Sign in with an editing account to sync Aconex');return}
  try{const b64=m[1].replace(/-/g,'+').replace(/_/g,'/'),bin=atob(b64),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
   const txt=await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).text();if(txt.length>3e6)throw new Error('too big');
-  if(NC){const L=JSON.parse(txt);NCRN={u:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16),L:Array.isArray(L)?L:L.L};const tq=document.querySelector('.vtabs [data-vt="q"]');if(tq)tq.click();renderQuality();return}const tab=document.querySelector('.vtabs [data-vt="w"]');if(tab)tab.click();if(TK){TRKN=trkFromRows(txt,null);const tab=document.querySelector('.vtabs [data-vt="w"]');if(tab)tab.click();TRKMODE='new';$('#trksave').hidden=false;trkRender();$('#trkd').classList.add('on');return}$('#axtx').value='';AXR=axParse(txt);if(HO){AXR.tot=AXR.up.length+AXR.hist.length+AXR.same;AXR.nw=[];AXR.miss=[];AXR.od=0;AXR.ho=1}axRender();$('#axd').classList.add('on')}catch(e){toast('Could not read the Aconex results')}}
+  if(/[#&]qa=1/.test(m.input||'')||QA){const o=JSON.parse(txt);QAN=o;const tq=document.querySelector('.vtabs [data-vt="q"]');if(tq)tq.click();renderQuality();return}if(NC){const L=JSON.parse(txt);NCRN={u:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16),L:Array.isArray(L)?L:L.L};const tq=document.querySelector('.vtabs [data-vt="q"]');if(tq)tq.click();renderQuality();return}const tab=document.querySelector('.vtabs [data-vt="w"]');if(tab)tab.click();if(TK){TRKN=trkFromRows(txt,null);const tab=document.querySelector('.vtabs [data-vt="w"]');if(tab)tab.click();TRKMODE='new';$('#trksave').hidden=false;trkRender();$('#trkd').classList.add('on');return}$('#axtx').value='';AXR=axParse(txt);if(HO){AXR.tot=AXR.up.length+AXR.hist.length+AXR.same;AXR.nw=[];AXR.miss=[];AXR.od=0;AXR.ho=1}axRender();$('#axd').classList.add('on')}catch(e){toast('Could not read the Aconex results')}}
 afterOpen=(f=>function(l){f(l);axHash()})(afterOpen);
 addEventListener('hashchange',()=>{if(SES)axHash()});
 
@@ -4080,8 +4095,40 @@ async function dprPdf(){if(!window.jspdf){toast('PDF engine still loading — tr
 /* ===================== QUALITY TAB: C/D → A/B tracking + NCRs ===================== */
 let QD=15,NCRN=null,QF={st:'',c:'',q:''};
 const qCl=u=>{const r=(S.rows||[]).find(x=>x.v===u);return r?r.c:(BPOS[u]?'Buildings':'Site-wide')};
+
+/* Quality: what is needed to close code C/D and NCRs */
+var QAN=null;
+const CDXC=[['wait','#3b82f6','Resubmitted — waiting for the consultant','Chase Omrania to inspect and close the new revision.'],
+ ['new','#f59e0b','Code C/D in the last 30 days — not resubmitted yet','Close the consultant’s comments on site, then resubmit the WIR as the next revision.'],
+ ['mid','#ef4444','30–90 days without resubmission','Priority this week: rectify, resubmit, and escalate to the section engineer.'],
+ ['sup','#8b5cf6','Over 90 days — the same work was later approved on another WIR','Ask Omrania / DC to close it as superseded, quoting the approved WIR number.'],
+ ['old','#64748b','Over 90 days — no later approval found','Joint site check with the consultant: rectify and resubmit, or cancel if it no longer applies.']];
+const NCRC=[['noappr','#ef4444','Work done before inspection or approval','Submit the missing WIR / approval with test results and photos and ask for a joint inspection; if not accepted, open up and re-inspect.'],
+ ['qual','#f59e0b','Workmanship / installation defects','Rectify on site (repair method statement if needed), then reply with before/after photos and a re-inspection WIR.'],
+ ['mat','#8b5cf6','Unapproved or non-compliant material','Submit the material approval (MIR) with data sheets and certificates, or remove and replace with approved material.'],
+ ['dwg','#3b82f6','Not per approved drawings / design','Rectify to the approved shop drawing, or submit a revised shop drawing / TQ for approval.'],
+ ['prot','#14b8a6','Damage / protection of finished works','Repair the damage and submit a protection plan with photos.'],
+ ['hse','#22c55e','Safety (HSE)','Close the hazard on site and reply with the HSE corrective action, photos and toolbox-talk records.'],
+ ['obs','#0ea5e9','Site-visit observation lists','Reply item by item with a photo of each closed point.'],
+ ['doc','#64748b','Missing documents / procedures','Submit the missing documents or procedure and reference them in the reply.']];
+const NCRS={open:'MAK reply needed',rejected:'Reply rejected (C) — revise and resubmit',review:'Waiting for Omrania'};
+const QTR=[['Blockwork',/block/i],['Plaster / render',/plaster|render|spatter|splatter|spaitter/i],['Waterproofing',/waterproof|membrane|bitum/i],['Tiling / marble',/tile|tiling|marble|granite|ceramic|porcelain/i],['Gypsum / ceiling',/gypsum|ceiling|suspension/i],['Painting',/paint|putty/i],['Concrete / rebar',/concrete|rebar|reinforcement|formwork|footing|slab|column|beam|casting|pouring|blinding/i],['Backfill / earthworks',/backfill|excavat|compaction|soil|fdt|density/i],['Electrical',/electric|conduit|cable|wiring|db |lighting|earthing|socket|switch|elv|fire alarm/i],['Plumbing / drainage',/plumb|drain|pipe|water supply|sanitary|manhole|sewer/i],['HVAC',/hvac|duct|ac |chiller|split|fcu|refrigerant|air condition/i],['Doors / windows / alu',/door|window|alumin|glass|glazing/i],['Steel / pergola',/steel|pergola|handrail|railing|metal/i],['External works',/asphalt|interlock|kerb|curb|landscape|road|paving/i]];
+const qTrade=t=>{for(const[k,re]of QTR)if(re.test(t||''))return k;return'Other'};
+function qCat(key,col,lab,act,items,tot,extra){const n=items.length;if(!n)return'';const pc=tot?Math.round(n/tot*100):0;
+ return`<details class="qcat" style="--qc:${col}"><summary><span class="qcp">${pc}%<small>${n} items</small></span><b>${esc(lab)}</b><span class="qca">${esc(act)}</span><span class="qcs">${extra||''}</span></summary><div class="qcl">${items.slice(0,300).map(x=>`<div><p><b>${esc(x.no)}</b> ${esc(x.t||'')}<br><span>${esc(x.s||'')}</span></p><em>${x.age!=null?x.age+' d':''}</em></div>`).join('')}${n>300?`<p class="snempty">First 300 of ${n} shown (oldest first).</p>`:''}</div></details>`}
+function qNeeds(still,NL){const X=(QAN&&QAN.cdx)||S.cdx,m=X&&X.m?X.m:{};let h='';
+ if(still.length){const g={};CDXC.forEach(c=>g[c[0]]=[]);const tr={};still.forEach(x=>{const no=(x.w.ax||'').toUpperCase(),k=(m[no]&&m[no][0])||(x.age==null?'new':x.age<=30?'new':x.age<=90?'mid':'old'),t=x.w.act||x.w.t||'';(g[k]=g[k]||[]).push({no:no.split('-').slice(-3).join('-'),t,age:x.age,s:`Code ${x.code} · rev ${x.rev||''}${m[no]&&m[no][1]?' · '+m[no][1]:''}`});const tk=qTrade(t);tr[tk]=(tr[tk]||0)+1});
+  Object.values(g).forEach(a=>a.sort((p,q)=>(q.age||0)-(p.age||0)));const trs=Object.entries(tr).sort((a,b)=>b[1]-a[1]);
+  h+=`<div class="sech" id="qneed"><h2>What’s needed to close · code C / D</h2><span class="sechs">${still.length} WIRs still at C or D, grouped by what has to happen next · tap a group to see the WIRs${X&&X.u?` · analysed ${esc(fmt(X.u.slice(0,10)))}`:''}</span></div>
+  <div class="smcard"><div class="qtr">${trs.map(([k,n])=>`<i>${esc(k)}<b>${Math.round(n/still.length*100)}%</b></i>`).join('')}</div></div>
+  <div class="qnd2">${CDXC.map(([k,c,l,a])=>qCat(k,c,l,a,g[k]||[],still.length)).join('')}</div>`}
+ if(NL.length){const op=NL.filter(ncrOpen),g={};NCRC.forEach(c=>g[c[0]]=[]);op.forEach(n=>{const k=n.c||'qual';(g[k]=g[k]||[]).push({no:n.no,t:n.t,age:n.d?dDays(n.d,today()):null,s:[NCRS[n.s]||n.st,n.u&&('Unit '+n.u),n.dis].filter(Boolean).join(' · ')})});Object.values(g).forEach(a=>a.sort((p,q)=>(q.age||0)-(p.age||0)));
+  const ss={open:0,rejected:0,review:0};op.forEach(n=>{if(ss[n.s]!=null)ss[n.s]++});
+  h+=`<div class="sech" id="qneedn"><h2>What’s needed to close · NCRs</h2><span class="sechs">${op.length} open NCRs by cause · ${Math.round(ss.open/Math.max(1,op.length)*100)}% need a first MAK reply · ${Math.round(ss.rejected/Math.max(1,op.length)*100)}% had the reply rejected (C) · ${Math.round(ss.review/Math.max(1,op.length)*100)}% waiting for Omrania</span></div>
+  <div class="qnd2">${NCRC.map(([k,c,l,a])=>{const it=g[k]||[];const r=it.filter(x=>/rejected/.test(x.s)).length;return qCat(k,c,l,a,it,op.length,it.length?`${Math.round((it.length-r)/it.length*100)}% need a first reply · ${Math.round(r/it.length*100)}% reply rejected`:'')}).join('')}</div>`}
+ return h}
 const ncrOpen=n=>!/clos|cancel|void|complete/i.test(n.st||'');
-function ncrList(){const N=NCRN||S.ncr;return N&&N.L?N.L:[]}
+function ncrList(){const N=NCRN||(QAN&&QAN.ncr)||S.ncr;return N&&N.L?N.L:[]}
 function renderQuality(){const el=$('#qbody');{const n=document.querySelector('[data-vt="q"] em');if(n){const s=S.trk&&S.trk.cd?Object.keys(S.trk.cd).length:null,o=ncrList().filter(ncrOpen).length;n.textContent=s!=null?s:(o||'')}}if(!el||$('#qview').hidden)return;
  const d7=trkData(7).up.length,d15=trkData(15).up.length,d30=trkData(30).up.length,{up,still,T}=trkData(QD);const H=T&&T.h?Object.entries(T.h).sort((a,b)=>a[0].localeCompare(b[0])):[];const first=H.length?H[0][1][0]+H[0][1][1]:null;
  const NL=ncrList(),no=NL.filter(ncrOpen),nc=NL.length-no.length,od=no.filter(n=>n.d&&dDays(n.d,today())>30).length;
@@ -4089,10 +4136,11 @@ function renderQuality(){const el=$('#qbody');{const n=document.querySelector('[
  const clr=Object.entries(cl).sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true}));const mx=Math.max(1,...clr.map(([,o])=>o.C+o.D));
  const kp=(v,l,c,s)=>`<div class="qk" style="--qc:${c}"><b>${v}</b><span>${l}</span>${s?`<small>${s}</small>`:''}</div>`;
  const ncrRows=NL.filter(n=>(!QF.st||(QF.st==='open'?ncrOpen(n):!ncrOpen(n)))&&(!QF.c||qCl(n.u)===QF.c)&&(!QF.q||JSON.stringify(n).toLowerCase().includes(QF.q.toLowerCase()))).sort((a,b)=>(ncrOpen(b)-ncrOpen(a))||String(b.d||'').localeCompare(String(a.d||'')));
- el.innerHTML=`${NCRN?`<div class="trknew qnew">NCR list read from Aconex: <b>${NCRN.L.length}</b> NCRs (${NCRN.L.filter(ncrOpen).length} open)${S.ncr?' — it will replace the current list':''}. <button type="button" class="drbtn pri" id="ncrsave">Apply &amp; save</button> <button type="button" class="drbtn" id="ncrx">Discard</button></div>`:''}
+ el.innerHTML=`${QAN?`<div class="trknew qnew">Analysis read from Aconex: <b>${QAN.ncr?QAN.ncr.L.length:0}</b> NCRs (${QAN.ncr?QAN.ncr.L.filter(ncrOpen).length:0} open) and <b>${QAN.cdx?Object.keys(QAN.cdx.m).length:0}</b> C/D WIRs grouped by what is needed to close. <button type="button" class="drbtn pri" id="qasave">Apply &amp; save</button> <button type="button" class="drbtn" id="qax">Discard</button></div>`:''}${NCRN?`<div class="trknew qnew">NCR list read from Aconex: <b>${NCRN.L.length}</b> NCRs (${NCRN.L.filter(ncrOpen).length} open)${S.ncr?' — it will replace the current list':''}. <button type="button" class="drbtn pri" id="ncrsave">Apply &amp; save</button> <button type="button" class="drbtn" id="ncrx">Discard</button></div>`:''}
  <div class="qhero"><div class="qhl"><span class="drkick">QUALITY · INSPECTIONS & NCRs</span><h3>${d15} WIRs cleared C/D → B in 15 days</h3><p>${S.trk&&S.trk.u?`Aconex tracking record updated ${esc(fmt(S.trk.u.slice(0,10)))} ${esc(S.trk.u.slice(11,16))}`:'Tracking builds up with each daily Aconex check'}${S.ncr&&S.ncr.u?` · NCRs updated ${esc(fmt(S.ncr.u.slice(0,10)))}`:''}</p></div>
   <div class="qks">${kp(d7,'cleared · 7 days','#22c55e')}${kp(d15,'cleared · 15 days','#22c55e')}${kp(d30,'cleared · 30 days','#22c55e')}${kp(still.length,'still C or D','#ef4444',first!=null?`${still.length-first>0?'+':''}${still.length-first} since ${fmtS(H[0][0])}`:'')}${kp(no.length,'NCRs open','#f59e0b',od?`${od} open over 30 days`:'')}${kp(nc,'NCRs closed','#38bdf8')}</div></div>
  <div class="qnav"><button type="button" data-qgo="qcd">C/D → B tracking</button><button type="button" data-qgo="qcl">By cluster</button><button type="button" data-qgo="qncr">NCRs ${NL.length?`<em>${no.length} open</em>`:''}</button></div>
+${qNeeds(still,NL)}
  <div class="sech" id="qcd"><h2>Code C / D → B tracking</h2><span class="sechs">Inspection requests that moved from code C or D to A or B</span><select id="qdays" class="qsel">${[7,15,30,60,90].map(x=>`<option value="${x}"${x===QD?' selected':''}>Last ${x} days</option>`).join('')}</select><button type="button" class="drbtn" id="qcdpdf">Download PDF</button></div>
  <div class="smcard qtrk" id="qtrk"></div>
  <div class="sech" id="qcl"><h2>By cluster</h2><span class="sechs">Still C/D, cleared in the last ${QD} days and open NCRs</span></div>
@@ -4103,6 +4151,8 @@ function renderQuality(){const el=$('#qbody');{const n=document.querySelector('[
  try{trkRender(QD,$('#qtrk'))}catch(e){console.error(e)}}
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const g=t.closest('[data-qgo]');if(g){const x=document.getElementById(g.dataset.qgo);if(x)x.scrollIntoView({behavior:'smooth',block:'start'});return}
  if(t.closest('#qcdpdf')){const s=$('#trkp');if(s){s.value=String(QD);if(s.value!==String(QD)){const o=document.createElement('option');o.value=QD;o.textContent=QD;s.appendChild(o);s.value=String(QD)}}$('#trkpdf').click();return}
+ if(t.closest('#qasave')){if(!QAN||!isEd())return;const Q=QAN;change(()=>{if(Q.ncr)S.ncr=Q.ncr;if(Q.cdx)S.cdx=Q.cdx});QAN=null;toast('Quality analysis saved');setTimeout(()=>{const b=$('#save');if(b&&!b.disabled)b.click()},150);return}
+ if(t.closest('#qax')){QAN=null;renderQuality();return}
  if(t.closest('#ncrsave')){if(!NCRN||!isEd())return;const N=NCRN;change(()=>{S.ncr=N});NCRN=null;toast('NCR list saved');setTimeout(()=>{const b=$('#save');if(b&&!b.disabled)b.click()},150);return}
  if(t.closest('#ncrx')){NCRN=null;renderQuality();return}
  if(t.closest('#ncrpdf')){ncrPdf();return}
