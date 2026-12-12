@@ -1353,6 +1353,23 @@ button.smcr:hover{background:var(--nabg)}.smhd{font-size:11px;letter-spacing:.06
 .qedh{display:flex;justify-content:space-between;align-items:center}.qedh b{font-size:16px}.qedh .qedx{border:0;background:none;font-size:18px;cursor:pointer;color:var(--mut)}
 .qedb label{display:grid;gap:5px;font-size:12px;font-weight:700;color:var(--mut)}.qedb select,.qedb input{font:inherit;font-size:14px;font-weight:400;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .qedf{display:flex;justify-content:flex-end;gap:8px}
+.tbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:0 0 10px;padding:10px 14px;border-radius:16px;color:#fff;background:linear-gradient(135deg,#0b1f3f,#0a1730 60%,#07122a);border:1px solid rgba(224,185,92,.5);box-shadow:0 10px 30px rgba(7,18,42,.15)}
+.tbarl{display:grid}.tbk{font-weight:800;font-size:15px}.tbn{font-size:11.5px;color:#cbd5e1}.tbarr{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tbm{position:relative}.tbm summary{list-style:none;cursor:pointer;height:36px;display:grid;place-items:center;padding:0 14px;border-radius:10px;background:#e0b95c;color:#0b1f3f;font-weight:800;font-size:13px}.tbm summary::-webkit-details-marker{display:none}
+.tbmb{position:absolute;right:0;top:42px;z-index:40;width:300px;max-height:60vh;overflow:auto;display:grid;gap:3px;padding:12px 14px;border-radius:14px;background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.tbmb label{display:flex;gap:8px;align-items:center;font-size:13px;padding:3px 0}.tbq{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;padding-bottom:8px;border-bottom:1px solid var(--line)}.tbq button{padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.tbs{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#e0b95c}.tbs select{font:inherit;font-size:13px;text-transform:none;letter-spacing:0;padding:7px 10px;border-radius:10px;border:1px solid rgba(224,185,92,.5);background:#0a1730;color:#fff}
+.tbck{display:flex;align-items:center;gap:6px;font-size:13px;color:#fff}.tbz{display:flex;border:1px solid rgba(224,185,92,.6);border-radius:10px;overflow:hidden}.tbz button{width:36px;height:34px;border:0;background:transparent;color:#e0b95c;font-weight:800;cursor:pointer}.tbz button.on{background:#e0b95c;color:#0b1f3f}
+table.ptbl{border-collapse:separate;border-spacing:0}
+#mepwrap table.ptbl thead th{background:linear-gradient(180deg,#0f2a52,#0b1f3f)!important;color:#fff!important;border-bottom:2px solid #e0b95c!important}
+table.ptbl tbody tr:hover td{filter:brightness(.97)}
+#mepwrap table.ptbl[data-z="l"]{font-size:15px}#mepwrap table.ptbl[data-z="l"] th,#mepwrap table.ptbl[data-z="l"] td{height:52px;padding:0 8px;min-width:78px}
+#mepwrap table.ptbl[data-z="s"]{font-size:11.5px}#mepwrap table.ptbl[data-z="s"] th,#mepwrap table.ptbl[data-z="s"] td{height:32px;padding:0 3px}
+#mepwrap{border:1px solid rgba(224,185,92,.45)!important;border-radius:18px!important;box-shadow:0 16px 44px rgba(7,18,42,.12)}
+.bmx:has(table.ptbl){border:1px solid rgba(224,185,92,.45);border-radius:18px;box-shadow:0 16px 44px rgba(7,18,42,.12)}
+table.bmt.ptbl[data-z="l"]{font-size:15px}table.bmt.ptbl[data-z="l"] td,table.bmt.ptbl[data-z="l"] th{padding:10px 8px}table.bmt.ptbl[data-z="l"] .bcb{transform:scale(1.18)}
+table.bmt.ptbl[data-z="s"]{font-size:11.5px}table.bmt.ptbl[data-z="s"] td,table.bmt.ptbl[data-z="s"] th{padding:3px 3px}
+@media(max-width:560px){.tbar{padding:10px}.tbs select{max-width:180px}}
 .qpv{margin-bottom:16px;padding:0;overflow:visible;border:1px solid rgba(224,185,92,.45);box-shadow:0 16px 44px rgba(7,18,42,.12)}
 .qpvh{border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;padding:18px 20px;color:#fff;background:linear-gradient(135deg,#0b1f3f,#0a1730 60%,#07122a);border-bottom:2px solid #e0b95c}.qpvh h4{margin:0;font-size:18px;color:#fff}.qpvh .qmut{color:#cbd5e1;margin:3px 0 0}
 .qpvc{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px}.qpvc label{display:grid;gap:3px;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:#e0b95c;font-weight:700}
@@ -4354,6 +4371,44 @@ function ncrPdf(){if(!window.jspdf){toast('PDF engine still loading — try agai
 {const _rq=render;render=function(){const r=_rq.apply(this,arguments);try{renderQuality()}catch(e){console.error(e)}return r}}
 
 {const _rsd=render;render=function(){try{seed720()}catch(e){}return _rsd.apply(this,arguments)}}
+/* Villas & buildings tables: choose columns, rows and size */
+let TBLC=(()=>{try{return JSON.parse(localStorage.getItem('sbarc-tblc')||'{}')}catch(e){return{}}})();
+const tblSave=()=>{try{localStorage.setItem('sbarc-tblc',JSON.stringify(TBLC))}catch(e){}};
+function tblGrid(sec){const rows=[...sec.rows],occ=[],out=[];rows.forEach((tr,ri)=>{occ[ri]=occ[ri]||[];let c=0;[...tr.cells].forEach(td=>{while(occ[ri][c])c++;const cs=+(td.dataset.cs||td.colSpan||1),rs=td.rowSpan||1;if(!td.dataset.cs)td.dataset.cs=cs;out.push({td,ri,c,cs,rs});for(let r=0;r<rs;r++){occ[ri+r]=occ[ri+r]||[];for(let k=0;k<cs;k++)occ[ri+r][c+k]=1}c+=cs})});return out}
+function tblLabels(tbl){const G=tblGrid(tbl.tHead),L=[];G.forEach(g=>{if(g.cs===1){L[g.c]=g.td.textContent.replace(/\s+/g,' ').trim()}});G.forEach(g=>{if(g.cs>1)for(let k=0;k<g.cs;k++)if(!L[g.c+k])L[g.c+k]=g.td.textContent.trim()});return L}
+function tblApply(id,tbl){const cfg=TBLC[id]||{},hid=new Set(cfg.h||[]);[tbl.tHead,...tbl.tBodies].forEach(sec=>{if(!sec)return;tblGrid(sec).forEach(g=>{let v=0;for(let k=0;k<g.cs;k++)if(!hid.has(g.c+k))v++;if(!v){g.td.style.display='none'}else{g.td.style.display='';if(g.cs>1)g.td.colSpan=v}})})}
+function tblBar(id,tbl,host,opts){let bar=host.querySelector(':scope > .tbar[data-t="'+id+'"]');const cfg=TBLC[id]=TBLC[id]||{};const L=tblLabels(tbl),hid=new Set(cfg.h||[]);
+ const html=`<div class="tbarl"><span class="tbk">${esc(opts.title)}</span><span class="tbn">${L.length-hid.size} of ${L.length} columns</span></div><div class="tbarr">
+  <details class="tbm"><summary>☰ Columns</summary><div class="tbmb"><div class="tbq"><button type="button" data-tball="${id}">Show all</button>${(opts.presets||[]).map(([n,f])=>`<button type="button" data-tbp="${id}" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div>${L.map((l,i)=>i<(opts.lock||1)?'':`<label><input type="checkbox" data-tbc="${id}" value="${i}"${hid.has(i)?'':' checked'}> ${esc(l)}</label>`).join('')}</div></details>
+  ${opts.sorts?`<label class="tbs">Rows<select data-tbsort="${id}">${opts.sorts.map(([k,l])=>`<option value="${k}"${(cfg.s||'')===k?' selected':''}>${l}</option>`).join('')}</select></label>`:''}
+  ${opts.hideDone?`<label class="tbck"><input type="checkbox" data-tbdone="${id}"${cfg.d?' checked':''}> Hide 100%</label>`:''}
+  <div class="tbz">${[['s','A'],['m','A'],['l','A']].map(([k,l],i)=>`<button type="button" data-tbz="${id}" data-z="${k}" class="${(cfg.z||'m')===k?'on':''}" style="font-size:${11+i*3}px" title="${['Compact','Normal','Large'][i]}">${l}</button>`).join('')}</div></div>`;
+ if(!bar){bar=document.createElement('div');bar.className='tbar';bar.dataset.t=id;host.prepend(bar)}const op=bar.querySelector('.tbm')&&bar.querySelector('.tbm').open;bar.innerHTML=html;if(op)bar.querySelector('.tbm').open=true;
+ tbl.classList.add('ptbl');tbl.dataset.z=cfg.z||'m';tblApply(id,tbl)}
+const TBO={};
+function tblVillas(){const w=$('#mepwrap');if(!w)return;const tbl=w.querySelector('table');if(!tbl)return;const cfg=TBLC.v||{},tb=$('#tb');
+ if(cfg.s||cfg.d){const trs=[...tb.rows];const data=trs.filter(tr=>!tr.classList.contains('cgrp'));const val=tr=>{const b=tr.querySelector('[data-e]');const r=b?S.rows[+b.dataset.e]:null;if(!r)return 0;return cfg.s==='tl'||cfg.s==='th'?tot(r):cfg.s==='ml'||cfg.s==='mh'?ovr(r):cfg.s==='fl'||cfg.s==='fh'?(aov(r)??-1):cfg.s==='v'?r.v:0};
+  if(cfg.s){trs.forEach(tr=>{if(tr.classList.contains('cgrp'))tr.remove()});const dir=/h$/.test(cfg.s)?-1:1;data.sort((a,b)=>{const x=val(a),y=val(b);return cfg.s==='v'?String(x).localeCompare(String(y),undefined,{numeric:true}):(x-y)*dir});data.forEach(tr=>tb.appendChild(tr))}
+  if(cfg.d)data.forEach(tr=>{const b=tr.querySelector('[data-e]');const r=b?S.rows[+b.dataset.e]:null;if(r&&tot(r)>=100)tr.style.display='none'})}
+ tblBar('v',tbl,w.parentElement.querySelector('.tbarhost-v')||(()=>{const h=document.createElement('div');h.className='tbarhost-v';w.parentElement.insertBefore(h,w);return h})(),{title:'Villas table',lock:1,hideDone:1,
+  sorts:[['','Cluster order'],['tl','Total % · lowest first'],['th','Total % · highest first'],['ml','MEP % · lowest first'],['mh','MEP % · highest first'],['fl','Finishing % · lowest first'],['fh','Finishing % · highest first'],['v','Villa number']],
+  presets:[['MEP only',L=>L.map((l,i)=>i>=4&&i<=12||/^(Elec|Plumbing|Sanitary|HVAC)/.test(l)||/Total|Remarks/.test(l))],['Finishing only',L=>L.map((l,i)=>i<4||i>=13&&!/^(Elec|Plumbing 1st|Plumbing final|Sanitary|HVAC 1st|HVAC 2nd|HVAC 3rd)/.test(l))],['Summary',L=>L.map((l,i)=>i<2||/overall|Total|Remarks|Open items/i.test(l))]]})}
+function tblBld(){const host=$('#bldbody');if(!host)return;const tbl=host.querySelector('table.bmt');if(!tbl)return;const wrap=tbl.parentElement;const cfg=TBLC.b||{};
+ if(cfg.d)[...tbl.tBodies[0].rows].forEach(tr=>{const b=tr.querySelector('[data-be]');const x=b?(S.bld||[])[+b.dataset.be]:null;if(x&&bT(x)>=100)tr.style.display='none'});
+ const h=wrap.previousElementSibling&&wrap.previousElementSibling.classList.contains('tbarhost-b')?wrap.previousElementSibling:(()=>{const d=document.createElement('div');d.className='tbarhost-b';wrap.parentElement.insertBefore(d,wrap);return d})();
+ tblBar('b',tbl,h,{title:'Buildings table',lock:1,hideDone:1,presets:[['Finishes only',L=>L.map((l,i)=>i===0||i<=BNF||/Finishes|Total/.test(l))],['MEP only',L=>L.map((l,i)=>i===0||i>BNF&&i<=BCOLS.length||/MEP|Total/.test(l))],['Totals only',L=>L.map((l,i)=>i===0||i>BCOLS.length)]]})}
+TBO.v={presets:[['MEP only'],['Finishing only'],['Summary']]};
+document.addEventListener('change',e=>{const t=e.target;const id=t.dataset.tbc||t.dataset.tbsort||t.dataset.tbdone;if(!id)return;const c=TBLC[id]=TBLC[id]||{};
+ if(t.dataset.tbc){const set=new Set(c.h||[]),i=+t.value;t.checked?set.delete(i):set.add(i);c.h=[...set];tblSave();const tbl=id==='v'?$('#mepwrap table'):$('#bldbody table.bmt');if(tbl){tblApply(id,tbl);const n=document.querySelector(`.tbar[data-t="${id}"] .tbn`);if(n)n.textContent=`${tblLabels(tbl).length-c.h.length} of ${tblLabels(tbl).length} columns`}return}
+ if(t.dataset.tbsort){c.s=t.value;tblSave();render();return}if(t.dataset.tbdone){c.d=t.checked;tblSave();id==='v'?render():renderBld();return}});
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;if(!t.closest('.tbm'))document.querySelectorAll('.tbm[open]').forEach(d=>d.open=false);
+ const z=t.closest('[data-tbz]');if(z){const id=z.dataset.tbz,c=TBLC[id]=TBLC[id]||{};c.z=z.dataset.z;tblSave();id==='v'?render():renderBld();return}
+ const a=t.closest('[data-tball]');if(a){const id=a.dataset.tball;(TBLC[id]=TBLC[id]||{}).h=[];tblSave();id==='v'?render():renderBld();setTimeout(()=>{const d=document.querySelector(`.tbar[data-t="${id}"] .tbm`);if(d)d.open=true},30);return}
+ const p=t.closest('[data-tbp]');if(p){const id=p.dataset.tbp,tbl=id==='v'?$('#mepwrap table'):$('#bldbody table.bmt');if(!tbl)return;const L=tblLabels(tbl);const PR=id==='v'?[['MEP only',L=>L.map((l,i)=>i>=4&&i<=12||/^(Elec|Plumbing 1st|Plumbing final|Sanitary|HVAC 1st|HVAC 2nd|HVAC 3rd)/.test(l)||/Total|Remarks/.test(l))],['Finishing only',L=>L.map((l,i)=>i<4||i>=13&&!/^(Elec|Plumbing 1st|Plumbing final|Sanitary|HVAC 1st|HVAC 2nd|HVAC 3rd)/.test(l))],['Summary',L=>L.map((l,i)=>i<2||/overall|Total|Remarks|Open items/i.test(l))]]:[['Finishes only',L=>L.map((l,i)=>i===0||i<=BNF||/Finishes|Total/.test(l))],['MEP only',L=>L.map((l,i)=>i===0||i>BNF&&i<=BCOLS.length||/MEP|Total/.test(l))],['Totals only',L=>L.map((l,i)=>i===0||i>BCOLS.length)]];
+  const f=(PR.find(x=>x[0]===p.dataset.n)||[])[1];if(!f)return;const keep=f(L);(TBLC[id]=TBLC[id]||{}).h=L.map((_,i)=>i).filter(i=>i>0&&!keep[i]);if(id==='v'&&!keep[0])TBLC[id].h=TBLC[id].h.filter(i=>i!==0);tblSave();id==='v'?render():renderBld();return}});
+render=(f=>function(){const r=f.apply(this,arguments);try{tblVillas()}catch(e){console.error(e)}return r})(render);
+renderBld=(f=>function(){const r=f.apply(this,arguments);try{tblBld()}catch(e){console.error(e)}return r})(renderBld);
+
 /* init */
 if(!Object.keys(S.hist).length){const st=stats(S.rows);S.hist['2026-11-29']={o:st.o,a:st.a.map(Math.round),r:st.ready};if(!S.saved)S.saved='2026-11-29'}
 $('#date').value=today();
