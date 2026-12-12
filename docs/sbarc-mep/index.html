@@ -3002,7 +3002,7 @@ const bavg=a=>{const q=a.filter(x=>x!=null);return q.length?Math.round(q.reduce(
 const bF=b=>bavg(b.v.slice(0,BNF)),bM=b=>bavg(b.v.slice(BNF)),bT=b=>bavg(b.v);
 let BSORT='t',BEDIT=null;
 function bstatAll(){const L=(S.bld||[]);return{t:bavg(L.map(bT))??0,f:bavg(L.map(bF))??0,m:bavg(L.map(bM))??0,n:L.length,done:L.filter(b=>bT(b)>=100).length,hold:L.filter(b=>(b.hr||[]).length).length}}
-function bcell(v){if(v==null)return'<i class="bc na">–</i>';if(v>=100)return'<i class="bc ok">✓</i>';if(v<=0)return'<i class="bc no">✕</i>';return`<i class="bc pr">${v}%</i>`}
+function bcell(v){if(v==null)return'<i class="bc na">–</i>';if(v>=100)return'<i class="bc ok">✓</i>';if(v<=0)return'<i class="bc no">✕</i>';return`<i class="bc pr" style="--bp:${v}%">${v}%</i>`}
 const bcol=v=>v==null?'#8a97a5':v>=100?'#14a08c':v<=0?'#d2453b':v>=50?'#e0a93c':'#ec6a45';
 function bRing(p,sz,sw,col){const r=(sz-sw)/2,c=2*Math.PI*r;return`<svg viewBox="0 0 ${sz} ${sz}" class="bring"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke-width="${sw}" class="rb"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke-width="${sw}" stroke="${col}" stroke-linecap="round" stroke-dasharray="${(p/100*c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${sz/2} ${sz/2})"/></svg>`}
 function renderBld(){const v=$('#bldview');if(!v)return;const L=S.bld||[];
@@ -5398,7 +5398,70 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#thsheet').hidd
  document.querySelector('.vtabs').addEventListener('click',e=>{const b=e.target.closest('[data-vt]');if(b){set(b.dataset.vt);window.scrollTo({top:0,behavior:'smooth'})}});
  {let v='s';try{v=sessionStorage.getItem('sbarc-vt')||'s'}catch(e){}if(!document.querySelector(`.vtabs [data-vt="${v}"]`))v='s';set(v)}})();
 </script>
-<style>html[dir=rtl] .tblwrap,html[dir=rtl] table,html[dir=rtl] svg,html[dir=rtl] .planscroll,html[dir=rtl] .bmat,html[dir=rtl] .scroll,html[dir=rtl] .scroll *,html[dir=rtl] #cgrid>*{direction:ltr}html[dir=rtl] body{font-family:"Segoe UI",Tahoma,system-ui,sans-serif}</style><script>
+<style>html[dir=rtl] .tblwrap,html[dir=rtl] table,html[dir=rtl] svg,html[dir=rtl] .planscroll,html[dir=rtl] .bmat,html[dir=rtl] .scroll,html[dir=rtl] .scroll *,html[dir=rtl] #cgrid>*{direction:ltr}html[dir=rtl] body{font-family:"Segoe UI",Tahoma,system-ui,sans-serif}/* ===== b97 premium tables (villas + buildings) ===== */
+#mepwrap{border-radius:22px!important;background:#fff;border:1px solid #e3e9f2!important;box-shadow:0 24px 60px -20px rgba(11,29,61,.28),0 2px 6px rgba(11,29,61,.05)!important}
+#mepwrap table{border-collapse:separate!important;border-spacing:0!important}
+#mepwrap thead th{background:linear-gradient(180deg,#112a57,#0a1b3a)!important;color:#d6dff0!important;font:700 11px/1.3 Archivo,system-ui,sans-serif!important;letter-spacing:.55px;text-transform:uppercase;padding:15px 8px!important;border-bottom:2px solid #e0b95c!important;border-right:1px solid rgba(255,255,255,.05)!important;vertical-align:bottom}
+#mepwrap thead th.v{color:#f3d27a!important}
+#mepwrap tbody tr>td{background:#fff;border-bottom:1px solid #eef2f8!important;border-top:0!important;height:56px;vertical-align:middle;transition:background .15s}
+#mepwrap tbody tr:not(.cgrp):nth-child(even)>td{background:#fafbfe}
+#mepwrap tbody tr:not(.cgrp):hover>td{background:#fffaf0!important}
+#mepwrap tbody tr:not(.cgrp):hover>td.v{box-shadow:inset 4px 0 0 #e0b95c}
+#mepwrap td.v button{font:800 15px Archivo,system-ui,sans-serif!important;color:#0b1d3d!important;letter-spacing:.2px;display:inline-flex;align-items:center;gap:8px}
+#mepwrap td.v button small{display:inline-grid;place-items:center;min-width:24px;height:20px;padding:0 5px;border-radius:7px;background:#eef2f8;color:#64748b!important;font:700 10.5px Archivo,system-ui,sans-serif;opacity:1!important}
+#mepwrap .cpill{font-weight:800;letter-spacing:.3px;padding:4px 10px;border-radius:999px}
+#mepwrap td.tk{font-size:0!important}
+#mepwrap td.tk:after{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font:800 12px Archivo,system-ui,sans-serif}
+#mepwrap td.tk.y:after{content:"✓";background:#ecfdf5;color:#059669;box-shadow:inset 0 0 0 1px #a7f3d0}
+#mepwrap td.tk.n:after{content:"✕";background:#f1f5f9;color:#94a3b8;box-shadow:inset 0 0 0 1px #e2e8f0}
+#mepwrap td.pc{min-width:78px!important;padding:0 4px!important;position:relative;text-align:center;box-shadow:none!important;--pbg:#f8fafc;--pbd:#e2e8f0;--ptx:#64748b;--pfc:#94a3b8}
+#mepwrap td.pc:before{content:"";position:absolute;inset:7px 4px;border-radius:13px;background:var(--pbg);border:1px solid var(--pbd);transition:.18s;z-index:0}
+#mepwrap td.pc i{position:absolute!important;left:13px!important;top:auto!important;bottom:13px!important;height:4px!important;border-radius:4px!important;background:var(--pfc)!important;max-width:calc(100% - 26px)!important;z-index:1;opacity:1!important}
+#mepwrap td.pc span{position:relative;z-index:1;display:block;font:800 13.5px Archivo,system-ui,sans-serif!important;color:var(--ptx)!important;margin-top:-5px;font-variant-numeric:tabular-nums}
+#mepwrap td.pc.done{--pbg:linear-gradient(160deg,#f0fdf8,#dcfce9);--pbd:#a7f3d0;--ptx:#047857;--pfc:linear-gradient(90deg,#10b981,#34d399)}
+#mepwrap td.pc.part{--pbg:linear-gradient(160deg,#fffcf2,#fef3c7);--pbd:#fde68a;--ptx:#b45309;--pfc:linear-gradient(90deg,#d97706,#fbbf24)}
+#mepwrap td.pc.zero{--pbg:linear-gradient(160deg,#fff7f7,#fee2e2);--pbd:#fecaca;--ptx:#dc2626;--pfc:#ef4444}
+#mepwrap td.pc.na{--pbg:linear-gradient(160deg,#faf8ff,#ede9fe);--pbd:#ddd6fe;--ptx:#6d28d9;--pfc:#8b5cf6}
+#mepwrap td.pc.nr{--pbg:transparent;--pbd:transparent;--ptx:#cbd5e1}
+#mepwrap td.pc:hover:before{border-color:#e0b95c;box-shadow:0 0 0 3px rgba(224,185,92,.28),0 8px 18px -6px rgba(11,29,61,.25);transform:translateY(-1px)}
+#mepwrap td.pc em.sb{position:absolute!important;top:4px;right:2px;z-index:2;margin:0!important;font:800 8px/1 Archivo,system-ui,sans-serif!important;letter-spacing:.3px;padding:3px 5px!important;border-radius:6px!important;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+#mepwrap td.ov b,#mepwrap td.tt b{font:900 15px Archivo,system-ui,sans-serif;color:#0b1d3d}
+#mepwrap td.ov .track,#mepwrap td.tt .track{height:6px!important;border-radius:6px!important;background:#edf1f7!important;margin-top:6px;overflow:hidden}
+#mepwrap td.ov .track i,#mepwrap td.tt .track i{border-radius:6px!important;background:linear-gradient(90deg,#c99a3a,#f3d27a)!important}
+#mepwrap td.ov .track i.full,#mepwrap td.tt .track i.full{background:linear-gradient(90deg,#059669,#34d399)!important}
+#mepwrap td.tt{background:linear-gradient(180deg,#fffdf6,#fff8e6)!important}
+#mepwrap td.rm{font-size:12.5px;color:#475569}
+#mepwrap tr.cgrp>td{background:linear-gradient(90deg,color-mix(in srgb,var(--cc) 16%,#fff),#fff 60%)!important;border-top:10px solid #f4f6fb!important;border-bottom:1px solid color-mix(in srgb,var(--cc) 35%,#fff)!important;box-shadow:inset 5px 0 0 var(--cc);height:52px}
+#mepwrap tr.cgrp:hover>td{filter:brightness(.98)}
+/* buildings */
+.bmx{border-radius:22px;overflow:auto;background:#fff;border:1px solid #e3e9f2;box-shadow:0 24px 60px -20px rgba(11,29,61,.28)}
+.bmx .bmt{border-collapse:separate!important;border-spacing:0!important}
+.bmx .bmt thead th{background:linear-gradient(180deg,#112a57,#0a1b3a)!important;color:#d6dff0!important;border-color:rgba(255,255,255,.05)!important}
+.bmx .bmt thead tr.bgh th{color:#f3d27a!important;font:800 11px Archivo,system-ui,sans-serif;letter-spacing:2px;border-bottom:1px solid rgba(224,185,92,.35)!important}
+.bmx .bmt thead tr.bch th{border-bottom:2px solid #e0b95c!important}
+.bmx .bmt thead tr.bch th span{color:#d6dff0!important;font-weight:600}
+.bmx .bmt tbody td{background:#fff;border-bottom:1px solid #eef2f8!important;transition:background .15s}
+.bmx .bmt tbody tr:nth-child(even) td{background:#fafbfe}
+.bmx .bmt tbody tr:hover td{background:#fffaf0}
+.bmx .bmt td.bsn button b{font:900 17px Archivo,system-ui,sans-serif;color:#0b1d3d}
+.bmx .bmt tbody tr:hover td.bsn{box-shadow:inset 4px 0 0 #e0b95c}
+.bmx i.bc{display:inline-grid!important;place-items:center;width:38px!important;height:38px!important;border-radius:50%!important;font:800 11.5px Archivo,system-ui,sans-serif!important;font-style:normal;transition:.18s}
+.bmx i.bc.ok{background:radial-gradient(circle at 35% 30%,#34d399,#059669)!important;color:#fff!important;box-shadow:0 6px 14px -4px rgba(5,150,105,.55),inset 0 1px 0 rgba(255,255,255,.35)!important;font-size:15px!important}
+.bmx i.bc.no{background:#fff5f5!important;color:#dc2626!important;box-shadow:inset 0 0 0 1.5px #fca5a5!important;font-size:12px!important}
+.bmx i.bc.pr{background:conic-gradient(#f59e0b 0 var(--bp,50%),#fde68a 0)!important;color:#92400e!important;position:relative;box-shadow:0 4px 10px -4px rgba(217,119,6,.45)!important}
+.bmx i.bc.pr:before{content:"";position:absolute;inset:4px;border-radius:50%;background:#fffbeb}
+.bmx i.bc.pr{isolation:isolate}.bmx i.bc.pr:before{z-index:-1}
+.bmx i.bc.na{background:transparent!important;color:#cbd5e1!important;box-shadow:none!important}
+.bmx button.bcb:hover i.bc{transform:scale(1.12);box-shadow:0 0 0 3px rgba(224,185,92,.35)!important}
+.bmx .bmt td.bsum .bp{font:900 15px Archivo,system-ui,sans-serif;color:#0b1d3d}
+.bmx .bmt td.bsum .bbar{height:6px;border-radius:6px;background:#edf1f7;overflow:hidden}
+.bmx .bmt td.bsum .bbar i{background:linear-gradient(90deg,#c99a3a,#f3d27a)!important;border-radius:6px}
+#mepwrap td.rm{min-width:240px;max-width:320px;line-height:1.35;padding:6px 12px!important}
+#mepwrap td.rm br{display:none}
+#mepwrap td.rm .rmc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#mepwrap td.rm .tg{display:inline-block;margin:3px 4px 0 0;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+#mepwrap td.v{z-index:4}#mepwrap td.pc:before,#mepwrap td.pc i,#mepwrap td.pc span{z-index:auto}#mepwrap td.pc em.sb{z-index:1}
+</style><script>
 /* ===================== ARABIC ===================== */
 (()=>{const D={
 'All':'الكل','Villas':'الفلل','Summary':'الملخص','Quality':'الجودة','Suspension system':'نظام التعليق','Gypsum tape & joint':'شريط ومعجون الجبس','Gypsum finish':'تشطيب الجبس','Marble 60×60':'رخام 60×60','Marble 40×40':'رخام 40×40','Marble stairs':'رخام الدرج','Walkway pergola':'برجولة الممشى','Elec. 1st fix walls':'كهرباء تمديد أول - جدران','Elec. 1st fix flooring':'كهرباء تمديد أول - أرضيات','Elec. 1st fix ceiling EMT':'كهرباء تمديد أول - سقف EMT','Elec. 2nd fix ceiling wires':'كهرباء تمديد ثاني - أسلاك السقف','Plumbing 1st fix':'سباكة تمديد أول','Plumbing final fix ceiling':'سباكة تركيب نهائي - سقف','Sanitary ware':'الأدوات الصحية','HVAC 1st fix':'تكييف تمديد أول','HVAC 2nd fix ceiling':'تكييف تمديد ثاني - سقف','HVAC 3rd fix grilles':'تكييف - الفتحات','BOQ weighted':'موزون بقيمة العقد','No movement':'بدون تقدم','Showing':'المعروض','Average completion of each work item · tap one to see it on the site plan':'متوسط إنجاز كل بند · اضغط على البند لعرضه على المخطط','Whole project':'المشروع كاملاً','Share image':'مشاركة صورة','Villas needing a push':'فلل تحتاج دفعة','View':'العرض','Needs attention':'يحتاج متابعة','By cluster':'حسب المجموعة','Leading clusters':'المجموعات المتقدمة','Villa progress trend':'منحنى تقدم الفلل','Project progress':'تقدم المشروع','SECTIONS':'الأقسام','External works':'الأعمال الخارجية','Doors':'الأبواب','Missing doors':'الأبواب الناقصة','Missing by door type':'الناقص حسب نوع الباب','Doors layout':'مخطط الأبواب','Clusters · priority order':'المجموعات · حسب الأولوية','Villa door checklist':'قائمة أبواب الفلل','All engineers':'كل المهندسين','All door types':'كل أنواع الأبواب','Missing only':'الناقص فقط','Delivered':'تم التوريد','Missing':'ناقص','Finished':'منتهي','All doors delivered':'كل الأبواب موردة','Partly delivered':'موردة جزئياً','No doors delivered':'لا توجد أبواب موردة','Mock-up finished':'النموذج منتهي','doors required':'أبواب مطلوبة','delivered':'تم توريدها','missing':'ناقصة','villas complete':'فلل مكتملة','villas with no doors yet':'فلل بدون أبواب','required':'مطلوب','Tap a type to filter the villa lists':'اضغط على النوع لتصفية قوائم الفلل','Tap a cluster to open its villas below it':'اضغط على المجموعة لعرض فللها فقط','Read-only':'للعرض فقط','Bedrooms':'غرف النوم','Laundry':'الغسيل','Storage':'المخزن','Toilets':'الحمامات','Sliding':'منزلقة','Maid room / pantry':'غرفة الخادمة / المخزن','Buildings':'المباني','Inspections':'الفحوصات','Inspections (WIR)':'طلبات الفحص (WIR)','Overall':'الإجمالي','Overall progress':'التقدم الإجمالي','MEP & AC':'الكهروميكانيك والتكييف','MEP':'الكهروميكانيك','ARC':'التشطيبات','Finishing':'التشطيبات','Finishes':'التشطيبات','Total':'الإجمالي','Total %':'الإجمالي %',
