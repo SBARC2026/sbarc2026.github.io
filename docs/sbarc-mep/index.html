@@ -3958,7 +3958,7 @@ async function dprExtImg(id){const vx=300,vy=250,vw=1980,vh=1482,W=1500,S2=W/vw,
  g.fillStyle='#0d1a33';g.fillRect(0,0,cv.width,cv.height);const im=await dprBase();try{g.globalAlpha=.3;g.filter='grayscale(1) brightness(.7)';g.drawImage(im,-vx*S2,-vy*S2,2471*S2,1981*S2);g.filter='none';g.globalAlpha=1}catch(e){}
  try{const F=exFind(id);if(F){await exLab(id);const u=exPaint(id,pcSt(F.x),id==='soft'?[194,65,90]:[245,166,35]);const m=new Image();m.src=u;await m.decode();g.drawImage(m,-vx*S2,-vy*S2,2471*S2,1981*S2)}}catch(e){}
  return cv.toDataURL('image/jpeg',.74)}
-async function dprPdf(){if(!window.jspdf){toast('PDF engine still loading — try again');return}toast('Building the daily progress report… this takes a few seconds');
+async function dprPdf(){window.__noSerial=1;setTimeout(()=>window.__noSerial=0,8000);if(!window.jspdf){toast('PDF engine still loading — try again');return}toast('Building the daily progress report… this takes a few seconds');
  try{
  const d=mpDate(),M=JSON.parse(JSON.stringify(mpGet(d)||mpPrev(d)||MP720)),no=+(M.no||rptNo(d)),DOC=`7117-SBARC-MAK-DPR-GEN-0${no}`,C=DPRC;
  const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:[338.67,190.5],orientation:'landscape'}),W=338.67,H=190.5;
@@ -4106,6 +4106,14 @@ async function dprPdf(){if(!window.jspdf){toast('PDF engine still loading — tr
 let QD=15,NCRN=null,QF={st:'',c:'',q:''};
 const qCl=u=>{const r=(S.rows||[]).find(x=>x.v===u);return r?r.c:(BPOS[u]?'Buildings':'Site-wide')};
 
+/* PDFs: serial number (#) column on every list table */
+(function serialPatch(){const J=window.jspdf&&window.jspdf.jsPDF;if(J&&J.API&&J.API.autoTable&&J.API.autoTable.__sn)return;if(!J||!J.API||!J.API.autoTable){setTimeout(serialPatch,400);return}
+ const orig=J.API.autoTable;const wrapped=function(o){try{if(o&&!o.noSerial&&!window.__noSerial&&Array.isArray(o.head)&&o.head.length===1&&Array.isArray(o.head[0])&&o.head[0].length>=2&&String(o.head[0][0]).trim()!=='#'&&String(o.head[0][0]).trim()!==''&&Array.isArray(o.body)&&o.body.length&&o.body.every(Array.isArray)){
+   const W=this.internal.pageSize.getWidth(),sw=9;o=Object.assign({},o);o.head=[['#',...o.head[0]]];o.body=o.body.map((r,i)=>[String(i+1),...r]);
+   const cs={0:{cellWidth:sw,halign:'center',textColor:[100,116,139]}};let widest=null,wv=0;Object.entries(o.columnStyles||{}).forEach(([k,v])=>{cs[+k+1]=Object.assign({},v);if(typeof v.cellWidth==='number'&&v.cellWidth>wv){wv=v.cellWidth;widest=+k+1}});
+   const fixed=Object.values(cs).reduce((a,v)=>a+(typeof v.cellWidth==='number'?v.cellWidth:0),0),m=o.margin||{},avail=W-(m.left??14)-(m.right??14);if(widest!=null&&fixed>avail-2)cs[widest].cellWidth=Math.max(10,cs[widest].cellWidth-(fixed-avail)-2);o.columnStyles=cs;
+   ['didParseCell','willDrawCell','didDrawCell'].forEach(h=>{const f=o[h];if(typeof f==='function')o[h]=function(d){if(d.column.index===0)return;const c=Object.assign({},d.column,{index:d.column.index-1});const d2=Object.assign(Object.create(Object.getPrototypeOf(d)),d,{column:c});if(d.row&&d.row.raw&&Array.isArray(d.row.raw)){d2.row=Object.assign(Object.create(Object.getPrototypeOf(d.row)),d.row,{raw:d.row.raw.slice(1)})}return f.call(this,d2)}})}}catch(e){console.error(e)}return orig.call(this,o)};wrapped.__sn=1;J.API.autoTable=wrapped})();
+
 /* Quality: what is needed to close code C/D and NCRs */
 var QAN=null;
 const CDXC=[['wait','#3b82f6','Resubmitted — waiting for the consultant','Chase Omrania to inspect and close the new revision.'],
@@ -4146,7 +4154,7 @@ function qndPdf(){if(!window.jspdf){toast('PDF engine still loading — try agai
  still.forEach(x=>{const no=(x.w.ax||'').toUpperCase(),k=(m[no]&&m[no][0])||(x.age==null||x.age<=30?'new':x.age<=90?'mid':'old'),t=x.w.act||'';if(QF.cc&&x.code!==QF.cc)return;if(nd&&qNeed(no,'cd',t,k)!==nd)return;rows.push(['WIR '+x.code,no.split('-').slice(-3).join('-'),t.slice(0,110),x.w.u||'',(CDXC.find(c=>c[0]===k)||[])[2]||'',x.age!=null?x.age:''])});
  if(!QF.cc)ncrList().filter(ncrOpen).forEach(n=>{if(nd&&qNeed(n.no,'n',n.t,n.c||'qual',n.s)!==nd)return;rows.push(['NCR',n.no,(n.t||'').slice(0,110),n.u||'',NCRS[n.s]||n.st||'',n.d?dDays(n.d,today()):''])});
  rows.sort((a,b)=>(+b[5]||0)-(+a[5]||0));const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4',orientation:'landscape'}),W=297,H=210;
- pHead(doc,W,'QUALITY · WHAT IS NEEDED TO CLOSE',[QF.cc?'Code '+QF.cc:'',nd?QNL[nd]:''].filter(Boolean).join(' · ')||'All',`${rows.length} items · ${rows.filter(r=>r[0]==='NCR').length} NCRs · ${rows.filter(r=>r[0]!=='NCR').length} code C/D WIRs · ${fmt(today())}`,0,false,['',''] );
+ pHead(doc,W,'QUALITY · WHAT IS NEEDED TO CLOSE',[QF.cc?'Code '+QF.cc:'',nd?QNL[nd]:''].filter(Boolean).join(' · ')||'All',`${rows.length} items · ${rows.filter(r=>r[0]==='NCR').length} NCRs · ${rows.filter(r=>r[0]!=='NCR').length} code C/D WIRs · ${fmt(today())}`,Math.round(rows.length/Math.max(1,(QF.cc?still.filter(x=>x.code===QF.cc).length:still.length+ncrList().filter(ncrOpen).length))*100),false,['SHARE','of open items']);
  doc.autoTable({startY:56,head:[['Type','No.','Subject','Unit','Status / group','Days']],body:rows,theme:'striped',margin:{left:10,right:10},styles:{fontSize:7,cellPadding:1.4},headStyles:{fillColor:PX.navy,textColor:255},columnStyles:{0:{cellWidth:16},1:{cellWidth:30},2:{cellWidth:130},3:{cellWidth:18},4:{cellWidth:62},5:{cellWidth:14,halign:'center'}}});
  const pc=doc.getNumberOfPages();for(let i=1;i<=pc;i++){doc.setPage(i);pFoot(doc,W,H,`${QF.cc?'Code '+QF.cc+' · ':''}${nd?'Needs: '+QNL[nd]:'All needs'} · page ${i}/${pc}`)}shareOrDl(doc.output('blob'),`SBARC-needs-${QF.cc||'CD'}-${nd||'all'}-${today()}.pdf`)}
 function qNeeds(still,NL){const X=(QAN&&QAN.cdx)||S.cdx,m=X&&X.m?X.m:{};let h='';const ndc={cd:{},n:{}};
