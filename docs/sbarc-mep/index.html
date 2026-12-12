@@ -1629,6 +1629,46 @@ body.vppub .vpf{position:sticky}
 .sxmtip div{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:#9fb0cf}.sxmtip div b{color:#fff}.sxmtip em{font-style:normal;font-size:11.5px;font-weight:800;color:#c4b5fd}.sxmtip small{font-size:11.5px;color:#cbd5e1}
 .sxmleg{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:12px;color:#9fb0cf}.sxmleg span{display:inline-flex;align-items:center;gap:6px}.sxmleg i{width:12px;height:12px;border-radius:4px}
 @media (max-width:760px){.sxmth input{width:90px}#sxmap{max-height:60vh}}
+/* b93 premium map */
+.sxmapw{background:radial-gradient(90% 90% at 50% 35%,#0d2246,#040a18 75%)!important;border:1px solid rgba(224,185,92,.35)!important;box-shadow:inset 0 0 80px rgba(0,0,0,.7),0 0 0 1px rgba(96,165,250,.08),0 30px 70px rgba(0,0,0,.45)!important;perspective:1600px}
+.sxmapw:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.04),transparent 18%),repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 1px,transparent 1px 3px);border-radius:inherit}
+#sxmap{transition:transform .8s cubic-bezier(.2,.8,.2,1);transform-origin:50% 60%}
+.sxmapw.tilt #sxmap{transform:rotateX(38deg) scale(1.06)}
+.smedge{mix-blend-mode:screen;opacity:.55}
+.smsw{animation:smsweep 7s linear infinite;mix-blend-mode:screen;pointer-events:none}
+@keyframes smsweep{from{transform:rotate(25deg) translateX(-400px)}to{transform:rotate(25deg) translateX(3400px)}}
+.smv{cursor:pointer;animation:smrise .9s cubic-bezier(.2,.9,.25,1.2) both;animation-delay:var(--d);transform-box:fill-box}
+@keyframes smrise{from{opacity:0;transform:translateY(60px)}}
+.smv .sh{fill:#000;opacity:.55;filter:url(#smsh)}
+.smv .s1{fill:color-mix(in srgb,var(--c) 52%,#020617);stroke:color-mix(in srgb,var(--c) 70%,#000);stroke-width:1}
+.smv .s2{fill:color-mix(in srgb,var(--c) 34%,#020617);stroke:color-mix(in srgb,var(--c) 60%,#000);stroke-width:1}
+.smv .tp{fill:var(--c);fill-opacity:.92;stroke:color-mix(in srgb,var(--c) 40%,#fff);stroke-width:3;transition:.2s}
+.smv polygon:not(.tp){fill-opacity:1}
+.smv text{fill:#fff;font:900 22px Archivo,system-ui,sans-serif;text-anchor:middle;paint-order:stroke;stroke:rgba(5,12,28,.65);stroke-width:5px;pointer-events:none}
+.smv:hover .tp{fill:#fff;fill-opacity:1;stroke:#fff;stroke-width:6;filter:url(#smgl)}
+.smv:hover text{fill:#0b1d3d;stroke:none}
+.smv.hold .tp{stroke:#ede9fe;stroke-dasharray:10 6}
+.smv.full .tp{filter:drop-shadow(0 0 10px rgba(52,211,153,.7))}
+.spk{fill:#fff;filter:drop-shadow(0 0 6px #fff);animation:smtw 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center;pointer-events:none}
+@keyframes smtw{0%,100%{opacity:.15;scale:.5}50%{opacity:1;scale:1.1}}
+.smv.dim,.smb.dim{opacity:.12;filter:grayscale(1)}
+.smb{cursor:pointer;animation:smrise 1s both;animation-delay:calc(.6s + var(--d))}
+.smbg{fill:var(--c);opacity:.35;filter:url(#smsh);animation:smpulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.smbs2{stroke:var(--c);stroke-width:3;stroke-dasharray:4 5;opacity:.8}
+.smbf{animation:smfloat 3.6s ease-in-out infinite;animation-delay:var(--d)}@keyframes smfloat{50%{transform:translateY(-10px)}}
+.smb:hover .smbb{fill:#132c57}
+.smzw{fill:none;stroke:var(--c);stroke-width:2;stroke-dasharray:3 14;opacity:.55;animation:smspin 22s linear infinite;transform-box:fill-box;transform-origin:center}
+.smzo{fill:var(--c);opacity:.07}
+@keyframes smspin{to{transform:rotate(360deg)}}
+.sxmhud{position:absolute;top:12px;left:12px;z-index:3;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
+.sxmhud span{display:grid;padding:8px 12px;border-radius:14px;background:rgba(8,18,40,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.1);border-top:2px solid var(--l);font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:#9fb0cf}
+.sxmhud b{font-size:22px;letter-spacing:0;color:#fff;text-shadow:0 0 18px var(--l)}
+.sxmcomp{position:absolute;right:12px;bottom:12px;z-index:3;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:rgba(8,18,40,.75);border:1px solid rgba(224,185,92,.4);color:#e0b95c;font-weight:900;font-size:12px;pointer-events:none}
+.sxmcomp:before{content:"";position:absolute;top:6px;left:50%;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:16px solid #e0b95c;transform:translateX(-50%);filter:drop-shadow(0 0 6px #e0b95c)}
+.sxmcomp span{margin-top:18px}
+.sxmz{z-index:3}.sxmth{z-index:3}.sxmtip{z-index:4}
+.sxmz button.on{background:linear-gradient(135deg,#f3d27a,#c99a3a);color:#1a1405!important}
+@media (prefers-reduced-motion:reduce){.smsw,.smv,.smb,.smbf,.smzw,.spk,.smbg{animation:none!important}}
 .ccb{width:min(620px,95vw)!important}.ccs{grid-template-columns:repeat(3,1fr)!important}
 .ccf{margin:10px 0 0;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.07);border-left:4px solid #e0b95c}.ccf b{display:block;color:#fff;font-size:14px}.ccf span{font-size:12.5px;color:#b8c4dd}.ccf.late,.ccf.behind{border-left-color:#ef4444}.ccf.ok,.ccf.done{border-left-color:#22c55e}
 .vcl small{color:#9fb0cf;font-size:11px;margin-left:4px}
@@ -5179,31 +5219,46 @@ window.vpKeyMap=vpKeyMap;window.vpBuild=vpBuild;window.qrLabelPdf=qrLabelPdf;win
 
 /* ===== Interactive project map on the summary: villas, buildings and external zones ===== */
 const SXM_BPOS={SC:[1590,305],PA:[1790,420],CC:[2010,500],HB:[2180,635],IS:[260,1350],BA:[375,1490],WS:[660,1635],AD:[930,1540],UT:[885,1790],RG:[1260,1318],CO:[1395,1297],MQ:[1500,1326],SR:[1400,1445],SG:[595,477]};
-const SXM_ZPOS={A:[1010,1420],B:[1745,600],D:[840,985],E:[1545,955],F:[285,1235]};
+const SXM_ZPOS={A:[1150,1590],B:[1745,590],D:[840,985],E:[1545,955],F:[330,1075]};
 const SXM_MVB0=[150,200,2250,1700];
 var SXM={lay:{v:1,b:1,x:1},met:'p',th:100,vb:SXM_MVB0.slice()};
 function sxZones(){const z={};try{exAll().forEach(x=>(x.sub||[]).forEach(s=>{const m=/^Zone ([A-F])\b/.exec(s[0]);if(m)(z[m[1]]=z[m[1]]||[]).push(+s[1]||0)}))}catch(e){}
  const o={};Object.keys(SXM_ZPOS).forEach(k=>{const B=(S.bld||[]).filter(b=>(b.z||'')==='Z-'+k),L=z[k]||[];o[k]={p:L.length?Math.round(L.reduce((a,b)=>a+b,0)/L.length):null,n:L.length,b:B.length}});return o}
 function sxMapVal(r){return SXM.met==='mep'?ovr(r):SXM.met==='arc'?(aov(r)??0):tot(r)}
 function sxMapSvg(){const R=S.rows||[],L=SXM.lay,th=SXM.th,Z=sxZones();
- const vil=R.map((r,i)=>{const p=PLAN_P[r.v];if(!p)return'';const v=sxMapVal(r),hold=(r.p||[]).some(x=>x<0),dim=v>th;let cx=0,cy=0;for(let k=0;k<p.length;k+=2){cx+=p[k];cy+=p[k+1]}cx/=p.length/2;cy/=p.length/2;
-  return`<g class="smv${dim?' dim':''}${hold?' hold':''}" data-smv="${i}" style="--c:${hold?'#a78bfa':sxCol(v)};animation-delay:${(i%26)*.02}s"><polygon points="${p.join(',')}"/><text x="${cx.toFixed(0)}" y="${(cy+7).toFixed(0)}">${v>=100?'✓':v}</text></g>`}).join('');
- const bl=(S.bld||[]).map((b,i)=>{const q=SXM_BPOS[b.c];if(!q)return'';const v=bT(b),C=2*Math.PI*30,dim=v>th;return`<g class="smb${dim?' dim':''}" data-smb="${i}" transform="translate(${q[0]} ${q[1]}) scale(1.4)" style="--c:${sxCol(v)}"><circle r="44" class="smbh"/><circle r="38" class="smbb"/><circle r="30" class="smbt"/><circle r="30" class="smba" stroke-dasharray="${(v/100*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90)"/><text y="-2" class="smbc">${esc(b.c)}</text><text y="17" class="smbv">${v}%</text></g>`}).join('');
- const zn=Object.entries(SXM_ZPOS).map(([k,q])=>{const z=Z[k];if(!z||z.p==null)return'';const C=2*Math.PI*58;return`<g class="smz" data-smz="${k}" transform="translate(${q[0]} ${q[1]})" style="--c:${sxCol(z.p)}"><circle r="92" class="smzh"/><circle r="70" class="smzb"/><circle r="58" class="smzt"/><circle r="58" class="smza" stroke-dasharray="${(z.p/100*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90)"/><text y="-6" class="smzl">ZONE ${k}</text><text y="30" class="smzv">${z.p}%</text></g>`}).join('');
- return`<svg id="sxmap" viewBox="${SXM.vb.join(' ')}" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><filter id="smimg"><feColorMatrix type="saturate" values=".2"/><feComponentTransfer><feFuncR type="linear" slope=".32"/><feFuncG type="linear" slope=".38"/><feFuncB type="linear" slope=".55"/></feComponentTransfer></filter><filter id="smgl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+ const items=R.map((r,i)=>{const p=PLAN_P[r.v];if(!p)return null;let cx=0,cy=0;for(let k=0;k<p.length;k+=2){cx+=p[k];cy+=p[k+1]}cx/=p.length/2;cy/=p.length/2;return{r,i,p,cx,cy}}).filter(Boolean).sort((a,b)=>a.cy-b.cy);
+ const vil=items.map(({r,i,p,cx,cy})=>{const v=sxMapVal(r),hold=(r.p||[]).some(x=>x<0),dim=v>th,h=8+Math.max(0,v)*.30,n=p.length/2,P=[];for(let k=0;k<n;k++)P.push([p[2*k],p[2*k+1]]);
+  const top=P.map(q=>[q[0],q[1]-h]),sides=P.map((q,k)=>{const q2=P[(k+1)%n],t1=top[k],t2=top[(k+1)%n];const ny=(q2[0]-q[0]);return{d:`${q[0]},${q[1]} ${q2[0]},${q2[1]} ${t2[0]},${t2[1]} ${t1[0]},${t1[1]}`,f:ny>0?'s1':'s2',vis:(q[1]+q2[1])/2>cy-4}}).filter(x=>x.vis);
+  const dly=(Math.hypot(cx-1200,cy-950)/1400*1.1).toFixed(2);
+  return`<g class="smv${dim?' dim':''}${hold?' hold':''}${v>=100?' full':''}" data-smv="${i}" style="--c:${hold?'#a78bfa':sxCol(v)};--d:${dly}s"><polygon class="sh" points="${P.map(q=>(q[0]+h*.55).toFixed(0)+','+(q[1]+h*.35).toFixed(0)).join(' ')}"/>${sides.map(s=>`<polygon class="${s.f}" points="${s.d}"/>`).join('')}<polygon class="tp" points="${top.map(q=>q[0].toFixed(0)+','+q[1].toFixed(0)).join(' ')}"/><text x="${cx.toFixed(0)}" y="${(cy-h+8).toFixed(0)}">${v>=100?'✓':v}</text>${v>=100?`<path class="spk" transform="translate(${(cx+22).toFixed(0)} ${(cy-h-20).toFixed(0)})" d="M0-11L3-3 11 0 3 3 0 11-3 3-11 0-3-3Z"/>`:''}</g>`}).join('');
+ const bl=(S.bld||[]).map((b,i)=>{const q=SXM_BPOS[b.c];if(!q)return'';const v=bT(b),C=2*Math.PI*30,dim=v>th;return`<g class="smb${dim?' dim':''}" data-smb="${i}" transform="translate(${q[0]} ${q[1]})" style="--c:${sxCol(v)};--d:${(i*.07).toFixed(2)}s"><ellipse rx="34" ry="13" class="smbg"/><line y1="0" y2="-62" class="smbs2"/><g class="smbf"><g transform="translate(0 -92) scale(1.25)"><circle r="44" class="smbh"/><circle r="38" class="smbb"/><circle r="30" class="smbt"/><circle r="30" class="smba" stroke-dasharray="${(v/100*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90)"/><text y="-2" class="smbc">${esc(b.c)}</text><text y="17" class="smbv">${v}%</text></g></g></g>`}).join('');
+ const zn=Object.entries(SXM_ZPOS).map(([k,q])=>{const z=Z[k];if(!z||z.p==null)return'';const C=2*Math.PI*58;return`<g class="smz" data-smz="${k}" transform="translate(${q[0]} ${q[1]}) scale(.8)" style="--c:${sxCol(z.p)}"><circle r="118" class="smzw"/><circle r="96" class="smzo"/><circle r="70" class="smzb"/><circle r="58" class="smzt"/><circle r="58" class="smza" stroke-dasharray="${(z.p/100*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90)"/><text y="-6" class="smzl">ZONE ${k}</text><text y="30" class="smzv">${z.p}%</text></g>`}).join('');
+ return`<svg id="sxmap" viewBox="${SXM.vb.join(' ')}" xmlns:xlink="http://www.w3.org/1999/xlink"><defs>
+  <filter id="smimg"><feColorMatrix type="matrix" values=".05 .05 .05 0 0  .12 .16 .14 0 .02  .2 .26 .3 0 .07  0 0 0 1 0"/><feComponentTransfer><feFuncR type="gamma" exponent="1.4"/><feFuncG type="gamma" exponent="1.3" amplitude="1.25"/><feFuncB type="gamma" exponent="1.2" amplitude="1.35"/></feComponentTransfer></filter>
+  <filter id="smedge"><feColorMatrix type="matrix" values="0 0 0 0 .55  0 0 0 0 .85  0 0 0 0 1  -1.2 -1.2 2.6 0 -.25"/><feGaussianBlur stdDeviation="1.2"/></filter>
+  <filter id="smgl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="smsh"><feGaussianBlur stdDeviation="7"/></filter>
+  <linearGradient id="smsweep" x1="0" x2="1"><stop offset="0" stop-color="#e0b95c" stop-opacity="0"/><stop offset=".5" stop-color="#f3d27a" stop-opacity=".22"/><stop offset="1" stop-color="#e0b95c" stop-opacity="0"/></linearGradient>
+  <radialGradient id="smvig" cx="50%" cy="50%" r="65%"><stop offset=".55" stop-color="#030814" stop-opacity="0"/><stop offset="1" stop-color="#030814" stop-opacity=".85"/></radialGradient>
+  <pattern id="smgrid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="rgba(120,170,255,.07)" stroke-width="1.5"/></pattern></defs>
+  <rect x="-2000" y="-2000" width="7000" height="6000" fill="url(#smgrid)"/>
   <image href="zone3.webp" xlink:href="zone3.webp" x="0" y="0" width="2472" height="1981" filter="url(#smimg)"/>
-  ${L.x?`<g class="smzs">${zn}</g>`:''}${L.v?`<g class="smvs">${vil}</g>`:''}${L.b?`<g class="smbs">${bl}</g>`:''}</svg>`}
+  <image class="smedge" href="zone3.webp" xlink:href="zone3.webp" x="0" y="0" width="2472" height="1981" filter="url(#smedge)"/>
+  <rect class="smsw" x="-700" y="-200" width="600" height="2600" fill="url(#smsweep)" transform="rotate(25 1236 990)"/>
+  ${L.v?`<g class="smvs">${vil}</g>`:''}${L.x?`<g class="smzs">${zn}</g>`:''}${L.b?`<g class="smbs">${bl}</g>`:''}
+  <rect x="-2000" y="-2000" width="7000" height="6000" fill="url(#smvig)" pointer-events="none" class="smvg"/></svg>`}
 function sxMapCard(){const R=S.rows||[],B=S.bld||[],Z=sxZones(),zv=Object.values(Z).filter(z=>z.p!=null),zp=zv.length?Math.round(zv.reduce((a,z)=>a+z.p,0)/zv.length):0,L=SXM.lay;
  const vp=R.length?Math.round(R.reduce((a,r)=>a+tot(r),0)/R.length):0,bp=B.length?Math.round(B.reduce((a,b)=>a+bT(b),0)/B.length):0;
  return`<div class="sxcard sxmapc"><div class="sxch"><div><h4>Project map</h4><span>villas, buildings and external zones · hover for details, tap to open · drag to move, scroll or ± to zoom</span></div>
   <div class="sxtools"><div class="sxlay">${[['v','Villas',R.length,vp,'#34d399'],['b','Buildings',B.length,bp,'#60a5fa'],['x','External zones',zv.length,zp,'#f472b6']].map(x=>`<button type="button" data-smlay="${x[0]}" class="${L[x[0]]?'on':''}" style="--l:${x[4]}"><i></i>${x[1]}<b>${x[3]}%</b></button>`).join('')}</div>
   <div class="sxseg">${[['p','Overall'],['mep','MEP'],['arc','Finishing']].map(x=>`<button type="button" data-smmet="${x[0]}" class="${SXM.met===x[0]?'on':''}">${x[1]}</button>`).join('')}</div></div></div>
-  <div class="sxmapw"><div id="sxmapin">${sxMapSvg()}</div><div class="sxmz"><button type="button" data-smz2="1" aria-label="Zoom in">＋</button><button type="button" data-smz2="-1" aria-label="Zoom out">−</button><button type="button" data-smz2="0" aria-label="Reset">⟲</button></div><div class="sxmtip" hidden></div>
+  <div class="sxmapw${SXM.tilt?' tilt':''}"><div class="sxmhud"><span style="--l:#34d399">Villas<b>${vp}%</b></span><span style="--l:#60a5fa">Buildings<b>${bp}%</b></span><span style="--l:#f472b6">External<b>${zp}%</b></span></div><div id="sxmapin">${sxMapSvg()}</div><div class="sxmcomp"><span>N</span></div><div class="sxmz"><button type="button" data-smtilt="1" class="${SXM.tilt?'on':''}" aria-label="3D view" title="3D view">3D</button><button type="button" data-smz2="1" aria-label="Zoom in">＋</button><button type="button" data-smz2="-1" aria-label="Zoom out">−</button><button type="button" data-smz2="0" aria-label="Reset">⟲</button></div><div class="sxmtip" hidden></div>
   <div class="sxmth"><span>Highlight below</span><input type="range" id="smth" min="0" max="100" step="5" value="${SXM.th}"><b id="smthv">${SXM.th>=100?'All':SXM.th+'%'}</b></div></div>
   <div class="sxmleg"><span><i style="background:#ef4444"></i>&lt;50%</span><span><i style="background:#f59e0b"></i>50–69</span><span><i style="background:#e0b95c"></i>70–84</span><span><i style="background:#a3e635"></i>85–94</span><span><i style="background:#34d399"></i>95%+</span><span><i style="background:#a78bfa"></i>On hold</span></div></div>`}
 function sxMapRedraw(){const w=$('#sxmapin');if(w)w.innerHTML=sxMapSvg()}
 document.addEventListener('click',e=>{if(!e.target.closest)return;if(SXM._drag){SXM._drag=0;return}let t=e.target.closest('[data-smlay]');if(t){const k=t.dataset.smlay;SXM.lay[k]=SXM.lay[k]?0:1;t.classList.toggle('on',!!SXM.lay[k]);sxMapRedraw();return}
  t=e.target.closest('[data-smmet]');if(t){SXM.met=t.dataset.smmet;t.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t));sxMapRedraw();return}
+ t=e.target.closest('[data-smtilt]');if(t){SXM.tilt=!SXM.tilt;t.classList.toggle('on',SXM.tilt);t.closest('.sxmapw').classList.toggle('tilt',SXM.tilt);return}
  t=e.target.closest('[data-smz2]');if(t){const d=+t.dataset.smz2;if(!d)SXM.vb=SXM_MVB0.slice();else sxZoom(d>0?.7:1/.7);return}
  t=e.target.closest('[data-smv]');if(t){villaCard(+t.dataset.smv);return}t=e.target.closest('[data-smb]');if(t){openBld(+t.dataset.smb);return}
  t=e.target.closest('[data-smz]');if(t){const b=document.querySelector('.vtabs [data-vt="x"]');if(b)b.click()}});
