@@ -5352,6 +5352,28 @@ document.addEventListener('mousemove',e=>{const tp=document.querySelector('.sxmt
  else{const k=g.dataset.smz,z=sxZones()[k];h=`<span class="k">EXTERNAL WORKS</span><b>Zone ${k}</b><div><span>Networks <b>${z.p}%</b></span><span>Buildings <b>${z.b}</b></span></div><small>Tap to open external works</small>`}
  const w=g.closest('.sxmapw').getBoundingClientRect();tp.innerHTML=h;tp.hidden=false;let x=e.clientX-w.left+16,y=e.clientY-w.top+16;if(x+240>w.width)x-=260;if(y+140>w.height)y-=150;tp.style.left=x+'px';tp.style.top=y+'px'});
 
+/* ===== Morning alerts: a small encrypted brief published on every save =====
+   Encrypted to a public key (ECDH P-256 + AES-GCM); only the scheduled morning-alert task holds the private key. */
+const BRIEF_PUB={"kty":"EC","crv":"P-256","x":"lfnvAogxp70g5zyowOcf979WTRKMtds1T_sM_qlQpN8","y":"m64ulmkP_MUpK17gRsf_cmlI4OMlyTlhReWnqQrAaVE"};
+const BPATH=PATH.replace(/data\.json$/,'brief.json'),BAPI=`https://api.github.com/repos/${REPO}/contents/${BPATH}`;
+function briefData(){const o=smData(true),td=today(),{still}=trkData(15),N=ncrList().filter(ncrOpen);
+ const cl=[...new Set((S.rows||[]).map(r=>r.c))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(c=>{let f={};try{f=fcast(c)}catch(e){}const R=S.rows.filter(r=>r.c===c);return{c,p:stot(R),st:f.st||'',tg:f.tg||'',dl:f.dl??null,eta:f.eta?new Date(f.eta).toISOString().slice(0,10):'',rate:f.rate!=null?Math.round(f.rate*100)/100:null}});
+ const hs=Object.keys(S.hist||{}).sort().map(d=>[d,S.hist[d].t]).filter(x=>x[1]!=null).slice(-8);
+ return{at:new Date().toISOString(),d:td,by:SES?SES.u:'',all:o.all,v:o.v.p,b:o.b.p,x:o.x.p,mep:o.v.mep,fin:o.v.arc,n:(S.rows||[]).length,done:o.v.done,hist:hs,
+  stall:o.st.map(x=>({v:x.v,c:x.c,p:x.p,wd:x.wd,since:x.since})),
+  hold:(S.rows||[]).filter(r=>(r.p||[]).some(x=>x<0)).map(r=>({v:r.v,c:r.c,why:(r.hr||[]).join(', ')||r.n||''})),
+  cdN:still.length,cd:still.filter(x=>(x.age||0)>=30).sort((a,b)=>(b.age||0)-(a.age||0)).slice(0,25).map(x=>({no:(x.w.ax||'').split('-').slice(-3).join('-'),u:x.w.u||'',act:x.w.act||'',code:x.code,age:x.age||0})),cd30:still.filter(x=>(x.age||0)>=30).length,
+  ncrN:N.length,ncr:N.map(n=>({no:n.no,u:n.u||'',t:vrT(n.t||''),a:n.d?dDays(n.d,td):null})).filter(n=>n.a!=null&&n.a>=30).sort((a,b)=>b.a-a.a).slice(0,15),
+  cl}}
+async function briefSeal(obj){const pub=await crypto.subtle.importKey('jwk',BRIEF_PUB,{name:'ECDH',namedCurve:'P-256'},false,[]);const eph=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},true,['deriveBits']);
+ const bits=await crypto.subtle.deriveBits({name:'ECDH',public:pub},eph.privateKey,256),key=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',bits),'AES-GCM',false,['encrypt']);
+ const iv=rnd(12),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,te.encode(JSON.stringify(obj)))),epk=new Uint8Array(await crypto.subtle.exportKey('raw',eph.publicKey));
+ return{v:1,alg:'ECDH-P256+SHA256+A256GCM',epk:b64(epk),iv:b64(iv),ct:b64(ct)}}
+async function briefPublish(){if(!SES||!SES.tok)return false;const body=btoa(unescape(encodeURIComponent(JSON.stringify(await briefSeal(briefData()))))),h={Authorization:'Bearer '+SES.tok,Accept:'application/vnd.github+json','Content-Type':'application/json'};
+ for(let k=0;k<2;k++){let sha=null;const g=await fetch(BAPI+'?ref='+BRANCH+'&t='+Date.now(),{headers:h,cache:'no-store'});if(g.ok)sha=(await g.json()).sha;const p=await fetch(BAPI,{method:'PUT',headers:h,body:JSON.stringify({message:'Morning brief '+today(),content:body,branch:BRANCH,...(sha?{sha}:{})})});if(p.ok)return true;if(p.status!==409&&p.status!==422)return false}return false}
+ghSave=(f=>async function(){const r=await f.apply(this,arguments);try{if(!dirty)setTimeout(()=>briefPublish().catch(()=>{}),1500)}catch(e){}return r})(ghSave);
+window.briefSeal=briefSeal;window.briefData=briefData;
+
 /* init */
 if(!Object.keys(S.hist).length){const st=stats(S.rows);S.hist['2026-11-29']={o:st.o,a:st.a.map(Math.round),r:st.ready};if(!S.saved)S.saved='2026-11-29'}
 $('#date').value=today();
