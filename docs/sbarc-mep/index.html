@@ -1353,6 +1353,9 @@ button.smcr:hover{background:var(--nabg)}.smhd{font-size:11px;letter-spacing:.06
 .qedh{display:flex;justify-content:space-between;align-items:center}.qedh b{font-size:16px}.qedh .qedx{border:0;background:none;font-size:18px;cursor:pointer;color:var(--mut)}
 .qedb label{display:grid;gap:5px;font-size:12px;font-weight:700;color:var(--mut)}.qedb select,.qedb input{font:inherit;font-size:14px;font-weight:400;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .qedf{display:flex;justify-content:flex-end;gap:8px}
+.sccl{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 10px;border:1px dashed var(--line);border-radius:12px}.sccl label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink)}
+.scchip{display:inline-block;margin-left:8px;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;color:#0b1f3f;background:#e0b95c}
+#tb tr.scro td{opacity:.55}#tb tr.scro td.v{opacity:1}
 .tbh{display:block;font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);margin:8px 0 4px}
 .tbfs{width:38px;height:36px;border-radius:10px;border:1px solid rgba(224,185,92,.6);background:rgba(224,185,92,.15);color:#e0b95c;font-size:18px;font-weight:800;cursor:pointer}
 .tbfull{position:fixed!important;top:var(--tbt,64px)!important;left:8px!important;right:8px!important;bottom:8px!important;z-index:250!important;max-height:none!important;overflow:auto!important;background:var(--panel)!important;border-radius:16px}
@@ -1674,6 +1677,7 @@ table.bmt.ptbl[data-z="s"]{font-size:11.5px}table.bmt.ptbl[data-z="s"] td,table.
    <ul id="ulist"></ul>
    <div class="row2"><label>Username<input id="nu" autocapitalize="none" spellcheck="false"></label><label>Password<input id="np" type="password" autocomplete="new-password"></label></div>
    <label>Access<select id="nr"><option value="editor">Can edit</option><option value="viewer">View only</option><option value="admin">Admin (can manage users)</option></select></label>
+   <label>Edits allowed<select id="nsc"><option value="">Everything (general editor)</option><option value="cl">Cluster engineer — finishing of chosen clusters only</option><option value="mep">MEP team (Oriental) — MEP of all villas and buildings only</option></select></label><div id="nclw" class="sccl" hidden></div>
    <button type="button" class="ghost" id="addbtn">+ Add user</button>
    <p style="margin:0;color:var(--mut);font-size:13px">New editors and admins are asked to change their password the first time they sign in. View-only users keep the password you give them.</p>
   </div>
@@ -3639,7 +3643,7 @@ async function fetchFile(){
 
 async function openData(f){S=JSON.parse(td.decode(await unseal(await aes(SES.dek),f.data)));
  SES.tok=SES.ek&&f.tok?td.decode(await unseal(await aes(SES.ek),f.tok)):'';
- const me=f.users.find(x=>x.u===SES.u);if(!me)throw new Error('removed');SES.role=me.role;SES.must=!!me.must}
+ const me=f.users.find(x=>x.u===SES.u);if(!me)throw new Error('removed');SES.role=me.role;SES.must=!!me.must;SES.sc=me.sc||null;try{window.__snap=JSON.stringify(S)}catch(e){}}
 
 function afterOpen(live){undo=[];dirty=false;opts();render();document.body.classList.remove('locked');draftCheck();
  $('#who').textContent=SES.u;
@@ -3693,7 +3697,7 @@ function openAcc(forced){if(!SES)return;const a=$('#acc');a.classList.add('on');
  if(adm){let old='';try{old=(JSON.parse(localStorage.getItem('sbarc-gh')||'{}').token)||''}catch(e){}
   $('#tokstat').textContent=FILE.tok?'A token is stored (encrypted). Paste a new one only to replace it.':'No token stored yet — saving is off for everyone.';
   if(!FILE.tok&&old&&!$('#acctok').value)$('#acctok').value=old;
-  $('#ulist').innerHTML=FILE.users.map(x=>`<li><b>${esc(x.u)}</b> <span>${x.role==='admin'?'Admin':x.role==='editor'?'Can edit':'View only'}${x.must?' · must change password':''}</span>${x.u===SES.u?'':`<button type="button" class="ghost" data-rm="${esc(x.u)}">Remove</button>`}</li>`).join('')}}
+  $('#ulist').innerHTML=FILE.users.map(x=>`<li><b>${esc(x.u)}</b> <span>${x.role==='admin'?'Admin':x.role==='editor'?'Can edit':'View only'}${x.role==='editor'?' · '+esc(scLabel(x.sc)):''}${x.must?' · must change password':''}</span>${x.u===SES.u?'':`${x.role==='editor'?`<button type="button" class="ghost" data-scu="${esc(x.u)}">Access</button>`:''}<button type="button" class="ghost" data-rm="${esc(x.u)}">Remove</button>`}</li>`).join('')}}
 $('#accbtn').addEventListener('click',()=>openAcc(false));
 $('#accx').addEventListener('click',()=>$('#acc').classList.remove('on'));
 $('#out').addEventListener('click',()=>signOut('Signed out.'));
@@ -3716,7 +3720,7 @@ $('#pwbtn').addEventListener('click',e=>busy(e.target,async()=>{const p1=$('#pw1
  let tok=SES.tok,nf={...FILE};const nt=$('#acctok').value.trim();
  if(SES.role==='admin'&&nt&&!FILE.tok){nf.tok=await seal(await aes(SES.ek),te.encode(nt));tok=nt}
  if(!tok)throw new Error('Saving is not set up yet. The admin must add the GitHub token first.');
- const me=await userEntry(SES.u,p1,SES.role,false);nf.users=FILE.users.map(x=>x.u===SES.u?me:x);
+ const me=await userEntry(SES.u,p1,SES.role,false);nf.users=FILE.users.map(x=>x.u===SES.u?(x.sc?{...me,sc:x.sc}:me):x);
  await putFile(nf,`Change password for ${SES.u}`,tok);SES.tok=tok;SES.must=false;$('#pw1').value=$('#pw2').value='';
  if(localStorage.getItem(SK))try{localStorage.setItem(SK,JSON.stringify({u:SES.u,dek:b64(SES.dek),ek:SES.ek?b64(SES.ek):null}))}catch(_){}
  toast('Password changed');sync('Live · you can save');openAcc(false)}));
@@ -3726,7 +3730,7 @@ $('#tokbtn').addEventListener('click',e=>busy(e.target,async()=>{const nt=$('#ac
 $('#addbtn').addEventListener('click',e=>busy(e.target,async()=>{const u=norm($('#nu').value),p=$('#np').value,role=$('#nr').value;
  if(!/^[a-z0-9._-]{3,30}$/.test(u))throw new Error('Username: 3–30 letters, numbers, dot, dash or underscore.');
  if(FILE.users.some(x=>x.u===u))throw new Error('That username already exists.');if(p.length<8)throw new Error('The password needs at least 8 characters.');
- const nf={...FILE,users:[...FILE.users,await userEntry(u,p,role,true)]};await putFile(nf,`Add user ${u}`);
+ const ue=await userEntry(u,p,role,true);const sct=$('#nsc')?$('#nsc').value:'';if(sct&&role==='editor'){const cl=[...document.querySelectorAll('#nclw input:checked')].map(x=>x.value);if(sct==='cl'&&!cl.length)throw new Error('Pick at least one cluster for this engineer.');ue.sc=sct==='cl'?{t:'cl',cl}:{t:'mep'}}const nf={...FILE,users:[...FILE.users,ue]};await putFile(nf,`Add user ${u}`);
  $('#nu').value=$('#np').value='';toast(`User ${u} added — they will be asked to change the password`);openAcc(false)}));
 let rmArm='';
 $('#ulist').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const u=b.dataset.rm;
@@ -4419,6 +4423,42 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;if(!
   const f=(PR.find(x=>x[0]===p.dataset.n)||[])[1];if(!f)return;const keep=f(L);(TBLC[id]=TBLC[id]||{}).h=L.map((_,i)=>i).filter(i=>i>0&&!keep[i]);if(id==='v'&&!keep[0])TBLC[id].h=TBLC[id].h.filter(i=>i!==0);tblSave();id==='v'?render():renderBld();return}});
 render=(f=>function(){const r=f.apply(this,arguments);try{tblVillas()}catch(e){console.error(e)}return r})(render);
 renderBld=(f=>function(){const r=f.apply(this,arguments);try{tblBld()}catch(e){console.error(e)}return r})(renderBld);
+
+/* Access scopes: cluster engineers edit only their clusters (finishing); the MEP team (Oriental) edits only MEP */
+const scLabel=sc=>!sc?'Everything':sc.t==='cl'?'Finishing of cluster '+(sc.cl||[]).join(', '):sc.t==='mep'?'MEP only (villas & buildings)':'Everything';
+const SCP=()=>SES&&SES.role==='editor'&&SES.sc?SES.sc:null;
+const allClusters=()=>[...new Set((S.rows||[]).map(r=>r.c))].sort((a,b)=>crank(a)-crank(b)||String(a).localeCompare(b,undefined,{numeric:true}));
+function canEdit(r,part){const sc=SCP();if(!sc)return true;if(sc.t==='mep')return part==='mep';if(sc.t==='cl')return part!=='mep'&&!!r&&(sc.cl||[]).includes(r.c);return true}
+function scDeny(r,part){const sc=SCP();toast(sc.t==='mep'?'Your account can change MEP items only.':part==='mep'?'MEP items are updated by the MEP team (Oriental).':`Only the engineer of cluster ${r?r.c:''} can change this villa.`)}
+/* cell taps */
+document.addEventListener('click',e=>{const sc=SCP();if(!sc)return;const t=e.target;if(!t.closest)return;
+ const td=t.closest('#tb td.pc,#tb td.tk');if(td){const r=S.rows[+td.dataset.i];const part=td.classList.contains('tk')?'mep':td.dataset.m==='a'?(+td.dataset.k>=ARCF?'mep':'fin'):'mep';if(!canEdit(r,part)){e.stopPropagation();e.preventDefault();scDeny(r,part)}return}
+ const bc=t.closest('[data-bc]');if(bc){const k=+bc.dataset.bc.split(':')[1];const m=BCOLS[k]&&BCOLS[k].m;if(sc.t!=='mep'||!m){e.stopPropagation();e.preventDefault();toast(sc.t==='mep'?'Your account can change MEP items only.':'Buildings are updated by the site team and the MEP team (Oriental).')}return}
+ const ve=t.closest('#tb [data-e],#cards [data-e]');if(ve&&sc.t==='cl'){const r=S.rows[+ve.dataset.e];if(r&&!(sc.cl||[]).includes(r.c)){e.stopPropagation();e.preventDefault();scDeny(r,'fin')}}},true);
+/* save gate: compare with the copy that was opened */
+function scCheck(){const sc=SCP();if(!sc||!window.__snap)return[];let O;try{O=JSON.parse(window.__snap)}catch(e){return[]}const bad=[];
+ const mepP=r=>JSON.stringify([r.p,r.f,(r.a||[]).slice(ARCF)]),finP=r=>{const c={...r};delete c.p;delete c.f;c.a=(r.a||[]).slice(0,ARCF);return JSON.stringify(c)};
+ const om=new Map((O.rows||[]).map(r=>[r.v,r])),nm=new Map((S.rows||[]).map(r=>[r.v,r]));
+ if(om.size!==nm.size||[...nm.keys()].some(v=>!om.has(v)))bad.push('villas were added or removed');
+ nm.forEach((r,v)=>{const o=om.get(v);if(!o)return;const mc=mepP(o)!==mepP(r),fc=finP(o)!==finP(r);if(sc.t==='mep'&&fc)bad.push(`${v}: finishing / details`);if(sc.t==='cl'){if(mc)bad.push(`${v}: MEP items`);if(fc&&!(sc.cl||[]).includes(o.c))bad.push(`${v}: cluster ${o.c}`)}});
+ const ob=O.bld||[],nb=S.bld||[];if(JSON.stringify(ob)!==JSON.stringify(nb)){if(sc.t!=='mep'||ob.length!==nb.length)bad.push('buildings');else nb.forEach((b,i)=>{const o=ob[i];const strip=x=>JSON.stringify({...x,v:(x.v||[]).map((y,k)=>BCOLS[k]&&BCOLS[k].m?null:y)});if(strip(o)!==strip(b))bad.push(`${b.c}: finishing / details`)})}
+ const free=new Set(['rows','bld','hist','saved','updated','bupd','qact','qneed','mp']);if(sc.t==='cl')free.add('dr');
+ new Set([...Object.keys(O),...Object.keys(S)]).forEach(k=>{if(free.has(k))return;if(JSON.stringify(O[k])!==JSON.stringify(S[k]))bad.push(k==='ext'?'external works':k==='wir'?'inspections':k==='trk'||k==='cdx'?'C/D tracking':k==='ncr'?'NCRs':k)});
+ if(sc.t==='cl'&&JSON.stringify(O.dr||{})!==JSON.stringify(S.dr||{})){const all=new Set([...Object.keys(O.dr||{}),...Object.keys(S.dr||{})]);all.forEach(v=>{if(JSON.stringify((O.dr||{})[v])!==JSON.stringify((S.dr||{})[v])){const r=nm.get(v)||(S.rows||[]).find(x=>x.v===v);if(!r||!(sc.cl||[]).includes(r.c))bad.push(`doors of ${v}`)}})}
+ return[...new Set(bad)]}
+ghSave=(f=>async function(){const bad=scCheck();if(bad.length){toast(`Not saved — your account (${scLabel(SCP())}) cannot change: ${bad.slice(0,4).join(', ')}${bad.length>4?'…':''}. Undo those changes or ask the admin.`);return}const r=await f.apply(this,arguments);if(!dirty)try{window.__snap=JSON.stringify(S)}catch(e){}return r})(ghSave);
+/* show the user's access */
+function scChip(){let c=$('#scchip');const sc=SCP();if(!sc){if(c)c.remove();return}if(!c){c=document.createElement('span');c.id='scchip';c.className='scchip';const w=$('#who');if(w&&w.parentElement)w.parentElement.insertBefore(c,w.nextSibling);else return}c.textContent='🔒 '+scLabel(sc)}
+render=(f=>function(){const r=f.apply(this,arguments);try{scChip();const sc=SCP();if(sc)document.querySelectorAll('#tb tr').forEach(tr=>{const b=tr.querySelector('[data-e]');const rw=b?S.rows[+b.dataset.e]:null;if(!rw)return;const ok=sc.t==='mep'||(sc.cl||[]).includes(rw.c);tr.classList.toggle('scro',!ok)})}catch(e){}return r})(render);
+/* admin: scope editor */
+function sclBoxes(host,sel){host.innerHTML=allClusters().map(c=>`<label><input type="checkbox" value="${esc(c)}"${(sel||[]).includes(c)?' checked':''}> ${esc(c)}</label>`).join('')}
+document.addEventListener('change',e=>{if(e.target.id==='nsc'){const w=$('#nclw');w.hidden=e.target.value!=='cl';if(!w.hidden&&!w.children.length)sclBoxes(w,[])}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-scu]');if(!b)return;const u=b.dataset.scu,x=FILE.users.find(y=>y.u===u);if(!x)return;
+ let d=$('#scm');if(!d){d=document.createElement('div');d.id='scm';d.className='qedm';document.body.appendChild(d)}const sc=x.sc||{};
+ d.innerHTML=`<div class="qedb"><div class="qedh"><b>Access for ${esc(u)}</b><button type="button" class="qedx">✕</button></div><label>Edits allowed<select id="scsel"><option value=""${!sc.t?' selected':''}>Everything (general editor)</option><option value="cl"${sc.t==='cl'?' selected':''}>Cluster engineer — finishing of chosen clusters</option><option value="mep"${sc.t==='mep'?' selected':''}>MEP team (Oriental) — MEP only</option></select></label><div id="sccl" class="sccl"${sc.t==='cl'?'':' hidden'}></div><div class="qedf"><button type="button" class="drbtn qedx">Cancel</button><button type="button" class="drbtn pri" id="scok">Save access</button></div></div>`;
+ sclBoxes($('#sccl'),sc.cl);d.classList.add('on');$('#scsel').onchange=ev=>{$('#sccl').hidden=ev.target.value!=='cl'};
+ d.onclick=async ev=>{if(ev.target===d||ev.target.closest('.qedx')){d.classList.remove('on');return}if(ev.target.closest('#scok')){const t=$('#scsel').value,cl=[...d.querySelectorAll('#sccl input:checked')].map(i=>i.value);if(t==='cl'&&!cl.length){toast('Pick at least one cluster.');return}
+  try{const nf={...FILE,users:FILE.users.map(y=>{if(y.u!==u)return y;const z={...y};if(t)z.sc=t==='cl'?{t:'cl',cl}:{t:'mep'};else delete z.sc;return z})};await putFile(nf,`Access for ${u}`);d.classList.remove('on');toast(`Access updated for ${u}`);openAcc(false)}catch(er){toast(why(er))}}}});
 
 /* init */
 if(!Object.keys(S.hist).length){const st=stats(S.rows);S.hist['2026-11-29']={o:st.o,a:st.a.map(Math.round),r:st.ready};if(!S.saved)S.saved='2026-11-29'}
