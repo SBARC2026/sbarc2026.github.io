@@ -5510,7 +5510,10 @@ function tblPdf(id){if(!window.jspdf){toast('PDF engine still loading — try ag
   const cells=idx.map(i=>r.cells[i]),tn=cells.map(tone);tn.forEach(k=>{if(cnt[k]!=null)cnt[k]++});
   body.push(cells.map((c,j)=>{let v=txt(c);if(j===nmCol)v=v.replace(/^\d+\s*/,'');return j===rmCol&&v.length>80?v.slice(0,78)+'…':v}));meta.push({tn,sb:cells.map(subt),e:(r.querySelector('[data-e]')||{}).dataset?.e})});
  w.scrollLeft=sl;
- const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4',orientation:'landscape'}),W=297,H=210,isV=id!=='b',title=isV?'Villas':'Buildings';
+ const isV=id!=='b',title=isV?'Villas':'Buildings',toneCol=cols.map((_,j)=>meta.some(m=>!m.grp&&m.tn[j]));
+ const CW=cols.map((_,j)=>j===0&&nmCol>0?9:j===nmCol?24:j===rmCol?60:toneCol[j]?17:Math.min(30,Math.max(15,head[j].length*1.7)));
+ const nItems=meta.filter(m=>!m.grp).length,nGrp=meta.length-nItems,W=Math.max(297,Math.round(CW.reduce((a,b)=>a+b,0)+24)),TOP=isV?128:112,H=Math.max(210,Math.round(TOP+16+nItems*10.2+nGrp*9.5+30));
+ const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:[W,H],orientation:W>H?'landscape':'portrait'});
  const items=meta.filter(m=>!m.grp);
  let L=[];try{L=isV?items.map(m=>S.rows[+m.e]).filter(Boolean):[]}catch(e){}
  const pv=isV?L.map(r=>tot(r)):rows.filter(r=>!r.classList.contains('cgrp')).map(r=>parseFloat((r.querySelector('.bp')||{}).textContent)).filter(v=>!isNaN(v));
@@ -5523,22 +5526,22 @@ function tblPdf(id){if(!window.jspdf){toast('PDF engine still loading — try ag
  const cw=(W-24-5*4)/6;K.forEach(([l,v,c],i)=>{const x=12+i*(cw+4),y=52;doc.setFillColor(...PX.soft);doc.roundedRect(x,y,cw,22,2.5,2.5,'F');doc.setFillColor(...c);doc.roundedRect(x,y,2.2,22,1,1,'F');doc.setTextColor(...PX.ink);doc.setFont('helvetica','bold');doc.setFontSize(17);doc.text(v,x+6,y+11.5);doc.setFont('helvetica','normal');doc.setFontSize(7.8);doc.setTextColor(...PX.mut);doc.text(l.toUpperCase(),x+6,y+18)});
  /* status mix bar */
  const tot0=cnt.done+cnt.part+cnt.zero+cnt.na||1,seg=[['Complete',cnt.done,[16,185,129]],['In progress',cnt.part,[245,158,11]],['Not started',cnt.zero,[239,68,68]],['On hold',cnt.na,[139,92,246]]];
- let y0=82,tblY=y0+22;doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(...PX.ink);doc.text('STATUS OF ALL ACTIVITIES SHOWN',12,y0);let bx=12;const bw=isV?150:W-24;
+ let y0=84,tblY=TOP;doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(...PX.ink);doc.text('STATUS OF ALL ACTIVITIES SHOWN',12,y0);let bx=12;const bw=isV?Math.max(150,W*.5):W-24;
  seg.forEach(([l,n,c])=>{const ww=bw*n/tot0;if(ww>0){doc.setFillColor(...c);doc.rect(bx,y0+3,ww,6,'F');if(ww>14){doc.setTextColor(255,255,255);doc.setFontSize(7);doc.text(Math.round(n/tot0*100)+'%',bx+ww/2,y0+7.2,{align:'center'})}bx+=ww}});
  let lx=12;seg.forEach(([l,n,c])=>{doc.setFillColor(...c);doc.circle(lx+1.5,y0+13.2,1.3,'F');doc.setTextColor(...PX.mut);doc.setFont('helvetica','normal');doc.setFontSize(7.5);const s=`${l} ${nfx(n)}`;doc.text(s,lx+4,y0+14.2);lx+=doc.getTextWidth(s)+10});
  /* by cluster mini chart (villas) */
- if(isV&&L.length){const g={};L.forEach(r=>{(g[r.c]=g[r.c]||[]).push(tot(r))});const ks=Object.keys(g).sort((a,b)=>crank(a)-crank(b)),x0=172,w0=W-12-x0;doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(...PX.ink);doc.text('BY CLUSTER',x0,y0);
-  const rh=ks.length>6?2.6:3.6;tblY=Math.max(tblY,y0+3+ks.length*(rh+.9)+6);ks.forEach((k,i)=>{const v=Math.round(g[k].reduce((a,b)=>a+b,0)/g[k].length),yy=y0+3+i*(rh+.9);doc.setFont('helvetica','bold');doc.setFontSize(6.5);doc.setTextColor(...PX.ink);doc.text(k,x0,yy+rh*.8);doc.setFillColor(...PX.line);doc.roundedRect(x0+12,yy,w0-26,rh,rh/2,rh/2,'F');const c=v>=95?[16,185,129]:v>=85?[132,204,22]:v>=70?PX.gold:v>=50?[245,158,11]:[239,68,68];doc.setFillColor(...c);doc.roundedRect(x0+12,yy,Math.max(rh,(w0-26)*v/100),rh,rh/2,rh/2,'F');doc.setTextColor(...PX.ink);doc.text(v+'%',W-12,yy+rh*.8,{align:'right'})})}
+ if(isV&&L.length){const g={};L.forEach(r=>{(g[r.c]=g[r.c]||[]).push(tot(r))});const ks=Object.keys(g).sort((a,b)=>crank(a)-crank(b)),x0=12+Math.max(150,W*.5)+18,w0=Math.min(220,W-12-x0);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(...PX.ink);doc.text('BY CLUSTER',x0,y0);
+  const rh=ks.length>6?2.8:3.8;ks.forEach((k,i)=>{const v=Math.round(g[k].reduce((a,b)=>a+b,0)/g[k].length),yy=y0+3+i*(rh+.9);doc.setFont('helvetica','bold');doc.setFontSize(6.5);doc.setTextColor(...PX.ink);doc.text(k,x0,yy+rh*.8);doc.setFillColor(...PX.line);doc.roundedRect(x0+12,yy,w0-26,rh,rh/2,rh/2,'F');const c=v>=95?[16,185,129]:v>=85?[132,204,22]:v>=70?PX.gold:v>=50?[245,158,11]:[239,68,68];doc.setFillColor(...c);doc.roundedRect(x0+12,yy,Math.max(rh,(w0-26)*v/100),rh,rh/2,rh/2,'F');doc.setTextColor(...PX.ink);doc.text(v+'%',x0+w0+2,yy+rh*.8)})}
  /* table */
  const TONE={done:[[220,252,231],[16,185,129],[4,120,87]],part:[[254,243,199],[245,158,11],[180,83,9]],zero:[[254,226,226],[239,68,68],[220,38,38]],na:[[237,233,254],[139,92,246],[109,40,217]]};
- doc.autoTable({startY:tblY,margin:{left:10,right:10,top:14,bottom:15},head:[head],body,theme:'plain',showHead:'everyPage',rowPageBreak:'avoid',horizontalPageBreak:true,horizontalPageBreakRepeat:rep,
+ doc.autoTable({startY:tblY,margin:{left:12,right:12,top:14,bottom:16},pageBreak:'avoid',head:[head],body,theme:'plain',showHead:'everyPage',rowPageBreak:'avoid',tableWidth:CW.reduce((a,b)=>a+b,0),
   styles:{font:'helvetica',fontSize:7.6,cellPadding:{top:2.2,bottom:2.2,left:1.2,right:1.2},halign:'center',valign:'middle',textColor:PX.ink,minCellHeight:9,overflow:'linebreak'},
   headStyles:{fillColor:PX.navy,textColor:PX.goldl,fontStyle:'bold',fontSize:6.6,minCellHeight:12,cellPadding:{top:2,bottom:2,left:1,right:1}},
-  columnStyles:Object.assign({[nmCol]:{halign:'left',fontStyle:'bold',cellWidth:20,fontSize:8.5}},nmCol>0?{0:{cellWidth:8,textColor:PX.mut,fontSize:6.5}}:{},rmCol>=0?{[rmCol]:{halign:'left',cellWidth:48,fontSize:6.8,textColor:PX.mut}}:{}),
+  columnStyles:Object.assign(Object.fromEntries(CW.map((w,j)=>[j,{cellWidth:w}])),{[nmCol]:{halign:'left',fontStyle:'bold',cellWidth:CW[nmCol],fontSize:8.5}},nmCol>0?{0:{cellWidth:CW[0],textColor:PX.mut,fontSize:6.5}}:{},rmCol>=0?{[rmCol]:{halign:'left',cellWidth:CW[rmCol],fontSize:6.8,textColor:PX.mut}}:{}),
   alternateRowStyles:{fillColor:[250,251,254]},
-  didParseCell:d=>{if(d.section==="head"){if(d.column.index>nmCol)d.cell.styles.minCellWidth=15;return}const m=meta[d.row.index];if(!m)return;
+  didParseCell:d=>{if(d.section==='head')return;const m=meta[d.row.index];if(!m)return;
    if(m.grp){d.cell.styles.fillColor=[248,243,229];d.cell.styles.fontStyle='bold';d.cell.styles.halign='left';d.cell.styles.textColor=PX.navy;d.cell.styles.fontSize=8.5;d.cell.styles.cellPadding={top:2.6,bottom:2.6,left:5,right:2};return}
-   const k=m.tn[d.column.index];if(k&&TONE[k]){d.cell._v=d.cell.text.join(' ');d.cell._k=k;d.cell._s=m.sb[d.column.index];d.cell.text=[''];d.cell.styles.minCellWidth=13}},
+   const k=m.tn[d.column.index];if(k&&TONE[k]){d.cell._v=d.cell.text.join(' ');d.cell._k=k;d.cell._s=m.sb[d.column.index];d.cell.text=['']}},
   didDrawCell:d=>{if(d.section==='head'&&d.row.index===0){doc.setFillColor(...PX.gold);doc.rect(d.cell.x,d.cell.y+d.cell.height-.7,d.cell.width,.7,'F');return}
    const m=meta[d.row.index];if(d.section==='body'&&m&&m.grp&&d.column.index===0){doc.setFillColor(...PX.gold);doc.rect(d.cell.x,d.cell.y,1.4,d.cell.height,'F');return}
    const c=d.cell;if(!c._k)return;const T=TONE[c._k],x=c.x+.8,y=c.y+1,w=c.width-1.6,h=c.height-2;doc.setFillColor(...T[0]);doc.roundedRect(x,y,w,h,1.4,1.4,'F');
@@ -5548,7 +5551,8 @@ function tblPdf(id){if(!window.jspdf){toast('PDF engine still loading — try ag
  /* legend at the end */
  let ly=doc.lastAutoTable.finalY+6;if(ly>H-22){doc.addPage();ly=20}doc.setFont('helvetica','normal');doc.setFontSize(7.5);let gx=10;[['Complete',TONE.done],['In progress',TONE.part],['Not started',TONE.zero],['On hold / not released',TONE.na]].forEach(([l,T])=>{doc.setFillColor(...T[0]);doc.roundedRect(gx,ly-3,7,4.5,1,1,'F');doc.setFillColor(...T[1]);doc.rect(gx+1,ly+.4,5,.6,'F');doc.setTextColor(...PX.mut);doc.text(l,gx+9,ly);gx+=doc.getTextWidth(l)+16});
  if(isV){doc.setFillColor(180,83,9);doc.circle(gx+1.5,ly-1,1.3,'F');doc.setTextColor(...PX.mut);doc.text('A = Arkan   ',gx+4,ly);gx+=24;doc.setFillColor(37,99,235);doc.circle(gx+1.5,ly-1,1.3,'F');doc.text('O = Oriental',gx+4,ly)}
- pFoot(doc,W,H,title+' report · as shown');shareOrDl(doc.output('blob'),`SBARC-${title}-${today()}.pdf`)}
+ const need=Math.min(H,Math.ceil(ly+16));pFoot(doc,W,need,title+' report · as shown');
+ try{const k=doc.internal.scaleFactor,pi=doc.internal.getPageInfo(1).pageContext;pi.mediaBox.bottomLeftY=(H-need)*k;if(pi.cropBox)pi.cropBox.bottomLeftY=(H-need)*k}catch(e){}shareOrDl(doc.output('blob'),`SBARC-${title}-${today()}.pdf`)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tblpdf]');if(b)tblPdf(b.dataset.tblpdf)});
 
 /* init */
