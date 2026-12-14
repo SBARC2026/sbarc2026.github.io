@@ -5466,6 +5466,30 @@ try{renderBld=(f=>function(){const r=f.apply(this,arguments);setTimeout(hsInit,6
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.vtabs .vt'))setTimeout(hsInit,120)});
 setTimeout(hsInit,1500);
 
+/* ===== b105: activity header follows you down the page (floating copy of the table header) ===== */
+function fhBuild(w){const t=w.querySelector('table'),th=t&&t.querySelector('thead');if(!th)return null;
+ const box=document.createElement('div');box.className='fhbox';const tb=document.createElement('table');tb.className=t.className;tb.setAttribute('aria-hidden','true');
+ const cl=th.cloneNode(true);tb.appendChild(cl);box.appendChild(tb);document.body.appendChild(box);
+ const so=[...th.querySelectorAll('th')],sc=[...cl.querySelectorAll('th')];so.forEach((o,i)=>{const r=o.getBoundingClientRect();sc[i].style.width=sc[i].style.minWidth=sc[i].style.maxWidth=r.width+'px';sc[i].style.height=r.height+'px';sc[i].style.boxSizing='border-box';if(getComputedStyle(o).position==='sticky'&&parseFloat(getComputedStyle(o).left)>=0&&getComputedStyle(o).left!=='auto')sc[i].dataset.stk=getComputedStyle(o).left});
+ tb.style.width=t.getBoundingClientRect().width+'px';tb.style.tableLayout='fixed';
+ /* clicks on the copy act on the real header (sort / column menus) */
+ box.addEventListener('click',e=>{const c=e.target.closest('th');if(!c)return;const i=sc.indexOf(c);if(i>=0&&so[i]){const tgt=so[i].querySelector('button,[data-sort],a')||so[i];tgt.click()}});
+ return{box,tb,sc,th,t}}
+function fhSync(){document.querySelectorAll('#mepwrap,.bmx').forEach(w=>{const vis=w.offsetParent!==null;let f=w._fh;
+ const th=w.querySelector('thead');if(!vis||!th){if(f)f.box.style.display='none';return}
+ if(f&&(f.th!==th||!document.body.contains(f.box))){f.box.remove();f=w._fh=null}
+ const r=w.getBoundingClientRect(),hr=th.getBoundingClientRect(),top=0,show=hr.top<top&&r.bottom>hr.height+40;
+ if(!show){if(f)f.box.style.display='none';return}
+ if(!f){f=w._fh=fhBuild(w);if(!f)return}
+ const b=f.box;b.style.display='block';b.style.left=r.left+'px';b.style.width=w.clientWidth+'px';b.style.top=top+'px';
+ f.tb.style.transform=`translateX(${-w.scrollLeft}px)`;f.sc.forEach(c=>{if(c.dataset.stk!=null)c.style.transform=`translateX(${w.scrollLeft}px)`})})}
+function fhReset(){document.querySelectorAll('#mepwrap,.bmx').forEach(w=>{if(w._fh){w._fh.box.remove();w._fh=null}});fhSync()}
+addEventListener('scroll',fhSync,{passive:true});addEventListener('resize',fhReset);
+document.addEventListener('scroll',e=>{if(e.target&&e.target.matches&&e.target.matches('#mepwrap,.bmx'))fhSync()},{capture:true,passive:true});
+render=(f=>function(){const r=f.apply(this,arguments);setTimeout(fhReset,80);return r})(render);
+try{renderBld=(f=>function(){const r=f.apply(this,arguments);setTimeout(fhReset,80);return r})(renderBld)}catch(e){}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.vtabs .vt,.tbz button,[data-tbsz]'))setTimeout(fhReset,150)});
+
 /* init */
 if(!Object.keys(S.hist).length){const st=stats(S.rows);S.hist['2026-11-29']={o:st.o,a:st.a.map(Math.round),r:st.ready};if(!S.saved)S.saved='2026-11-29'}
 $('#date').value=today();
@@ -5609,6 +5633,13 @@ body.sumon .vtabs .vt:not(.on){color:#c3cee4}
 .hsbtn{position:absolute;top:50%;z-index:12;width:42px;height:62px;margin-top:-31px;border:0;border-radius:14px;background:rgba(11,29,61,.82);color:#f3d27a;font:700 30px/1 Archivo,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 26px rgba(11,29,61,.35);backdrop-filter:blur(6px);transition:opacity .2s,transform .2s}
 .hsbtn.l{left:6px}.hsbtn.r{right:6px}.hsbtn:hover{transform:scale(1.06);background:#0b1d3d}.hsbtn[hidden]{display:none}
 @media (hover:none){.hsbtn{display:none}}
+/* b105 floating table header */
+.fhbox{position:fixed;z-index:25;overflow:hidden;display:none;pointer-events:auto;box-shadow:0 10px 24px -8px rgba(11,29,61,.45);border-radius:0 0 12px 12px}
+.fhbox table{border-collapse:separate!important;border-spacing:0!important;margin:0;will-change:transform}
+.fhbox th{position:relative!important;top:auto!important;background:linear-gradient(180deg,#112a57,#0a1b3a)!important;color:#d6dff0!important;font:700 11px/1.3 Archivo,system-ui,sans-serif;letter-spacing:.55px;text-transform:uppercase;border-bottom:2px solid #e0b95c!important;vertical-align:bottom}
+.fhbox th[data-stk]{z-index:2;box-shadow:4px 0 8px -4px rgba(0,0,0,.4)}
+body.mobon .fhbox{display:none!important}
+.fhbox th span,.fhbox th *{color:#d6dff0!important}.fhbox tr.bgh th,.fhbox tr.bgh th *{color:#f3d27a!important}
 </style><script>
 /* ===================== ARABIC ===================== */
 (()=>{const D={
