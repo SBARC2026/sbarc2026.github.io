@@ -4849,6 +4849,7 @@ function tblBar(id,tbl,host,opts){let bar=host.querySelector(':scope > .tbar[dat
   <details class="tbm"><summary>☰ Columns &amp; rows</summary><div class="tbmb"><b class="tbh">Columns</b><div class="tbq"><button type="button" data-tball="${id}">Show all</button>${(opts.presets||[]).map(([n,f])=>`<button type="button" data-tbp="${id}" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div>${L.map((l,i)=>i<(opts.lock||1)?'':`<label><input type="checkbox" data-tbc="${id}" value="${i}"${hid.has(i)?'':' checked'}> ${esc(l)}</label>`).join('')}${opts.rows&&opts.rows.length?`<b class="tbh">${esc(opts.rowsLabel||'Rows')}</b><div class="tbq"><button type="button" data-tbrall="${id}">Show all rows</button></div>${opts.rows.map(r=>`<label><input type="checkbox" data-tbr="${id}" value="${esc(r)}"${(cfg.hr||[]).includes(r)?'':' checked'}> ${esc(r)}</label>`).join('')}`:''}</div></details><button type="button" class="tbfs" data-tbfs="${id}" title="Full screen">⤢</button>
   ${opts.sorts?`<label class="tbs">Rows<select data-tbsort="${id}">${opts.sorts.map(([k,l])=>`<option value="${k}"${(cfg.s||'')===k?' selected':''}>${l}</option>`).join('')}</select></label>`:''}
   ${opts.hideDone?`<label class="tbck"><input type="checkbox" data-tbdone="${id}"${cfg.d?' checked':''}> Hide 100%</label>`:''}
+  ${id==='v'||id==='b'?`<button type="button" class="tbfs tbpdf" data-tblpdf="${id}" title="Download the table exactly as shown">⬇ PDF (as shown)</button>`:''}
   ${id==='v'?'<button type="button" class="tbfs tbpp" data-vpassall="1" title="Villa passports for the villas shown">🛂 Passports</button><button type="button" class="tbfs tbpp" data-qrall="1" title="QR labels for the villas shown">▦ QR labels</button><button type="button" class="tbfs tbpp" data-msubpdf="1" title="MEP list by subcontractor (Arkan / Oriental)">🔧 MEP by sub</button>':''}<div class="tbz">${[['s','A'],['m','A'],['l','A']].map(([k,l],i)=>`<button type="button" data-tbz="${id}" data-z="${k}" class="${(cfg.z||'l')===k?'on':''}" style="font-size:${11+i*3}px" title="${['Compact','Normal','Large'][i]}">${l}</button>`).join('')}</div></div>`;
  if(!bar){bar=document.createElement('div');bar.className='tbar';bar.dataset.t=id;host.prepend(bar)}const op=bar.querySelector('.tbm')&&bar.querySelector('.tbm').open;bar.innerHTML=html;if(op)bar.querySelector('.tbm').open=true;
  tbl.classList.add('ptbl');tbl.dataset.z=cfg.z||'l';tblApply(id,tbl);const box=id==='v'?$('#mepwrap'):tbl.parentElement;if(box&&box.classList.contains('tbfull')){bar.classList.add('tbfullbar');const f=bar.querySelector('.tbfs');if(f)f.textContent='✕';requestAnimationFrame(()=>document.body.style.setProperty('--tbt',(bar.getBoundingClientRect().height+14)+'px'))}}
@@ -5490,6 +5491,36 @@ render=(f=>function(){const r=f.apply(this,arguments);setTimeout(fhReset,80);ret
 try{renderBld=(f=>function(){const r=f.apply(this,arguments);setTimeout(fhReset,80);return r})(renderBld)}catch(e){}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.vtabs .vt,.tbz button,[data-tbsz]'))setTimeout(fhReset,150)});
 
+/* ===== b106: Download PDF of the table exactly as shown (filters, hidden rows/columns, sort) ===== */
+function tblPdf(id){if(!window.jspdf){toast('PDF engine still loading — try again');return}
+ const w=document.querySelector(id==='b'?'.bmx':'#mepwrap'),t=w&&w.querySelector('table');if(!t){toast('Table not found');return}
+ const vis=el=>el&&el.getClientRects().length>0&&getComputedStyle(el).display!=='none'&&getComputedStyle(el).visibility!=='hidden';
+ const rows=[...t.tBodies].flatMap(b=>[...b.rows]).filter(vis);const dataRow=rows.find(r=>!r.classList.contains('cgrp')&&r.cells.length>3);if(!dataRow){toast('Nothing shown to export');return}
+ const sl=w.scrollLeft;w.scrollLeft=0;
+ const cols=[...dataRow.cells].filter(vis),centers=cols.map(c=>{const r=c.getBoundingClientRect();return(r.left+r.right)/2});
+ const ths=[...t.tHead.querySelectorAll('th')].filter(vis);
+ const head=centers.map(x=>{const c=ths.filter(h=>{const r=h.getBoundingClientRect();return r.left-1<=x&&x<=r.right+1}).sort((a,b)=>a.getBoundingClientRect().width-b.getBoundingClientRect().width)[0];return c?c.innerText.replace(/\s+/g,' ').trim():''});
+ const idx=cols.map(c=>[...dataRow.cells].indexOf(c)),rmCol=cols.findIndex(c=>c.classList.contains('rm'));
+ const txt=td=>{if(!td)return'';const bc=td.querySelector('i.bc');if(bc){if(bc.classList.contains('ok'))return'100%';if(bc.classList.contains('no'))return'0%';if(bc.classList.contains('na'))return'—';return bc.textContent.trim()}
+  const c=td.cloneNode(true);c.querySelectorAll('em.sb').forEach(e=>{e.replaceWith(' · '+e.textContent.trim())});return c.innerText.replace(/[✓✔]/g,'Yes').replace(/[✕✗]/g,'No').replace(/\s+/g,' ').trim()};
+ const tone=td=>{if(!td)return null;const bc=td.querySelector('i.bc');const k=bc?(bc.classList.contains('ok')?'done':bc.classList.contains('no')?'zero':bc.classList.contains('pr')?'part':''):(td.classList.contains('done')?'done':td.classList.contains('part')?'part':td.classList.contains('zero')?'zero':td.classList.contains('na')?'na':'');return k};
+ const TONE={done:[[220,252,231],[4,120,87]],part:[[254,243,199],[180,83,9]],zero:[[254,226,226],[220,38,38]],na:[[237,233,254],[109,40,217]]};
+ const body=[],tones=[];rows.forEach(r=>{if(r.classList.contains('cgrp')){body.push([{content:r.innerText.replace(/\s+/g,' ').trim(),colSpan:cols.length,styles:{fillColor:[241,236,222],textColor:[11,31,63],fontStyle:'bold',halign:'left'}}]);tones.push(null);return}
+  const cells=idx.map(i=>r.cells[i]);body.push(cells.map((c,j)=>{const v=txt(c);return j===rmCol&&v.length>70?v.slice(0,68)+'…':v}));tones.push(cells.map(tone))});
+ w.scrollLeft=sl;
+ const n=cols.length,big=n>16,{jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:big?'a3':'a4',orientation:'landscape'}),W=big?420:297,H=big?297:210;
+ const nItems=rows.filter(r=>!r.classList.contains('cgrp')).length,title=id==='b'?'Buildings':'Villas';
+ const fl=[];try{if(F.cs&&F.cs.length)fl.push('Clusters '+F.cs.join(', '));if(F.z)fl.push(String(F.z));if(F.q)fl.push('Search "'+F.q+'"')}catch(e){}
+ let tot0=0;try{if(id==='v'){const L=rows.map(r=>r.querySelector('[data-e]')).filter(Boolean).map(x=>tot(S.rows[+x.dataset.e]));tot0=L.length?Math.round(L.reduce((a,b)=>a+b,0)/L.length):0}else{const L=rows.map(r=>parseFloat((r.querySelector('.bp')||{}).textContent)).filter(v=>!isNaN(v));tot0=L.length?Math.round(L.reduce((a,b)=>a+b,0)/L.length):0}}catch(e){}
+ pHead(doc,W,'SBARC AL KHAFJI · '+title.toUpperCase()+' · AS SHOWN',`${title} · ${nItems} ${id==='b'?'buildings':'villas'} · ${n} columns`,`Al-Kharafi · ${fmt(today())}${fl.length?' · '+fl.join(' · '):' · filtered view'}`,tot0,true,['SHOWN','average']);
+ const fs=Math.max(5.5,Math.min(9,(big?260:180)/n*1.1));
+ doc.autoTable({startY:37,margin:{left:8,right:8,top:12,bottom:14},head:[head],body,theme:'grid',showHead:'everyPage',rowPageBreak:'avoid',
+  styles:{fontSize:fs,cellPadding:1.2,halign:'center',valign:'middle',lineColor:[226,232,240],lineWidth:.15,overflow:'linebreak'},headStyles:{fillColor:[11,31,63],textColor:[243,210,122],fontStyle:'bold',fontSize:Math.max(5,fs-.6)},
+  columnStyles:Object.assign({0:{halign:'left',fontStyle:'bold'}},rmCol>=0?{[rmCol]:{halign:'left',cellWidth:big?46:36,fontSize:Math.max(5,fs-.8)}}:{}),
+  didParseCell:d=>{if(d.section!=='body')return;const tr=tones[d.row.index];if(!tr)return;const k=tr[d.column.index],c=k&&TONE[k];if(c){d.cell.styles.fillColor=c[0];d.cell.styles.textColor=c[1]}}});
+ pFoot(doc,W,H,title+' · as shown');shareOrDl(doc.output('blob'),`SBARC-${title}-as-shown-${today()}.pdf`)}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tblpdf]');if(b)tblPdf(b.dataset.tblpdf)});
+
 /* init */
 if(!Object.keys(S.hist).length){const st=stats(S.rows);S.hist['2026-11-29']={o:st.o,a:st.a.map(Math.round),r:st.ready};if(!S.saved)S.saved='2026-11-29'}
 $('#date').value=today();
@@ -5640,6 +5671,7 @@ body.sumon .vtabs .vt:not(.on){color:#c3cee4}
 .fhbox th[data-stk]{z-index:2;box-shadow:4px 0 8px -4px rgba(0,0,0,.4)}
 body.mobon .fhbox{display:none!important}
 .fhbox th span,.fhbox th *{color:#d6dff0!important}.fhbox tr.bgh th,.fhbox tr.bgh th *{color:#f3d27a!important}
+.tbpdf{background:linear-gradient(135deg,#f3d27a,#c99a3a)!important;color:#1a1405!important;border-color:transparent!important;font-weight:800!important;box-shadow:0 6px 16px -6px rgba(201,154,58,.6)}
 </style><script>
 /* ===================== ARABIC ===================== */
 (()=>{const D={
