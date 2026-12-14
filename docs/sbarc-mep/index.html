@@ -5443,6 +5443,9 @@ function mepSubOpen(){const all=[...new Set((S.rows||[]).map(r=>r.c))].sort((a,b
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-msubpdf]'))mepSubOpen()});
 window.mepSubPdf=mepSubPdf;
 
+/* b103: dark full-width page while the summary is open */
+(()=>{const sv=document.getElementById('sumview');if(!sv)return;const f=()=>document.body.classList.toggle('sumon',!sv.hidden&&!document.body.classList.contains('mgv'));new MutationObserver(f).observe(sv,{attributes:true,attributeFilter:['hidden']});f()})();
+
 /* init */
 if(!Object.keys(S.hist).length){const st=stats(S.rows);S.hist['2026-11-29']={o:st.o,a:st.a.map(Math.round),r:st.ready};if(!S.saved)S.saved='2026-11-29'}
 $('#date').value=today();
@@ -5568,6 +5571,14 @@ body.mgv .sxk{cursor:default}
 #msubm .msb{width:min(520px,94vw)}.msc{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;margin:14px 0}
 .msc label{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);cursor:pointer;font-weight:800;color:#fff}.msc input{accent-color:#e0b95c;width:16px;height:16px}
 .msc label:has(input:checked){border-color:#e0b95c;background:rgba(224,185,92,.16)}
+/* b103: summary fills the screen */
+main.band>.wrap{max-width:1880px}
+body.sumon{background:#07122a}
+body.sumon main.band{background:radial-gradient(1200px 600px at 90% 0%,rgba(224,185,92,.10),transparent 60%),linear-gradient(180deg,#0b1d3b,#060f22);padding:14px max(1.2vw,10px) 24px}
+body.sumon main.band>.wrap{max-width:none}
+body.sumon #sumview.sx{background:transparent;box-shadow:none;padding:0;border-radius:0}
+body.sumon .vtabs{margin-bottom:12px;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);box-shadow:none}
+body.sumon .vtabs .vt:not(.on){color:#c3cee4}
 </style><script>
 /* ===================== ARABIC ===================== */
 (()=>{const D={
