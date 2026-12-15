@@ -6971,6 +6971,39 @@ function wxFly(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)retur
 tvOpen=(f=>function(){const r=f.apply(this,arguments);try{wxFly()}catch(e){console.error(e)}return r})(tvOpen);
 tvClose=(f=>function(){const d=$('#wxfly');if(d)d.remove();if(WXF)cancelAnimationFrame(WXF);return f.apply(this,arguments)})(tvClose);
 document.addEventListener('keydown',e=>{const d=$('#wxfly');if(d&&(e.key==='Escape'||e.key===' ')){const b=d.querySelector('.wxfskip');if(b)b.click()}});
+
+/* ---------- 8 · map timeline (Summary map) ---------- */
+let WXTLV=null,WXTLP=null;
+sxMapVal=(f=>function(r){return WXTLV&&WXTLV[r.v]!=null?WXTLV[r.v]:f(r)})(sxMapVal);
+function wxTL(){const w=document.querySelector('#sumbody .sxmapw');if(!w||w.nextElementSibling&&w.nextElementSibling.classList.contains('wxtlb'))return;const ds=wxHist();if(ds.length<1)return;
+ const D=[...ds.filter(d=>d<today()),today()];const b=document.createElement('div');b.className='wxtlb';
+ b.innerHTML=`<button type="button" class="wxtlp" aria-label="Play the map timeline">▶</button><div class="wxtlr"><input type="range" min="0" max="${D.length-1}" value="${D.length-1}" aria-label="Map date"><div class="wxtlm">${D.map((d,k)=>`<i style="left:${D.length>1?k/(D.length-1)*100:0}%"></i>`).join('')}</div></div><div class="wxtld"><b>Today</b><span>${fmtS(today())}</span></div>`;
+ w.insertAdjacentElement('afterend',b);const rg=b.querySelector('input'),lab=b.querySelector('.wxtld'),pl=b.querySelector('.wxtlp');
+ const set=k=>{const d=D[k],isT=k===D.length-1;WXTLV=isT?null:(S.hist[d]||{}).vt||null;try{sxMapRedraw()}catch(e){}const vals=(S.rows||[]).map(r=>WXTLV&&WXTLV[r.v]!=null?WXTLV[r.v]:tot(r)),avg=vals.length?Math.round(vals.reduce((a,x)=>a+x,0)/vals.length):0;lab.innerHTML=`<b>${isT?'Today':fmtS(d)}</b><span>${avg}% average</span>`;w.classList.toggle('wxpast',!isT)};
+ rg.oninput=()=>{if(WXTLP){clearInterval(WXTLP);WXTLP=null;pl.textContent='▶'}set(+rg.value)};
+ pl.onclick=()=>{if(WXTLP){clearInterval(WXTLP);WXTLP=null;pl.textContent='▶';return}let k=0;rg.value=0;set(0);pl.textContent='❚❚';WXTLP=setInterval(()=>{k++;if(k>=D.length){clearInterval(WXTLP);WXTLP=null;pl.textContent='▶';return}rg.value=k;set(k)},900)}}
+renderSummary=(f=>function(){WXTLV=null;if(WXTLP){clearInterval(WXTLP);WXTLP=null}const r=f.apply(this,arguments);try{wxTL()}catch(e){console.error(e)}return r})(renderSummary);
+
+/* ---------- 11 · live data indicator ---------- */
+function wxAgo(iso){if(!iso)return'';const m=Math.round((Date.now()-Date.parse(iso))/6e4);if(isNaN(m))return'';return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'}
+function wxLive(){const c=$('#chip');if(!c)return;let e=$('#wxlive');if(!e){e=document.createElement('span');e.id='wxlive';c.insertAdjacentElement('afterend',e)}const u=S.updated,a=S.trk&&S.trk.u,fresh=u&&Date.now()-Date.parse(u)<36e5*24;
+ e.className=fresh?'on':'old';e.innerHTML=`<i></i><b>${u?'Updated '+wxAgo(u):'Not saved yet'}</b>${a?`<span>Aconex ${wxAgo(a)}</span>`:''}`;e.title=(u?'Last saved '+new Date(u).toLocaleString('en-GB'):'')+(a?' · Aconex tracking '+new Date(a).toLocaleString('en-GB'):'')}
+render=(f=>function(){const r=f.apply(this,arguments);try{wxLive()}catch(e){}return r})(render);setInterval(()=>{try{wxLive()}catch(e){}},30000);
+
+/* ---------- 1 · cinematic opening ---------- */
+function wxIntro(){try{if(sessionStorage.getItem('sbarc-intro'))return;sessionStorage.setItem('sbarc-intro','1')}catch(e){}if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ let o={};try{o=smData(true)}catch(e){}const all=o.all??0;const d=document.createElement('div');d.id='wxintro';
+ d.innerHTML=`<div class="wxis"></div><img src="lg-co.png" alt="" class="wxil"><h1>SBARC</h1><p>AL KHAFJI · 104 VILLAS · 14 BUILDINGS</p><div class="wxin2"><b>0</b><small>%</small></div><span class="wxit">PROJECT PROGRESS · ${fmt(today()).toUpperCase()}</span>`;
+ document.body.appendChild(d);const b=d.querySelector('.wxin2 b'),t0=performance.now()+900;const st=t=>{const k=Math.max(0,Math.min(1,(t-t0)/1300)),e=1-Math.pow(1-k,3);b.textContent=Math.round(all*e);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st);
+ const end=()=>{d.classList.add('out');setTimeout(()=>d.remove(),800)};d.onclick=end;setTimeout(end,3600)}
+const wxIntroChk=()=>{try{if((S.rows||[]).length&&!document.body.classList.contains('locked')&&!$('#wxintro'))wxIntro()}catch(e){}};new MutationObserver(()=>setTimeout(wxIntroChk,250)).observe(document.body,{attributes:true,attributeFilter:['class']});
+render=(f=>function(){const r=f.apply(this,arguments);wxIntroChk();return r})(render);renderSummary=(f=>function(){const r=f.apply(this,arguments);wxIntroChk();try{wxLive()}catch(e){}return r})(renderSummary);
+
+/* ---------- 12 · QR on the TV screen ---------- */
+async function wxTvQr(){try{await qrLoad()}catch(e){return}const url=location.origin+location.pathname;let m;try{m=qrMods(url)}catch(e){return}const n=m.length;let p='';m.forEach((row,y)=>row.forEach((v,x)=>{if(v)p+=`M${x} ${y}h1v1h-1z`}));
+ let e=$('#wxtvqr');if(!e){e=document.createElement('div');e.id='wxtvqr';document.body.appendChild(e)}e.innerHTML=`<div class="wxq"><svg viewBox="-2 -2 ${n+4} ${n+4}" shape-rendering="crispEdges"><rect x="-2" y="-2" width="${n+4}" height="${n+4}" fill="#fff"/><path d="${p}" fill="#0b1d3d"/></svg></div><b>Scan to open<br>on your phone</b>`;e.hidden=false}
+tvOpen=(f=>function(){const r=f.apply(this,arguments);wxTvQr();return r})(tvOpen);
+tvClose=(f=>function(){const e=$('#wxtvqr');if(e)e.hidden=true;return f.apply(this,arguments)})(tvClose);
 /* ---------- 4 · One-page executive summary PDF ---------- */
 function wxExec(){if(!window.jspdf){toast('PDF engine still loading — try again');return}const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4',orientation:'landscape'}),W=297,H=210;
  let o={};try{o=smData(true)}catch(e){}const NV=[11,29,61],GD=[201,154,58],GL=[243,210,122],MU=[91,107,134],col=p=>p>=95?[16,185,129]:p>=85?[132,204,22]:p>=70?[201,154,58]:p>=50?[245,158,11]:[239,68,68];
@@ -7776,6 +7809,32 @@ html.wxlock{overflow:hidden}
 .wxfcc p{margin:1.2vh 0 0;font-size:1.2vw;color:#c3cee4;font-weight:700}
 .wxfbar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.08)}.wxfbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c99a3a,#f3d27a,#fff3c4);box-shadow:0 0 14px #f3d27a}
 .wxfskip{position:absolute;right:2.4vw;top:3vh;height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(243,210,122,.5);background:rgba(5,12,28,.7);color:#f3d27a;font-weight:800;font-size:15px;cursor:pointer}
+.wxtlb{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin-top:10px;padding:10px 14px;border-radius:16px;background:linear-gradient(135deg,rgba(19,47,94,.9),rgba(5,12,28,.9));border:1px solid rgba(243,210,122,.3)}
+.wxtlp{width:44px;height:44px;border-radius:50%;border:0;background:linear-gradient(135deg,#f3d27a,#c99a3a);color:#1a1205;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 0 18px -4px #f3d27a}
+.wxtlr{position:relative}.wxtlr input{width:100%;accent-color:#f3d27a;position:relative;z-index:2}
+.wxtlm{position:absolute;left:8px;right:8px;top:50%;height:0}.wxtlm i{position:absolute;top:6px;width:2px;height:8px;margin-left:-1px;background:rgba(243,210,122,.5);border-radius:2px}
+.wxtld{display:grid;text-align:right;min-width:110px}.wxtld b{color:#f3d27a;font-size:16px;font-weight:900}.wxtld span{color:#c3cee4;font-size:12px;font-weight:700}
+.sxmapw.wxpast{box-shadow:inset 0 0 0 2px rgba(243,210,122,.55),0 0 40px -10px rgba(243,210,122,.4)!important}
+#wxlive{display:inline-flex;align-items:center;gap:8px;margin-left:10px;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(16,185,129,.12);border:1px solid rgba(52,211,153,.45);color:#a7f3d0;white-space:nowrap}
+#wxlive i{width:9px;height:9px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:wxlp 1.8s infinite}
+#wxlive span{color:#c3cee4;font-weight:600;padding-left:8px;border-left:1px solid rgba(255,255,255,.2)}
+#wxlive.old{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.5);color:#fde68a}#wxlive.old i{background:#f59e0b;animation:none}
+@keyframes wxlp{0%{box-shadow:0 0 0 0 rgba(52,211,153,.7)}70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+#wxintro{position:fixed;inset:0;z-index:9900;display:grid;place-content:center;justify-items:center;text-align:center;background:radial-gradient(70% 60% at 50% 45%,#16346a,#071226 60%,#02060f);color:#fff;overflow:hidden;transition:opacity .8s,transform .8s;cursor:pointer}
+#wxintro.out{opacity:0;transform:scale(1.06)}
+.wxis{position:absolute;inset:-20%;background:linear-gradient(105deg,transparent 40%,rgba(243,210,122,.28) 50%,transparent 60%);transform:translateX(-80%);animation:wxsweep 2.2s .3s cubic-bezier(.4,0,.2,1) forwards}
+.wxil{width:110px;height:110px;border-radius:50%;box-shadow:0 0 0 3px rgba(243,210,122,.6),0 0 60px -6px #f3d27a;opacity:0;animation:wxpop .9s .1s cubic-bezier(.2,.9,.3,1.3) forwards}
+#wxintro h1{margin:22px 0 0;font-family:'Cinzel',serif;font-size:clamp(54px,9vw,120px);letter-spacing:.2em;line-height:1;background:linear-gradient(180deg,#fff,#f3d27a 65%,#c99a3a);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;animation:wxup .9s .35s forwards}
+#wxintro p{margin:10px 0 0;font-size:13px;letter-spacing:.4em;color:#9fb0cf;font-weight:700;opacity:0;animation:wxfade .8s .6s forwards}
+.wxin2{margin-top:26px;font-weight:900;opacity:0;animation:wxfade .6s .85s forwards;white-space:nowrap}.wxin2 b{font-size:clamp(60px,10vw,130px);font-variant-numeric:tabular-nums;text-shadow:0 0 40px rgba(243,210,122,.45)}.wxin2 small{font-size:clamp(24px,3vw,40px);color:#f3d27a}
+.wxit{font-size:12px;letter-spacing:.35em;color:#e0b95c;font-weight:800;opacity:0;animation:wxfade .6s 1.1s forwards}
+@keyframes wxsweep{to{transform:translateX(80%)}}
+@keyframes wxpop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+#wxtvqr{position:fixed;right:calc(2vw + 300px);top:14px;z-index:9600;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border-radius:18px;background:rgba(5,12,28,.85);border:1px solid rgba(243,210,122,.45);box-shadow:0 20px 40px -18px #000}
+#wxtvqr[hidden]{display:none}
+#wxtvqr .wxq{width:clamp(64px,5.6vw,96px);aspect-ratio:1;border-radius:10px;overflow:hidden}#wxtvqr svg{width:100%;height:100%;display:block}
+#wxtvqr b{font-size:clamp(11px,.9vw,15px);color:#f3d27a;text-align:left;line-height:1.25}
+@media(prefers-reduced-motion:reduce){#wxlive i{animation:none}}
 </style><script>
 /* ===================== ARABIC ===================== */
 (()=>{const D={
