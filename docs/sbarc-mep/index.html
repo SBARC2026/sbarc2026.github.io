@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var sm=Math.min(screen.width,screen.height)<900;if(sm&&localStorage.getItem('sbarc-view')!=='mobile'){document.querySelector('meta[name=viewport]').setAttribute('content','width=1280');document.documentElement.classList.add('pcview')}else if(sm){document.documentElement.classList.add('phview')}}catch(e){}})();</script>
 <title>SBARC</title>
 <meta name="theme-color" content="#0a1a33">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob: data: https://api.github.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'">
@@ -7439,6 +7440,9 @@ td.vdc{min-width:96px;cursor:pointer;text-align:center}td.vdc b{display:block;fo
 .vqc b{font-variant-numeric:tabular-nums;background:linear-gradient(135deg,#fff3c4,#f3d27a 45%,#c99a3a);-webkit-background-clip:text;background-clip:text;color:transparent!important;font-size:32px!important}
 @media(max-width:640px){.fxg{grid-template-columns:1fr 1fr}.fx{grid-template-columns:28px 1fr;min-height:60px}.fxi{width:28px;height:28px}.fxr{position:absolute;top:6px;right:6px;width:28px;height:28px}.fxr i{font-size:10px}.fxt b{white-space:normal;font-size:11.5px;padding-right:22px}.fxck{top:auto;bottom:6px}}
 @media(prefers-reduced-motion:reduce){.fx,.fx::after,.fxck{transition:none}.fx.on::before{animation:none}}
+#viewtg{position:fixed;left:14px;bottom:14px;z-index:9000;padding:9px 14px;border-radius:999px;border:1px solid rgba(243,210,122,.6);background:rgba(11,29,61,.92);color:#f3d27a;font:800 13px system-ui,sans-serif;box-shadow:0 8px 20px -8px rgba(0,0,0,.6);cursor:pointer}
+html.pcview #viewtg{font-size:22px;padding:14px 22px;left:auto;right:20px;bottom:20px}
+html.phview #viewtg{bottom:96px}
 </style><script>
 /* ===================== ARABIC ===================== */
 (()=>{const D={
@@ -7481,5 +7485,7 @@ td.vdc{min-width:96px;cursor:pointer;text-align:center}td.vdc b{display:block;fo
  try{if(localStorage.getItem('sbarc-lang')==='ar')setLang(true)}catch(e){}})();
 </script>
 <script>(()=>{const b=document.getElementById('lpeye'),p=document.getElementById('lp');if(b&&p)b.addEventListener('click',()=>{const on=p.type==='password';p.type=on?'text':'password';b.classList.toggle('on',on);b.setAttribute('aria-label',on?'Hide password':'Show password')})})();</script>
+<button type="button" id="viewtg" aria-label="Switch phone / PC view"></button>
+<script>(function(){var b=document.getElementById('viewtg'),h=document.documentElement;if(!h.classList.contains('pcview')&&!h.classList.contains('phview')){b.remove();return}b.textContent=h.classList.contains('pcview')?'📱 Phone view':'🖥 PC view';b.addEventListener('click',function(){try{localStorage.setItem('sbarc-view',h.classList.contains('pcview')?'mobile':'pc')}catch(e){}location.reload()})})();</script>
 </body>
 </html>
