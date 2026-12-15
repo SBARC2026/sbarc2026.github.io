@@ -6718,7 +6718,7 @@ function vDoors(v){const k=JSON.stringify(S.dr||{}).length;if(!VDC||VDCK!==k){VD
 function vDoorCell(r,t){const d=vDoors(r.v),o=d&&d[t];if(!o||!o.req)return'<td class="vdc na"><span>—</span></td>';const st=o.fn===o.req?'fit':o.ms===0?'del':o.ms===o.req?'mis':'par';const lab=st==='fit'?'Fitted':st==='del'?'Delivered':st==='mis'?'Missing':'Partial';
  return`<td class="vdc ${st}" data-vdg="${esc(r.v)}" title="${esc(r.v)} · ${t==='sl'?'Sliding doors':'Bullet-proof door'}: ${o.fn} fitted · ${o.dl} delivered · ${o.ms} missing of ${o.req}${o.shd?' · '+o.shd:''}"><b>${lab}</b><small>${o.fn+o.dl}/${o.req}${o.ms?` · ${o.ms} missing`:''}</small></td>`}
 const VQF=[['mep','MEP not finished',r=>ovr(r)<100],['fin50','Finishing below 50%',r=>(aov(r)??0)<50],['near','90%+ almost done',r=>tot(r)>=90&&tot(r)<100],['done','Complete',r=>tot(r)>=100],['hold','On hold',r=>status(r)==='blocked'],['ac','Ready for AC control',r=>ready(r)&&status(r)!=='done'],['dm','Doors missing',r=>{const d=vDoors(r.v);return d&&d.ms>0}],['slm','Sliding doors missing',r=>{const d=vDoors(r.v);return d&&d.sl.ms>0}],['brm','Bullet-proof door missing',r=>{const d=vDoors(r.v);return d&&d.br.ms>0}],['oi','Has open items',r=>(r.oi||0)>0]];
-const VQG=[['Progress',['fin50','near','done']],['Status',['hold','ac']]];
+const VQG=[['Progress',['fin50','near']],['Status',['hold','ac']]];
 const MISSK=[['dm','Doors missing','Any door still to install'],['slm','Sliding doors','Sliding door not installed'],['brm','Bullet-proof door','Bullet-proof door not installed'],['mep','MEP not finished','MEP below 100%'],['oi','Open items','Snags still open']];
 let VQM=false;
 VQF.push(['anym','Anything missing',r=>MISSK.some(([k])=>{const f=VQF.find(x=>x[0]===k);return f&&f[2](r)})]);
@@ -6763,7 +6763,7 @@ function bqBar(){const host=$('#bldbody');if(!host)return;let b=$('#bqbar');if(!
 render=(f=>function(){VDC=null;const r=f.apply(this,arguments);try{vqBar()}catch(e){console.error(e)}return r})(render);
 renderBld=(f=>function(){const r=f.apply(this,arguments);try{bqBar();const tb=document.querySelector('#bldbody table.bmt');if(tb)[...tb.tBodies[0].rows].forEach(tr=>{const b=tr.querySelector('[data-be]');const x=b?(S.bld||[])[+b.dataset.be]:null;if(x&&!bqOk(x))tr.style.display='none'});document.querySelectorAll('#bldview button.arc-c[data-be],#bldview .bcard[data-be]').forEach(el=>{const i=el.dataset.be;const x=(S.bld||[])[+i];if(x&&!bqOk(x))el.style.display='none'})}catch(e){console.error(e)}return r})(renderBld);
 /* migrate saved hidden-column indexes for the 2 new door columns (once) */
-(()=>{try{VQ.f=VQ.f.filter(k=>k!=='late');if(F.s==='late')F.s=''}catch(e){}})();
+(()=>{try{VQ.f=VQ.f.filter(k=>k!=='late'&&k!=='done');if(F.s==='late')F.s=''}catch(e){}})();
 (()=>{try{if(localStorage.getItem('sbarc-tblc-v144'))return;const c=TBLC.v;if(c&&c.h&&c.h.length){const ths=[...document.querySelectorAll('#mepwrap thead th')].map(t=>t.textContent.trim());const p=ths.indexOf('Sliding doors');if(p>0){c.h=c.h.map(i=>i>=p?i+2:i);tblSave()}}localStorage.setItem('sbarc-tblc-v144','1')}catch(e){}})();
 
 /* b145: C/D closure plan — daily inspection schedule (Sat–Thu, 07:00–18:00, 5 inspectors, 20 min each) */
