@@ -2725,7 +2725,7 @@ const stats=rows=>{const n=rows.length||1;const a=ACTS.map((_,k)=>{const q=rows.
  return{a,d,o:rows.length?Math.round(rows.reduce((s,r)=>s+ovr(r),0)/rows.length):0,ready:rows.filter(r=>ready(r)&&status(r)!=='done').length,hold:rows.filter(r=>status(r)==='blocked').length,none:rows.filter(r=>status(r)==='none').length,done:rows.filter(r=>status(r)==='done').length}};
 const CC={'05-1':'#34C38F','05-2':'#4F8CFF','05-3':'#A47CFF','05-4':'#FF7B5C','05-5':'#2EC4D6','05-6':'#F2689A','05-7':'#F4B740','05-8':'#E5484D','05-9':'#9BCB4C','05-10':'#D46CE3'};
 const ccol=c=>CC[c]||'#E0B95C';
-const crank=c=>{const m=String(c).match(/05-0?(\d+)/);const n=m?+m[1]:99;return n===1||n===7?0:n===8?1:n===4?2:2+n};
+const crank=c=>{const m=String(c).match(/05-0?(\d+)/);const n=m?+m[1]:99,o=[9,10,6,5,1,7,8,4,2,3].indexOf(n);return o<0?50+n:o};
 const shown=()=>S.rows.map((r,i)=>({r,i})).sort((x,y)=>crank(x.r.c)-crank(y.r.c)||x.i-y.i).filter(({r})=>(!F.q||r.v.toLowerCase().includes(F.q))&&(!F.cs.length||F.cs.includes(r.c))&&(!F.z||r.z===F.z)&&(!F.sub||(r.u||[]).includes(F.sub))&&(!F.s||(F.s==='late'?late(r):F.s==='ready'?ready(r)&&status(r)!=='done':status(r)===F.s)));
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
 const cls=x=>x<0?'na':x>=100?'done':x>0?'part':'zero';
