@@ -6372,6 +6372,48 @@ document.addEventListener('click',e=>{if(!e.target.closest||!document.body.class
 {const _dt2=dkTitle;dkTitle=function(d,...a){_dt2(d,...a);prSkipWrap(d);const t=a[1];if(t&&prHidden(t))(d.__skip=d.__skip||new Set).add(d.getNumberOfPages())}}
 function prSkipWrap(d){if(d.__skw)return;d.__skw=1;const o=d.output.bind(d);d.output=function(...a){if(d.__skip&&d.__skip.size&&d.__skip.size<d.getNumberOfPages()){[...d.__skip].sort((x,y)=>y-x).forEach(n=>{try{d.deletePage(n)}catch(e){}});d.__skip=null}return o(...a)}}
 
+/* ===== b124: PDF downloads for consultant tracking (late replies, filtered register, single evidence sheet) ===== */
+async function ctPdf({title,kick,sub,kpis,cols,rows,file,landscape=true,note}){await khLoad();const {jsPDF}=window.jspdf||{};if(!jsPDF){toast('PDF engine not loaded');return}
+ const d=new jsPDF({unit:'mm',format:'a4',orientation:landscape?'landscape':'portrait'}),PW=landscape?297:210,PH=landscape?210:297,nv=[11,29,61],gd=[201,154,58];let y=0,pg=1;
+ const head=()=>{d.setFillColor(...nv);d.rect(0,0,PW,24,'F');d.setFillColor(...gd);d.rect(0,24,PW,1,'F');if(KHLOGO){d.setFillColor(255,255,255);d.roundedRect(PW-30,3,18,18,2,2,'F');d.addImage(KHLOGO,'PNG',PW-28.5,3.6,15,15*KHR)}d.setTextColor(243,210,122);d.setFont('helvetica','bold');d.setFontSize(8);d.text('SBARC · AL KHAFJI · '+kick,14,10);d.setTextColor(255,255,255);d.setFontSize(14);d.text(title,14,18);y=32};
+ const foot=()=>{d.setFontSize(7.5);d.setTextColor(120,130,150);d.setFont('helvetica','normal');d.text(`Mohammed Abdulmohsin Al-Kharafi & Sons · Source: Oracle Aconex workflow records · generated ${fmt(today())} · page ${pg}`,14,PH-7)};
+ head();if(sub){d.setTextColor(71,85,105);d.setFont('helvetica','normal');d.setFontSize(9.5);d.text(d.splitTextToSize(sub,PW-28),14,y);y+=8}
+ if(kpis&&kpis.length){const w=(PW-28-(kpis.length-1)*4)/kpis.length;kpis.forEach((k,i)=>{const x=14+i*(w+4);d.setFillColor(247,243,230);d.setDrawColor(...gd);d.roundedRect(x,y,w,18,2.5,2.5,'FD');d.setTextColor(...(k[2]||nv));d.setFont('helvetica','bold');d.setFontSize(15);d.text(String(k[0]),x+4,y+9);d.setFont('helvetica','normal');d.setFontSize(7.8);d.setTextColor(90,100,120);d.text(k[1],x+4,y+14.5)});y+=25}
+ const TW=PW-28,tot=cols.reduce((a,c)=>a+c.w,0),cx=[];let acc=14;cols.forEach(c=>{cx.push(acc);acc+=c.w/tot*TW});
+ const th=()=>{d.setFillColor(...nv);d.rect(14,y-4.2,TW,6.2,'F');d.setTextColor(255,255,255);d.setFont('helvetica','bold');d.setFontSize(7.8);cols.forEach((c,i)=>d.text(c.h,cx[i]+1.5,y));y+=7;d.setFont('helvetica','normal')};
+ if(rows.length)th();d.setFontSize(7.8);
+ rows.forEach((r,ri)=>{const cells=cols.map((c,i)=>d.splitTextToSize(String(r[i]??''),c.w/tot*TW-3).slice(0,c.lines||3));const h=Math.max(...cells.map(x=>x.length))*3.4+2.4;if(y+h>PH-14){foot();d.addPage();pg++;head();d.setFontSize(7.8);th()}
+  if(ri%2){d.setFillColor(248,250,252);d.rect(14,y-3,TW,h,'F')}cells.forEach((t,i)=>{const c=cols[i];d.setTextColor(...(c.col?c.col(r):[30,41,59]));d.setFont('helvetica',c.b?'bold':'normal');d.text(t,cx[i]+1.5,y)});y+=h;d.setDrawColor(230,233,240);d.line(14,y-3,14+TW,y-3)});
+ if(!rows.length){d.setTextColor(100,116,139);d.text('No items.',14,y)}if(note){if(y+10>PH-14){foot();d.addPage();pg++;head()}d.setFontSize(8);d.setTextColor(100,116,139);d.setFont('helvetica','italic');d.text(d.splitTextToSize(note,TW),14,y+4)}
+ foot();fileDl(d.output('blob'),file)}
+const RED=[185,28,28],AMB=[180,83,9];
+function lrPdfMake(ty){const D=S.lr,L=(D&&D.L||[]).filter(x=>!ty||x[1]===ty).map(x=>({x,d:lrDays(x)})).filter(o=>LRF.only==='late'?o.d>0:true).sort((a,b)=>(b.d??-999)-(a.d??-999)),late=L.filter(o=>o.d>0),nm=ty==='sd'?'shop drawings':ty==='wir'?'WIRs':'shop drawings and WIRs';
+ return ctPdf({kick:'LATE CONSULTANT REPLIES',title:`Awaiting the Consultant's reply — ${nm}`,sub:`Aconex workflows waiting on Omrania${D?` · synced ${fmt(D.at.slice(0,10))}`:''} · ${LRF.only==='late'?'overdue items only':'all items waiting'}`,
+  kpis:[[L.length,'items listed'],[late.length,'overdue',RED],[late.length?Math.round(late.reduce((a,o)=>a+o.d,0)/late.length):0,'average days late',AMB],[late.length?Math.max(...late.map(o=>o.d)):0,'longest (days)',RED]],
+  cols:[{h:'Type',w:9},{h:'Document',w:34,b:1},{h:'Rev',w:6},{h:'Title',w:62},{h:'With',w:34},{h:'Received',w:15},{h:'Due',w:15},{h:'Days late',w:12,b:1,col:r=>r[7]>0?RED:[16,120,90]}],
+  rows:L.map(({x,d})=>[x[1]==='sd'?'SD':'WIR',x[0],x[2],vrT(x[3]||''),x[4],x[5]?fmtS(x[5]):'',x[6]?fmtS(x[6]):'',d==null?'':d>0?d:d===0?'due today':-d+' left']),
+  file:`SBARC-awaiting-consultant-${ty||'all'}-${today()}.pdf`})}
+function dlRegPdf(){const F=dlFilt(dlRecs()).sort(DLF.sort==='date'?(a,b)=>(b.inD||'')<(a.inD||'')?-1:1:(a,b)=>b.late-a.late),s=dlStats(F),lim=2500,R=F.slice(0,lim);
+ const fl=[DLF.ty?(DLF.ty==='sd'?'Shop drawings':'WIRs'):'WIRs and shop drawings',{late:'late only',pend:'open & overdue',ontime:'on time',all:'all reviews'}[DLF.st],DLF.di?(DIN[DLF.di]||DLF.di):'',DLF.from?'from '+fmt(DLF.from):'',DLF.to?'to '+fmt(DLF.to):'',DLF.q?`search "${DLF.q}"`:''].filter(Boolean).join(' · ');
+ return ctPdf({kick:'CONSULTANT REVIEW DELAYS',title:'Evidence register',sub:`Filter: ${fl}`,kpis:[[nfx(s.n),'reviews in this list'],[nfx(s.late),'returned late',RED],[s.avg.toFixed(1),'average days late',AMB],[nfx(s.days),'days of delay (per document)',RED],[s.max,'longest (days)',RED]],
+  cols:[{h:'Type',w:8},{h:'Document',w:30,b:1},{h:'Rev',w:6},{h:'Title',w:52},{h:'Received',w:14},{h:'Due',w:14},{h:'Returned',w:14},{h:'Late',w:9,b:1,col:r=>+r[7]>0?RED:[16,120,90]},{h:'Code',w:7},{h:'Consultant comment',w:46}],
+  rows:R.map(x=>[x.ty==='sd'?'SD':'WIR',x.no.replace('7117-SBARC-',''),x.rev,vrT(x.t),x.inD?fmtS(x.inD):'',x.due?fmtS(x.due):'',x.ret?fmtS(x.ret):'open',x.late,x.oc||'',x.cm||'']),
+  note:F.length>lim?`The first ${lim} of ${nfx(F.length)} reviews are shown — use the CSV export for the full list.`:'Delay = days between the due date set by the Aconex workflow and the date the Consultant returned the review (or today if still open).',file:`SBARC-consultant-register-${today()}.pdf`})}
+function dlOnePdf(i){const x=dlRecs()[i];if(!x)return;return ctPdf({landscape:false,kick:'CONSULTANT REVIEW DELAY · EVIDENCE SHEET',title:x.no+' · rev '+x.rev,sub:`${x.ty==='sd'?'Shop drawing':'WIR'} · ${DIN[x.di]||x.di||''} · ${vrT(x.t)}`,
+  kpis:[[x.inD?fmtS(x.inD):'—','received by Consultant'],[x.due?fmtS(x.due):'—','due (workflow)'],[x.ret?fmtS(x.ret):'open','returned'],[x.late>0?x.late+' d':'on time','delay',x.late>0?RED:[16,120,90]]],
+  cols:[{h:'Step at the Consultant',w:38,b:1},{h:'Assigned to',w:40},{h:'In',w:18},{h:'Due',w:18},{h:'Done',w:18},{h:'Late',w:14,b:1,col:r=>String(r[5]).startsWith('+')?RED:[16,120,90]}],
+  rows:(x.steps||[]).map(s=>{const l=s[3]?dDays(s[3],s[4]||today()):0;return[DLSTEP[s[0]]||s[0],s[1]||'',s[2]?fmtS(s[2]):'',s[3]?fmtS(s[3]):'',s[4]?fmtS(s[4]):(s[5]||'open'),l>0?'+'+l+' d':'on time']}),
+  note:(x.cm?'Consultant comment: '+x.cm+'\n\n':'')+`Code ${x.oc||'—'} · ${x.allow!=null?x.allow+' days allowed by the workflow':''}${x.turn!=null?' · '+x.turn+' days taken':''}. Source: Aconex workflow history.`,file:`SBARC-evidence-${x.no.replace('7117-SBARC-','')}-rev${x.rev}.pdf`})}
+/* buttons */
+{const _lh=lrHtml;lrHtml=function(){return _lh().replace('<div class="lrtop"><div>','<div class="lrtop"><div>').replace(/(<\/div>)(<div class="lrg">)/,`<button type="button" class="drbtn lrpdfall" data-lrpdf="">⬇ PDF</button>$1$2`)}}
+{const _ls=lrSec;lrSec=function(ty){return _ls(ty).replace(`<div class="lract">`,`<div class="lract"><button type="button" class="drbtn" data-lrpdf="${ty}">⬇ PDF</button>`)}}
+{const _rd3=renderDelays;renderDelays=function(){_rd3();const h=document.querySelector('#dlview .dlrh h3');if(h&&!document.querySelector('#dlview [data-dlrpdf]'))h.insertAdjacentHTML('afterend','<button type="button" class="drbtn dlrpdf" data-dlrpdf="1">⬇ PDF of this list</button>')};window.renderDelays=renderDelays}
+{const _do=dlOpen;dlOpen=function(i){_do(i);const m=document.querySelector('#ctm .mact');if(m&&!m.querySelector('[data-dl1pdf]'))m.insertAdjacentHTML('afterbegin',`<button type="button" class="drbtn" data-dl1pdf="${i}">⬇ Evidence PDF</button>`)}}
+document.addEventListener('click',e=>{if(!e.target.closest)return;let t;const go=(f,m)=>{toast(m||'Building the PDF…');Promise.resolve().then(f).catch(x=>{console.error(x);toast('PDF failed')})};
+ if(t=e.target.closest('[data-lrpdf]')){e.stopPropagation();const ty=t.dataset.lrpdf;go(()=>lrPdfMake(ty));return}
+ if(e.target.closest('[data-dlrpdf]')){go(dlRegPdf);return}
+ if(t=e.target.closest('[data-dl1pdf]')){e.stopPropagation();const i=+t.dataset.dl1pdf;go(()=>dlOnePdf(i))}},true);
+
 /* init */
 if(!Object.keys(S.hist).length){const st=stats(S.rows);S.hist['2026-11-29']={o:st.o,a:st.a.map(Math.round),r:st.ready};if(!S.saved)S.saved='2026-11-29'}
 $('#date').value=today();
@@ -6887,6 +6929,8 @@ body.clientv [data-vt="y"],body.clientv #dlview{display:none!important}
 .povd{height:40px!important;width:auto!important;padding:0 16px;border-radius:12px;border:1px solid rgba(224,185,92,.55)!important;background:rgba(224,185,92,.12)!important;color:#f3d27a!important;font-weight:800;font-size:14px!important}.povd.on{background:linear-gradient(135deg,#f3d27a,#c99a3a)!important;color:#1a1205!important}
 .povg.ed button{border-color:rgba(52,211,153,.6)}.povg.ed button.off{opacity:.45;border-color:rgba(255,255,255,.1);filter:grayscale(.8)}.povg.ed button.off b{text-decoration:line-through}
 .povs{position:absolute;left:12px;top:10px;font-style:normal;font-size:11px;font-weight:900;letter-spacing:1px;padding:3px 9px;border-radius:999px;background:#10b981;color:#04291c}.povg.ed button.off .povs{background:#64748b;color:#fff}
+/* b124 */
+.lract{display:flex;gap:8px}.lrtop .lrpdfall{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(224,185,92,.5)}.dlrpdf{margin-left:8px}.dlrh{gap:10px}
 </style><script>
 /* ===================== ARABIC ===================== */
 (()=>{const D={
