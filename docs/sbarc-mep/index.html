@@ -2131,7 +2131,7 @@ table.bmt.ptbl[data-z="s"]{font-size:11.5px}table.bmt.ptbl[data-z="s"] td,table.
    <ul id="ulist"></ul>
    <div class="row2"><label>Username<input id="nu" autocapitalize="none" spellcheck="false"></label><label>Password<input id="np" type="password" autocomplete="new-password"></label></div>
    <label>Access<select id="nr"><option value="editor">Can edit</option><option value="viewer">View only</option><option value="admin">Admin (can manage users)</option></select></label>
-   <label>Edits allowed<select id="nsc"><option value="">Everything (general editor)</option><option value="cl">Cluster engineer — finishing of chosen clusters only</option><option value="mep">MEP team (Oriental) — MEP of all villas and buildings only</option><option value="client">Client / consultant — read only, progress only</option></select></label><div id="nclw" class="sccl" hidden></div>
+   <label>Edits allowed<select id="nsc"><option value="">Everything (general editor)</option><option value="cl">Cluster engineer — finishing of chosen clusters only</option><option value="mep">MEP team (Oriental) — MEP of all villas and buildings only</option><option value="client">Client / consultant — read only, progress only</option><option value="cons">Consultant — Code C/D, inspection plan and submittals only</option></select></label><div id="nclw" class="sccl" hidden></div>
    <button type="button" class="ghost" id="addbtn">+ Add user</button>
    <p style="margin:0;color:var(--mut);font-size:13px">New editors and admins are asked to change their password the first time they sign in. View-only users keep the password you give them.</p>
   </div>
@@ -4885,7 +4885,7 @@ render=(f=>function(){const r=f.apply(this,arguments);try{tblVillas()}catch(e){c
 renderBld=(f=>function(){const r=f.apply(this,arguments);try{tblBld()}catch(e){console.error(e)}return r})(renderBld);
 
 /* Access scopes: cluster engineers edit only their clusters (finishing); the MEP team (Oriental) edits only MEP */
-const scLabel=sc=>!sc?'Everything':sc.t==='client'?'Client view (read only)':sc.t==='cl'?'Finishing of cluster '+(sc.cl||[]).join(', '):sc.t==='mep'?'MEP only (villas & buildings)':'Everything';
+const scLabel=sc=>!sc?'Everything':sc.t==='client'?'Client view (read only)':sc.t==='cons'?'Consultant view (C/D, submittals)':sc.t==='cl'?'Finishing of cluster '+(sc.cl||[]).join(', '):sc.t==='mep'?'MEP only (villas & buildings)':'Everything';
 const SCP=()=>SES&&SES.role==='editor'&&SES.sc?SES.sc:null;
 const allClusters=()=>[...new Set((S.rows||[]).map(r=>r.c))].sort((a,b)=>crank(a)-crank(b)||String(a).localeCompare(b,undefined,{numeric:true}));
 function canEdit(r,part){const sc=SCP();if(!sc)return true;if(sc.t==='mep')return part==='mep';if(sc.t==='cl')return part!=='mep'&&!!r&&(sc.cl||[]).includes(r.c);return true}
@@ -4915,7 +4915,7 @@ function sclBoxes(host,sel){host.innerHTML=allClusters().map(c=>`<label><input t
 document.addEventListener('change',e=>{if(e.target.id==='nsc'){const w=$('#nclw');w.hidden=e.target.value!=='cl';if(!w.hidden&&!w.children.length)sclBoxes(w,[])}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-scu]');if(!b)return;const u=b.dataset.scu,x=FILE.users.find(y=>y.u===u);if(!x)return;
  let d=$('#scm');if(!d){d=document.createElement('div');d.id='scm';d.className='qedm';document.body.appendChild(d)}const sc=x.sc||{};
- d.innerHTML=`<div class="qedb"><div class="qedh"><b>Access for ${esc(u)}</b><button type="button" class="qedx">✕</button></div><label>Edits allowed<select id="scsel"><option value=""${!sc.t?' selected':''}>Everything (general editor)</option><option value="cl"${sc.t==='cl'?' selected':''}>Cluster engineer — finishing of chosen clusters</option><option value="mep"${sc.t==='mep'?' selected':''}>MEP team (Oriental) — MEP only</option><option value="client"${sc.t==='client'?' selected':''}>Client / consultant — read only, progress only</option></select></label><div id="sccl" class="sccl"${sc.t==='cl'?'':' hidden'}></div><div class="qedf"><button type="button" class="drbtn qedx">Cancel</button><button type="button" class="drbtn pri" id="scok">Save access</button></div></div>`;
+ d.innerHTML=`<div class="qedb"><div class="qedh"><b>Access for ${esc(u)}</b><button type="button" class="qedx">✕</button></div><label>Edits allowed<select id="scsel"><option value=""${!sc.t?' selected':''}>Everything (general editor)</option><option value="cl"${sc.t==='cl'?' selected':''}>Cluster engineer — finishing of chosen clusters</option><option value="mep"${sc.t==='mep'?' selected':''}>MEP team (Oriental) — MEP only</option><option value="client"${sc.t==='client'?' selected':''}>Client / consultant — read only, progress only</option><option value="cons"${sc.t==='cons'?' selected':''}>Consultant — Code C/D, inspection plan and submittals only</option></select></label><div id="sccl" class="sccl"${sc.t==='cl'?'':' hidden'}></div><div class="qedf"><button type="button" class="drbtn qedx">Cancel</button><button type="button" class="drbtn pri" id="scok">Save access</button></div></div>`;
  sclBoxes($('#sccl'),sc.cl);d.classList.add('on');$('#scsel').onchange=ev=>{$('#sccl').hidden=ev.target.value!=='cl'};
  d.onclick=async ev=>{if(ev.target===d||ev.target.closest('.qedx')){d.classList.remove('on');return}if(ev.target.closest('#scok')){const t=$('#scsel').value,cl=[...d.querySelectorAll('#sccl input:checked')].map(i=>i.value);if(t==='cl'&&!cl.length){toast('Pick at least one cluster.');return}
   try{const nf={...FILE,users:FILE.users.map(y=>{if(y.u!==u)return y;const z={...y};if(t)z.sc=t==='cl'?{t:'cl',cl}:t==='client'?{t:'client'}:{t:'mep'};else delete z.sc;if(t==='client')z.role='viewer';return z})};await putFile(nf,`Access for ${u}`);d.classList.remove('on');toast(`Access updated for ${u}`);openAcc(false)}catch(er){toast(why(er))}}}});
@@ -7088,6 +7088,31 @@ try{if(localStorage.getItem('sbarc-sbmini')==='1')document.body.classList.add('s
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#sbmini')){const on=document.body.classList.toggle('sbmini');try{localStorage.setItem('sbarc-sbmini',on?'1':'0')}catch(x){}}});
 {const vt=document.querySelector('.vtabs .vt[data-vt="d"]');if(vt)vt.style.display='none';try{if(sessionStorage.getItem('sbarc-vt')==='d')sessionStorage.setItem('sbarc-vt','v')}catch(e){}}
 
+
+/* ===== b160 · Summary: one Presentations & reports menu ===== */
+function sxGroup(){const a=document.querySelector('#sumbody .sxact');if(!a||a.dataset.grp)return;const q=sel=>a.querySelector(sel);
+ const G=[['Reports',[['[data-mpopen]','One-page daily report'],['[data-mrpdf]','Month in review'],['[data-wx="exec"]','One landscape page for management']]],['Present',[['[data-deck]','Slides for the meeting'],['[data-wxspot]','One villa, full screen'],['[data-wx="ba"]','Compare two dates on the map']]],['Share',[['[data-wasend]','Text summary for WhatsApp'],['#smshare','Image for WhatsApp'],['[data-consprev]','See the app as the consultant does']]]];
+ if(SES&&!SES.sc&&!q('[data-consprev]'))a.insertAdjacentHTML('beforeend','<button type="button" class="sxb" data-consprev="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Consultant view</button>');const tv=q('[data-tvopen]');const box=document.createElement('div');box.className='sxm';
+ box.innerHTML=`<button type="button" class="sxmb" aria-expanded="false"><span class="sxmi"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H4zM8 20h8M12 16v4"/></svg></span><span class="sxml"><b>Presentations &amp; reports</b><small>PDFs · slides · spotlight · sharing</small></span><span class="sxmc">▾</span></button><div class="sxmp" role="menu"></div>`;
+ const p=box.querySelector('.sxmp');
+ G.forEach(([h,L])=>{const g=document.createElement('div');g.className='sxmg';g.innerHTML=`<span class="sxmh">${h}</span>`;L.forEach(([sel,d])=>{const b=q(sel);if(!b)return;b.classList.add('sxmit');const sm=document.createElement('small');sm.textContent=d;b.appendChild(sm);g.appendChild(b)});if(g.children.length>1)p.appendChild(g)});
+ a.prepend(box);if(tv){tv.classList.add('sxtv');a.prepend(tv)}[...a.children].forEach(c=>{if(c!==box&&c!==tv)p.appendChild(c)});a.dataset.grp=1}
+renderSummary=(f=>function(){const r=f.apply(this,arguments);try{sxGroup()}catch(e){console.error(e)}return r})(renderSummary);
+document.addEventListener('click',e=>{if(!e.target.closest)return;const m=document.querySelector('#sumbody .sxm');if(!m)return;if(e.target.closest('.sxmb')){const on=m.classList.toggle('open');const b=m.querySelector('.sxmb'),p=m.querySelector('.sxmp');b.setAttribute('aria-expanded',on);if(on){const r=b.getBoundingClientRect(),w=Math.min(640,innerWidth*.92);p.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';const below=innerHeight-r.bottom;p.style.top=(below>360?r.bottom+10:Math.max(8,r.top-10-p.offsetHeight))+'px'}return}if(e.target.closest('[data-consprev]')){m.classList.remove('open');consPreview();return}if(e.target.closest('.sxmit')||!e.target.closest('.sxm'))m.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=document.querySelector('#sumbody .sxm.open');if(m)m.classList.remove('open')}});addEventListener('scroll',()=>{const m=document.querySelector('#sumbody .sxm.open');if(m)m.classList.remove('open')},{passive:true});
+
+
+/* ===== b160 · consultant view ===== */
+const CONSOK=['cd','cable','elv','ele'];
+const isCons=()=>{try{if(SES&&SES.sc&&SES.sc.t==='cons')return true;return sessionStorage.getItem('sbarc-consprev')==='1'}catch(e){return false}};
+function consApply(){const on=isCons(),was=document.body.classList.contains('consv');document.body.classList.toggle('consv',on);
+ let bn=$('#consbn');if(on&&!(SES&&SES.sc&&SES.sc.t==='cons')){if(!bn){bn=document.createElement('div');bn.id='consbn';bn.innerHTML='<span>👁 Preview · this is what the consultant sees</span><button type="button" id="consx">Exit preview</button>';document.body.appendChild(bn)}}else if(bn)bn.remove();
+ if(on){if(!CONSOK.includes(RQV)){RQV='cd'}const cur=document.querySelector('.vtabs .vt[aria-selected="true"]');if(!cur||!['r','w'].includes(cur.dataset.vt)){const b=document.querySelector('.vtabs [data-vt="r"]');if(b)b.click()}}
+ else if(was){const b=document.querySelector('.vtabs [data-vt="s"]');if(b)b.click()}}
+render=(f=>function(){const r=f.apply(this,arguments);try{consApply()}catch(e){}return r})(render);
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#consx')){try{sessionStorage.removeItem('sbarc-consprev')}catch(x){}consApply();render()}});
+function consPreview(){try{sessionStorage.setItem('sbarc-consprev','1')}catch(e){}consApply();render();toast('Consultant view preview — press “Exit preview” to return')}
+
 /* init */
 if(!Object.keys(S.hist).length){const st=stats(S.rows);S.hist['2026-11-29']={o:st.o,a:st.a.map(Math.round),r:st.ready};if(!S.saved)S.saved='2026-11-29'}
 $('#date').value=today();
@@ -7950,6 +7975,49 @@ html.wxlock{overflow:hidden}
 }
 @media(max-width:1099px){#sbmini{display:none}}
 #sb .sbh{display:none}
+#sumbody .sxact{position:relative;z-index:6;align-items:stretch}
+.sxm{position:relative}
+.sxmb{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;height:100%;min-height:56px;padding:8px 16px 8px 10px;border-radius:16px;border:0;cursor:pointer;color:#1a1205;text-align:left;font:inherit;background:linear-gradient(135deg,#f7e3a6,#e0b95c 55%,#c49a3f);box-shadow:0 14px 30px -14px rgba(224,185,92,.9),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .25s cubic-bezier(.2,.9,.3,1.3)}
+.sxmb::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:mxsh 4.5s ease-in-out infinite}
+.sxmb:hover{transform:translateY(-2px)}
+.sxmi{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#0b1d3d;color:#f3d27a}.sxmi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sxml{display:grid}.sxml b{font-size:15px;font-weight:900}.sxml small{font-size:11px;font-weight:700;opacity:.75}
+.sxmc{font-size:14px;transition:transform .3s}.sxm.open .sxmc{transform:rotate(180deg)}
+.sxmp{position:fixed;top:0;left:0;z-index:9000;width:min(640px,92vw);display:grid;grid-template-columns:repeat(3,1fr);gap:6px 12px;padding:14px;border-radius:20px;background:linear-gradient(165deg,rgba(18,36,72,.98),rgba(8,18,40,.98));backdrop-filter:blur(14px);border:1px solid rgba(243,210,122,.35);box-shadow:0 30px 60px -20px rgba(0,0,0,.8);opacity:0;transform:translateY(-8px) scale(.98);transform-origin:top left;pointer-events:none;transition:opacity .2s,transform .28s cubic-bezier(.2,.9,.3,1.2)}
+.sxm.open .sxmp{opacity:1;transform:none;pointer-events:auto}
+.sxmg{display:grid;gap:6px;align-content:start}.sxmh{font-size:10.5px;letter-spacing:2px;font-weight:900;color:#f3d27a;padding:2px 4px 4px;border-bottom:1px solid rgba(243,210,122,.25);margin-bottom:2px}
+.sxmp .sxmit{display:grid!important;grid-template-columns:22px 1fr;column-gap:10px;align-items:center;width:100%;height:auto!important;min-height:0!important;padding:10px 10px!important;border-radius:12px!important;border:1px solid transparent!important;background:transparent!important;color:#fff!important;text-align:left;font-size:13.5px!important;font-weight:800!important;box-shadow:none!important;transition:background .2s,border-color .2s,transform .2s!important}
+.sxmp .sxmit::after{display:none}
+.sxmp .sxmit svg{grid-row:span 2;width:20px;height:20px;color:#f3d27a}
+.sxmp .sxmit small{grid-column:2;font-size:11px;font-weight:600;color:#9fb0cf;margin-top:1px}
+.sxmp .sxmit:hover{background:rgba(243,210,122,.12)!important;border-color:rgba(243,210,122,.45)!important;transform:translateX(3px)}
+.sxtv{min-height:56px}
+@media(max-width:700px){.sxmp{grid-template-columns:1fr}}
+body.consv .vtabs .vt:not([data-vt="r"]):not([data-vt="w"]),body.consv .sbi:not([data-sbt="r"]):not([data-sbt="w"]){display:none!important}
+body.consv #sumview,body.consv #vilview,body.consv #bldview,body.consv #extview,body.consv #qview,body.consv #mtview,body.consv #ctview,body.consv #pgview,body.consv #drview,body.consv #laview{display:none!important}
+body.consv [data-rqv="ov"],body.consv [data-rqv="wv"],body.consv [data-rqv="wh"]{display:none!important}
+body.consv .sbg:not(:has(.sbi[data-sbt="r"])):not(:has(.sbi[data-sbt="w"])){display:none}
+#consbn{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9800;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:999px;background:linear-gradient(135deg,#7c2d12,#b45309);color:#fff;font-weight:800;font-size:13px;box-shadow:0 14px 30px -10px rgba(0,0,0,.6)}
+#consbn button{height:32px;padding:0 14px;border-radius:999px;border:0;background:#fff;color:#7c2d12;font-weight:900;cursor:pointer}
+.rqb{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;white-space:nowrap;line-height:1}
+body.consv #save,body.consv #pdf,body.consv #mbtn,body.consv .tbpp{display:none!important}
+/* unified premium look for Quality & Control */
+#ctbody .sxset{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 16px;padding:18px 22px;border-radius:20px;background:radial-gradient(120% 160% at 0% 0%,#1d3f7a,#0b1d3d 60%,#050c1c);border:1px solid rgba(243,210,122,.4);color:#fff;box-shadow:0 20px 40px -24px rgba(11,29,61,.9)}
+#ctbody .sxset b{color:#f3d27a;font-size:16px}#ctbody .sxset span{color:#c3cee4;font-size:13px}
+#ctbody .sxset .drbtn.pri{height:44px;padding:0 22px;border-radius:12px;white-space:nowrap}
+@media(max-width:800px){#ctbody .sxset{grid-template-columns:1fr}}
+.pcnav{padding:5px!important;border-radius:16px!important;background:linear-gradient(135deg,#0f2a55,#0b1d3d)!important;border:1px solid rgba(243,210,122,.3)!important;box-shadow:0 12px 26px -16px rgba(11,29,61,.9)!important}
+.pcnav button{border-radius:12px!important;transition:background .2s,color .2s,transform .2s!important}.pcnav button:not(.on):hover{background:rgba(243,210,122,.12)!important;color:#fff!important}
+#ctbody .pcempty{background:radial-gradient(120% 120% at 50% 0%,#132f5e,#0b1d3d 70%)!important;border:1px solid rgba(243,210,122,.3)!important;color:#fff!important;border-radius:22px!important}
+#ctbody .pcempty h2,#ctbody .pcempty h3{color:#fff!important}#ctbody .pcempty p{color:#c3cee4!important}#ctbody .pcempty p b{color:#f3d27a}
+#qview .sech h2,#ctview .sech h2,#rqview .sech h2{letter-spacing:.2px}
+#qview .sech,#ctview .sech{position:relative;padding-left:16px!important}
+#qview .sech::before,#ctview .sech::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:4px;border-radius:4px;background:linear-gradient(#f7e3a6,#c99a3a);box-shadow:0 0 10px rgba(243,210,122,.6)}
+#qview .sech>h2::before,#ctview .sech>h2::before{display:none}
+#qview .qdkbar .tbfs,#qview .tbfs{border-radius:12px!important}
+#qview .qk2{transition:transform .25s cubic-bezier(.2,.9,.3,1.3),box-shadow .25s!important}#qview .qk2:hover{transform:translateY(-3px);box-shadow:0 16px 30px -18px rgba(11,29,61,.9)!important}
+#qview .smcard,#ctview .smcard{border-radius:20px!important}
+#ctbody .pcempty button,#ctbody .pcempty label.drbtn{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;width:auto!important;min-width:220px;height:48px!important;padding:0 26px!important;white-space:nowrap;border-radius:14px!important}#ctbody .sxset{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 18px}#ctbody .sxset>b{flex:0 1 auto}#ctbody .sxset>span{flex:1 1 260px;min-width:0}#ctbody .sxset .drbtn.pri{flex:none!important;width:auto!important;min-width:0!important;margin-left:auto!important}
 </style><script>
 /* ===================== ARABIC ===================== */
 (()=>{const D={
