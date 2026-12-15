@@ -6558,12 +6558,12 @@ function rqWH(el){const sx=typeof sxLocked==='function'&&sxLocked();
   cols:[{h:'WIR',w:26,b:1},{h:'Rev',w:6},{h:'Title',w:50},{h:'Submitted',w:13},{h:'Replied',w:13},{h:'Code',w:24},{h:'Consultant comment',w:90}],rows:F.map(x=>[x.no.replace('7117-SBARC-',''),x.rev,vrT(x.t||''),x.inD?fmtS(x.inD):'',x.ret?fmtS(x.ret):'pending',x.pend?'pending':x.oc||'',x.cm]),file:`SBARC-WIR-history-${today()}.pdf`})}
 const RQNA=/attend|absen|not present|no (one|body|representative|contractor (rep|engineer|staff))|nobody|not available at site|contractor (was |is )?not (there|on site|available)|without (the )?contractor|in the absence/i;
 function rqOV(el){const card=(v,i,t,big,sub,ex)=>`<button type="button" class="rqov1" data-rqv="${v}"><i>${i}</i><div><span>${t}</span><b>${big}</b><p>${sub}</p></div>${ex||''}</button>`;
- let rw={a:0,d:0,v:0};try{const V=rqVillas();rw={a:V.reduce((s,x)=>s+x.n,0),d:V.reduce((s,x)=>s+x.dmiss,0),v:V.filter(x=>x.n).length}}catch(e){}
+ 
  const it=(()=>{try{return pdQit().length}catch(e){return 0}})(),nc=(()=>{try{return ncrList().filter(ncrOpen).length}catch(e){return 0}})();
  const st=k=>{const D=(S.subtrk||{})[k];if(!D||!D.L)return null;const g={};D.L.forEach(x=>{(g[x.no]=g[x.no]||[]).push(x)});const L=Object.values(g).map(a=>{a.sort((p,q)=>String(p.rev).localeCompare(String(q.rev),undefined,{numeric:true}));return a[a.length-1]});return{n:L.length,ab:L.filter(x=>x.ret&&/^[AB]/.test(x.oc||'')).length,cd:L.filter(x=>x.ret&&/^[CD]/.test(x.oc||'')).length,w:L.filter(x=>!x.ret).length}};
  const c=st('cable'),e=st('elv');
  el.innerHTML=`<div class="rqovg">
- <button type="button" class="rqov1" data-gorw="1"><i>🏠</i><div><span>Remaining works per villa</span><b>${nfx(rw.a)}</b><p>activities not done on ${rw.v} villas · ${nfx(rw.d)} doors missing</p></div><em>Open in Villas →</em></button>
+
  ${card('wv','💰','WIR / NCR value & responsibility',nfx(it+nc),`${nfx(it)} open code C/D WIRs · ${nfx(nc)} open NCRs`)}
  ${card('cable','⚡','Cable calc & ETAP',c?c.n:'—',c?`${c.ab} approved · ${c.cd} at C/D · ${c.w} with consultant`:'Not synced from Aconex yet')}
  ${card('elv','📡','ELV & low current',e?e.n:'—',e?`${e.ab} approved · ${e.cd} at C/D · ${e.w} with consultant`:'Not synced from Aconex yet')}
