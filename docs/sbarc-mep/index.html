@@ -7113,6 +7113,29 @@ render=(f=>function(){const r=f.apply(this,arguments);try{consApply()}catch(e){}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#consx')){try{sessionStorage.removeItem('sbarc-consprev')}catch(x){}consApply();render()}});
 function consPreview(){try{sessionStorage.setItem('sbarc-consprev','1')}catch(e){}consApply();render();toast('Consultant view preview — press “Exit preview” to return')}
 
+
+/* ===== b161 · Code C/D — simple view first, full details on demand ===== */
+rqCD=(f=>function(el){let it=[],U=[];try{it=pdQit()}catch(e){}try{U=trkData(36500).up}catch(e){}
+ const O=it.map(x=>({code:String(x.code||'')[0]||'C',age:x.age||0,nd:x.nd})),Cx=U.map(x=>({when:(x.when||'').slice(0,10),days:x.days}));
+ const oC=O.filter(x=>x.code==='C').length,oD=O.filter(x=>x.code==='D').length,open=O.length,closed=Cx.length,tot=open+closed,pc=tot?Math.round(closed/tot*100):0,c30=Cx.filter(x=>x.when&&dDays(x.when,today())<=30).length,old=O.filter(x=>x.age>90).length;
+ const rate=c30/30,eta=rate>0?new Date(Date.now()+open/rate*864e5):null;
+ const AG=[[0,30,'Under 1 month','#34d399'],[31,90,'1–3 months','#fbbf24'],[91,180,'3–6 months','#fb923c'],[181,99999,'Over 6 months','#ef4444']],ages=AG.map(a=>({l:a[2],c:a[3],n:O.filter(x=>x.age>=a[0]&&x.age<=a[1]).length}));
+ const nds=[...new Set(O.map(x=>x.nd))].map(k=>{const q=QNEED.find(z=>z[0]===k)||[k,k||'Other','#94a3b8'];return{l:q[1],c:q[2],n:O.filter(x=>x.nd===k).length}}).sort((a,b)=>b.n-a.n).slice(0,4),nmx=Math.max(1,...nds.map(x=>x.n));
+ const R=54,C=2*Math.PI*R;
+ el.innerHTML=`<div class="cdx">
+ <div class="cdxh"><div class="cdxt"><span>CODE C / D · ${fmt(today()).toUpperCase()}</span><h2><b>${nfx(open)}</b> inspections still need to be closed</h2><p>${nfx(oC)} at code C · ${nfx(oD)} at code D · ${nfx(closed)} already closed (${pc}%)</p></div>
+  <div class="cdxd"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="${R}" fill="none" stroke="rgba(239,68,68,.35)" stroke-width="16"/>${pc?`<circle cx="70" cy="70" r="${R}" fill="none" stroke="#34d399" stroke-width="16" stroke-linecap="round" stroke-dasharray="${(pc/100*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 70 70)" class="cdxa" style="--len:${C.toFixed(1)}"/>`:''}</svg><div><b>${pc}%</b><small>closed</small></div></div></div>
+ <div class="cdxk">
+  <div class="${c30?'g':'r'}"><span>Closed in the last 30 days</span><b>${nfx(c30)}</b><small>${c30?`about ${Math.max(1,Math.round(c30/4.3))} a week`:'none — closing has stopped'}</small></div>
+  <div class="r"><span>Waiting more than 3 months</span><b>${nfx(old)}</b><small>${open?Math.round(old/open*100):0}% of the open ones</small></div>
+  <div class="${eta?'o':'r'}"><span>All closed by</span><b>${eta?eta.toLocaleDateString('en-GB',{month:'short',year:'numeric'}):'—'}</b><small>${eta?'at the last 30 days’ pace':'no closures to measure a pace'}</small></div></div>
+ <div class="cdxg"><div class="cdxc"><h3>How long they have been waiting</h3><div class="cdxs">${ages.filter(a=>a.n).map(a=>`<i style="flex:${a.n};background:${a.c}" title="${a.l}: ${a.n}"></i>`).join('')}</div><div class="cdxl">${ages.map(a=>`<span><i style="background:${a.c}"></i>${a.l}<b>${nfx(a.n)}</b></span>`).join('')}</div></div>
+  <div class="cdxc"><h3>What will close most of them</h3>${nds.map(x=>`<div class="cdxn"><span>${esc(x.l)}</span><i><u style="width:${x.n/nmx*100}%;background:${x.c}"></u></i><b>${nfx(x.n)}</b></div>`).join('')}<p class="cdxm">One approval in each line closes many WIRs together.</p></div></div>
+ <div class="cdxb"><button type="button" class="rqb pri" data-cdplan="1">📅 Closure plan PDF</button><button type="button" class="rqb" data-wcrpdf="1">⬇ Register PDF</button><button type="button" class="rqb cdxtg" data-cdfull="1">${RQF.cdfull?'Hide details ▴':'Show full details ▾'}</button></div>
+ <div class="cdxfull"${RQF.cdfull?'':' hidden'}></div></div>`;
+ if(RQF.cdfull){const d=el.querySelector('.cdxfull');f.call(this,d);const dup=d.querySelector('[data-cdplan]');if(dup){const row=dup.parentElement;if(row&&row.querySelectorAll('button').length<=3)row.remove()}}})(rqCD);
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-cdfull]')){RQF.cdfull=!RQF.cdfull;renderReports();if(RQF.cdfull)setTimeout(()=>{const d=document.querySelector('.cdxfull');if(d)d.scrollIntoView({behavior:'smooth',block:'start'})},60)}});
+
 /* init */
 if(!Object.keys(S.hist).length){const st=stats(S.rows);S.hist['2026-11-29']={o:st.o,a:st.a.map(Math.round),r:st.ready};if(!S.saved)S.saved='2026-11-29'}
 $('#date').value=today();
@@ -8018,6 +8041,25 @@ body.consv #save,body.consv #pdf,body.consv #mbtn,body.consv .tbpp{display:none!
 #qview .qk2{transition:transform .25s cubic-bezier(.2,.9,.3,1.3),box-shadow .25s!important}#qview .qk2:hover{transform:translateY(-3px);box-shadow:0 16px 30px -18px rgba(11,29,61,.9)!important}
 #qview .smcard,#ctview .smcard{border-radius:20px!important}
 #ctbody .pcempty button,#ctbody .pcempty label.drbtn{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;width:auto!important;min-width:220px;height:48px!important;padding:0 26px!important;white-space:nowrap;border-radius:14px!important}#ctbody .sxset{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 18px}#ctbody .sxset>b{flex:0 1 auto}#ctbody .sxset>span{flex:1 1 260px;min-width:0}#ctbody .sxset .drbtn.pri{flex:none!important;width:auto!important;min-width:0!important;margin-left:auto!important}
+.cdx{display:grid;gap:14px}
+.cdxh{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 30px;border-radius:24px;color:#fff;background:radial-gradient(120% 140% at 0% 0%,#1d3f7a,#0b1d3d 55%,#050c1c);border:1px solid rgba(243,210,122,.3);box-shadow:0 24px 50px -24px rgba(11,29,61,.8)}
+.cdxt span{font-size:11px;letter-spacing:3px;font-weight:900;color:#f3d27a}.cdxt h2{margin:8px 0 6px;font-size:28px;line-height:1.2;font-weight:800}.cdxt h2 b{font-size:46px;font-weight:900;color:#fca5a5;margin-right:6px}.cdxt p{margin:0;color:#c3cee4;font-size:15px}
+.cdxd{position:relative;width:140px;height:140px;flex:none}.cdxd svg{width:100%;height:100%}.cdxd>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.cdxd b{font-size:30px;font-weight:900}.cdxd small{color:#9fb0cf;font-weight:700;font-size:12px}
+.cdxa{animation:wxdraw 1.3s cubic-bezier(.2,.8,.2,1) both}
+.cdxk{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cdxk>div{padding:18px 20px;border-radius:20px;background:#fff;border:1px solid #e5e9f2;box-shadow:0 10px 24px -18px rgba(11,29,61,.5);display:grid;gap:4px;border-top:4px solid #94a3b8}
+.cdxk>div.g{border-top-color:#10b981}.cdxk>div.r{border-top-color:#ef4444}.cdxk>div.o{border-top-color:#f59e0b}
+.cdxk span{font-size:13px;font-weight:700;color:#5b6b86}.cdxk b{font-size:34px;font-weight:900;color:#0b1d3d;line-height:1.1}.cdxk small{font-size:12.5px;color:#8a97ad;font-weight:600}
+.cdxk .r b{color:#dc2626}.cdxk .g b{color:#059669}
+.cdxg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cdxc{padding:20px 22px;border-radius:20px;background:#fff;border:1px solid #e5e9f2;box-shadow:0 10px 24px -18px rgba(11,29,61,.5)}.cdxc h3{margin:0 0 14px;font-size:16px;font-weight:900;color:#0b1d3d}
+.cdxs{display:flex;height:26px;border-radius:13px;overflow:hidden;gap:3px}.cdxs i{display:block;min-width:6px}
+.cdxl{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-top:14px}.cdxl span{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#334155;font-weight:600}.cdxl span i{width:12px;height:12px;border-radius:4px}.cdxl b{margin-left:auto;font-weight:900;color:#0b1d3d}
+.cdxn{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr 44px;gap:12px;align-items:center;margin:10px 0}.cdxn span{font-size:13.5px;font-weight:700;color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cdxn i{height:10px;border-radius:6px;background:#eef1f6;overflow:hidden}.cdxn u{display:block;height:100%;border-radius:6px}.cdxn b{text-align:right;font-weight:900;color:#0b1d3d}
+.cdxm{margin:12px 0 0;font-size:12.5px;color:#8a97ad}
+.cdxb{display:flex;flex-wrap:wrap;gap:10px}.cdxb .rqb:not(.pri){background:#0b1d3d;color:#f3d27a}.cdxtg{margin-left:auto}
+.cdxfull{margin-top:6px;padding-top:16px;border-top:2px dashed #d6dce8}
+@media(max-width:800px){.cdxh{flex-direction:column;align-items:flex-start}.cdxk,.cdxg{grid-template-columns:1fr}.cdxtg{margin-left:0}}
 </style><script>
 /* ===================== ARABIC ===================== */
 (()=>{const D={
