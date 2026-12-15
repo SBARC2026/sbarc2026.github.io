@@ -6344,6 +6344,34 @@ ghSave=(f=>async function(){if(sxOn()){if(SXK)await sxSeal();else if(SXF.some(k=
 {const _po4=presOpen;presOpen=function(k){if(k==='y'&&sxLocked()){toast('Unlock Consultant delays first');return}return _po4(k)};window.presOpen=presOpen}
 window.sxPub=sxPub;
 
+/* ===== b123: choose which slides to present (live, PowerPoint and PDF) ===== */
+const prKey=t=>String(t||'').replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+let PRH={};try{PRH=JSON.parse(localStorage.getItem('sbarc-prhide')||'{}')}catch(e){}
+const prHidden=t=>!!PRH[prKey(t)],prHSave=()=>{try{localStorage.setItem('sbarc-prhide',JSON.stringify(PRH))}catch(e){}};
+const prTitleOf=s=>{const h=s.querySelector('h2,h1');return h?[...h.childNodes].map(n=>n.nodeName==='BR'?' ':n.textContent).join('').trim():''};
+{const _po5=presOpen;presOpen=function(kind){_po5(kind);const o=$('#prov');if(!o||!o.classList.contains('on'))return;const st=$('#prstage');if(!st)return;
+ const all=[...st.querySelectorAll('.prs')];PRZ.allT=all.map(s=>({t:prTitleOf(s),k:(s.querySelector('.prk')||{}).textContent||''}));if(PRZ.edit)return;
+ const keep=all.filter(s=>!prHidden(prTitleOf(s)));if(!keep.length||keep.length===all.length)return;all.forEach(s=>{if(!keep.includes(s))s.remove()});
+ PRZ.sl=keep.map(()=>'');const n=keep.length;keep.forEach((s,k)=>{const f=s.querySelector('.prft span:last-child');if(f)f.textContent=`${k+1} / ${n}`;const w=s.querySelector('.prwm');if(w)w.textContent=String(k+1).padStart(2,'0')});
+ const dots=$('#prdots');if(dots)dots.innerHTML=keep.map((_,k)=>`<button type="button" data-prdot="${k}" aria-label="Slide ${k+1}"></button>`).join('');prGo(0);toast(`${all.length-n} slide${all.length-n>1?'s':''} hidden · ☷ Slides to change`)};window.presOpen=presOpen}
+prOverview=function(show){const o=$('#prov');if(!o)return;let w=$('#provw');if(!w){w=document.createElement('div');w.id='provw';o.appendChild(w)}if(show==null)show=!w.classList.contains('on');if(!show){w.classList.remove('on');if(PRZ.edit){PRZ.edit=0;presOpen(PRZ.kind)}return}
+ const ed=!!PRZ.edit,vis=[...document.querySelectorAll('#prstage .prs')].map(prTitleOf),L=ed?(PRZ.allT||[]):vis.map((t,k)=>({t,k:(document.querySelectorAll('#prstage .prs')[k].querySelector('.prk')||{}).textContent||''})),hid=(PRZ.allT||[]).filter(x=>prHidden(x.t)).length;
+ w.innerHTML=`<div class="povh"><span>${ed?'CHOOSE SLIDES':'ALL SLIDES'}</span><b>${ed?'Tap a slide to show or hide it · applies to the live show, PowerPoint and PDF':`${L.length} slides${hid?` · ${hid} hidden`:''} · tap to jump`}</b>${ed?'<button type="button" class="povd" data-prpall="1">Show all</button><button type="button" class="povd on" data-prpdone="1">Done</button>':'<button type="button" class="povd" data-prpedit="1">✎ Choose slides</button>'}<button type="button" data-provw>✕</button></div>
+ <div class="povg${ed?' ed':''}">${L.map((x,k)=>{const h=prHidden(x.t);return`<button type="button" class="${!ed&&k===PRZ.i?'on':''}${ed&&h?' off':''}" ${ed?`data-prptog="${esc(x.t)}"`:`data-prov="${k}"`} style="--d:${k*.02}s"><em>${String(k+1).padStart(2,'0')}</em>${ed?`<i class="povs">${h?'Hidden':'Shown'}</i>`:''}<span>${esc(x.k)}</span><b>${esc(x.t)}</b></button>`}).join('')}</div>`;w.classList.add('on')};window.prOverview=prOverview;
+document.addEventListener('click',e=>{if(!e.target.closest||!document.body.classList.contains('pron'))return;let t;
+ if(e.target.closest('[data-prpedit]')){e.stopPropagation();PRZ.edit=1;const k=PRZ.kind;presOpen(k);prOverview(true);return}
+ if(t=e.target.closest('[data-prptog]')){e.stopPropagation();const key=prKey(t.dataset.prptog);if(PRH[key])delete PRH[key];else{const left=(PRZ.allT||[]).filter(x=>!prHidden(x.t)).length;if(left<=1){toast('Keep at least one slide');return}PRH[key]=1}prHSave();prOverview(true);return}
+ if(e.target.closest('[data-prpall]')){e.stopPropagation();(PRZ.allT||[]).forEach(x=>delete PRH[prKey(x.t)]);prHSave();prOverview(true);return}
+ if(e.target.closest('[data-prpdone]')){e.stopPropagation();PRZ.edit=0;presOpen(PRZ.kind);return}},true);
+/* PowerPoint: drop hidden slides before writing */
+{const _ps=pxSetup;pxSetup=function(){const p=_ps();const w=p.write.bind(p);p.write=function(o){try{if(Array.isArray(p._slides)){const keep=p._slides.filter(s=>!s.__skip);if(keep.length&&keep.length<p._slides.length){p._slides.length=0;keep.forEach((s,i)=>{p._slides.push(s);if('_slideNum'in s)s._slideNum=i+1})}}}catch(e){console.error(e)}return w(o)};return p}}
+{const _pb2=pxBody;pxBody=function(p,kick,title,note){const s=_pb2(p,kick,title,note);if(prHidden(title))s.__skip=1;return s}}
+{const _pc2=pxCover;pxCover=function(p,kick,title,...a){const r=_pc2(p,kick,title,...a);const s=r||(p._slides&&p._slides[p._slides.length-1]);if(s&&prHidden(title))s.__skip=1;return r}}
+/* PDF decks: drop pages whose title is hidden */
+{const _dh2=dkHead;dkHead=function(d,kick,title,note){_dh2(d,kick,title,note);prSkipWrap(d);if(prHidden(title))(d.__skip=d.__skip||new Set).add(d.getNumberOfPages())}}
+{const _dt2=dkTitle;dkTitle=function(d,...a){_dt2(d,...a);prSkipWrap(d);const t=a[1];if(t&&prHidden(t))(d.__skip=d.__skip||new Set).add(d.getNumberOfPages())}}
+function prSkipWrap(d){if(d.__skw)return;d.__skw=1;const o=d.output.bind(d);d.output=function(...a){if(d.__skip&&d.__skip.size&&d.__skip.size<d.getNumberOfPages()){[...d.__skip].sort((x,y)=>y-x).forEach(n=>{try{d.deletePage(n)}catch(e){}});d.__skip=null}return o(...a)}}
+
 /* init */
 if(!Object.keys(S.hist).length){const st=stats(S.rows);S.hist['2026-11-29']={o:st.o,a:st.a.map(Math.round),r:st.ready};if(!S.saved)S.saved='2026-11-29'}
 $('#date').value=today();
@@ -6855,6 +6883,10 @@ body.clientv [data-vt="y"],body.clientv #dlview{display:none!important}
 .sxlk form .drbtn{flex:none;width:auto;padding:0 22px}.sxlk form input{min-width:0;width:100%}
 .sxlk form{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:8px}.sxlk form .drbtn{width:auto!important;min-width:0!important;flex:none!important;padding:0 22px!important}
 .sxbtn{height:46px;padding:0 24px;border:0;border-radius:12px;background:linear-gradient(135deg,#f3d27a,#c99a3a);color:#1a1205;font-weight:900;font-size:15px;cursor:pointer}.sxlk input{display:block}
+/* b123: choose slides */
+.povd{height:40px!important;width:auto!important;padding:0 16px;border-radius:12px;border:1px solid rgba(224,185,92,.55)!important;background:rgba(224,185,92,.12)!important;color:#f3d27a!important;font-weight:800;font-size:14px!important}.povd.on{background:linear-gradient(135deg,#f3d27a,#c99a3a)!important;color:#1a1205!important}
+.povg.ed button{border-color:rgba(52,211,153,.6)}.povg.ed button.off{opacity:.45;border-color:rgba(255,255,255,.1);filter:grayscale(.8)}.povg.ed button.off b{text-decoration:line-through}
+.povs{position:absolute;left:12px;top:10px;font-style:normal;font-size:11px;font-weight:900;letter-spacing:1px;padding:3px 9px;border-radius:999px;background:#10b981;color:#04291c}.povg.ed button.off .povs{background:#64748b;color:#fff}
 </style><script>
 /* ===================== ARABIC ===================== */
 (()=>{const D={
