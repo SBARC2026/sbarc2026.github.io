@@ -6721,20 +6721,25 @@ const VQF=[['mep','MEP not finished',r=>ovr(r)<100],['fin50','Finishing below 50
 const VQG=[['Progress',['fin50','near']],['Status',['hold','ac']]];
 const MISSK=[['dm','Doors missing','Any door still to install'],['slm','Sliding doors','Sliding door not installed'],['brm','Bullet-proof door','Bullet-proof door not installed'],['mep','MEP not finished','MEP below 100%'],['oi','Open items','Snags still open']];
 let VQM=false,VQFL=false;
+let WXC={t:0};const wxCache=()=>{if(Date.now()-WXC.t<4000)return WXC;const cd=new Set(),st=new Set(),up=new Set();try{trkData(15).still.forEach(x=>{if(x.w&&x.w.u)cd.add(x.w.u)})}catch(e){}try{stallList(S.rows).forEach(x=>st.add(x.v))}catch(e){}try{const H=S.hist||{},td=today(),ds=Object.keys(H).sort().filter(d=>H[d]&&H[d].vt&&d<td),pd=ds[ds.length-1];if(pd)(S.rows||[]).forEach(r=>{const v=H[pd].vt[r.v];if(v!=null&&tot(r)>v)up.add(r.v)})}catch(e){}WXC={t:Date.now(),cd,st,up};return WXC};
+VQF.push(['cdo','Code C / D open',r=>wxCache().cd.has(r.v)],['stl','No progress lately',r=>wxCache().st.has(r.v)],['upd','Moved up since last save',r=>wxCache().up.has(r.v)],['mfb','MEP done, finishing behind',r=>ovr(r)>=100&&(aov(r)??0)<80]);
 VQF.push(['anym','Anything missing',r=>MISSK.some(([k])=>{const f=VQF.find(x=>x[0]===k);return f&&f[2](r)})]);
 const vqOk=r=>VQ.f.every(k=>{const f=VQF.find(x=>x[0]===k);return!f||f[2](r)});
 const VQS=[['','Cluster order'],['th','Total % · highest first'],['tl','Total % · lowest first'],['mh','MEP % · highest first'],['ml','MEP % · lowest first'],['fh','Finishing % · highest first'],['fl','Finishing % · lowest first'],['dmh','Doors missing · most first'],['oih','Open items · most first'],['v','Villa number']];
-const FXI={anym:'M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01',mep:'M13 2L3 14h9l-1 8 10-12h-9l1-8z',fin50:'M9.06 11.9l8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z',near:'M4 22V4M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1',done:'M22 11.08V12a10 10 0 1 1-5.93-9.14M22 4L12 14.01l-3-3',hold:'M10 4H6v16h4zM18 4h-4v16h4z',ac:'M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1',oi:'M3 5h2M3 12h2M3 19h2M8 5h13M8 12h13M8 19h13',dm:'M13 4h3a2 2 0 0 1 2 2v14M2 20h3M13 20h9M10 12v.01M13 4.56v16.16a1 1 0 0 1-1.24.97L5 20V5.56a2 2 0 0 1 1.52-1.94l4-1A2 2 0 0 1 13 4.56z',slm:'M3 4h18v16H3zM12 4v16M8 12h2M14 12h2',brm:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4',f50:'M9.06 11.9l8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z',m50:'M13 2L3 14h9l-1 8 10-12h-9l1-8z',t60:'M22 7l-8.5 8.5-5-5L2 17M16 7h6v6',ld:'M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01'};
-const FXC={anym:'#f87171',mep:'#38bdf8',fin50:'#fbbf24',near:'#34d399',done:'#22c55e',hold:'#f87171',ac:'#67e8f9',oi:'#fb923c',dm:'#a78bfa',slm:'#c084fc',brm:'#818cf8',f50:'#fbbf24',m50:'#38bdf8',t60:'#34d399',ld:'#f87171'};
+const FXI={cdo:'M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11',stl:'M12 6v6l4 2M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z',upd:'M22 7l-8.5 8.5-5-5L2 17M16 7h6v6',mfb:'M3 3v18h18M7 15l3-3 3 3 5-6',anym:'M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01',mep:'M13 2L3 14h9l-1 8 10-12h-9l1-8z',fin50:'M9.06 11.9l8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z',near:'M4 22V4M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1',done:'M22 11.08V12a10 10 0 1 1-5.93-9.14M22 4L12 14.01l-3-3',hold:'M10 4H6v16h4zM18 4h-4v16h4z',ac:'M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1',oi:'M3 5h2M3 12h2M3 19h2M8 5h13M8 12h13M8 19h13',dm:'M13 4h3a2 2 0 0 1 2 2v14M2 20h3M13 20h9M10 12v.01M13 4.56v16.16a1 1 0 0 1-1.24.97L5 20V5.56a2 2 0 0 1 1.52-1.94l4-1A2 2 0 0 1 13 4.56z',slm:'M3 4h18v16H3zM12 4v16M8 12h2M14 12h2',brm:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4',f50:'M9.06 11.9l8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z',m50:'M13 2L3 14h9l-1 8 10-12h-9l1-8z',t60:'M22 7l-8.5 8.5-5-5L2 17M16 7h6v6',ld:'M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01'};
+const FXC={anym:'#f87171',cdo:'#fb7185',stl:'#94a3b8',upd:'#34d399',mfb:'#f59e0b',mep:'#38bdf8',fin50:'#fbbf24',near:'#34d399',done:'#22c55e',hold:'#f87171',ac:'#67e8f9',oi:'#fb923c',dm:'#a78bfa',slm:'#c084fc',brm:'#818cf8',f50:'#fbbf24',m50:'#38bdf8',t60:'#34d399',ld:'#f87171'};
 function fxChip(attr,k,label,n,total,on){const p=total?Math.round(n/total*100):0;return`<button type="button" class="fx${on?' on':''}" ${attr}="${k}"${n||on?'':' disabled'} style="--c:${FXC[k]||'#f3d27a'};--p:${p}" title="${esc(label)} — ${n} of ${total} (${p}%)"><span class="fxi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${FXI[k]||''}"/></svg></span><span class="fxt"><b>${label}</b><small>${p}% of ${total}</small></span><span class="fxr"><i>${n}</i></span><span class="fxck" aria-hidden="true">✓</span></button>`}
 const fxPrev={};
 function fxCount(el,key){if(!el)return;const to=+el.dataset.to||0,from=fxPrev[key]??to;fxPrev[key]=to;if(from===to||matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=to;return}const t0=performance.now(),D=600;const f=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 function fxRing(n,t){const p=t?Math.round(n/t*100):0;return`<span class="fxbig" style="--p:${p}"><span>${p}<small>%</small></span></span>`}
-function flBtn(cnt,tot0){const K=[['fin50','Finishing below 50%','Villas still early in finishes'],['near','90%+ almost done','Close to handover'],['hold','On hold','Work stopped on the villa']];
- const on=K.filter(([k])=>VQ.f.includes(k)).length+(F.z?1:0)+(F.sub?1:0)+(F.s?1:0);
+function flBtn(cnt,tot0){const SEC=[['SHOW ONLY',[['fin50','Finishing below 50%','Villas still early in finishes'],['near','90%+ almost done','Close to handover'],['hold','On hold','Work stopped on the villa']]],
+ ['MISSING ITEMS',[['anym','Anything missing','Any of the items below'],['dm','Doors missing','Any door still to install'],['slm','Sliding doors','Sliding door not installed'],['brm','Bullet-proof door','Bullet-proof door not installed'],['mep','MEP not finished','MEP below 100%'],['oi','Open items','Snags still open']]],
+ ['SMART PICKS',[['cdo','Code C / D open','Villa has WIRs still at C or D'],['stl','No progress lately','Same % on the last saved days'],['upd','Moved up since last save','Progress went up since the last saved day'],['mfb','MEP done, finishing behind','MEP 100% but finishing under 80%']]]];
+ const keys=SEC.flatMap(x=>x[1].map(y=>y[0])),on=keys.filter(k=>VQ.f.includes(k)).length+(F.z?1:0)+(F.sub?1:0)+(F.s?1:0);
  const item=(k,l,d)=>{const n=cnt(k),p=tot0?Math.round(n/tot0*100):0,o=VQ.f.includes(k);return`<button type="button" class="mxi${o?' on':''}" data-vqf="${k}" style="--c:${FXC[k]};--p:${p}"${n||o?'':' disabled'}><span class="fxi"><svg viewBox="0 0 24 24"><path d="${FXI[k]}"/></svg></span><span class="mxt"><b>${l}</b><small>${d}</small><span class="mxbar"><i></i></span></span><span class="mxn">${n}<small>villas</small></span></button>`};
- return`<div class="mx fl${VQFL?' open':''}" data-pop="f"><button type="button" class="mxb fl${on?' on':''}" data-vqfl="1" aria-expanded="false"><span class="mxic"><svg viewBox="0 0 24 24"><path d="M3 5h18M6 12h12M10 19h4"/></svg></span><span class="mxl"><b>Filters</b><small>${on?on+' active':'Progress · status · zone · subcontractor'}</small></span>${on?`<span class="mxc">${on}</span>`:''}<span class="mxcar">▾</span></button>
- <div class="mxp" role="menu"><div class="mxph"><span>SHOW ONLY</span><small>tap to filter the table</small></div>${K.map(x=>item(...x)).join('')}<div class="mxsep"></div><div class="mxph"><span>NARROW DOWN</span></div><div class="flsel"></div></div></div>`}
+ const na=cnt('anym');
+ return`<div class="mx fl${VQFL?' open':''}" data-pop="f"><button type="button" class="mxb fl${on?' on':''}" data-vqfl="1" aria-expanded="${VQFL}"><span class="mxic"><svg viewBox="0 0 24 24"><path d="M3 5h18M6 12h12M10 19h4"/></svg></span><span class="mxl"><b>Filters</b><small>${on?on+' active':'Progress · missing items · smart picks · zone'}</small></span><span class="mxc mxwarn" title="Villas with something missing">⚠ ${na}</span>${on?`<span class="mxc">${on}</span>`:''}<span class="mxcar">▾</span></button>
+ <div class="mxp wide" role="menu"><div class="mxcols">${SEC.map(([h,L],k)=>`<div class="mxcol"><div class="mxph"><span>${h}</span>${k===0?'<small>pick as many as you like</small>':''}</div>${L.map(x=>item(...x)).join('')}</div>`).join('')}<div class="mxcol"><div class="mxph"><span>NARROW DOWN</span></div><div class="flsel"></div></div></div></div></div>`}
 function mxBtn(cnt,tot0){const sel=MISSK.filter(([k])=>VQ.f.includes(k)),any=VQ.f.includes('anym'),na=cnt('anym'),on=sel.length||any;
  const item=(k,l,d)=>{const n=cnt(k),p=tot0?Math.round(n/tot0*100):0,o=VQ.f.includes(k);return`<button type="button" class="mxi${o?' on':''}" data-vqf="${k}" style="--c:${FXC[k]};--p:${p}"${n||o?'':' disabled'}><span class="fxi"><svg viewBox="0 0 24 24"><path d="${FXI[k]}"/></svg></span><span class="mxt"><b>${l}</b><small>${d}</small><span class="mxbar"><i></i></span></span><span class="mxn">${n}<small>villas</small></span></button>`};
  return`<div class="mx${VQM?' open':''}" data-pop="m"><button type="button" class="mxb${on?' on':''}" data-vqm="1" aria-expanded="${VQM}"><span class="mxdot"></span><span class="mxic"><svg viewBox="0 0 24 24"><path d="${FXI.anym}"/></svg></span><span class="mxl"><b>Missing items</b><small>${on?(any?'Anything missing':sel.map(x=>x[1]).join(' · ')):`${na} villas with something missing`}</small></span><span class="mxc">${na}</span><span class="mxcar">▾</span></button>
@@ -6750,7 +6755,7 @@ function vqBar(){const host=$('#vilview');if(!host)return;let b=$('#vqbar');if(!
  const act=[F.q?['q',`Search “${esc(F.q)}”`]:0,...F.cs.map(c=>['c:'+c,`Cluster ${esc(c)}`]),F.z?['z',/^zone/i.test(F.z)?esc(F.z):`Zone ${esc(F.z)}`]:0,F.sub?['sub',esc(F.sub)]:0,F.s&&$('#fs')?['s',esc($('#fs').selectedOptions[0].textContent)]:0,cfg.d?['d','Hiding 100%']:0,...VQ.f.map(k=>['f:'+k,(VQF.find(x=>x[0]===k)||[])[1]])].filter(Boolean);
  const chip=k=>{const f=VQF.find(x=>x[0]===k);if(!f)return'';return fxChip('data-vqf',k,f[1],cnt(k),tot0,VQ.f.includes(k))};
  {const hold=b.querySelector('.vqtop>.bar');['#fz','#fsub','#fs'].forEach(id=>{const e=$(id);if(e&&hold&&!hold.contains(e)){e.classList.add('flmoved');hold.appendChild(e)}})}
- b.querySelector('.vqdyn').innerHTML=`<div class="vqh"><div class="vqc">${fxRing(list.length,tot0)}<div><b data-to="${list.length}">${list.length}</b><span>of ${tot0} villas match</span></div></div><div class="mxrow">${flBtn(cnt,tot0)}${mxBtn(cnt,tot0)}</div><div class="vqs"><label>Sort</label><select id="vqsort">${VQS.map(([v,l])=>`<option value="${v}"${(cfg.s||'')===v?' selected':''}>${l}</option>`).join('')}</select><button type="button" class="tg${cfg.d?' on':''}" data-vqhd="1"><span class="tgk"></span>Hide 100%</button></div></div>
+ b.querySelector('.vqdyn').innerHTML=`<div class="vqh"><div class="vqc">${fxRing(list.length,tot0)}<div><b data-to="${list.length}">${list.length}</b><span>of ${tot0} villas match</span></div></div><div class="mxrow">${flBtn(cnt,tot0)}</div><div class="vqs"><label>Sort</label><select id="vqsort">${VQS.map(([v,l])=>`<option value="${v}"${(cfg.s||'')===v?' selected':''}>${l}</option>`).join('')}</select><button type="button" class="tg${cfg.d?' on':''}" data-vqhd="1"><span class="tgk"></span>Hide 100%</button></div></div>
  ${act.length?`<div class="vqa"><span class="vqal">Active</span>${act.map(([k,l])=>`<button type="button" class="vqx" data-vqx="${esc(k)}" title="Remove this filter">${l}<i>✕</i></button>`).join('')}<button type="button" class="vqclr" data-vqclr="1">Clear all</button></div>`:''}`;{const sl=b.querySelector('.flsel');['#fz','#fsub','#fs'].forEach(id=>{const x=$(id);if(x&&sl)sl.appendChild(x)})};fxCount(b.querySelector('.vqc b'),'v')}
 document.addEventListener('click',e=>{if(!e.target.closest)return;let t;
  if(t=e.target.closest('[data-vqf]')){const k=t.dataset.vqf;VQ.f=VQ.f.includes(k)?VQ.f.filter(x=>x!==k):[...VQ.f,k];vqSave();render();return}
@@ -6827,6 +6832,136 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[da
  base.slice(3).forEach(x=>out.push(x));if(base[1]&&!out.length)out.push(base[1]);
  const tick=[`Project ${o.all??'—'}% complete`,`Villas ${o.v?o.v.p:'—'}%`,`Buildings ${o.b?o.b.p:'—'}%`,`External works ${o.x?o.x.p:'—'}%`,...K];
  return out.map(h=>h.replace(/<\/div>$/,'')+`<div class="tvtick"><p class="tvtk">${[...tick,...tick].map(t=>`<a class="tvti">◆ ${esc(t)}</a>`).join('')}</p></div></div>`)}}
+
+/* ===== b154 · WOW pack: spotlight, TV live map, before/after, executive PDF, countdown, QR → spotlight ===== */
+const wxRing=(p,sz,w,c,cls)=>{const rr=sz/2-w,C=2*Math.PI*rr,v=Math.max(0,Math.min(100,p||0));return`<svg class="${cls||''}" viewBox="0 0 ${sz} ${sz}" width="${sz}" height="${sz}"><circle cx="${sz/2}" cy="${sz/2}" r="${rr}" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="${w}"/><circle class="wxarc" cx="${sz/2}" cy="${sz/2}" r="${rr}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${(v/100*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${sz/2} ${sz/2})" style="--len:${C.toFixed(1)};filter:drop-shadow(0 0 8px ${c})"/></svg>`};
+const wxCol=p=>p>=95?'#34d399':p>=85?'#a3e635':p>=70?'#e0b95c':p>=50?'#f59e0b':'#ef4444';
+const wxFmt=d=>new Date((typeof d==='string'?d+'T00:00':d)).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+/* history helpers: villa totals per snapshot date */
+function wxHist(){const H=S.hist||{};return Object.keys(H).sort().filter(d=>H[d]&&H[d].vt)}
+function wxPrevDate(){const td=today(),ds=wxHist().filter(d=>d<td);return ds.length?ds[ds.length-1]:null}
+function wxAt(daysBack){const ds=wxHist();if(!ds.length)return null;if(daysBack==null)return ds[0];const t=new Date(Date.parse(today()+'T00:00')-daysBack*864e5).toISOString().slice(0,10);let best=null;ds.forEach(d=>{if(d<=t)best=d});return best||ds[0]}
+function wxVilOrder(){let L=[];try{L=shown().map(x=>x&&x.r?x.r:x)}catch(e){}if(!L||!L.length)L=S.rows||[];const ix={};(S.rows||[]).forEach((r,i)=>ix[r.v]=i);return[...L].sort((a,b)=>crank(a.c)-crank(b.c)||String(a.v).localeCompare(String(b.v))).map(r=>ix[r.v]).filter(i=>i!=null)}
+
+/* ---------- 1 · Villa spotlight ---------- */
+let WXI=-1,WXP=null,WXL=[];
+function wxSpot(i,list){const r=S.rows[i];if(!r)return;WXI=i;if(list)WXL=list;else if(!WXL.includes(i))WXL=wxVilOrder();
+ const t=tot(r),m=ovr(r),f=aov(r),hold=(r.p||[]).some(x=>x<0);let it={W:[],cd:[],nc:[]};try{it=vItems(r)}catch(e){}
+ const ncO=(it.nc||[]).filter(ncrOpen),dd=vDoors(r.v),oi=r.oi||0;
+ const acts=ARCS.map((a,k)=>[a,av(r,k)]).concat(ACTS.map((a,k)=>[a,(r.p||[])[k]])).filter(x=>x[1]!=null);
+ const low=acts.filter(x=>x[1]<100).sort((a,b)=>a[1]-b[1]).slice(0,7),doneN=acts.filter(x=>x[1]>=100).length;
+ const miss=[];if(dd&&dd.ms)miss.push(['🚪',`${dd.ms} door${dd.ms>1?'s':''} missing`,`${dd.ms} of ${dd.req} doors`]);
+ if(dd&&dd.sl&&dd.sl.ms)miss.push(['▥',`Sliding door${dd.sl.ms>1?'s':''} not installed`,`${dd.sl.ms} of ${dd.sl.req}`]);
+ if(dd&&dd.br&&dd.br.ms)miss.push(['🛡',`Bullet-proof door not installed`,`${dd.br.ms} of ${dd.br.req}`]);
+ if(m<100)miss.push(['⚡',`MEP at ${m}%`,'not finished']);
+ if(oi)miss.push(['☰',`${oi} open item${oi>1?'s':''}`,'snags still open']);
+ if((it.cd||[]).length)miss.push(['C/D',`${it.cd.length} WIR${it.cd.length>1?'s':''} at code C / D`,`oldest ${Math.max(...it.cd.map(x=>x.age||0))} days`]);
+ if(ncO.length)miss.push(['NCR',`${ncO.length} NCR${ncO.length>1?'s':''} open`,'']);
+ /* timeline */
+ const H=S.hist||{},pts=wxHist().map(d=>[d,H[d].vt[r.v]]).filter(x=>x[1]!=null);if(!pts.length||pts[pts.length-1][0]!==today())pts.push([today(),t]);
+ let tl='';if(pts.length>=2){const W=900,Hh=150,x0=Date.parse(pts[0][0]),x1=Date.parse(pts[pts.length-1][0])||x0+1,mn=Math.max(0,Math.min(...pts.map(p=>p[1]))-8),mx=100;
+  const X=d=>((Date.parse(d)-x0)/Math.max(1,x1-x0))*(W-40)+20,Y=v=>Hh-14-((v-mn)/Math.max(1,mx-mn))*(Hh-34);
+  const path=pts.map((p,k)=>(k?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ');
+  tl=`<svg class="wxtl" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none"><defs><linearGradient id="wxtg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d27a" stop-opacity=".45"/><stop offset="1" stop-color="#f3d27a" stop-opacity="0"/></linearGradient></defs><path d="${path} L${X(pts[pts.length-1][0]).toFixed(1)} ${Hh} L${X(pts[0][0]).toFixed(1)} ${Hh} Z" fill="url(#wxtg)" class="wxtla"/><path d="${path}" fill="none" stroke="#f3d27a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="wxtll" pathLength="1"/>${pts.map(p=>`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="4.5" fill="#0b1d3d" stroke="#f3d27a" stroke-width="2.5"/>`).join('')}</svg><div class="wxtlx"><span>${fmtS(pts[0][0])} · ${pts[0][1]}%</span><b>${t-pts[0][1]>=0?'+':''}${t-pts[0][1]} pts</b><span>today · ${t}%</span></div>`}
+ else tl='<p class="wxmut">The progress line appears after the next saved days.</p>';
+ let d=$('#wxsp');if(!d){d=document.createElement('div');d.id='wxsp';d.setAttribute('role','dialog');document.body.appendChild(d)}
+ const pos=WXL.indexOf(i);
+ d.innerHTML=`<div class="wxbg"></div><div class="wxin">
+ <div class="wxtop"><div class="wxk">VILLA SPOTLIGHT · CLUSTER ${esc(r.c)}${r.t?' · TYPE '+esc(r.t):''}${r.z?' · '+esc(r.z):''}</div><div class="wxnav"><button type="button" data-wxs="play" class="${WXP?'on':''}">${WXP?'❚❚ Pause':'▶ Auto-play'}</button><button type="button" data-wxs="qr">QR label</button><button type="button" data-wxs="prev" aria-label="Previous villa">‹</button><span>${pos+1} / ${WXL.length}</span><button type="button" data-wxs="next" aria-label="Next villa">›</button><button type="button" data-wxs="x" aria-label="Close">✕</button></div></div>
+ <div class="wxmain">
+  <div class="wxhero"><h1>${esc(r.v)}</h1><div class="wxst ${hold?'hold':t>=100?'done':''}">${hold?'On hold':t>=100?'Complete':t>=90?'Almost done':'In progress'}</div>
+   <div class="wxbig">${wxRing(t,300,20,wxCol(t),'wxr1')}<div class="wxbn"><div><b data-wxn="${t}">0</b><small>%</small></div><span>OVERALL</span></div></div>
+   <div class="wxsm"><div>${wxRing(m,120,10,'#38bdf8')}<b>${m}%</b><span>MEP</span></div><div>${wxRing(f??0,120,10,'#a78bfa')}<b>${f??'—'}${f!=null?'%':''}</b><span>Finishing</span></div><div>${wxRing(acts.length?doneN/acts.length*100:0,120,10,'#34d399')}<b>${doneN}<small>/${acts.length}</small></b><span>Activities done</span></div></div></div>
+  <div class="wxside"><h3>${miss.length?'What is missing':'Nothing missing'}</h3>${miss.length?miss.map(([ic,a,b],k)=>`<div class="wxm" style="--d:${k*70}ms"><span>${ic}</span><p><b>${esc(a)}</b>${b?`<small>${esc(b)}</small>`:''}</p></div>`).join(''):'<div class="wxok">✓ Ready for handover</div>'}
+   ${low.length?`<h3>Activities still open</h3>${low.map(([a,x],k)=>`<div class="wxa" style="--d:${k*60}ms"><span>${esc(a)}</span><i><u style="--w:${Math.max(0,x)}%;background:${x<0?'#a78bfa':wxCol(x)}"></u></i><b>${x<0?'Hold':x+'%'}</b></div>`).join('')}`:''}</div></div>
+ <div class="wxfoot"><h3>Progress over time</h3>${tl}</div></div>`;
+ d.classList.add('on');document.documentElement.classList.add('wxlock');
+ requestAnimationFrame(()=>{const b=d.querySelector('[data-wxn]');if(!b)return;const to=+b.dataset.wxn,t0=performance.now();const st=x=>{const k=Math.min(1,(x-t0)/1100),e=1-Math.pow(1-k,3);b.textContent=Math.round(to*e);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)})}
+function wxSpotClose(){const d=$('#wxsp');if(d)d.classList.remove('on');document.documentElement.classList.remove('wxlock');if(WXP){clearInterval(WXP);WXP=null}}
+function wxStep(k){if(!WXL.length)WXL=wxVilOrder();const p=WXL.indexOf(WXI);const n=WXL[(p+k+WXL.length)%WXL.length];wxSpot(n)}
+document.addEventListener('click',e=>{if(!e.target.closest)return;const s=e.target.closest('[data-wxs]');if(s){const a=s.dataset.wxs;if(a==='x')wxSpotClose();else if(a==='next')wxStep(1);else if(a==='prev')wxStep(-1);else if(a==='qr'){try{qrLabelPdf([WXI])}catch(err){toast('QR label not available')}}else if(a==='play'){if(WXP){clearInterval(WXP);WXP=null}else WXP=setInterval(()=>wxStep(1),7000);wxSpot(WXI)}return}
+ const o=e.target.closest('[data-wxspot]');if(o){const v=$('#vcm');if(v)v.classList.remove('on');const i=+o.dataset.wxspot;wxSpot(i>=0?i:(wxVilOrder()[0]??0),wxVilOrder());return}});
+document.addEventListener('keydown',e=>{const d=$('#wxsp');if(!d||!d.classList.contains('on'))return;if(e.key==='Escape')wxSpotClose();else if(e.key==='ArrowRight')wxStep(1);else if(e.key==='ArrowLeft')wxStep(-1)});
+villaCard=(f=>function(i){const r=f.apply(this,arguments);try{const b=document.querySelector('#vcm .vcf');if(b&&!b.querySelector('[data-wxspot]'))b.insertAdjacentHTML('afterbegin',`<button type="button" class="drbtn wxspb" data-wxspot="${i}">✨ Spotlight</button>`)}catch(e){}return r})(villaCard);
+/* 6 · QR scan opens the spotlight for signed-in users (public passport stays for outsiders) */
+qrOpen=function(){if(!QRV||!SES||document.body.classList.contains('locked'))return;const i=(S.rows||[]).findIndex(r=>r.v.toUpperCase()===QRV.toUpperCase());QRV='';try{history.replaceState(null,'',location.pathname)}catch(e){}if(i<0){toast('Villa not found');return}wxSpot(i,wxVilOrder())};
+
+/* ---------- 5 · Handover countdown ---------- */
+function wxNext(){const cls=[...new Set((S.rows||[]).map(r=>r.c))];const C=cls.map(c=>{const R=S.rows.filter(r=>r.c===c),s=cstat(R);let f={};try{f=fcast(c)}catch(e){}return{c,R,p:s.t,tg:(S.ctg||{})[c]||null,eta:f.eta||null,st:f.st||''}}).filter(x=>x.p<100);
+ const td=Date.parse(today()+'T00:00');let pick=C.filter(x=>x.tg&&Date.parse(x.tg)>=td).sort((a,b)=>Date.parse(a.tg)-Date.parse(b.tg))[0],kind='target';
+ if(!pick){pick=C.filter(x=>x.eta).sort((a,b)=>a.eta-b.eta)[0];kind='forecast'}
+ if(!pick){pick=C.sort((a,b)=>b.p-a.p)[0];kind='none'}
+ if(!pick)return null;const when=kind==='target'?new Date(pick.tg+'T07:00'):kind==='forecast'?pick.eta:null;
+ const open=pick.R.filter(r=>tot(r)<100),acts=ARCS.map((a,k)=>{const v=pick.R.map(r=>av(r,k)).filter(x=>x!=null&&x>=0);return[a,v.length?Math.round(v.reduce((s,x)=>s+x,0)/v.length):100]}).concat(ACTS.map((a,k)=>{const v=pick.R.map(r=>(r.p||[])[k]).filter(x=>x!=null&&x>=0);return[a,v.length?Math.round(v.reduce((s,x)=>s+x,0)/v.length):100]})).filter(x=>x[1]<100).sort((a,b)=>a[1]-b[1]).slice(0,4);
+ let dm=0;pick.R.forEach(r=>{const d=vDoors(r.v);if(d)dm+=d.ms||0});
+ return{...pick,kind,when,open,acts,dm}}
+let WXT=null;
+function wxCdHtml(big){const n=wxNext();if(!n)return'';const lab=n.kind==='target'?'Target handover':n.kind==='forecast'?'Forecast at current pace':'No date set';
+ return`<div class="wxcd${big?' big':''}" data-wxcd="${n.when?n.when.getTime():''}"><div class="wxcdh"><span>NEXT HANDOVER · CLUSTER ${esc(n.c)}</span><small>${lab}${n.when?' · '+n.when.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}):''}</small></div>
+ <div class="wxcdm"><div class="wxdig">${n.when?['Days','Hours','Min','Sec'].map(u=>`<div><b data-u="${u}">--</b><span>${u}</span></div>`).join(''):'<div><b>—</b><span>set a target date</span></div>'}</div>
+ <div class="wxcdr">${wxRing(n.p,110,10,wxCol(n.p))}<b>${n.p}%</b></div></div>
+ <div class="wxcdl"><div><b>${n.open.length}</b><span>villas still open</span></div><div><b>${n.dm}</b><span>doors missing</span></div>${n.acts.map(([a,v])=>`<div><b>${v}%</b><span>${esc(a)}</span></div>`).join('')}</div></div>`}
+function wxTick(){document.querySelectorAll('[data-wxcd]').forEach(el=>{const t=+el.dataset.wxcd;if(!t)return;let s=Math.max(0,Math.floor((t-Date.now())/1000));const v={Days:Math.floor(s/86400),Hours:Math.floor(s%86400/3600),Min:Math.floor(s%3600/60),Sec:s%60};Object.entries(v).forEach(([u,x])=>{const b=el.querySelector(`[data-u="${u}"]`);if(!b)return;const txt=String(x).padStart(2,'0');if(b.textContent!==txt){b.textContent=txt;b.classList.remove('flip');void b.offsetWidth;b.classList.add('flip')}})})}
+if(!WXT)WXT=setInterval(wxTick,1000);
+
+/* summary: action buttons + countdown card */
+renderSummary=(f=>function(){const r=f.apply(this,arguments);try{const a=document.querySelector('#sumbody .sxact');if(a&&!a.querySelector('[data-wx]'))a.insertAdjacentHTML('beforeend',`<button type="button" class="sxb wxb" data-wxspot="-1"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Villa spotlight</button><button type="button" class="sxb wxb" data-wx="ba"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l-3 4 3 4M19 8l3 4-3 4"/></svg>Before / After</button><button type="button" class="sxb wxb" data-wx="exec"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 17v-3M12 17v-6M16 17v-4"/></svg>Executive summary</button>`);
+ const h=document.querySelector('#sumbody .sxhero');if(h&&!document.querySelector('#sumbody > .wxcd')){const html=wxCdHtml(false);if(html){h.insertAdjacentHTML('afterend',html);wxTick()}}}catch(e){console.error(e)}return r})(renderSummary);
+document.addEventListener('click',e=>{if(!e.target.closest)return;const b=e.target.closest('[data-wx]');if(!b)return;const k=b.dataset.wx;if(k==='ba')wxBA(30);else if(k==='exec')wxExec();else if(k==='bax'){const m=$('#wxba');if(m)m.classList.remove('on');document.documentElement.classList.remove('wxlock')}else if(k.startsWith('bap:'))wxBA(k.slice(4)==='all'?null:+k.slice(4))});
+
+/* ---------- 3 · Before / After ---------- */
+function wxMapFor(vals){const keep={vb:SXM.vb,th:SXM.th,bk:SXM.bk,lay:SXM.lay,met:SXM.met},fn=sxMapVal;let out='';
+ try{SXM.vb=SXM_MVB0.slice();SXM.th=100;SXM.bk=null;SXM.lay={v:1,b:0,x:0};SXM.met='p';if(vals)sxMapVal=r=>vals[r.v]!=null?vals[r.v]:tot(r);out=sxMapSvg()}catch(e){console.error(e)}finally{sxMapVal=fn;Object.assign(SXM,keep)}
+ return out.replace('id="sxmap"','class="wxmap"').replace(/class="(zin)?"/,'')}
+function wxBA(days){const d0=wxAt(days);let m=$('#wxba');if(!m){m=document.createElement('div');m.id='wxba';document.body.appendChild(m)}
+ if(!d0){m.innerHTML=`<div class="wxbab"><div class="wxbah"><h2>Before / After</h2><button type="button" data-wx="bax">✕</button></div><p class="wxmut">Before / After needs at least one earlier saved day. Press “Save today” on a few days and it will appear here.</p></div>`;m.classList.add('on');return}
+ const V=S.hist[d0].vt,R=S.rows||[],then=R.map(r=>V[r.v]).filter(x=>x!=null),now=R.map(tot),avg=a=>a.length?Math.round(a.reduce((s,x)=>s+x,0)/a.length):0;
+ const tA=avg(then),nA=avg(now),c90t=then.filter(x=>x>=90).length,c90n=now.filter(x=>x>=90).length,mov=R.map(r=>({v:r.v,c:r.c,a:V[r.v],b:tot(r)})).filter(x=>x.a!=null&&x.b>x.a).sort((a,b)=>(b.b-b.a)-(a.b-a.a));
+ m.innerHTML=`<div class="wxbab"><div class="wxbah"><div><span class="wxk">BEFORE / AFTER · ALL VILLAS</span><h2>${fmtS(d0)} <em>vs</em> today</h2></div><div class="wxper">${[[7,'7 days'],[14,'14 days'],[30,'30 days'],['all','First saved day']].map(([k,l])=>`<button type="button" data-wx="bap:${k}" class="${(k==='all'?days==null:days===k)?'on':''}">${l}</button>`).join('')}<button type="button" data-wx="bax" aria-label="Close">✕</button></div></div>
+ <div class="wxbak"><div><span>Overall</span><b>${tA}% <i>→</i> ${nA}%</b><em class="up">+${nA-tA} pts</em></div><div><span>Villas 90%+</span><b>${c90t} <i>→</i> ${c90n}</b><em class="up">+${c90n-c90t}</em></div><div><span>Villas that moved</span><b>${mov.length}</b><em>of ${R.length}</em></div><div><span>Biggest jump</span><b>${mov[0]?esc(mov[0].v):'—'}</b><em class="up">${mov[0]?'+'+(mov[0].b-mov[0].a)+' pts':''}</em></div></div>
+ <div class="wxcmp" style="--x:50%"><div class="wxcl"><span class="wxtag l">BEFORE · ${fmtS(d0)}</span>${wxMapFor(V)}</div><div class="wxcr"><span class="wxtag r">NOW · ${fmtS(today())}</span>${wxMapFor(null)}</div><div class="wxhandle"><span>⇆</span></div><input type="range" min="0" max="100" value="50" aria-label="Compare before and after"></div>
+ ${mov.length?`<div class="wxmov"><h3>Biggest movers</h3>${mov.slice(0,8).map(x=>`<div><b>${esc(x.v)}</b><span>${x.a}% → ${x.b}%</span><em>+${x.b-x.a}</em></div>`).join('')}</div>`:''}</div>`;
+ m.classList.add('on');document.documentElement.classList.add('wxlock');
+ const cmp=m.querySelector('.wxcmp'),rg=cmp.querySelector('input');rg.oninput=()=>cmp.style.setProperty('--x',rg.value+'%');
+ let a=0;const t0=performance.now();const intro=t=>{const k=Math.min(1,(t-t0)/1600);const v=50+Math.sin(k*Math.PI*2)*30*(1-k);rg.value=v;cmp.style.setProperty('--x',v+'%');if(k<1)a=requestAnimationFrame(intro)};if(!matchMedia('(prefers-reduced-motion: reduce)').matches)a=requestAnimationFrame(intro);rg.addEventListener('pointerdown',()=>cancelAnimationFrame(a),{once:true})}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=$('#wxba');if(m&&m.classList.contains('on')){m.classList.remove('on');document.documentElement.classList.remove('wxlock')}}});
+
+/* ---------- 2 · TV: live map + countdown slides ---------- */
+tvSlides=(f=>function(){let out=[];try{out=f.apply(this,arguments)||[]}catch(e){console.error(e)}
+ try{const tick=((out[0]||'').match(/<div class="tvtick">[\s\S]*<\/div>\s*<\/div>\s*$/)||[''])[0].replace(/<\/div>\s*$/,'');const add=h=>tick?h.replace(/<\/div>$/,'')+tick+'</div>':h;
+  const pd=wxPrevDate(),V=pd?S.hist[pd].vt:{},R=S.rows||[],up=R.map((r,i)=>({r,i,d:V[r.v]!=null?tot(r)-V[r.v]:0})).filter(x=>x.d>0);
+  let svg=wxMapFor(null);const U=new Set(up.map(x=>x.i));svg=svg.replace(/<g class="smv([^"]*)" data-smv="(\d+)"/g,(s,c,i)=>U.has(+i)?`<g class="smv${c} wxup" data-smv="${i}"`:s);
+  const badges=up.map(x=>{const p=PLAN_P[x.r.v];if(!p)return'';let cx=0,cy=0;for(let k=0;k<p.length;k+=2){cx+=p[k];cy+=p[k+1]}cx/=p.length/2;cy/=p.length/2;return`<g class="wxub" transform="translate(${cx.toFixed(0)} ${(cy-40).toFixed(0)})"><rect x="-26" y="-15" width="52" height="26" rx="13"/><text y="4">+${x.d}</text></g>`}).join('');
+  svg=svg.replace(/<\/svg>\s*$/,badges+'</svg>');
+  const map=`<div class="tvs">${`<div class="tvkh"><span>LIVE SITE MAP</span><h2>${up.length?up.length+' villas moved since '+fmtS(pd):'Every villa, live'}</h2><p>Coloured by overall progress · glowing villas improved${pd?' since '+fmtS(pd):''}</p></div>`}<div class="wxtvmap">${svg}</div></div>`;
+  const cd=wxCdHtml(true),cds=cd?`<div class="tvs"><div class="tvkh"><span>COUNTDOWN</span><h2>Next handover</h2><p>What is left before the next cluster is handed over</p></div>${cd}</div>`:'';
+  out.splice(1,0,add(map));if(cds)out.splice(2,0,add(cds))}catch(e){console.error(e)}return out})(tvSlides);
+
+/* ---------- 4 · One-page executive summary PDF ---------- */
+function wxExec(){if(!window.jspdf){toast('PDF engine still loading — try again');return}const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4',orientation:'landscape'}),W=297,H=210;
+ let o={};try{o=smData(true)}catch(e){}const NV=[11,29,61],GD=[201,154,58],GL=[243,210,122],MU=[91,107,134],col=p=>p>=95?[16,185,129]:p>=85?[132,204,22]:p>=70?[201,154,58]:p>=50?[245,158,11]:[239,68,68];
+ const ring=(cx,cy,r,p,w,c)=>{doc.setLineWidth(w);doc.setDrawColor(225,230,240);doc.circle(cx,cy,r,'S');doc.setDrawColor(...c);try{doc.setLineCap('round');doc.setLineJoin('round')}catch(e){}const n=Math.max(1,Math.round(p*3));let px=cx,py=cy-r;for(let k=1;k<=n;k++){const a=-Math.PI/2+(k/n)*(p/100)*Math.PI*2,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);doc.line(px,py,x,y);px=x;py=y}};
+ doc.setFillColor(...NV);doc.rect(0,0,W,30,'F');doc.setFillColor(...GD);doc.rect(0,30,W,1.2,'F');
+ doc.setTextColor(...GL);doc.setFont('times','bold');doc.setFontSize(22);doc.text('SBARC',12,14);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(190,205,230);doc.text('AL KHAFJI · 104 VILLAS · 14 BUILDINGS',12,20);
+ doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(18);doc.text('Executive summary',W-12,14,{align:'right'});doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(190,205,230);doc.text(wxFmt(today()),W-12,21,{align:'right'});
+ /* hero ring */
+ const all=o.all??0;ring(38,60,20,all,4.5,col(all));doc.setTextColor(...NV);doc.setFont('helvetica','bold');doc.setFontSize(24);doc.text(all+'%',38,62,{align:'center'});doc.setFontSize(6.5);doc.setTextColor(...MU);doc.text('OVERALL PROGRESS',38,68,{align:'center'});
+ /* KPI tiles */
+ const v=o.v||{},b=o.b||{},x=o.x||{},d=o.d||{},w=o.w||{};const K=[['Villas',(v.p??0)+'%',`${v.n||0} villas · MEP ${v.mep??'-'}% · finishing ${v.arc??'-'}%`],['Buildings',(b.p??0)+'%',`${b.n||0} buildings`],['External works',(x.p??0)+'%',`${x.n||0} activities`],['Doors',(d.p??0)+'%',`${(d.ms||0).toLocaleString('en-US')} still missing`],['Code C / D',String(w.cd??0),'WIRs still open']];
+ K.forEach((k,i)=>{const X=74+i*44.4,Y=40;doc.setFillColor(245,247,251);doc.roundedRect(X,Y,41,30,2.5,2.5,'F');doc.setFillColor(...GD);doc.rect(X,Y,1.2,30,'F');doc.setTextColor(...MU);doc.setFont('helvetica','bold');doc.setFontSize(7);doc.text(k[0].toUpperCase(),X+4,Y+7);doc.setTextColor(...NV);doc.setFontSize(18);doc.text(k[1],X+4,Y+18);doc.setFont('helvetica','normal');doc.setFontSize(6.5);doc.setTextColor(...MU);doc.text(doc.splitTextToSize(k[2],35),X+4,Y+24)});
+ /* clusters */
+ let y=104;doc.setTextColor(...NV);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text('Clusters · progress and forecast finish',12,y-6);
+ const C=[...(o.c||[])].sort((a,b)=>crank(a.c)-crank(b.c));C.forEach((c,i)=>{const Y=y+i*8.6;let f={};try{f=fcast(c.c)}catch(e){}doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(...NV);doc.text(c.c,12,Y+3.2);doc.setFillColor(230,234,242);doc.roundedRect(30,Y,82,4.2,2,2,'F');doc.setFillColor(...col(c.p));doc.roundedRect(30,Y,Math.max(2,82*c.p/100),4.2,2,2,'F');doc.text(c.p+'%',115,Y+3.4);doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(...MU);doc.text(c.p>=100?'complete':f.eta?'finish '+f.eta.toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'',128,Y+3.4)});
+ /* right column: countdown, risks */
+ const n=wxNext(),RX=160;doc.setFillColor(...NV);doc.roundedRect(RX,92,125,36,3,3,'F');doc.setTextColor(...GL);doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.text('NEXT HANDOVER'+(n?' · CLUSTER '+n.c:''),RX+6,100);
+ if(n){const dd=n.when?Math.max(0,Math.ceil((n.when-Date.now())/864e5)):null;doc.setTextColor(255,255,255);doc.setFontSize(24);doc.text(dd!=null?dd+' days':'No date',RX+6,114);doc.setFontSize(7.5);doc.setFont('helvetica','normal');doc.setTextColor(190,205,230);doc.text((n.kind==='target'?'Target ':'Forecast at current pace ')+(n.when?n.when.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):''),RX+6,121);doc.setTextColor(...GL);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text(`${n.p}% · ${n.open.length} villas open · ${n.dm} doors missing`,RX+119,114,{align:'right'})}
+ /* lowest activities across villas */
+ const R=S.rows||[],acts=ARCS.map((a,k)=>{const vs=R.map(r=>av(r,k)).filter(x=>x!=null&&x>=0);return[a,vs.length?Math.round(vs.reduce((s,x)=>s+x,0)/vs.length):100]}).concat(ACTS.map((a,k)=>{const vs=R.map(r=>(r.p||[])[k]).filter(x=>x!=null&&x>=0);return[a,vs.length?Math.round(vs.reduce((s,x)=>s+x,0)/vs.length):100]})).filter(x=>x[1]<100).sort((a,b)=>a[1]-b[1]).slice(0,5);
+ doc.setTextColor(...NV);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text('Top 5 activities holding the villas back',RX,140);
+ acts.forEach(([a,p],i)=>{const Y=146+i*8;doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...NV);doc.text(String(a).slice(0,34),RX,Y+3);doc.setFillColor(230,234,242);doc.roundedRect(RX+58,Y,50,3.6,1.8,1.8,'F');doc.setFillColor(...col(p));doc.roundedRect(RX+58,Y,Math.max(2,50*p/100),3.6,1.8,1.8,'F');doc.setFont('helvetica','bold');doc.text(p+'%',RX+125,Y+3,{align:'right'})});
+ let stl=[];try{stl=stallList(R)}catch(e){}doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(...MU);doc.text(`${v.hold||0} villas on hold · ${stl.length} villas with no progress for a while · ${w.rj||0} inspections rejected`,RX,192);
+ doc.setFillColor(...NV);doc.rect(0,H-9,W,9,'F');doc.setTextColor(255,255,255);doc.setFontSize(7);doc.text('SBARC · Mohammed Abdulmohsin Al-Kharafi & Sons · generated from the SBARC app',12,H-3.5);doc.text(wxFmt(today()),W-12,H-3.5,{align:'right'});
+ const name=`SBARC-Executive-summary-${today()}.pdf`;try{if(typeof shareOrDl==='function'){shareOrDl(doc.output('blob'),name);return}}catch(e){}doc.save(name)}
 
 /* init */
 if(!Object.keys(S.hist).length){const st=stats(S.rows);S.hist['2026-11-29']={o:st.o,a:st.a.map(Math.round),r:st.ready};if(!S.saved)S.saved='2026-11-29'}
@@ -7508,6 +7643,82 @@ html.phview #viewtg{bottom:96px}
 .flsel select{width:100%;height:42px;border-radius:12px;border:1px solid rgba(243,210,122,.45);background:rgba(255,255,255,.07);color:#fff;font-weight:800;padding:0 12px;font-size:13px}
 .flsel select option{color:#0b1d3d}
 #vqbar .vqtop>.bar>.flmoved{display:none}
+html.wxlock{overflow:hidden}
+#wxsp{position:fixed;inset:0;z-index:9500;display:none;color:#fff;font-family:inherit}
+#wxsp.on{display:block;animation:wxfade .35s ease}
+.wxbg{position:absolute;inset:0;background:radial-gradient(70% 60% at 25% 30%,#173a74 0%,#0b1d3d 45%,#040a18 100%)}
+.wxbg::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(243,210,122,.16),transparent 40%),radial-gradient(circle at 10% 90%,rgba(56,189,248,.12),transparent 40%);animation:wxglow 9s ease-in-out infinite alternate}
+.wxbg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(120,170,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,255,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(80% 70% at 50% 40%,#000,transparent)}
+.wxin{position:relative;height:100%;overflow:auto;padding:22px 34px 26px;display:flex;flex-direction:column;gap:14px}.wxin>*{flex:none}
+.wxtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.wxk{font-size:12px;letter-spacing:3px;font-weight:800;color:#f3d27a}
+.wxnav{display:flex;align-items:center;gap:8px}.wxnav span{min-width:62px;text-align:center;color:#9fb0cf;font-weight:700;font-variant-numeric:tabular-nums}
+.wxnav button{height:40px;min-width:40px;padding:0 14px;border-radius:12px;border:1px solid rgba(243,210,122,.4);background:rgba(255,255,255,.06);color:#f3d27a;font-weight:800;font-size:14px;cursor:pointer;transition:.2s}
+.wxnav button:hover{background:rgba(243,210,122,.16);transform:translateY(-1px)}.wxnav button.on{background:linear-gradient(135deg,#f3d27a,#c99a3a);color:#1a1205}
+.wxmain{display:grid;grid-template-columns:minmax(380px,1fr) 1.1fr;gap:28px;align-items:start;min-height:0}
+.wxhero{display:grid;grid-template-columns:auto 1fr;column-gap:26px;align-items:center}.wxhero h1,.wxhero .wxst{grid-column:1/-1;justify-self:start}.wxsm{flex-direction:column;gap:10px}.wxhero h1{margin:0;font-family:'Cinzel',serif;font-size:clamp(56px,8vw,112px);line-height:1;letter-spacing:4px;background:linear-gradient(180deg,#fff,#f3d27a 70%,#c99a3a);-webkit-background-clip:text;background-clip:text;color:transparent;animation:wxup .7s cubic-bezier(.2,.9,.3,1.2)}
+.wxst{display:inline-block;margin:10px 0 6px;padding:6px 14px;border-radius:999px;font-weight:800;font-size:13px;background:rgba(56,189,248,.15);color:#7dd3fc;border:1px solid rgba(56,189,248,.4)}.wxst.done{background:rgba(52,211,153,.15);color:#6ee7b7;border-color:rgba(52,211,153,.5)}.wxst.hold{background:rgba(167,139,250,.18);color:#c4b5fd;border-color:rgba(167,139,250,.5)}
+.wxbig{position:relative;width:300px;height:300px;margin:8px 0 4px}.wxsm>div{width:120px}.wxbig svg{position:absolute;inset:0}
+.wxarc{animation:wxdraw 1.4s cubic-bezier(.2,.8,.2,1) both}
+.wxbn{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.wxbn b{font-size:88px;font-weight:900;line-height:.9;font-variant-numeric:tabular-nums}.wxbn small{font-size:28px;color:#f3d27a;font-weight:800;margin-left:2px}.wxbn span{font-size:12px;letter-spacing:4px;color:#9fb0cf;font-weight:800;margin-top:6px}
+.wxbn b,.wxbn small{display:inline}
+.wxsm{display:flex;gap:18px;flex-wrap:wrap}.wxsm>div{position:relative;width:120px;display:grid;justify-items:center}.wxsm svg{display:block}.wxsm b{position:absolute;top:40px;font-size:24px;font-weight:900}.wxsm b small{font-size:13px;color:#9fb0cf}.wxsm span{margin-top:6px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#c3cee4;font-weight:800}
+.wxside h3,.wxfoot h3{margin:4px 0 10px;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#f3d27a}
+.wxm{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:center;padding:11px 14px;margin-bottom:8px;border-radius:14px;background:linear-gradient(135deg,rgba(248,113,113,.14),rgba(255,255,255,.03));border:1px solid rgba(248,113,113,.3);animation:wxin .5s both;animation-delay:var(--d)}
+.wxm span{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:rgba(0,0,0,.3);font-size:18px;font-weight:900;color:#fca5a5}.wxm p{margin:0;display:grid}.wxm b{font-size:16px}.wxm small{color:#c3cee4;font-size:12px}
+.wxok{padding:18px;border-radius:14px;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.4);color:#6ee7b7;font-weight:900;font-size:18px}
+.wxa{display:grid;grid-template-columns:1fr 1.2fr 54px;gap:12px;align-items:center;margin:9px 0;animation:wxin .5s both;animation-delay:var(--d)}.wxa span{font-weight:700;font-size:14px;color:#e2e8f0}.wxa i{height:10px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}.wxa u{display:block;height:100%;width:var(--w);border-radius:6px;animation:wxbar 1.2s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d) + .2s)}.wxa b{text-align:right;font-weight:900}
+.wxfoot{padding:14px 18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(243,210,122,.2)}
+.wxtl{width:100%;height:150px;display:block}.wxtll{stroke-dasharray:1;stroke-dashoffset:1;animation:wxline 1.8s .3s cubic-bezier(.4,0,.2,1) forwards}.wxtla{opacity:0;animation:wxfade 1s 1s forwards}
+.wxtlx{display:flex;justify-content:space-between;align-items:center;color:#9fb0cf;font-size:12px;font-weight:700}.wxtlx b{color:#34d399;font-size:16px}
+.wxmut{color:#9fb0cf}
+.wxspb{background:linear-gradient(135deg,#f3d27a,#c99a3a)!important;color:#1a1205!important;border:0!important;font-weight:900!important}
+.sxb.wxb{position:relative;overflow:hidden;border:1px solid rgba(243,210,122,.6)!important;background:linear-gradient(135deg,rgba(243,210,122,.22),rgba(201,154,58,.08))!important;color:#f3d27a!important}
+.sxb.wxb::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.25) 50%,transparent 65%);transform:translateX(-120%);animation:mxsh 5s ease-in-out infinite}
+.wxcd{margin:16px 0;padding:20px 24px;border-radius:22px;color:#fff;background:radial-gradient(120% 140% at 0% 0%,#1d3f7a,#0b1d3d 55%,#050c1c);border:1px solid rgba(243,210,122,.35);box-shadow:0 24px 50px -24px rgba(11,29,61,.9),inset 0 1px 0 rgba(255,255,255,.08)}
+.wxcdh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}.wxcdh span{font-size:12px;letter-spacing:3px;font-weight:900;color:#f3d27a}.wxcdh small{color:#9fb0cf;font-weight:700}
+.wxcdm{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:14px 0;flex-wrap:wrap}
+.wxdig{display:flex;gap:12px}.wxdig>div{display:grid;justify-items:center;gap:6px}
+.wxdig b{display:grid;place-items:center;min-width:86px;height:92px;padding:0 10px;border-radius:16px;font-size:54px;font-weight:900;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#1a3566 0 49%,#132a54 51% 100%);border:1px solid rgba(243,210,122,.35);box-shadow:inset 0 -2px 0 rgba(0,0,0,.35),0 10px 20px -10px #000;color:#fff3c4;text-shadow:0 0 18px rgba(243,210,122,.45)}
+.wxdig b.flip{animation:wxflip .45s ease}
+.wxdig span{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#9fb0cf;font-weight:800}
+.wxcdr{position:relative;display:grid;place-items:center}.wxcdr b{position:absolute;font-size:24px;font-weight:900}
+.wxcdl{display:flex;flex-wrap:wrap;gap:10px}.wxcdl>div{padding:9px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);display:grid}.wxcdl b{font-size:18px;color:#f3d27a}.wxcdl span{font-size:11px;color:#c3cee4;font-weight:700}
+.wxcd.big{padding:3vh 3vw}.wxcd.big .wxdig b{min-width:10vw;height:22vh;font-size:12vh;border-radius:2vw}.wxcd.big .wxdig span{font-size:1.4vw}.wxcd.big .wxcdh span{font-size:1.4vw}.wxcd.big .wxcdh small{font-size:1.3vw}.wxcd.big .wxcdl b{font-size:2.4vw}.wxcd.big .wxcdl span{font-size:1.1vw}
+#wxba{position:fixed;inset:0;z-index:9500;display:none;background:radial-gradient(80% 70% at 50% 20%,#132f5e,#050c1c);color:#fff;overflow:auto}
+#wxba.on{display:block;animation:wxfade .3s ease}
+.wxbab{max-width:1400px;margin:0 auto;padding:22px 28px 40px}
+.wxbah{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:14px}.wxbah h2{margin:4px 0 0;font-size:32px;font-weight:900}.wxbah h2 em{font-style:normal;color:#f3d27a;font-size:22px;margin:0 6px}
+.wxper{display:flex;gap:6px;flex-wrap:wrap}.wxper button{height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(243,210,122,.4);background:rgba(255,255,255,.05);color:#e2e8f0;font-weight:800;cursor:pointer}.wxper button.on{background:linear-gradient(135deg,#f3d27a,#c99a3a);color:#1a1205;border-color:transparent}
+.wxbak{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.wxbak>div{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);display:grid;gap:4px}.wxbak span{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#9fb0cf;font-weight:800}.wxbak b{font-size:26px;font-weight:900}.wxbak b i{font-style:normal;color:#f3d27a;font-size:18px}.wxbak em{font-style:normal;font-weight:800;color:#9fb0cf}.wxbak em.up{color:#34d399}
+.wxcmp{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(243,210,122,.35);background:#050c1c;aspect-ratio:1880/1421;max-height:72vh;margin:0 auto}
+.wxcl,.wxcr{position:absolute;inset:0}.wxcr{clip-path:inset(0 0 0 var(--x))}.wxcl .wxmap,.wxcr .wxmap{width:100%;height:100%;display:block}
+.wxcl{filter:saturate(.75)}
+.wxtag{position:absolute;top:14px;z-index:3;padding:7px 14px;border-radius:999px;font-weight:900;font-size:12px;letter-spacing:1.5px;background:rgba(5,12,28,.8);border:1px solid rgba(255,255,255,.2)}.wxtag.l{left:14px;color:#c3cee4}.wxtag.r{right:14px;color:#f3d27a;border-color:rgba(243,210,122,.6)}
+.wxhandle{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:linear-gradient(#f3d27a,#fff3c4,#f3d27a);box-shadow:0 0 18px #f3d27a;z-index:4;pointer-events:none}
+.wxhandle span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#f3d27a,#c99a3a);color:#1a1205;font-weight:900;font-size:22px;box-shadow:0 0 0 6px rgba(243,210,122,.25),0 10px 30px rgba(0,0,0,.6)}
+.wxcmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:5;margin:0}
+.wxmov{margin-top:18px}.wxmov h3{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#f3d27a}.wxmov>div{display:inline-grid;grid-template-columns:auto auto auto;gap:10px;align-items:center;margin:0 8px 8px 0;padding:9px 14px;border-radius:12px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.35)}.wxmov span{color:#c3cee4;font-size:13px}.wxmov em{font-style:normal;font-weight:900;color:#34d399}
+.wxtvmap{height:68vh;border-radius:2vw;overflow:hidden;border:1px solid rgba(243,210,122,.3);background:#050c1c}.wxtvmap .wxmap{width:100%;height:100%;display:block}
+.wxup .bg{animation:wxpulse 1.6s ease-in-out infinite;stroke:#f3d27a;stroke-width:4}
+.wxub rect{fill:#34d399;filter:drop-shadow(0 0 8px #34d399)}.wxub text{fill:#052e1c;font-weight:900;font-size:17px;text-anchor:middle}.wxub{animation:wxbob 1.8s ease-in-out infinite}
+@keyframes wxfade{from{opacity:0}to{opacity:1}}
+@keyframes wxup{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes wxin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes wxdraw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+@keyframes wxbar{from{width:0}}
+@keyframes wxline{to{stroke-dashoffset:0}}
+@keyframes wxglow{from{transform:scale(1)}to{transform:scale(1.15) translate(2%,2%)}}
+@keyframes wxflip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg);filter:brightness(1.6)}100%{transform:rotateX(0)}}
+@keyframes wxpulse{0%,100%{filter:drop-shadow(0 0 0 #f3d27a)}50%{filter:drop-shadow(0 0 14px #f3d27a)}}
+@keyframes wxbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(max-width:900px){.wxmain{grid-template-columns:1fr}.wxbak{grid-template-columns:1fr 1fr}.wxbig{width:240px;height:240px}.wxbig svg{width:240px;height:240px}.wxdig b{min-width:62px;height:70px;font-size:38px}}
+@media(prefers-reduced-motion:reduce){.wxarc,.wxtll,.wxm,.wxa,.wxa u,.wxup .bg,.wxub,.wxbg::before,.sxb.wxb::after{animation:none!important}.wxtll{stroke-dashoffset:0}.wxtla{opacity:1}}
+.mxp.wide{width:min(860px,94vw)}
+.mxcols{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.mxcol{min-width:0}
+.mxwarn{color:#fca5a5!important;font-size:13px!important;background:rgba(239,68,68,.18)!important;border:1px solid rgba(239,68,68,.45)}
+@media(max-width:760px){.mxcols{grid-template-columns:1fr}}
 </style><script>
 /* ===================== ARABIC ===================== */
 (()=>{const D={
