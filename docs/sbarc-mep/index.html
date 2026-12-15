@@ -4043,7 +4043,7 @@ $('#note').addEventListener('change',e=>{const d=$('#date').value||today(),t=e.t
 $('#undo').addEventListener('click',()=>{if(!undo.length)return;S=JSON.parse(undo.pop());dirty=true;opts();render();toast('Undone')});
 
 /* save */
-function build(){return SRC.replace(/(<script id="state" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+JSON.stringify(S).replace(/</g,'\\u003c')+b).replace(/(<html[^>]*?)\sdata-theme="[^"]*"/,'$1')}
+function build(){return SRC.replace(/(<script id="state" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+JSON.stringify(window.sxPub?sxPub(S):S).replace(/</g,'\\u003c')+b).replace(/(<html[^>]*?)\sdata-theme="[^"]*"/,'$1')}
 $('#save').addEventListener('click',async()=>{
  const d=$('#date').value||today(),st=stats(S.rows),nt=$('#note').value.trim();
  if(nt)S.notes[d]=nt;
@@ -4055,7 +4055,7 @@ $('#save').addEventListener('click',async()=>{
   toast(c==='conflict'?'Someone saved first — reloading their version':c==='not_writer'||c==='not_granted'?'You can view this tracker but not save it':'Could not save — try again');$('#save').disabled=false;render()}});
 
 /* draft restore — drafts are encrypted with the data key */
-let DRT=null;function draftSave(){clearTimeout(DRT);DRT=setTimeout(async()=>{try{if(!SES||!SES.dek)return;const e=await seal(await aes(SES.dek),new TextEncoder().encode(JSON.stringify(S)));localStorage.setItem(KEY,JSON.stringify({t:Date.now(),e}))}catch(_){}},400)}
+let DRT=null;function draftSave(){clearTimeout(DRT);DRT=setTimeout(async()=>{try{if(!SES||!SES.dek)return;const e=await seal(await aes(SES.dek),new TextEncoder().encode(JSON.stringify(window.sxPub?sxPub(S):S)));localStorage.setItem(KEY,JSON.stringify({t:Date.now(),e}))}catch(_){}},400)}
 async function draftCheck(){try{const dr=JSON.parse(localStorage.getItem(KEY)||'null');if(!dr||!SES)return;let ds=null;
  if(dr.e){ds=JSON.parse(new TextDecoder().decode(await unseal(await aes(SES.dek),dr.e)))}else if(dr.s){ds=dr.s;localStorage.removeItem(KEY)}
  if(!ds||!(dr.t>Date.parse(S.updated||0))||JSON.stringify(ds)===JSON.stringify(S))return;const b=$('#restore');b.hidden=false;
@@ -4136,7 +4136,7 @@ const why=e=>({viewonly:'Your account can view only.',token:'Saving was refused.
 async function ghSave(){if(!SES)return;if(S.hist[S.saved])S.hist[S.saved].by=SES.u;
  if(!SES.tok){toast(why({message:'viewonly'}));return}
  $('#save').disabled=true;$('#chip').textContent='Saving…';
- try{const nf={...FILE,data:await seal(await aes(SES.dek),te.encode(JSON.stringify(S))),updated:new Date().toISOString()};
+ try{const nf={...FILE,data:await seal(await aes(SES.dek),te.encode(JSON.stringify(window.sxPub?sxPub(S):S))),updated:new Date().toISOString()};
   await putFile(nf,`Daily update ${S.saved} by ${SES.u}`);try{localStorage.removeItem(KEY)}catch(e){}
   dirty=false;undo=[];render();sync('Live · saved');toast('Saved for everyone')}
  catch(e){if(e.message==='conflict'){toast(why(e));await load(true)}else{dirty=true;render();toast(why(e))}}
@@ -6316,6 +6316,34 @@ async function pxDelay(){toast('Building the PowerPoint…');try{await pxLoad();
 document.addEventListener('click',e=>{if(!e.target.closest)return;let t;if(t=e.target.closest('[data-dlpres]')){const k=t.dataset.dlpres;if(k==='live')presOpen('y');else if(k==='pptx')pptxMake('y');else dlPdf().catch(x=>toast('PDF failed'))}});
 {const _rd=renderDelays;renderDelays=function(){_rd();const a=document.querySelector('#dlview .dlact');if(a&&!a.querySelector('[data-dlpres]'))a.insertAdjacentHTML('afterbegin','<button type="button" class="drbtn pri" data-dlpres="live">▶ Present to the client</button><button type="button" class="drbtn" data-dlpres="pptx">⬇ PowerPoint</button>')};window.renderDelays=renderDelays}
 
+/* ===== b121: second password for Control and Consultant delays (fields sealed with their own key) ===== */
+const SXF=['proc','cdl','mat','risk'];let SXK=null,SXP=null,SXS=null;
+const sxOn=()=>!!(S&&S.sxs),sxLocked=()=>sxOn()&&!SXK,sxAdm=()=>SES&&SES.role==='admin';
+async function sxKey(pw,salt,it){return kek(pw,unb64(salt),it)}
+function sxPub(o){if(!o||!o.sxs)return o;const c={...o};SXF.forEach(k=>delete c[k]);return c}
+async function sxEnsure(){if(!SXK||SXS===S)return true;if(S.sx){try{const pl=JSON.parse(new TextDecoder().decode(await unseal(SXK,S.sx)));SXF.forEach(f=>{if(pl[f]!=null&&S[f]==null)S[f]=pl[f]})}catch(e){SXK=null;return false}}SXS=S;return true}
+async function sxSeal(){if(!SXK)return;if(!(await sxEnsure()))throw new Error('protected data could not be opened');const pl={};SXF.forEach(k=>{if(S[k]!=null)pl[k]=S[k]});S.sx=await seal(SXK,te.encode(JSON.stringify(pl)))}
+async function sxUnlock(pw){const z=S.sxs;let k;try{k=await sxKey(pw,z.salt,z.it);await unseal(k,z.chk)}catch(e){return false}SXK=k;SXS=S;if(S.sx){try{const pl=JSON.parse(new TextDecoder().decode(await unseal(k,S.sx)));SXF.forEach(f=>{if(pl[f]!=null)S[f]=pl[f]})}catch(e){console.error(e);toast('Could not open the protected data');return false}}return true}
+async function sxSetup(pw){const salt=b64(rnd(16)),it=210000,k=await sxKey(pw,salt,it);const chk=await seal(k,te.encode('sbarc-sx'));SXK=k;SXS=S;change(()=>{S.sxs={salt,it,chk}});await sxSeal();dirty=true;toast('Password set — press Save to apply it for everyone')}
+function sxLock(){SXF.forEach(k=>delete S[k]);SXK=null;SXS=null;try{renderControl()}catch(e){}try{renderDelays()}catch(e){}toast('Locked')}
+function sxGate(el,nm){if(!el)return false;if(SXK&&SXS!==S&&sxOn()){el.innerHTML='<p class="dlmut">Opening…</p>';sxEnsure().then(()=>{try{renderControl()}catch(e){}try{renderDelays()}catch(e){}});return true}if(!sxLocked())return false;el.innerHTML=`<section class="sxlock"><div class="sxlk"><i>🔐</i><span>PROTECTED SECTION</span><h2>${nm}</h2><p>Control and Consultant delays use a separate password.</p><form data-sxform="1"><input type="password" id="sxpw" autocomplete="off" placeholder="Section password" required><button type="submit" class="sxbtn">Unlock</button></form><small>Unlocks Control and Consultant delays until you sign out.</small></div></section>`;setTimeout(()=>{const i=$('#sxpw');if(i)i.focus()},50);return true}
+function sxSetupBox(){return sxOn()||!sxAdm()?'':`<div class="sxset"><b>🔐 Protect Control and Consultant delays with their own password</b><span>Only people who know it can open these two tabs. The data is encrypted with it.</span><button type="button" class="drbtn pri" data-sxnew="1">Set a password</button></div>`}
+function sxPwModal(title,cb){ctModal(`<div class="vch"><div><span>SECTION PASSWORD</span><h3>${title}</h3><p>At least 8 characters. Share it only with the people who should see Control and Consultant delays. It cannot be recovered if lost.</p></div><button type="button" class="vcx">✕</button></div><div class="ctfm"><label>New password<input type="password" id="sxn1" autocomplete="new-password"></label><label>Repeat<input type="password" id="sxn2" autocomplete="new-password"></label></div><div class="mact"><button type="button" class="drbtn" data-ctc="1">Cancel</button><button type="button" class="drbtn pri" data-cts="1">Save password</button></div>`,d=>{const a=d.querySelector('#sxn1').value,b=d.querySelector('#sxn2').value;if(a.length<8){toast('Use at least 8 characters');return false}if(a!==b){toast('The two passwords do not match');return false}cb(a)})}
+/* tabs */
+{const _rc2=renderControl;renderControl=function(){const el=$('#ctbody');if(el&&!$('#ctview').hidden&&sxGate(el,'Control'))return;_rc2();if(el&&!$('#ctview').hidden){el.insertAdjacentHTML('afterbegin',sxSetupBox());if(sxOn()&&SXK&&!el.querySelector('.sxbar'))el.insertAdjacentHTML('afterbegin',`<div class="sxbar"><span>🔓 Unlocked</span>${sxAdm()?'<button type="button" data-sxchg="1">Change password</button>':''}<button type="button" data-sxlock="1">🔒 Lock</button></div>`)}};window.renderControl=renderControl}
+{const _rd2=renderDelays;renderDelays=function(){const el=$('#dlbody');if(el&&sxGate(el,'Consultant delays'))return;_rd2();if(el){el.insertAdjacentHTML('afterbegin',sxSetupBox());if(sxOn()&&SXK&&!el.querySelector('.sxbar'))el.insertAdjacentHTML('afterbegin',`<div class="sxbar"><span>🔓 Unlocked</span><button type="button" data-sxlock="1">🔒 Lock</button></div>`)}};window.renderDelays=renderDelays}
+document.addEventListener('submit',async e=>{if(!e.target.matches('[data-sxform]'))return;e.preventDefault();const i=$('#sxpw'),ok=await sxUnlock(i.value);if(!ok){i.value='';i.classList.add('bad');toast('Wrong password');return}try{renderControl()}catch(x){}try{renderDelays()}catch(x){}if(SXP){const h=SXP;SXP=null;location.hash=h}});
+document.addEventListener('click',e=>{if(!e.target.closest)return;if(e.target.closest('[data-sxlock]')){sxSeal().then(sxLock).catch(x=>toast('Could not lock: '+x.message));return}
+ if(e.target.closest('[data-sxnew]')){sxPwModal('Set the section password',pw=>{sxSetup(pw).then(()=>{try{renderControl()}catch(x){}try{renderDelays()}catch(x){}})});return}
+ if(e.target.closest('[data-sxchg]')){sxPwModal('Change the section password',async pw=>{const salt=b64(rnd(16)),it=210000,k=await sxKey(pw,salt,it),chk=await seal(k,te.encode('sbarc-sx'));SXK=k;change(()=>{S.sxs={salt,it,chk}});await sxSeal();toast('Password changed — press Save')});return}});
+/* saving: re-seal the protected fields and keep them out of the main file */
+ghSave=(f=>async function(){if(sxOn()){if(SXK)await sxSeal();else if(SXF.some(k=>S[k]!=null)){toast('Unlock Control first, then save');return}}return f.apply(this,arguments)})(ghSave);
+/* imports while locked wait for the unlock */
+{const _dh=dlHash;dlHash=async function(){if(location.hash.startsWith('#cdl=')&&sxLocked()){SXP=location.hash;history.replaceState(null,'',location.pathname+location.search);const t=document.querySelector('[data-vt="y"]');if(t)t.click();toast('Unlock Consultant delays to import the record');return}return _dh()};window.dlHash=dlHash}
+{const _pp=pcPick;pcPick=function(){if(sxLocked()){toast('Unlock Control first');return}return _pp()}}
+{const _po4=presOpen;presOpen=function(k){if(k==='y'&&sxLocked()){toast('Unlock Consultant delays first');return}return _po4(k)};window.presOpen=presOpen}
+window.sxPub=sxPub;
+
 /* init */
 if(!Object.keys(S.hist).length){const st=stats(S.rows);S.hist['2026-11-29']={o:st.o,a:st.a.map(Math.round),r:st.ready};if(!S.saved)S.saved='2026-11-29'}
 $('#date').value=today();
@@ -6817,6 +6845,16 @@ body.clientv [data-vt="y"],body.clientv #dlview{display:none!important}
 .dkcase q{font-size:14px;line-height:1.4;color:#fde68a;background:rgba(253,230,138,.08);border-left:3px solid #f3d27a;padding:8px 12px;border-radius:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;quotes:"“" "”"}
 .dkask{display:grid;grid-template-columns:1fr 1fr;gap:22px}.dkask>div{position:relative;padding:28px 30px 28px 100px;border-radius:24px;background:linear-gradient(160deg,rgba(224,185,92,.14),rgba(255,255,255,.03));border:1px solid rgba(224,185,92,.4);opacity:0}.prs.on .dkask>div{animation:prupin .7s both;animation-delay:var(--d)}
 .dkask em{position:absolute;left:26px;top:26px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:28px;font-weight:900;background:linear-gradient(135deg,#f3d27a,#c99a3a);color:#1a1205}.dkask b{display:block;font-size:28px;color:#fff;margin-bottom:8px}.dkask p{margin:0;font-size:19px;line-height:1.5;color:#dfe6f5}
+/* b121: section password */
+.sxlock{display:grid;place-items:center;min-height:60vh}.sxlk{width:min(460px,94vw);text-align:center;padding:40px 34px;border-radius:28px;background:radial-gradient(400px 200px at 50% 0%,rgba(224,185,92,.2),transparent 70%),linear-gradient(160deg,#08162f,#132f5e);color:#eef2ff;box-shadow:0 30px 70px -30px rgba(8,22,47,.95);border:1px solid rgba(224,185,92,.35)}
+.sxlk i{font-style:normal;font-size:50px}.sxlk span{display:block;margin-top:8px;font-size:11px;letter-spacing:3px;font-weight:800;color:#e0b95c}.sxlk h2{margin:6px 0;font-size:30px;color:#fff}.sxlk p{color:#c3cee4;margin:0 0 20px}.sxlk small{display:block;margin-top:14px;color:#9fb0cf;font-size:12px}
+.sxlk form{display:flex;gap:8px}.sxlk input{flex:1;height:46px;border-radius:12px;border:1px solid rgba(224,185,92,.5);background:rgba(255,255,255,.08);color:#fff;padding:0 14px;font-size:16px}.sxlk input.bad{border-color:#ef4444;animation:sxsh .35s}.sxlk .drbtn{height:46px}
+@keyframes sxsh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.sxbar{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0 0 10px}.sxbar span{font-size:12px;font-weight:800;color:#059669;margin-right:auto}.sxbar button{height:34px;padding:0 14px;border-radius:10px;border:1px solid #e2e8f0;background:#fff;font-weight:800;cursor:pointer}
+.sxset{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 18px;margin:0 0 14px;border-radius:16px;background:#fff7e6;border:1px solid #f3d27a}.sxset b{color:#7c5a12}.sxset span{flex:1;min-width:200px;font-size:13px;color:#7c5a12}
+.sxlk form .drbtn{flex:none;width:auto;padding:0 22px}.sxlk form input{min-width:0;width:100%}
+.sxlk form{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:8px}.sxlk form .drbtn{width:auto!important;min-width:0!important;flex:none!important;padding:0 22px!important}
+.sxbtn{height:46px;padding:0 24px;border:0;border-radius:12px;background:linear-gradient(135deg,#f3d27a,#c99a3a);color:#1a1205;font-weight:900;font-size:15px;cursor:pointer}.sxlk input{display:block}
 </style><script>
 /* ===================== ARABIC ===================== */
 (()=>{const D={
