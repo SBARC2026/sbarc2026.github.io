@@ -7136,6 +7136,30 @@ rqCD=(f=>function(el){let it=[],U=[];try{it=pdQit()}catch(e){}try{U=trkData(3650
  if(RQF.cdfull){const d=el.querySelector('.cdxfull');f.call(this,d);const dup=d.querySelector('[data-cdplan]');if(dup){const row=dup.parentElement;if(row&&row.querySelectorAll('button').length<=3)row.remove()}}})(rqCD);
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-cdfull]')){RQF.cdfull=!RQF.cdfull;renderReports();if(RQF.cdfull)setTimeout(()=>{const d=document.querySelector('.cdxfull');if(d)d.scrollIntoView({behavior:'smooth',block:'start'})},60)}});
 
+
+/* ===== b162 · Quality: simple summary + categories (Code C/D first, then NCRs) ===== */
+let QG='cd';
+{const qb=document.getElementById('qbody');if(qb)new MutationObserver(()=>{if(!qb.querySelector(':scope > .qgx')&&qb.children.length>3)try{qGroup()}catch(e){console.error(e)}}).observe(qb,{childList:true})}
+function qGroup(){const el=$('#qbody');if(!el||$('#qview').hidden||el.querySelector(':scope > .qgx'))return;
+ let it=[];try{it=pdQit()}catch(e){}const oC=it.filter(x=>String(x.code||'C')[0]==='C').length,oD=it.length-oC,old=it.filter(x=>(x.age||0)>90).length;
+ let nc=[];try{nc=ncrList().filter(ncrOpen)}catch(e){}let lr=0;try{lr=((S.lr&&S.lr.L)||[]).filter(x=>{const d=lrDays(x);return d!=null&&d>0}).length}catch(e){}
+ const kids=[...el.children],keep=[],G={cd:[],ncr:[],rep:[],trk:[]};let cur=null;
+ kids.forEach(c=>{const id=c.id||'',cls=c.classList;
+  if(cls.contains('qdnav')||cls.contains('qdkbar')){keep.push(c);return}
+  if(cls.contains('lrsec')){G.rep.push(c);return}
+  if(cls.contains('qhero')||cls.contains('qnav')){G.trk.push(c);return}
+  if(id==='qclose'||id==='qboard'||id==='qnf'||id==='qneed')cur='cd';else if(id==='qnboard'||id==='qneedn'||id==='qncr')cur='ncr';else if(id==='qcd'||id==='qcl')cur='trk';
+  (G[cur||'cd']).push(c)});
+ const T=[['cd','🟠','Code C / D',`${nfx(it.length)} open`,it.length?'r':'g'],['ncr','🛑','NCRs',`${nfx(nc.length)} open`,nc.length?'r':'g'],['rep','⏰','Consultant replies',lr?`${lr} late`:'on time',lr?'o':'g'],['trk','📈','Progress & clusters','C/D → B trend','n']];
+ const box=document.createElement('div');box.className='qgx';
+ box.innerHTML=`<div class="qgk"><div class="r"><b>${nfx(oC)}</b><span>WIRs at code C</span></div><div class="r"><b>${nfx(oD)}</b><span>WIRs at code D</span></div><div class="o"><b>${nfx(old)}</b><span>C/D waiting over 3 months</span></div><div class="${nc.length?'r':'g'}"><b>${nfx(nc.length)}</b><span>NCRs still open</span></div></div>
+ <div class="qgt" role="tablist">${T.map(([k,ic,l,sub,c],i)=>`<button type="button" role="tab" data-qg="${k}" class="${QG===k?'on':''}" aria-selected="${QG===k}"><em>${i+1}</em><span class="qgi">${ic}</span><span class="qgl"><b>${l}</b><small class="${c}">${sub}</small></span></button>`).join('')}</div>`;
+ el.innerHTML='';keep.forEach(k=>el.appendChild(k));el.appendChild(box);
+ Object.entries(G).forEach(([k,L])=>{const g=document.createElement('div');g.className='qgp';g.dataset.qgp=k;g.hidden=QG!==k;let more=null;
+  L.forEach(n=>{const heavy=n.classList.contains('qpv')||n.classList.contains('qsc');if(heavy){if(!more){more=document.createElement('details');more.className='qgm';more.innerHTML='<summary>More detail — matrix and sorting rules</summary>';g.appendChild(more)}more.appendChild(n)}else g.appendChild(n)});
+  if(!L.length)g.innerHTML='<p class="qge">Nothing here yet — sync Aconex to fill this section.</p>';el.appendChild(g)})}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-qg]');if(!b)return;QG=b.dataset.qg;document.querySelectorAll('#qbody [data-qg]').forEach(x=>{const on=x.dataset.qg===QG;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});document.querySelectorAll('#qbody .qgp').forEach(p=>p.hidden=p.dataset.qgp!==QG)});
+
 /* init */
 if(!Object.keys(S.hist).length){const st=stats(S.rows);S.hist['2026-11-29']={o:st.o,a:st.a.map(Math.round),r:st.ready};if(!S.saved)S.saved='2026-11-29'}
 $('#date').value=today();
@@ -8060,6 +8084,23 @@ body.consv #save,body.consv #pdf,body.consv #mbtn,body.consv .tbpp{display:none!
 .cdxb{display:flex;flex-wrap:wrap;gap:10px}.cdxb .rqb:not(.pri){background:#0b1d3d;color:#f3d27a}.cdxtg{margin-left:auto}
 .cdxfull{margin-top:6px;padding-top:16px;border-top:2px dashed #d6dce8}
 @media(max-width:800px){.cdxh{flex-direction:column;align-items:flex-start}.cdxk,.cdxg{grid-template-columns:1fr}.cdxtg{margin-left:0}}
+.qgx{display:grid;gap:14px;margin:6px 0 16px}
+.qgk{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.qgk>div{padding:16px 18px;border-radius:18px;background:#fff;border:1px solid #e5e9f2;border-top:4px solid #94a3b8;box-shadow:0 10px 24px -18px rgba(11,29,61,.5);display:grid;gap:2px}
+.qgk>div.r{border-top-color:#ef4444}.qgk>div.o{border-top-color:#f59e0b}.qgk>div.g{border-top-color:#10b981}
+.qgk b{font-size:32px;font-weight:900;color:#0b1d3d;line-height:1.1}.qgk .r b{color:#dc2626}.qgk .o b{color:#d97706}.qgk .g b{color:#059669}.qgk span{font-size:13px;font-weight:700;color:#5b6b86}
+.qgt{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:6px;border-radius:20px;background:linear-gradient(135deg,#0f2a55,#0b1d3d);border:1px solid rgba(243,210,122,.3);box-shadow:0 14px 30px -18px rgba(11,29,61,.9)}
+.qgt button{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid transparent;background:transparent;color:#e2e8f0;text-align:left;cursor:pointer;font:inherit;transition:background .2s,border-color .2s,transform .2s}
+.qgt button:hover{background:rgba(243,210,122,.1)}
+.qgt button em{position:absolute;top:6px;right:9px;font-style:normal;font-size:10px;font-weight:900;color:rgba(243,210,122,.6)}
+.qgi{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.07);font-size:18px}
+.qgl{display:grid}.qgl b{font-size:14.5px;font-weight:900}.qgl small{font-size:12px;font-weight:800}.qgl small.r{color:#fca5a5}.qgl small.o{color:#fcd34d}.qgl small.g{color:#6ee7b7}.qgl small.n{color:#9fb0cf}
+.qgt button.on{background:linear-gradient(135deg,rgba(243,210,122,.28),rgba(201,154,58,.1));border-color:rgba(243,210,122,.6);box-shadow:0 10px 24px -12px rgba(243,210,122,.6)}
+.qgt button.on .qgi{background:linear-gradient(135deg,#f7e3a6,#c99a3a)}.qgt button.on b{color:#fff}
+.qgp{animation:wxfade .3s}
+.qgm{margin:14px 0;border-radius:16px;background:#fff;border:1px solid #e5e9f2;padding:4px 14px}.qgm summary{cursor:pointer;padding:12px 2px;font-weight:800;color:#0b1d3d}.qgm[open] summary{border-bottom:1px solid #eef1f6;margin-bottom:10px}
+.qge{padding:30px;text-align:center;color:#8a97ad;border:2px dashed #d6dce8;border-radius:18px}
+@media(max-width:900px){.qgk,.qgt{grid-template-columns:1fr 1fr}}
 </style><script>
 /* ===================== ARABIC ===================== */
 (()=>{const D={
