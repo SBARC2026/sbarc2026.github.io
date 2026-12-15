@@ -6578,6 +6578,19 @@ addEventListener('hashchange',rqHash);(()=>{let n=0;const t=setInterval(()=>{if(
 
 render=(f=>function(){const r=f.apply(this,arguments);try{const v=$('#rqview');if(v&&!v.hidden)renderReports()}catch(e){}return r})(render);
 
+/* b130: Remaining works as a sub-tab of Villas */
+var VRW=0;
+function vrwMount(){const v=document.getElementById('vilview');if(!v)return;if(!v.querySelector(':scope>.vrwnav')){v.insertAdjacentHTML('afterbegin',`<div class="pcnav qdnav vrwnav"><button type="button" data-vrw="0">🏠 Villas</button><button type="button" data-vrw="1">📋 Remaining works</button></div><div id="vrwbox"></div>`)}
+ v.classList.toggle('vrw',!!VRW);v.querySelectorAll('[data-vrw]').forEach(b=>b.classList.toggle('on',+b.dataset.vrw===VRW));if(VRW)vrwRender()}
+function vrwRender(){const b=document.getElementById('vrwbox');if(!b)return;b.innerHTML=`<div class="rqhead"><div><span>SBARC · VILLAS</span><h2>Remaining works per villa</h2></div><div class="rqact"><button type="button" class="rqb pri" data-vrwpdf="1">⬇ PDF</button><button type="button" class="rqb" data-vrwcsv="1">⬇ Excel (CSV)</button></div></div><div class="vrwin"></div>`;try{rqRW(b.querySelector('.vrwin'))}catch(e){console.error(e);b.querySelector('.vrwin').innerHTML='<p class="rqmut">Could not build: '+esc(e.message)+'</p>'}}
+document.addEventListener('click',e=>{if(!e.target.closest)return;let t;if(t=e.target.closest('[data-vrw]')){VRW=+t.dataset.vrw;vrwMount();if(!VRW)window.scrollTo({top:0});return}
+ if(!e.target.closest('#vrwbox'))return;if(e.target.closest('[data-vrwpdf]')){toast('Building the PDF…');ctPdf(RQX.rw()).catch(x=>{console.error(x);toast('PDF failed')});return}
+ if(e.target.closest('[data-vrwcsv]')){const d=RQX.rw(),q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';fileDl(new Blob(['﻿'+[d.cols.map(c=>q(c.h)).join(','),...d.rows.map(r=>r.map(q).join(','))].join('\r\n')],{type:'text/csv'}),d.file.replace(/\.pdf$/,'.csv'))}});
+document.addEventListener('change',e=>{if(e.target.id==='rqcl'&&e.target.closest('#vrwbox')){RQF.cl=e.target.value;vrwRender()}});
+document.addEventListener('input',e=>{if(e.target.id==='rqq'&&e.target.closest('#vrwbox')){RQF.q=e.target.value;const p=e.target.selectionStart;vrwRender();const n=document.querySelector('#vrwbox #rqq');if(n){n.focus();try{n.setSelectionRange(p,p)}catch(x){}}}});
+render=(f=>function(){const r=f.apply(this,arguments);try{vrwMount()}catch(e){}return r})(render);
+setTimeout(()=>{try{vrwMount()}catch(e){}},500);
+
 /* init */
 if(!Object.keys(S.hist).length){const st=stats(S.rows);S.hist['2026-11-29']={o:st.o,a:st.a.map(Math.round),r:st.ready};if(!S.saved)S.saved='2026-11-29'}
 $('#date').value=today();
@@ -7132,6 +7145,7 @@ button.vt[data-vt="y"],.sbi[data-sbt="y"]{display:none!important}.sxset .drbtn{w
 .rqp{margin-bottom:12px}.rqov tbody tr[data-rqdoc]{cursor:pointer}.rqov tbody tr.on td{background:#fff7e6}.rqdet>td{background:#f8fafc;padding:10px 14px}
 .rqrvs{display:flex;gap:4px;flex-wrap:wrap}.rqrv{display:inline-flex;align-items:center;gap:3px;font-style:normal;font-size:11px;font-weight:800;padding:3px 7px;border-radius:8px;background:#e2e8f0;color:#334155}.rqrv em{font-style:normal;padding:0 4px;border-radius:5px;color:#fff;background:#64748b}.rqrv.sA em,.rqrv.sB em{background:#10b981}.rqrv.sC em,.rqrv.sD em{background:#ef4444}.rqrv.sW em{background:#f59e0b}
 .rqst{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap}.rqst.sA,.rqst.sB{background:#d1fae5;color:#047857}.rqst.sC,.rqst.sD{background:#fee2e2;color:#b91c1c}.rqst.sW{background:#fef3c7;color:#b45309}
+#vilview.vrw>*:not(.vrwnav):not(#vrwbox){display:none!important}#vilview:not(.vrw)>#vrwbox{display:none}.vrwnav{margin-top:4px}
 </style><script>
 /* ===================== ARABIC ===================== */
 (()=>{const D={
