@@ -6576,6 +6576,8 @@ async function rqHash(){const h=location.hash;if(!h.startsWith('#subtrk='))retur
  ctModal(`<div class="vch"><div><span>ACONEX · SUBMITTAL TRACKING</span><h3>${dn('cable')} cable & ETAP studies · ${dn('elv')} ELV submittals</h3><p>${n('cable')+n('elv')} submissions with dates, codes and comments. Save to update Reports.</p></div><button type="button" class="vcx">✕</button></div><div class="mact"><button type="button" class="drbtn" data-ctc="1">Cancel</button><button type="button" class="drbtn pri" data-cts="1">Save</button></div>`,()=>{change(()=>{S.subtrk=Object.assign({},S.subtrk||{},D)});toast('Tracking saved');setTimeout(()=>{const b=$('#save');if(b&&!b.disabled)b.click()},150);RQV=D.elv&&!D.cable?'elv':'cable';const t=document.querySelector('button.vt[data-vt="r"]');if(t)t.click()})}
 addEventListener('hashchange',rqHash);(()=>{let n=0;const t=setInterval(()=>{if(isEd()||++n>60){clearInterval(t);rqHash()}},1000)})();
 
+render=(f=>function(){const r=f.apply(this,arguments);try{const v=$('#rqview');if(v&&!v.hidden)renderReports()}catch(e){}return r})(render);
+
 /* init */
 if(!Object.keys(S.hist).length){const st=stats(S.rows);S.hist['2026-11-29']={o:st.o,a:st.a.map(Math.round),r:st.ready};if(!S.saved)S.saved='2026-11-29'}
 $('#date').value=today();
