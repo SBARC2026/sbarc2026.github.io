@@ -6720,7 +6720,7 @@ function vDoorCell(r,t){const d=vDoors(r.v),o=d&&d[t];if(!o||!o.req)return'<td c
 const VQF=[['mep','MEP not finished',r=>ovr(r)<100],['fin50','Finishing below 50%',r=>(aov(r)??0)<50],['near','90%+ almost done',r=>tot(r)>=90&&tot(r)<100],['done','Complete',r=>tot(r)>=100],['hold','On hold',r=>status(r)==='blocked'],['ac','Ready for AC control',r=>ready(r)&&status(r)!=='done'],['dm','Doors missing',r=>{const d=vDoors(r.v);return d&&d.ms>0}],['slm','Sliding doors missing',r=>{const d=vDoors(r.v);return d&&d.sl.ms>0}],['brm','Bullet-proof door missing',r=>{const d=vDoors(r.v);return d&&d.br.ms>0}],['oi','Has open items',r=>(r.oi||0)>0]];
 const VQG=[['Progress',['fin50','near']],['Status',['hold','ac']]];
 const MISSK=[['dm','Doors missing','Any door still to install'],['slm','Sliding doors','Sliding door not installed'],['brm','Bullet-proof door','Bullet-proof door not installed'],['mep','MEP not finished','MEP below 100%'],['oi','Open items','Snags still open']];
-let VQM=false;
+let VQM=false,VQFL=false;
 VQF.push(['anym','Anything missing',r=>MISSK.some(([k])=>{const f=VQF.find(x=>x[0]===k);return f&&f[2](r)})]);
 const vqOk=r=>VQ.f.every(k=>{const f=VQF.find(x=>x[0]===k);return!f||f[2](r)});
 const VQS=[['','Cluster order'],['th','Total % · highest first'],['tl','Total % · lowest first'],['mh','MEP % · highest first'],['ml','MEP % · lowest first'],['fh','Finishing % · highest first'],['fl','Finishing % · lowest first'],['dmh','Doors missing · most first'],['oih','Open items · most first'],['v','Villa number']];
@@ -6730,18 +6730,28 @@ function fxChip(attr,k,label,n,total,on){const p=total?Math.round(n/total*100):0
 const fxPrev={};
 function fxCount(el,key){if(!el)return;const to=+el.dataset.to||0,from=fxPrev[key]??to;fxPrev[key]=to;if(from===to||matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=to;return}const t0=performance.now(),D=600;const f=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 function fxRing(n,t){const p=t?Math.round(n/t*100):0;return`<span class="fxbig" style="--p:${p}"><span>${p}<small>%</small></span></span>`}
+function flBtn(cnt,tot0){const K=[['fin50','Finishing below 50%','Villas still early in finishes'],['near','90%+ almost done','Close to handover'],['hold','On hold','Work stopped on the villa']];
+ const on=K.filter(([k])=>VQ.f.includes(k)).length+(F.z?1:0)+(F.sub?1:0)+(F.s?1:0);
+ const item=(k,l,d)=>{const n=cnt(k),p=tot0?Math.round(n/tot0*100):0,o=VQ.f.includes(k);return`<button type="button" class="mxi${o?' on':''}" data-vqf="${k}" style="--c:${FXC[k]};--p:${p}"${n||o?'':' disabled'}><span class="fxi"><svg viewBox="0 0 24 24"><path d="${FXI[k]}"/></svg></span><span class="mxt"><b>${l}</b><small>${d}</small><span class="mxbar"><i></i></span></span><span class="mxn">${n}<small>villas</small></span></button>`};
+ return`<div class="mx fl${VQFL?' open':''}" data-pop="f"><button type="button" class="mxb fl${on?' on':''}" data-vqfl="1" aria-expanded="false"><span class="mxic"><svg viewBox="0 0 24 24"><path d="M3 5h18M6 12h12M10 19h4"/></svg></span><span class="mxl"><b>Filters</b><small>${on?on+' active':'Progress · status · zone · subcontractor'}</small></span>${on?`<span class="mxc">${on}</span>`:''}<span class="mxcar">▾</span></button>
+ <div class="mxp" role="menu"><div class="mxph"><span>SHOW ONLY</span><small>tap to filter the table</small></div>${K.map(x=>item(...x)).join('')}<div class="mxsep"></div><div class="mxph"><span>NARROW DOWN</span></div><div class="flsel"></div></div></div>`}
 function mxBtn(cnt,tot0){const sel=MISSK.filter(([k])=>VQ.f.includes(k)),any=VQ.f.includes('anym'),na=cnt('anym'),on=sel.length||any;
  const item=(k,l,d)=>{const n=cnt(k),p=tot0?Math.round(n/tot0*100):0,o=VQ.f.includes(k);return`<button type="button" class="mxi${o?' on':''}" data-vqf="${k}" style="--c:${FXC[k]};--p:${p}"${n||o?'':' disabled'}><span class="fxi"><svg viewBox="0 0 24 24"><path d="${FXI[k]}"/></svg></span><span class="mxt"><b>${l}</b><small>${d}</small><span class="mxbar"><i></i></span></span><span class="mxn">${n}<small>villas</small></span></button>`};
- return`<div class="mx${VQM?' open':''}"><button type="button" class="mxb${on?' on':''}" data-vqm="1" aria-expanded="${VQM}"><span class="mxdot"></span><span class="mxic"><svg viewBox="0 0 24 24"><path d="${FXI.anym}"/></svg></span><span class="mxl"><b>Missing items</b><small>${on?(any?'Anything missing':sel.map(x=>x[1]).join(' · ')):`${na} villas with something missing`}</small></span><span class="mxc">${na}</span><span class="mxcar">▾</span></button>
+ return`<div class="mx${VQM?' open':''}" data-pop="m"><button type="button" class="mxb${on?' on':''}" data-vqm="1" aria-expanded="${VQM}"><span class="mxdot"></span><span class="mxic"><svg viewBox="0 0 24 24"><path d="${FXI.anym}"/></svg></span><span class="mxl"><b>Missing items</b><small>${on?(any?'Anything missing':sel.map(x=>x[1]).join(' · ')):`${na} villas with something missing`}</small></span><span class="mxc">${na}</span><span class="mxcar">▾</span></button>
  <div class="mxp" role="menu"><div class="mxph"><span>WHAT IS MISSING</span><small>tap to filter the table</small></div>${item('anym','Anything missing','Villas with any item below')}<div class="mxsep"></div>${MISSK.map(([k,l,d])=>item(k,l,d)).join('')}</div></div>`}
-document.addEventListener('click',e=>{if(!e.target.closest)return;const m=document.querySelector('#vqbar .mx');if(e.target.closest('[data-vqm]')){VQM=!VQM;if(m){m.classList.toggle('open',VQM);m.querySelector('.mxb').setAttribute('aria-expanded',VQM)}return}if(e.target.closest('.mxp [data-vqf]')||(VQM&&!e.target.closest('.mx'))){VQM=false;const m2=document.querySelector('#vqbar .mx');if(m2)m2.classList.remove('open')}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&VQM){VQM=false;const m=document.querySelector('#vqbar .mx');if(m)m.classList.remove('open')}});
+const popSet=(k,v)=>{if(k==='m')VQM=v;else VQFL=v;const m=document.querySelector('#vqbar .mx[data-pop="'+k+'"]');if(m){m.classList.toggle('open',v);const b=m.querySelector('.mxb');if(b)b.setAttribute('aria-expanded',v)}};
+document.addEventListener('click',e=>{if(!e.target.closest)return;if(e.target.closest('[data-vqm]')){const v=!VQM;popSet('f',false);popSet('m',v);return}if(e.target.closest('[data-vqfl]')){const v=!VQFL;popSet('m',false);popSet('f',v);return}
+ if(e.target.closest('.mx[data-pop="m"] .mxp [data-vqf]'))popSet('m',false);
+ if(VQM&&!e.target.closest('.mx[data-pop="m"]'))popSet('m',false);
+ if(VQFL&&!e.target.closest('.mx[data-pop="f"]'))popSet('f',false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(VQM||VQFL)){popSet('m',false);popSet('f',false)}});
 function vqBar(){const host=$('#vilview');if(!host)return;let b=$('#vqbar');if(!b){const anchor=host.querySelector(':scope > .bar');if(!anchor)return;b=document.createElement('div');b.id='vqbar';b.innerHTML='<div class="vqtop"></div><div class="vqdyn"></div>';anchor.insertAdjacentElement('beforebegin',b);b.querySelector('.vqtop').appendChild(anchor)}
  const cfg=TBLC.v||{},list=shown().filter(r=>!cfg.d||tot(r)<100),tot0=S.rows.length,cnt=k=>{const f=VQF.find(x=>x[0]===k);return S.rows.filter(r=>f[2](r)).length};
- const act=[F.q?['q',`Search “${esc(F.q)}”`]:0,...F.cs.map(c=>['c:'+c,`Cluster ${esc(c)}`]),F.z?['z',`Zone ${esc(F.z)}`]:0,F.sub?['sub',esc(F.sub)]:0,F.s&&$('#fs')?['s',esc($('#fs').selectedOptions[0].textContent)]:0,cfg.d?['d','Hiding 100%']:0,...VQ.f.map(k=>['f:'+k,(VQF.find(x=>x[0]===k)||[])[1]])].filter(Boolean);
+ const act=[F.q?['q',`Search “${esc(F.q)}”`]:0,...F.cs.map(c=>['c:'+c,`Cluster ${esc(c)}`]),F.z?['z',/^zone/i.test(F.z)?esc(F.z):`Zone ${esc(F.z)}`]:0,F.sub?['sub',esc(F.sub)]:0,F.s&&$('#fs')?['s',esc($('#fs').selectedOptions[0].textContent)]:0,cfg.d?['d','Hiding 100%']:0,...VQ.f.map(k=>['f:'+k,(VQF.find(x=>x[0]===k)||[])[1]])].filter(Boolean);
  const chip=k=>{const f=VQF.find(x=>x[0]===k);if(!f)return'';return fxChip('data-vqf',k,f[1],cnt(k),tot0,VQ.f.includes(k))};
- b.querySelector('.vqdyn').innerHTML=`<div class="vqh"><div class="vqc">${fxRing(list.length,tot0)}<div><b data-to="${list.length}">${list.length}</b><span>of ${tot0} villas match</span></div></div>${mxBtn(cnt,tot0)}<div class="vqs"><label>Sort</label><select id="vqsort">${VQS.map(([v,l])=>`<option value="${v}"${(cfg.s||'')===v?' selected':''}>${l}</option>`).join('')}</select><button type="button" class="tg${cfg.d?' on':''}" data-vqhd="1"><span class="tgk"></span>Hide 100%</button></div></div>
- <div class="vqgs">${VQG.map(([g,ks])=>`<div class="vqg"><span class="vqgl">${g}</span><div class="fxg">${ks.map(chip).join('')}</div></div>`).join('')}</div>${act.length?`<div class="vqa"><span class="vqal">Active</span>${act.map(([k,l])=>`<button type="button" class="vqx" data-vqx="${esc(k)}" title="Remove this filter">${l}<i>✕</i></button>`).join('')}<button type="button" class="vqclr" data-vqclr="1">Clear all</button></div>`:''}`;fxCount(b.querySelector('.vqc b'),'v')}
+ {const hold=b.querySelector('.vqtop>.bar');['#fz','#fsub','#fs'].forEach(id=>{const e=$(id);if(e&&hold&&!hold.contains(e)){e.classList.add('flmoved');hold.appendChild(e)}})}
+ b.querySelector('.vqdyn').innerHTML=`<div class="vqh"><div class="vqc">${fxRing(list.length,tot0)}<div><b data-to="${list.length}">${list.length}</b><span>of ${tot0} villas match</span></div></div><div class="mxrow">${flBtn(cnt,tot0)}${mxBtn(cnt,tot0)}</div><div class="vqs"><label>Sort</label><select id="vqsort">${VQS.map(([v,l])=>`<option value="${v}"${(cfg.s||'')===v?' selected':''}>${l}</option>`).join('')}</select><button type="button" class="tg${cfg.d?' on':''}" data-vqhd="1"><span class="tgk"></span>Hide 100%</button></div></div>
+ ${act.length?`<div class="vqa"><span class="vqal">Active</span>${act.map(([k,l])=>`<button type="button" class="vqx" data-vqx="${esc(k)}" title="Remove this filter">${l}<i>✕</i></button>`).join('')}<button type="button" class="vqclr" data-vqclr="1">Clear all</button></div>`:''}`;{const sl=b.querySelector('.flsel');['#fz','#fsub','#fs'].forEach(id=>{const x=$(id);if(x&&sl)sl.appendChild(x)})};fxCount(b.querySelector('.vqc b'),'v')}
 document.addEventListener('click',e=>{if(!e.target.closest)return;let t;
  if(t=e.target.closest('[data-vqf]')){const k=t.dataset.vqf;VQ.f=VQ.f.includes(k)?VQ.f.filter(x=>x!==k):[...VQ.f,k];vqSave();render();return}
  if(t=e.target.closest('[data-vqhd]')){const c=TBLC.v=TBLC.v||{};c.d=!c.d;tblSave();render();return}
@@ -7488,6 +7498,16 @@ html.phview #viewtg{bottom:96px}
 @keyframes mxsh{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 @media(max-width:640px){.mx{max-width:none;flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){.mxb::before,.mxb::after,.mxdot{animation:none}}
+.mxrow{display:flex;gap:10px;flex:1 1 560px;flex-wrap:wrap}.mxrow .mx{flex:1 1 260px;max-width:none}
+.mxb.fl{background:linear-gradient(135deg,#0f2a55,#16376e 45%,#0b1d3d);box-shadow:0 14px 34px -14px rgba(243,210,122,.55),inset 0 1px 0 rgba(255,255,255,.12)}
+.mxb.fl::before{background:conic-gradient(from var(--fxa),#f3d27a,#60a5fa,#fff3c4,#34d399,#f3d27a)}
+.mxb.fl .mxic{background:linear-gradient(135deg,#f3d27a,#c99a3a);color:#1a1205;box-shadow:0 0 18px -3px #f3d27a}
+.mxb.fl .mxl small{color:#c3cee4}.mxb.fl .mxc{color:#f3d27a}
+.mxb.fl.on{background:linear-gradient(135deg,#8a6a1f,#c99a3a);box-shadow:0 16px 38px -12px rgba(243,210,122,.8)}.mxb.fl.on .mxl small{color:#fff7dd}.mxb.fl.on .mxc{color:#fff}
+.flsel{display:grid;gap:8px;padding:2px 4px 6px}
+.flsel select{width:100%;height:42px;border-radius:12px;border:1px solid rgba(243,210,122,.45);background:rgba(255,255,255,.07);color:#fff;font-weight:800;padding:0 12px;font-size:13px}
+.flsel select option{color:#0b1d3d}
+#vqbar .vqtop>.bar>.flmoved{display:none}
 </style><script>
 /* ===================== ARABIC ===================== */
 (()=>{const D={
