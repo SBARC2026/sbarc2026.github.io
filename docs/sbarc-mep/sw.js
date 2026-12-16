@@ -1,4 +1,4 @@
-const C='sbarc-mep-v186',FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png','icon-512-mask.png','install.html','zone3.webp','archivo.woff2','fonts/anton-latin-400-normal.woff2','fonts/playfair-display-latin-700-normal.woff2','fonts/playfair-display-latin-800-italic.woff2','lg-kharafi.png','lg-co.png','lg-gcd.png','lg-sterling.png'];
+const C='sbarc-mep-v187',FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png','icon-512-mask.png','install.html','zone3.webp','archivo.woff2','fonts/anton-latin-400-normal.woff2','fonts/playfair-display-latin-700-normal.woff2','fonts/playfair-display-latin-800-italic.woff2','lg-kharafi.png','lg-co.png','lg-gcd.png','lg-sterling.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.startsWith('sbarc-mep-')).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);
