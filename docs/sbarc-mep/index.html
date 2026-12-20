@@ -1930,6 +1930,8 @@ table.bmt.ptbl[data-z="s"]{font-size:11.5px}table.bmt.ptbl[data-z="s"] td,table.
     <div class="menu" id="menu" role="menu" hidden>
      <div class="mhead"><span class="mav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><div><b id="who">Account</b><small id="whorole">Signed in</small></div></div>
      <button class="mi" id="undo" role="menuitem" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>Undo last change</span></button>
+     <button class="mi" id="mdbtn" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>My day</span></button>
+     <button class="mi" id="crbtn" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Client report</span></button>
      <button class="mi" id="vhbtn" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 8v4l3 2"/></svg><span>Version history</span></button>
      <button class="mi" id="dcbtn" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span>Data check</span></button>
      <button class="mi" id="restore" role="menuitem" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 2"/><path d="M3.05 11a9 9 0 1 1 .5 4"/><path d="M3 4v7h7"/></svg><span>Restore unsaved edits</span></button>
@@ -7276,7 +7278,7 @@ function csSlides(){const D=csData();CSD={};const R=D.R,W=R.filter(x=>x.ty==='wi
  const S7=`<div class="css ask"><span class="csk">WHAT WE ASK</span><h2>Four actions that clear the backlog</h2><ol class="csask"><li><b>More inspectors</b><span>${need} inspections a day are needed to close ${nfx(open)} C/D WIRs in ${open?Math.ceil(open/need):'—'} working days; the consultant returns ${rpd?rpd.toFixed(1):'—'} a day now.</span></li><li><b>A fixed daily timetable</b><span>5 inspectors · 07:00–18:00 · 20-minute slots · Saturday to Thursday — as in our closure plan.</span><button type="button" class="rqb pri" data-cdplan="1">📅 Closure plan PDF</button></li><li><b>Re-inspect resubmitted WIRs first</b><span>${nfx(D.rs.length)} WIRs are already corrected and resubmitted — the next step is the consultant’s.</span></li><li><b>All comments in the first review</b><span>${nfx(rep.length)} documents got new comments on later revisions; one complete review per document.</span></li></ol></div>`;
  return[S1,S2,S3,S4,S5,S6,S7]}
 function csOpen(i){let d=$('#csdk');if(!d){d=document.createElement('div');d.id='csdk';document.body.appendChild(d)}const SL=csSlides();CSI=Math.max(0,Math.min(SL.length-1,i||0));
- d.innerHTML=`<div class="cstop"><span class="csbrand">SBARC · CONSULTANT DELAY CASE <small class="csver">build 203</small></span><div class="csnav"><button type="button" class="cspk" data-cspack="1">⬇ Evidence pack (PDF)</button><button type="button" data-csn="-1" aria-label="Previous slide">‹</button><span>${CSI+1} / ${SL.length}</span><button type="button" data-csn="1" aria-label="Next slide">›</button><button type="button" data-csn="x" aria-label="Close">✕</button></div></div><div class="csstage">${SL[CSI]}</div><div class="csdots">${SL.map((_,k)=>`<button type="button" data-csgo="${k}" class="${k===CSI?'on':''}" aria-label="Slide ${k+1}"></button>`).join('')}</div><aside class="csdr" hidden></aside>`;
+ d.innerHTML=`<div class="cstop"><span class="csbrand">SBARC · CONSULTANT DELAY CASE <small class="csver">build 204</small></span><div class="csnav"><button type="button" class="cspk" data-cspack="1">⬇ Evidence pack (PDF)</button><button type="button" data-csn="-1" aria-label="Previous slide">‹</button><span>${CSI+1} / ${SL.length}</span><button type="button" data-csn="1" aria-label="Next slide">›</button><button type="button" data-csn="x" aria-label="Close">✕</button></div></div><div class="csstage">${SL[CSI]}</div><div class="csdots">${SL.map((_,k)=>`<button type="button" data-csgo="${k}" class="${k===CSI?'on':''}" aria-label="Slide ${k+1}"></button>`).join('')}</div><aside class="csdr" hidden></aside>`;
  d.classList.add('on');document.documentElement.classList.add('wxlock')}
 function csDrill(k){const o=CSD[k],d=$('#csdk .csdr');if(!d)return;if(!o){const L=csData().locked;d.innerHTML=`<div class="csdrh"><div><span class="csk">DETAILS</span><h3>${L?'The consultant delay records are locked':'No records here yet'}</h3><p>${L?'They are protected by the section password. Unlock them once and every number in this presentation opens its documents and evidence.':'Sync Aconex (Quality → ⇪ Aconex sync) to fill this part.'}</p></div><div><button type="button" class="csx" data-csdx="1" aria-label="Close details">✕</button></div></div><div class="csdrb"><div class="cslk"><i>${L?'🔐':'⇪'}</i><b>${L?'Unlock Consultant delays':'Sync from Aconex'}</b><p>${L?'Quality → ⏱ Consultant delays → enter the section password. Then open this presentation again.':'After the sync, open this presentation again.'}</p><button type="button" class="rqb pri" data-csunlock="1">${L?'Go to Consultant delays':'Go to Quality'}</button></div></div>`;d.hidden=false;requestAnimationFrame(()=>d.classList.add('on'));return}
  d.innerHTML=`<div class="csdrh"><div><span class="csk">DETAILS · ${o.rows.length} ITEM${o.rows.length===1?'':'S'}</span><h3>${esc(o.title)}</h3>${o.note?`<p>${esc(o.note)}</p>`:''}</div><div>${o.ev.length?`<button type="button" class="rqb pri" data-cslpdf="${esc(k)}">⬇ PDF pack</button>`:''}<button type="button" class="rqb" data-cscsv="${esc(k)}">⬇ Excel</button><button type="button" class="csx" data-csdx="1" aria-label="Close details">✕</button></div></div><div class="csdrb">${o.ev.length?'<p class="cshint">👆 Tap any row to open its evidence sheet</p>':''}${o.rows.length?`<table><thead><tr>${o.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${o.rows.map((r,ri)=>`<tr${o.ev[ri]?` class="csevr" data-csev="${esc(k)}|${ri}" tabindex="0"`:''}>${r.map(c=>`<td>${typeof c==='string'&&/^<b/.test(c)?c:esc(String(c))}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<p class="csp">No items.</p>'}</div>`;d.hidden=false;requestAnimationFrame(()=>d.classList.add('on'))}
@@ -7867,6 +7869,63 @@ document.addEventListener('keydown',e=>{const d=document.getElementById('tv');if
  if(e.key==='ArrowRight'){d.click()}
  else if(e.key==='ArrowLeft'){TVI=Math.max(0,TVI-2);d.click()}
  else if(e.key===' '){e.preventDefault();paused=!paused;if(paused){clearInterval(TVT)}else{d.click()}stamp();restart()}});
+})();
+
+/* b204 · My day, Client report, Health banner */
+(function(){
+const E=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function box(title,body,cls){let m=document.getElementById('vhm');if(!m){m=document.createElement('div');m.id='vhm';document.body.appendChild(m)}
+ m.innerHTML='<div class="vhb '+(cls||'')+'"><div class="vhh"><b>'+title+'</b><span><button type="button" data-vhprint>Print / PDF</button> <button type="button" data-vhx>Close</button></span></div><div class="vhc">'+body+'</div></div>';m.classList.add('on');return m}
+const clsList=()=>[...new Set((S.rows||[]).map(r=>r.c))].sort((a,b)=>crank(a)-crank(b));
+const bar=(p,c)=>`<i class="mdbar"><u style="width:${Math.max(0,Math.min(100,p))}%;background:${c||'#2563eb'}"></u></i>`;
+const pc=p=>p>=90?'#16a34a':p>=70?'#2563eb':p>=50?'#f59e0b':'#ef4444';
+let MDE=null;
+function engClusters(e){
+ if(e==='__me'){const sc=SES&&SES.sc;if(sc&&sc.t==='cl')return sc.cl||[];return null}
+ try{return smEngCl(e)}catch(x){return[]}}
+function myDay(e){
+ let eng=[];try{eng=Object.keys(smEngMap())}catch(x){}
+ const mine=engClusters('__me');if(e==null)e=MDE!=null?MDE:(mine?'__me':(smMe()||eng[0]||''));MDE=e;
+ const CL=e==='__me'?mine:engClusters(e);
+ const chips=(mine?`<button type="button" class="${e==='__me'?'on':''}" data-mde="__me">My clusters</button>`:'')+eng.map(n=>`<button type="button" class="${e===n?'on':''}" data-mde="${E(n)}">Eng. ${E(n)}</button>`).join('');
+ if(!CL||!CL.length){box('My day','<div class="mdch">'+chips+'</div><p class="vhn">No clusters are linked to this engineer yet.</p>');return}
+ const R=(S.rows||[]).filter(r=>CL.includes(r.c)),vs=new Set(R.map(r=>String(r.v).toUpperCase()));
+ const avg=R.length?Math.round(R.reduce((t,r)=>t+tot(r),0)/R.length):0;
+ const low=R.map(r=>({r,t:Math.round(tot(r))})).filter(x=>x.t<100).sort((a,b)=>a.t-b.t).slice(0,6);
+ let st=[];try{st=stallList(R)}catch(x){}
+ let cd=[];try{cd=trkData(15).still.filter(x=>x.w&&x.w.u&&vs.has(String(x.w.u).toUpperCase()))}catch(x){}
+ let ncr=0;try{ncr=ncrList().filter(ncrOpen).filter(n=>{const u=String(n.u||n.unit||n.v||'').toUpperCase();return u&&vs.has(u)}).length}catch(x){}
+ const cdo=cd.slice(0,6);
+ box('My day · '+(e==='__me'?'my clusters':'Eng. '+E(e))+' · '+E(CL.join(' · ')),
+ `<div class="mdch">${chips}</div>
+ <div class="mdkpi"><div><b style="color:${pc(avg)}">${avg}%</b><span>progress</span></div><div><b>${R.length}</b><span>villas</span></div><div><b style="color:${st.length?'#f59e0b':'#16a34a'}">${st.length}</b><span>stalled 5+ days</span></div><div><b style="color:${cd.length?'#ef4444':'#16a34a'}">${cd.length}</b><span>WIRs at code C/D</span></div><div><b style="color:${ncr?'#ef4444':'#16a34a'}">${ncr}</b><span>open NCRs</span></div></div>
+ <h4 class="mdh">Focus today</h4>
+ ${st.length?'<p class="vhn">Villas with no progress — visit these first</p>'+st.slice(0,5).map(x=>`<div class="vhr warn"><div><b>${E(x.v)}</b><span>${E(x.c)} · ${Math.round(x.p)}% · no change for ${x.wd} working days</span></div></div>`).join(''):''}
+ ${cdo.length?'<p class="vhn">Oldest inspections still at code C/D</p>'+cdo.map(x=>`<div class="vhr bad"><div><b>${E(x.w.u)} · code ${E(x.code)}</b><span>${E(x.w.act||'')}${x.age!=null?' · '+x.age+' days open':''}</span></div></div>`).join(''):''}
+ <p class="vhn">Furthest behind</p>${low.map(x=>`<div class="mdv"><b>${E(x.r.v)}</b>${bar(x.t,pc(x.t))}<span>${x.t}%</span></div>`).join('')||'<p class="vhn ok">All villas complete.</p>'}`)}
+function clientReport(){
+ const o=smData(true),cls=clsList(),hs=Object.keys(S.hist||{}).sort().map(d=>[d,S.hist[d].t]).filter(x=>x[1]!=null).slice(-8);
+ let spark='';if(hs.length>1){const W=520,H=90,mn=Math.min(...hs.map(x=>x[1]))-2,mx=Math.max(...hs.map(x=>x[1]))+2,pt=hs.map((x,i)=>[i*(W-20)/(hs.length-1)+10,H-10-(x[1]-mn)/(mx-mn||1)*(H-20)]);spark=`<svg viewBox="0 0 ${W} ${H}" class="crsp"><polyline fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" points="${pt.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}"/>${pt.map((p,i)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="#2563eb"/><text x="${p[0].toFixed(1)}" y="${H-1}" font-size="10" text-anchor="middle" fill="#5b7bb0">${E(hs[i][0].slice(5))}</text>`).join('')}</svg>`}
+ const cb=cls.map(c=>{const p=cstat((S.rows||[]).filter(r=>r.c===c)).t;return`<div class="mdv"><b>Cluster ${E(c)}</b>${bar(p,pc(p))}<span>${p}%</span></div>`}).join('');
+ box('Client progress report · '+E(fmt(today())),`<div class="crh"><b>SBARC · Al Khafji</b><span>104 villas · 14 buildings · external works</span></div>
+ <div class="mdkpi"><div><b>${o.all}%</b><span>overall</span></div><div><b>${o.v.p}%</b><span>villas</span></div><div><b>${o.b.p}%</b><span>buildings</span></div><div><b>${o.x.p}%</b><span>external works</span></div></div>
+ <h4 class="mdh">Progress trend</h4>${spark||'<p class="vhn">Trend appears after two daily records.</p>'}
+ <h4 class="mdh">By cluster</h4>${cb}
+ <p class="vhn">This page shows progress only. It contains no internal quality, cost or subcontractor data, so it is safe to print or share.</p>`,'cr')}
+/* health banner */
+function health(){let h=document.getElementById('hlth');const c=document.getElementById('chip');if(!c)return;if(!h){h=document.createElement('div');h.id='hlth';h.hidden=true}const row=c.parentElement;if(h.previousElementSibling!==row)row.insertAdjacentElement('afterend',h);if(!SES||(typeof isClient==='function'&&isClient())){h.hidden=true;return}
+ const d=today(),age=x=>x?Math.round((Date.parse(d)-Date.parse(x))/864e5):null;
+ const iso=x=>x?String(x).slice(0,10):null,ax=age(iso((S.trk&&S.trk.u)||S.axd)),sv=age(iso(S.updated||S.saved));let w=0;try{w=window.sbDataCheck().length}catch(e){}
+ const lv=(a,g,y)=>a==null?'r':a<=g?'g':a<=y?'y':'r';
+ const it=[[lv(ax,1,3),'Aconex',ax==null?'never synced':ax===0?'synced today':ax+'d ago'],[lv(sv,1,3),'Saved',sv==null?'never':sv===0?'today':sv+'d ago'],[w?(w>3?'r':'y'):'g','Data',w?w+' to check':'all clear'],[SES.tok&&ghSha?'g':'y','Connection',SES.tok&&ghSha?'live':'view only / offline']];
+ h.hidden=false;h.innerHTML=it.map(x=>`<span class="hl ${x[0]}"><i></i><b>${x[1]}</b>${x[2]}</span>`).join('')}
+render=(f=>function(){const r=f.apply(this,arguments);try{health()}catch(e){}return r})(render);
+setInterval(()=>{try{health()}catch(e){}},60000);
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.closest('#mdbtn')){myDay();return}if(t.closest('#crbtn')){clientReport();return}
+ const m=t.closest('[data-mde]');if(m){myDay(m.dataset.mde);return}
+ if(t.closest('[data-vhprint]')){document.body.classList.add('vhprint');setTimeout(()=>{window.print();document.body.classList.remove('vhprint')},50);return}
+ if(t.closest('#hlth')){const b=document.getElementById('dcbtn');if(b)b.click()}});
 })();
 
 /* init */
@@ -9669,6 +9728,19 @@ body:has(#tv:not([hidden])) :is(.wanudge,.axnudge,.toast){display:none!important
 .tvmv>div{display:grid;grid-template-columns:7vw 1fr 5vw 6vw;align-items:center;gap:1vw;font-size:1.5vw;animation:tvin .6s both;animation-delay:var(--d)}
 .tvmv b{font-weight:800}.tvmv i{height:1.2vh;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}.tvmv u{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#86efac);border-radius:9px;box-shadow:0 0 10px #22c55e}
 .tvmv span{color:#4ade80;font-weight:800;text-align:right}.tvmv em{font-style:normal;color:#9db4d8;text-align:right}
+
+#hlth{display:flex;flex-wrap:wrap;gap:6px 10px;margin:8px 0 2px;cursor:pointer}body:has(#hlth:not([hidden])) #wxlive{display:none!important}#hlth[hidden]{display:none}
+#hlth .hl{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;background:#fff;border:1px solid #dbe8fb;font-size:12px;color:#3b64a8;box-shadow:0 6px 16px -12px rgba(37,99,235,.5)}
+#hlth .hl b{color:#0b2a5b}#hlth .hl i{width:9px;height:9px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.18)}
+#hlth .hl.y i{background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.2)}#hlth .hl.r i{background:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.2)}
+#vhm .vhh>span{display:flex;gap:8px}
+.mdch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.mdch button{border:1px solid #bcd4ff;background:#fff;color:#1d4ed8;border-radius:99px;padding:6px 12px;font-weight:700;font-size:12px}.mdch button.on{background:linear-gradient(135deg,#5b9bff,#2563eb);color:#fff;border-color:transparent}
+.mdkpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:6px 0 12px}.mdkpi>div{background:#f3f8ff;border:1px solid #dbe8fb;border-radius:14px;padding:10px;text-align:center}.mdkpi b{display:block;font-size:24px;color:#0b2a5b}.mdkpi span{font-size:11px;color:#5b7bb0}
+.mdh{margin:14px 0 4px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#1d4ed8}
+.mdv{display:grid;grid-template-columns:96px 1fr 44px;align-items:center;gap:10px;padding:5px 0;font-size:13px}.mdv span{text-align:right;font-weight:700}
+.mdbar{display:block;height:9px;border-radius:9px;background:#e3eefc;overflow:hidden}.mdbar u{display:block;height:100%;border-radius:9px}
+.crh{display:grid;gap:2px;margin-bottom:6px}.crh b{font-size:18px}.crh span{color:#5b7bb0;font-size:12px}.crsp{width:100%;height:auto}
+@media print{body.vhprint>*:not(#vhm){display:none!important}body.vhprint #vhm{position:static;background:#fff;display:block}body.vhprint #vhm .vhb{box-shadow:none;max-height:none;width:100%}body.vhprint #vhm button{display:none}}
 </style><script>
 /* ===================== ARABIC ===================== */
 (()=>{const D={
