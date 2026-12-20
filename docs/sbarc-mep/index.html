@@ -7244,7 +7244,7 @@ function csSlides(){const D=csData();CSD={};const R=D.R,W=R.filter(x=>x.ty==='wi
  const S7=`<div class="css ask"><span class="csk">WHAT WE ASK</span><h2>Four actions that clear the backlog</h2><ol class="csask"><li><b>More inspectors</b><span>${need} inspections a day are needed to close ${nfx(open)} C/D WIRs in ${open?Math.ceil(open/need):'—'} working days; the consultant returns ${rpd?rpd.toFixed(1):'—'} a day now.</span></li><li><b>A fixed daily timetable</b><span>5 inspectors · 07:00–18:00 · 20-minute slots · Saturday to Thursday — as in our closure plan.</span><button type="button" class="rqb pri" data-cdplan="1">📅 Closure plan PDF</button></li><li><b>Re-inspect resubmitted WIRs first</b><span>${nfx(D.rs.length)} WIRs are already corrected and resubmitted — the next step is the consultant’s.</span></li><li><b>All comments in the first review</b><span>${nfx(rep.length)} documents got new comments on later revisions; one complete review per document.</span></li></ol></div>`;
  return[S1,S2,S3,S4,S5,S6,S7]}
 function csOpen(i){let d=$('#csdk');if(!d){d=document.createElement('div');d.id='csdk';document.body.appendChild(d)}const SL=csSlides();CSI=Math.max(0,Math.min(SL.length-1,i||0));
- d.innerHTML=`<div class="cstop"><span class="csbrand">SBARC · CONSULTANT DELAY CASE <small class="csver">build 191</small></span><div class="csnav"><button type="button" class="cspk" data-cspack="1">⬇ Evidence pack (PDF)</button><button type="button" data-csn="-1" aria-label="Previous slide">‹</button><span>${CSI+1} / ${SL.length}</span><button type="button" data-csn="1" aria-label="Next slide">›</button><button type="button" data-csn="x" aria-label="Close">✕</button></div></div><div class="csstage">${SL[CSI]}</div><div class="csdots">${SL.map((_,k)=>`<button type="button" data-csgo="${k}" class="${k===CSI?'on':''}" aria-label="Slide ${k+1}"></button>`).join('')}</div><aside class="csdr" hidden></aside>`;
+ d.innerHTML=`<div class="cstop"><span class="csbrand">SBARC · CONSULTANT DELAY CASE <small class="csver">build 192</small></span><div class="csnav"><button type="button" class="cspk" data-cspack="1">⬇ Evidence pack (PDF)</button><button type="button" data-csn="-1" aria-label="Previous slide">‹</button><span>${CSI+1} / ${SL.length}</span><button type="button" data-csn="1" aria-label="Next slide">›</button><button type="button" data-csn="x" aria-label="Close">✕</button></div></div><div class="csstage">${SL[CSI]}</div><div class="csdots">${SL.map((_,k)=>`<button type="button" data-csgo="${k}" class="${k===CSI?'on':''}" aria-label="Slide ${k+1}"></button>`).join('')}</div><aside class="csdr" hidden></aside>`;
  d.classList.add('on');document.documentElement.classList.add('wxlock')}
 function csDrill(k){const o=CSD[k],d=$('#csdk .csdr');if(!d)return;if(!o){const L=csData().locked;d.innerHTML=`<div class="csdrh"><div><span class="csk">DETAILS</span><h3>${L?'The consultant delay records are locked':'No records here yet'}</h3><p>${L?'They are protected by the section password. Unlock them once and every number in this presentation opens its documents and evidence.':'Sync Aconex (Quality → ⇪ Aconex sync) to fill this part.'}</p></div><div><button type="button" class="csx" data-csdx="1" aria-label="Close details">✕</button></div></div><div class="csdrb"><div class="cslk"><i>${L?'🔐':'⇪'}</i><b>${L?'Unlock Consultant delays':'Sync from Aconex'}</b><p>${L?'Quality → ⏱ Consultant delays → enter the section password. Then open this presentation again.':'After the sync, open this presentation again.'}</p><button type="button" class="rqb pri" data-csunlock="1">${L?'Go to Consultant delays':'Go to Quality'}</button></div></div>`;d.hidden=false;requestAnimationFrame(()=>d.classList.add('on'));return}
  d.innerHTML=`<div class="csdrh"><div><span class="csk">DETAILS · ${o.rows.length} ITEM${o.rows.length===1?'':'S'}</span><h3>${esc(o.title)}</h3>${o.note?`<p>${esc(o.note)}</p>`:''}</div><div>${o.ev.length?`<button type="button" class="rqb pri" data-cslpdf="${esc(k)}">⬇ PDF pack</button>`:''}<button type="button" class="rqb" data-cscsv="${esc(k)}">⬇ Excel</button><button type="button" class="csx" data-csdx="1" aria-label="Close details">✕</button></div></div><div class="csdrb">${o.ev.length?'<p class="cshint">👆 Tap any row to open its evidence sheet</p>':''}${o.rows.length?`<table><thead><tr>${o.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${o.rows.map((r,ri)=>`<tr${o.ev[ri]?` class="csevr" data-csev="${esc(k)}|${ri}" tabindex="0"`:''}>${r.map(c=>`<td>${typeof c==='string'&&/^<b/.test(c)?c:esc(String(c))}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<p class="csp">No items.</p>'}</div>`;d.hidden=false;requestAnimationFrame(()=>d.classList.add('on'))}
@@ -7650,7 +7650,7 @@ let TKTAF=null;{const _e=tkEnhance;tkEnhance=function(){_e();const el=$('#tkbody
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-tkjump]')){const t=$('#tktab');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}});
 
 
-document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('#sumview .sxk,#sumview .sxct,#sumview .sxp,#sumview .sxcard');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('#sumview .sxk,#sumview .sxct,#sumview .sxp,#sumview .sxcard');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px');t.style.setProperty('--rx2',(((e.clientX-r.left)/r.width-.5)*7).toFixed(2)+'deg');t.style.setProperty('--ry',((.5-(e.clientY-r.top)/r.height)*5).toFixed(2)+'deg')},{passive:true});
 
 /* init */
 if(!Object.keys(S.hist).length){const st=stats(S.rows);S.hist['2026-11-29']={o:st.o,a:st.a.map(Math.round),r:st.ready};if(!S.saved)S.saved='2026-11-29'}
@@ -9136,6 +9136,39 @@ td.vdc{min-width:118px}td.vdc.nyt{background:#fff1d6;color:#b45309}td.vdc.mis{ba
 :root[data-skin=retik] #sumview .sxlay button b{color:var(--l)}
 :root[data-skin=retik] #sumview .sxlay button:not(.on){opacity:.55}
 :root[data-skin=retik] #sumview .sxlay button{color:#374151!important}:root[data-skin=retik] #sumview .sxlay button b{color:var(--l)!important;filter:brightness(.75)}
+
+/* b192 · Summary — sky-blue showcase */
+:root[data-skin=retik] body.sumon{background:radial-gradient(900px 500px at 8% -5%,rgba(125,190,255,.45),transparent 60%),radial-gradient(800px 500px at 95% 15%,rgba(160,215,255,.5),transparent 60%),radial-gradient(700px 500px at 60% 100%,rgba(190,170,255,.28),transparent 60%),#eaf4ff;background-attachment:fixed}
+:root[data-skin=retik] #sumview .sxhero{background:linear-gradient(135deg,#eaf5ff 0%,#cde6ff 42%,#a9d3ff 100%)!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 40px 80px -40px rgba(37,99,235,.55),inset 0 1px 0 #fff!important;color:#0b2a5b}
+:root[data-skin=retik] #sumview .sxaur{opacity:.85;background:conic-gradient(from 0deg at 70% 40%,rgba(56,189,248,.0),rgba(56,189,248,.55),rgba(129,140,248,.35),rgba(45,212,191,.35),rgba(56,189,248,0));animation-duration:16s}
+:root[data-skin=retik] #sumview .sxgrid{background-image:linear-gradient(rgba(37,99,235,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(37,99,235,.07) 1px,transparent 1px)}
+:root[data-skin=retik] #sumview .sxhero :is(b,h2,h3,h4,strong){color:#0b2a5b}
+:root[data-skin=retik] #sumview .sxhero :is(small,span,p){color:#3b64a8}
+:root[data-skin=retik] #sumview .sxhero .sxkick{color:#1d4ed8}
+:root[data-skin=retik] #sumview .sxhero .sxbig{background:linear-gradient(135deg,#1d4ed8 0%,#2f80ff 50%,#22c5f5 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important;font-weight:800;filter:drop-shadow(0 10px 24px rgba(37,99,235,.35))!important}
+:root[data-skin=retik] #sumview .sxhero .sxhl h2{color:#0b2a5b}
+:root[data-skin=retik] #sumview .sxhero .sxpace span,:root[data-skin=retik] #sumview .sxhero .sxview button{background:rgba(255,255,255,.7)!important;border:1px solid rgba(255,255,255,.95)!important;color:#1e3a6e!important;backdrop-filter:blur(8px);box-shadow:0 6px 16px -10px rgba(37,99,235,.5)}
+:root[data-skin=retik] #sumview .sxhero .sxview button small{color:#5f84c0!important}
+:root[data-skin=retik] #sumview .sxhero .sxview button:hover,:root[data-skin=retik] #sumview .sxhero .sxb:hover{transform:translateY(-2px);box-shadow:0 14px 24px -12px rgba(37,99,235,.55)}
+:root[data-skin=retik] #sumview .sxhero .sxview button.on{background:linear-gradient(135deg,#4d8dff,#1d4ed8)!important;color:#fff!important;border-color:transparent!important}
+:root[data-skin=retik] #sumview .sxhero .sxview button.on :is(small,span){color:#dbe8ff!important}
+:root[data-skin=retik] #sumview .sxhero .sxview>span{color:#5f84c0}
+:root[data-skin=retik] #sumview .sxhero .sxb{background:rgba(255,255,255,.8)!important;color:#1e3a6e!important;border:1px solid #fff!important;box-shadow:0 8px 20px -12px rgba(37,99,235,.5);transition:.2s}
+:root[data-skin=retik] #sumview .sxhero .sxb.gold{background:linear-gradient(135deg,#4d8dff,#1d4ed8)!important;color:#fff!important;border-color:transparent!important}
+:root[data-skin=retik] #sumview .sxhero .sxb.gold :is(span,b,small){color:#fff!important}
+:root[data-skin=retik] #sumview .sxhero .sxchips{border-top-color:rgba(37,99,235,.15)}
+:root[data-skin=retik] #sumview .sxhero .sxchips :is(b){color:#0b2a5b}
+:root[data-skin=retik] #sumview .sxhero .sxed{border-color:#4d8dff;color:#1d4ed8!important;background:rgba(255,255,255,.7)}
+:root[data-skin=retik] #sumview .sxhero svg text{fill:#0b2a5b}
+:root[data-skin=retik] #sumview .sxhero svg [stroke="rgba(255,255,255,.08)"],:root[data-skin=retik] #sumview .sxhero svg circle[stroke*="255,255,255"]{stroke:rgba(37,99,235,.12)}
+:root[data-skin=retik] #sumview .sxhero .up b{color:#059669}:root[data-skin=retik] #sumview .sxhero .dn b{color:#dc2626}
+:root[data-skin=retik] #sumview :is(.sxkb,.sxctb) i{position:relative;overflow:hidden}
+:root[data-skin=retik] #sumview :is(.sxkb,.sxctb) i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transform:translateX(-100%);animation:rtsh 2.4s ease-in-out infinite}
+@keyframes rtsh{to{transform:translateX(100%)}}
+:root[data-skin=retik] #sumview :is(.sxk,.sxct,.sxp):hover{transform:perspective(900px) rotateX(var(--ry,0deg)) rotateY(var(--rx2,0deg)) translateY(-6px)}
+:root[data-skin=retik] #sumview .sxk{background:linear-gradient(160deg,#fff,color-mix(in srgb,var(--k1) 9%,#fff))!important}
+:root[data-skin=retik] #sumview .sxct{background:linear-gradient(160deg,#fff,color-mix(in srgb,var(--cc) 12%,#fff))!important}
+:root[data-skin=retik] #sumview .sxcard{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(244,249,255,.96))!important}
 </style><script>
 /* ===================== ARABIC ===================== */
 (()=>{const D={
