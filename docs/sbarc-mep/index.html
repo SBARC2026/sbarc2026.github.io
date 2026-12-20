@@ -13,7 +13,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 </script>
 <script>if(window.top!==window.self){try{window.top.location=window.self.location}catch(e){document.documentElement.style.display='none'}}</script>
 <script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e});</script><script>window.SBARC_BUILD="63";(function(){try{fetch(location.pathname+"?b="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/SBARC_BUILD="(\d+)"/);if(m&&m[1]!==window.SBARC_BUILD&&!sessionStorage.getItem("sbarc-up"+m[1])){sessionStorage.setItem("sbarc-up"+m[1],"1");if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(x){x.update()})});location.replace(location.pathname+"?v="+m[1]+location.hash)}}).catch(function(){})}catch(e){}})();</script>
-<script>try{var sk=localStorage.getItem("sbarc-skin");if(sk&&sk!=="navy")document.documentElement.setAttribute("data-skin",sk);if(/^(pearl|ivory|marble|arctic|jade|sand|lilac)$/.test(sk))document.documentElement.setAttribute("data-tone","light")}catch(e){}</script>
+<script>try{if(localStorage.getItem("sbarc-skinv")!=="188"){localStorage.setItem("sbarc-skin","retik");localStorage.setItem("sbarc-skinv","188")}var sk=localStorage.getItem("sbarc-skin");if(sk&&sk!=="navy")document.documentElement.setAttribute("data-skin",sk);if(/^(retik|pearl|ivory|marble|arctic|jade|sand|lilac)$/.test(sk))document.documentElement.setAttribute("data-tone","light")}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SBARC">
@@ -580,11 +580,12 @@ tr.cgrp .gin>*{flex:none}
 :root[data-skin=pearl]{--h1:#2c2823;--h2:#15120f;--a1:#ecd59b;--a2:#c9a04a;--a3:#94702a;--hg:rgba(201,160,74,.16);--ov:255,255,255;--tint:rgba(201,160,74,.07);--w1:#ffffff;--w2:#f6f1e6;--hink:#1d1a16;--hmut:#7a7264}
 :root[data-skin=ivory]{--h1:#1f3d66;--h2:#0b1d38;--a1:#ecdcb0;--a2:#c7a661;--a3:#937338;--hg:rgba(31,61,102,.10);--ov:255,255,255;--tint:rgba(31,61,102,.05);--w1:#fffdf7;--w2:#f1ece0;--hink:#0e2240;--hmut:#5e6b7d}
 :root[data-skin=marble]{--h1:#5a3934;--h2:#2a1815;--a1:#f6d8ca;--a2:#d49b82;--a3:#a46a53;--hg:rgba(212,155,130,.16);--ov:255,255,255;--tint:rgba(164,106,83,.06);--w1:#ffffff;--w2:#f5efec;--hink:#2b1c19;--hmut:#7d6a66}
+:root[data-skin=retik]{--h1:#2b2d33;--h2:#141519;--a1:#cfe0ff;--a2:#4d8dff;--a3:#2563eb;--hg:rgba(77,141,255,.14);--ov:255,255,255;--tint:rgba(37,99,235,.03);--w1:#ffffff;--w2:#eceef2;--hink:#17181c;--hmut:#8a919c}
 :root[data-skin=arctic]{--h1:#0b3a5c;--h2:#061f33;--a1:#c9f1ff;--a2:#38bdf8;--a3:#0284c7;--hg:rgba(56,189,248,.16);--ov:255,255,255;--tint:rgba(2,132,199,.05);--w1:#ffffff;--w2:#eaf4fb;--hink:#0b2236;--hmut:#5b7083}
 :root[data-skin=jade]{--h1:#0f5a45;--h2:#073326;--a1:#d9f5e8;--a2:#34b98a;--a3:#0f8a63;--hg:rgba(52,185,138,.16);--ov:255,255,255;--tint:rgba(15,138,99,.05);--w1:#ffffff;--w2:#eaf6f0;--hink:#0b2a20;--hmut:#5c7a6e}
 :root[data-skin=sand]{--h1:#6b3a1f;--h2:#3a1d0c;--a1:#f8dcc0;--a2:#e08a4f;--a3:#b45f2a;--hg:rgba(224,138,79,.16);--ov:255,255,255;--tint:rgba(180,95,42,.05);--w1:#fffaf3;--w2:#f5e9d8;--hink:#2e1a0e;--hmut:#806650}
 :root[data-skin=lilac]{--h1:#3b2a6b;--h2:#1c1238;--a1:#ece4ff;--a2:#a78bfa;--a3:#6d4fd1;--hg:rgba(167,139,250,.16);--ov:255,255,255;--tint:rgba(109,79,209,.05);--w1:#ffffff;--w2:#f1eefb;--hink:#1c1238;--hmut:#6b6488}
-:root[data-skin=pearl],:root[data-skin=ivory],:root[data-skin=marble],:root[data-skin=arctic],:root[data-skin=jade],:root[data-skin=sand],:root[data-skin=lilac]{color-scheme:light;--bg:color-mix(in srgb,var(--w2) 70%,#fff);--panel:#fff;--line:color-mix(in srgb,var(--hmut) 22%,#fff);--ink:var(--hink);--mut:var(--hmut);--nabg:color-mix(in srgb,var(--hmut) 10%,#fff)}
+:root[data-skin=retik],:root[data-skin=pearl],:root[data-skin=ivory],:root[data-skin=marble],:root[data-skin=arctic],:root[data-skin=jade],:root[data-skin=sand],:root[data-skin=lilac]{color-scheme:light;--bg:color-mix(in srgb,var(--w2) 70%,#fff);--panel:#fff;--line:color-mix(in srgb,var(--hmut) 22%,#fff);--ink:var(--hink);--mut:var(--hmut);--nabg:color-mix(in srgb,var(--hmut) 10%,#fff)}
 :root[data-tone=light] body{background:radial-gradient(1200px 520px at 100% -10%,color-mix(in srgb,var(--a2) 10%,transparent),transparent 60%),var(--bg)}
 :root[data-tone=light] .hd{color:var(--hink)!important;background:radial-gradient(700px 300px at 85% -20%,var(--hg),transparent 60%),linear-gradient(var(--tint) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,var(--tint) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(170deg,var(--w1),var(--w2))!important;box-shadow:0 1px 0 color-mix(in srgb,var(--hmut) 18%,transparent)}
 :root[data-tone=light] .hd h1,:root[data-tone=light] .hd h1.brand{background:none!important;color:var(--hink)!important;-webkit-text-fill-color:var(--hink)!important}
@@ -2013,7 +2014,7 @@ table.bmt.ptbl[data-z="s"]{font-size:11.5px}table.bmt.ptbl[data-z="s"] td,table.
   <div class="scroll" id="mepwrap">
    <table>
     <thead>
-     <tr><th class="v">Villa</th><th>Cluster</th><th>Type</th><th>Zone</th><th>HVAC scope</th><th>Plumbing scope</th><th>Electrical scope</th><th>HVAC</th><th>Condensate drain</th><th>Plumbing insulation</th><th>Wiring</th><th>AC control</th><th>MEP overall</th><th class="a0">Plaster</th><th>Screed</th><th>Marble</th><th>Quartz</th><th>Ceiling gypsum</th><th>Porcelain</th><th>Painting (ceiling)</th><th>Painting (walls)</th><th>Windows</th><th>Wall penetration</th><th>Floor tiles</th><th>Kitchen</th><th>Internal doors</th><th>External doors</th><th class="vdh">Sliding doors</th><th class="vdh">Bullet-proof door</th><th>GRC</th><th>Balcony waterproofing</th><th>Wooden handrail</th><th>Balcony handrail</th><th>Pergolas</th><th>Car shade</th><th>Cage ladder</th><th>Suspension system</th><th>Gypsum tape & joint</th><th>Gypsum finish</th><th>Marble 60×60</th><th>Marble 40×40</th><th>Marble stairs</th><th>Walkway pergola</th><th class="mx0">Elec. 1st fix walls</th><th>Elec. 1st fix flooring</th><th>Elec. 1st fix ceiling EMT</th><th>Elec. 2nd fix ceiling wires</th><th>Plumbing 1st fix</th><th>Plumbing final fix ceiling</th><th>Sanitary ware</th><th>HVAC 1st fix</th><th>HVAC 2nd fix ceiling</th><th>HVAC 3rd fix grilles</th><th>ARC overall</th><th>Open items</th><th class="tt">Total %<br><small style="font-weight:500;opacity:.8">BOQ weighted</small></th><th>Remarks / target</th></tr>
+     <tr><th class="v">Villa</th><th>Cluster</th><th>Type</th><th>Zone</th><th>HVAC scope</th><th>Plumbing scope</th><th>Electrical scope</th><th>HVAC</th><th>Condensate drain</th><th>Plumbing insulation</th><th>Wiring</th><th>AC control</th><th>MEP overall</th><th class="a0">Plaster</th><th>Screed</th><th>Marble</th><th>Quartz</th><th>Ceiling gypsum</th><th>Porcelain</th><th>Painting (ceiling)</th><th>Painting (walls)</th><th>Windows</th><th>Wall penetration</th><th>Floor tiles</th><th>Kitchen</th><th>Internal doors</th><th>External doors</th><th class="vdh">Normal doors · status</th><th class="vdh">Sliding doors</th><th class="vdh">Bullet-proof door</th><th>GRC</th><th>Balcony waterproofing</th><th>Wooden handrail</th><th>Balcony handrail</th><th>Pergolas</th><th>Car shade</th><th>Cage ladder</th><th>Suspension system</th><th>Gypsum tape & joint</th><th>Gypsum finish</th><th>Marble 60×60</th><th>Marble 40×40</th><th>Marble stairs</th><th>Walkway pergola</th><th class="mx0">Elec. 1st fix walls</th><th>Elec. 1st fix flooring</th><th>Elec. 1st fix ceiling EMT</th><th>Elec. 2nd fix ceiling wires</th><th>Plumbing 1st fix</th><th>Plumbing final fix ceiling</th><th>Sanitary ware</th><th>HVAC 1st fix</th><th>HVAC 2nd fix ceiling</th><th>HVAC 3rd fix grilles</th><th>ARC overall</th><th>Open items</th><th class="tt">Total %<br><small style="font-weight:500;opacity:.8">BOQ weighted</small></th><th>Remarks / target</th></tr>
     </thead>
     <tbody id="tb"></tbody>
    </table>
@@ -3880,7 +3881,7 @@ function trkFromRows(raw,base){const rows=axCells(raw),M={};rows.forEach(c=>{con
 
 function cstat(rows){const n=rows.length,m=f=>n?Math.round(rows.reduce((s,r)=>s+f(r),0)/n):0;const ar=rows.map(aov).filter(x=>x!=null);return{n,t:m(tot),o:m(ovr),a:ar.length?Math.round(ar.reduce((s,x)=>s+x,0)/ar.length):null}}
 function grpHead(c,rows){const s=cstat(rows);return`<span class="gdot"></span><b>Cluster ${esc(c)}</b><span class="gmeta">${s.n} villas · MEP ${s.o}% · ARC ${s.a==null?'—':s.a+'%'}</span><span class="gbar"><i style="width:${s.t}%"></i></span><span class="gtot">${s.t}%</span>`}
-function grpRow(list,n){const c=list[n].r.c;if(n&&list[n-1].r.c===c)return'';const rows=list.filter(x=>x.r.c===c).map(x=>x.r);return`<tr class="cgrp" style="--cc:${ccol(c)}"><td colspan="${20+ARCS.length}"><div class="gin">${grpHead(c,rows)}</div></td></tr>`}
+function grpRow(list,n){const c=list[n].r.c;if(n&&list[n-1].r.c===c)return'';const rows=list.filter(x=>x.r.c===c).map(x=>x.r);return`<tr class="cgrp" style="--cc:${ccol(c)}"><td colspan="${21+ARCS.length}"><div class="gin">${grpHead(c,rows)}</div></td></tr>`}
 function grpCard(list,n){const c=list[n].r.c;if(n&&list[n-1].r.c===c)return'';const rows=list.filter(x=>x.r.c===c).map(x=>x.r);return`<div class="cgrpc" style="--cc:${ccol(c)}">${grpHead(c,rows)}</div>`}
 function renderCgrid(){const g=$('#cgrid');if(!g)return;{const a=$('#call');if(a){a.hidden=!F.cs.length;a.textContent='Show all clusters'}}const cl=[...new Set(S.rows.map(r=>r.c))].sort((a,b)=>crank(a)-crank(b)||a.localeCompare(b,undefined,{numeric:true}));
  g.innerHTML=cl.map(c=>{const s=cstat(S.rows.filter(r=>r.c===c)),on=F.cs.includes(c),dim=F.cs.length&&!on;const L=2*Math.PI*21;
@@ -3898,7 +3899,7 @@ function render(){{const n=document.getElementById('vtn1');if(n)n.textContent=S.
   ${r.f.map((f,j)=>`<td class="tk ${f?'y':'n'}" data-i="${i}" data-j="${j}" title="${FIX[j]}: tap to toggle">${f?'✓':'✗'}</td>`).join('')}
   ${r.p.map((x,k)=>`<td class="pc ${cls(x)}" data-i="${i}" data-k="${k}"><i style="width:${v0(x)}%"></i><span>${x<0?'✗':x+'%'}</span>${subTag(r,k)}</td>`).join('')}
   <td class="ov"><b>${o}%</b><div class="track"><i class="${o>=100?'full':''}" style="width:${o}%"></i></div></td>
-  ${ARCS.map((_,k)=>{const x=av(r,k);return`<td class="pc ${acls(x)}${k?'':' a0'}" data-i="${i}" data-k="${k}" data-m="a"><i style="width:${x>0?x:0}%"></i><span>${alab(x)}</span></td>`+(k===13?vDoorCell(r,'sl')+vDoorCell(r,'br'):'')}).join('')}
+  ${ARCS.map((_,k)=>{const x=av(r,k);return`<td class="pc ${acls(x)}${k?'':' a0'}" data-i="${i}" data-k="${k}" data-m="a"><i style="width:${x>0?x:0}%"></i><span>${alab(x)}</span></td>`+(k===13?vDoorCell(r,'wd')+vDoorCell(r,'sl')+vDoorCell(r,'br'):'')}).join('')}
   <td class="ov">${(a=>`<b>${a==null?'—':a+'%'}</b><div class="track"><i class="${a>=100?'full':''}" style="width:${a||0}%"></i></div>`)(aov(r))}</td><td class="oi" data-e="${i}">${r.oi!=null?esc(r.oi):'—'}</td>
   ${(t=>`<td class="tt"><b style="color:${t>=100?'var(--teal)':'inherit'}">${t}%</b><div class="track"><i class="${t>=100?'full':''}" style="width:${t}%"></i></div></td>`)(tot(r))}
   <td class="rm" data-e="${i}"><span class="rmc">${esc(r.n||'')}</span>${r.g?`${r.n?'<br>':''}<span class="tg ${late(r)?'late':''}">${tgt(r)}</span>`:''}${hrTags(r)}${!r.n&&!r.g&&!HRS(r).length?'<span style="opacity:.5">Add remark</span>':''}</td></tr>`}).join('');
@@ -6718,9 +6719,9 @@ let VQ=(()=>{try{return JSON.parse(localStorage.getItem('sbarc-vq')||'{}')}catch
 let BQ=(()=>{try{return JSON.parse(localStorage.getItem('sbarc-bq')||'{}')}catch(e){return{}}})();BQ.f=BQ.f||[];BQ.q=BQ.q||'';BQ.z=BQ.z||'';
 const vqSave=()=>{try{localStorage.setItem('sbarc-vq',JSON.stringify(VQ));localStorage.setItem('sbarc-bq',JSON.stringify(BQ))}catch(e){}};
 let VDC=null,VDCK='';
-function vDoors(v){const k=JSON.stringify(S.dr||{}).length;if(!VDC||VDCK!==k){VDC={};VDCK=k;try{drAll().forEach(x=>{const g=t=>{const d=x.d.filter(y=>y.g===t);return{req:d.length,fn:d.filter(y=>y.st==='F').length,dl:d.filter(y=>y.st==='D').length,ms:d.filter(y=>y.st==='M').length,shd:(d[0]||{}).shd||''}};VDC[x.v]={sl:g('SL'),br:g('BR'),ms:x.ms,req:x.req}})}catch(e){}}return VDC[v]||null}
+function vDoors(v){const k=JSON.stringify(S.dr||{}).length;if(!VDC||VDCK!==k){VDC={};VDCK=k;try{drAll().forEach(x=>{const g=t=>{const d=x.d.filter(y=>y.g===t);return{req:d.length,fn:d.filter(y=>y.st==='F').length,dl:d.filter(y=>y.st==='D').length,ms:d.filter(y=>y.st==='M').length,shd:(d[0]||{}).shd||''}};VDC[x.v]={sl:g('SL'),br:g('BR'),wd:(()=>{const d=x.d.filter(y=>y.g!=='SL'&&y.g!=='BR');return{req:d.length,fn:d.filter(y=>y.st==='F').length,dl:d.filter(y=>y.st==='D').length,ms:d.filter(y=>y.st==='M').length,shd:''}})(),ms:x.ms,req:x.req}})}catch(e){}}return VDC[v]||null}
 function vDoorCell(r,t){const d=vDoors(r.v),o=d&&d[t];if(!o||!o.req)return'<td class="vdc na"><span>—</span></td>';const st=o.fn===o.req?'fit':o.ms===0?'del':o.ms===o.req?'mis':'par';const lab=st==='fit'?'Fitted':st==='del'?'Delivered':st==='mis'?'Missing':'Partial';
- return`<td class="vdc ${st}" data-vdg="${esc(r.v)}" title="${esc(r.v)} · ${t==='sl'?'Sliding doors':'Bullet-proof door'}: ${o.fn} fitted · ${o.dl} delivered · ${o.ms} missing of ${o.req}${o.shd?' · '+o.shd:''}"><b>${lab}</b><small>${o.fn+o.dl}/${o.req}${o.ms?` · ${o.ms} missing`:''}</small></td>`}
+ return`<td class="vdc ${st}" data-vdg="${esc(r.v)}" title="${esc(r.v)} · ${t==='sl'?'Sliding doors':t==='wd'?'Normal doors':'Bullet-proof door'}: ${o.fn} fitted · ${o.dl} delivered · ${o.ms} missing of ${o.req}${o.shd?' · '+o.shd:''}"><b>${lab}</b><small>${t==='wd'?`${o.fn} fitted · ${o.dl} delivered${o.ms?` · ${o.ms} missing`:''} <i>of ${o.req}</i>`:`${o.fn+o.dl}/${o.req}${o.ms?` · ${o.ms} missing`:''}`}</small></td>`}
 const VQF=[['mep','MEP not finished',r=>ovr(r)<100],['fin50','Finishing below 50%',r=>(aov(r)??0)<50],['near','90%+ almost done',r=>tot(r)>=90&&tot(r)<100],['done','Complete',r=>tot(r)>=100],['hold','On hold',r=>status(r)==='blocked'],['ac','Ready for AC control',r=>ready(r)&&status(r)!=='done'],['dm','Doors missing',r=>{const d=vDoors(r.v);return d&&d.ms>0}],['slm','Sliding doors missing',r=>{const d=vDoors(r.v);return d&&d.sl.ms>0}],['brm','Bullet-proof door missing',r=>{const d=vDoors(r.v);return d&&d.br.ms>0}],['oi','Has open items',r=>(r.oi||0)>0]];
 const VQG=[['Progress',['fin50','near']],['Status',['hold','ac']]];
 const MISSK=[['dm','Doors missing','Any door still to install'],['slm','Sliding doors','Sliding door not installed'],['brm','Bullet-proof door','Bullet-proof door not installed'],['mep','MEP not finished','MEP below 100%'],['oi','Open items','Snags still open']];
@@ -6784,6 +6785,7 @@ renderBld=(f=>function(){const r=f.apply(this,arguments);try{bqBar();const tb=do
 /* migrate saved hidden-column indexes for the 2 new door columns (once) */
 (()=>{try{VQ.f=VQ.f.filter(k=>k!=='late'&&k!=='done');if(F.s==='late')F.s=''}catch(e){}})();
 (()=>{try{if(localStorage.getItem('sbarc-tblc-v144'))return;const c=TBLC.v;if(c&&c.h&&c.h.length){const ths=[...document.querySelectorAll('#mepwrap thead th')].map(t=>t.textContent.trim());const p=ths.indexOf('Sliding doors');if(p>0){c.h=c.h.map(i=>i>=p?i+2:i);tblSave()}}localStorage.setItem('sbarc-tblc-v144','1')}catch(e){}})();
+(()=>{try{if(localStorage.getItem('sbarc-tblc-v188'))return;const c=TBLC.v;if(c&&c.h&&c.h.length){const ths=[...document.querySelectorAll('#mepwrap thead th')].map(t=>t.textContent.trim());const p=ths.indexOf('Normal doors · status');if(p>0){c.h=c.h.map(i=>i>=p?i+1:i);tblSave()}}localStorage.setItem('sbarc-tblc-v188','1')}catch(e){}})();
 
 /* b145: C/D closure plan — daily inspection schedule (Sat–Thu, 07:00–18:00, 5 inspectors, 20 min each) */
 const CDP={start:'2026-12-16',from:7*60,to:18*60,ins:5,min:20,off:[5]};
@@ -7225,7 +7227,7 @@ function csSlides(){const D=csData();CSD={};const R=D.R,W=R.filter(x=>x.ty==='wi
  const S7=`<div class="css ask"><span class="csk">WHAT WE ASK</span><h2>Four actions that clear the backlog</h2><ol class="csask"><li><b>More inspectors</b><span>${need} inspections a day are needed to close ${nfx(open)} C/D WIRs in ${open?Math.ceil(open/need):'—'} working days; the consultant returns ${rpd?rpd.toFixed(1):'—'} a day now.</span></li><li><b>A fixed daily timetable</b><span>5 inspectors · 07:00–18:00 · 20-minute slots · Saturday to Thursday — as in our closure plan.</span><button type="button" class="rqb pri" data-cdplan="1">📅 Closure plan PDF</button></li><li><b>Re-inspect resubmitted WIRs first</b><span>${nfx(D.rs.length)} WIRs are already corrected and resubmitted — the next step is the consultant’s.</span></li><li><b>All comments in the first review</b><span>${nfx(rep.length)} documents got new comments on later revisions; one complete review per document.</span></li></ol></div>`;
  return[S1,S2,S3,S4,S5,S6,S7]}
 function csOpen(i){let d=$('#csdk');if(!d){d=document.createElement('div');d.id='csdk';document.body.appendChild(d)}const SL=csSlides();CSI=Math.max(0,Math.min(SL.length-1,i||0));
- d.innerHTML=`<div class="cstop"><span class="csbrand">SBARC · CONSULTANT DELAY CASE <small class="csver">build 187</small></span><div class="csnav"><button type="button" class="cspk" data-cspack="1">⬇ Evidence pack (PDF)</button><button type="button" data-csn="-1" aria-label="Previous slide">‹</button><span>${CSI+1} / ${SL.length}</span><button type="button" data-csn="1" aria-label="Next slide">›</button><button type="button" data-csn="x" aria-label="Close">✕</button></div></div><div class="csstage">${SL[CSI]}</div><div class="csdots">${SL.map((_,k)=>`<button type="button" data-csgo="${k}" class="${k===CSI?'on':''}" aria-label="Slide ${k+1}"></button>`).join('')}</div><aside class="csdr" hidden></aside>`;
+ d.innerHTML=`<div class="cstop"><span class="csbrand">SBARC · CONSULTANT DELAY CASE <small class="csver">build 189</small></span><div class="csnav"><button type="button" class="cspk" data-cspack="1">⬇ Evidence pack (PDF)</button><button type="button" data-csn="-1" aria-label="Previous slide">‹</button><span>${CSI+1} / ${SL.length}</span><button type="button" data-csn="1" aria-label="Next slide">›</button><button type="button" data-csn="x" aria-label="Close">✕</button></div></div><div class="csstage">${SL[CSI]}</div><div class="csdots">${SL.map((_,k)=>`<button type="button" data-csgo="${k}" class="${k===CSI?'on':''}" aria-label="Slide ${k+1}"></button>`).join('')}</div><aside class="csdr" hidden></aside>`;
  d.classList.add('on');document.documentElement.classList.add('wxlock')}
 function csDrill(k){const o=CSD[k],d=$('#csdk .csdr');if(!d)return;if(!o){const L=csData().locked;d.innerHTML=`<div class="csdrh"><div><span class="csk">DETAILS</span><h3>${L?'The consultant delay records are locked':'No records here yet'}</h3><p>${L?'They are protected by the section password. Unlock them once and every number in this presentation opens its documents and evidence.':'Sync Aconex (Quality → ⇪ Aconex sync) to fill this part.'}</p></div><div><button type="button" class="csx" data-csdx="1" aria-label="Close details">✕</button></div></div><div class="csdrb"><div class="cslk"><i>${L?'🔐':'⇪'}</i><b>${L?'Unlock Consultant delays':'Sync from Aconex'}</b><p>${L?'Quality → ⏱ Consultant delays → enter the section password. Then open this presentation again.':'After the sync, open this presentation again.'}</p><button type="button" class="rqb pri" data-csunlock="1">${L?'Go to Consultant delays':'Go to Quality'}</button></div></div>`;d.hidden=false;requestAnimationFrame(()=>d.classList.add('on'));return}
  d.innerHTML=`<div class="csdrh"><div><span class="csk">DETAILS · ${o.rows.length} ITEM${o.rows.length===1?'':'S'}</span><h3>${esc(o.title)}</h3>${o.note?`<p>${esc(o.note)}</p>`:''}</div><div>${o.ev.length?`<button type="button" class="rqb pri" data-cslpdf="${esc(k)}">⬇ PDF pack</button>`:''}<button type="button" class="rqb" data-cscsv="${esc(k)}">⬇ Excel</button><button type="button" class="csx" data-csdx="1" aria-label="Close details">✕</button></div></div><div class="csdrb">${o.ev.length?'<p class="cshint">👆 Tap any row to open its evidence sheet</p>':''}${o.rows.length?`<table><thead><tr>${o.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${o.rows.map((r,ri)=>`<tr${o.ev[ri]?` class="csevr" data-csev="${esc(k)}|${ri}" tabindex="0"`:''}>${r.map(c=>`<td>${typeof c==='string'&&/^<b/.test(c)?c:esc(String(c))}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<p class="csp">No items.</p>'}</div>`;d.hidden=false;requestAnimationFrame(()=>d.classList.add('on'))}
@@ -7638,6 +7640,7 @@ const SKINS=[
  {id:'emerald',n:'Emerald & Champagne',d:'Deep green, soft gold',h1:'#0f4a3a',h2:'#03130e',a1:'#f6ead0',a2:'#d8bd84',a3:'#a8864f',hg:'rgba(216,189,132,.22)',bg:'#edf3f0',ink:'#0f2a22',mut:'#55706a',tc:'#03130e'},
  {id:'burgundy',n:'Burgundy & Rose Gold',d:'Wine red, rose gold',h1:'#5c1528',h2:'#1a040a',a1:'#fde6db',a2:'#e8b098',a3:'#b8775c',hg:'rgba(232,176,152,.24)',bg:'#f7f0ef',ink:'#2a1015',mut:'#7a5c60',tc:'#1a040a'},
  {id:'platinum',n:'Platinum Slate',d:'Graphite and silver',h1:'#3a4553',h2:'#10151b',a1:'#ffffff',a2:'#d3dae2',a3:'#8f9cad',hg:'rgba(211,218,226,.20)',bg:'#eef1f4',ink:'#141a22',mut:'#5f6b78',tc:'#10151b'},
+ {id:'retik',lt:1,n:'Retik Light',d:'Soft grey, white cards, electric blue',h1:'#2b2d33',h2:'#141519',a1:'#cfe0ff',a2:'#4d8dff',a3:'#2563eb',hg:'rgba(77,141,255,.14)',w1:'#ffffff',w2:'#eceef2',bg:'#eceef2',ink:'#17181c',mut:'#8a919c',tc:'#eceef2'},
  {id:'pearl',lt:1,n:'Pearl & Gold',d:'Bright white, polished gold',h1:'#2c2823',h2:'#15120f',a1:'#ecd59b',a2:'#c9a04a',a3:'#94702a',hg:'rgba(201,160,74,.18)',w1:'#ffffff',w2:'#f6f1e6',bg:'#ffffff',ink:'#1d1a16',mut:'#7a7264',tc:'#ffffff'},
  {id:'ivory',lt:1,n:'Ivory & Navy',d:'Warm ivory, navy and gold',h1:'#1f3d66',h2:'#0b1d38',a1:'#ecdcb0',a2:'#c7a661',a3:'#937338',hg:'rgba(31,61,102,.12)',w1:'#fffdf7',w2:'#f1ece0',bg:'#fffdf7',ink:'#0e2240',mut:'#5e6b7d',tc:'#fffdf7'},
  {id:'marble',lt:1,n:'Marble & Rose Gold',d:'Soft white, rose gold',h1:'#5a3934',h2:'#2a1815',a1:'#f6d8ca',a2:'#d49b82',a3:'#a46a53',hg:'rgba(212,155,130,.18)',w1:'#ffffff',w2:'#f5efec',bg:'#ffffff',ink:'#2b1c19',mut:'#7d6a66',tc:'#ffffff'},
@@ -8970,6 +8973,78 @@ body.consv #tkview,body.consv .vt[data-vt="k"],body.consv .sbi[data-sbt="k"]{dis
 .tkmx{margin:6px 0 22px;border:1px solid #e2e8f0;border-radius:18px;padding:16px 16px 8px;background:#fff}
 .tkmxh b{display:block;font:700 22px/1.2 'Playfair Display',Georgia,serif;color:#0b1d3d}.tkmxh span{font:600 12px/1.4 system-ui;color:#64748b}
 .tkmxt{margin-top:10px}.tkmxt td,.tkmxt th{padding:9px 8px}.tkmxn{font:700 10px/1.2 system-ui;color:#64748b;margin-top:2px}
+
+/* ===== b188 · Retik Light skin (soft grey canvas, white rounded cards, dark pill nav, electric blue) ===== */
+:root[data-skin=retik]{--bg:#eceef2;--panel:#fff;--line:#e4e7ed;--nabg:#f0f1f5;--rt-sh:0 26px 50px -30px rgba(24,32,60,.26),0 2px 8px rgba(24,32,60,.04);--rt-sh2:0 14px 28px -18px rgba(24,32,60,.28);--rt-blue:linear-gradient(160deg,#6aa4ff 0%,#2f6bff 55%,#1d4ed8 100%);--rt-dark:#25262b}
+:root[data-skin=retik] body{background:radial-gradient(900px 520px at 6% -8%,#fff 0,rgba(255,255,255,0) 62%),radial-gradient(760px 480px at 100% 4%,rgba(110,160,255,.12),transparent 60%),linear-gradient(180deg,#eff1f5,#e7e9ee)!important;color:var(--hink)}
+:root[data-skin=retik] .hd{background:transparent!important;box-shadow:none!important;border:0!important}
+:root[data-skin=retik] .hd::before,:root[data-skin=retik] .hd::after{display:none!important}
+/* cards */
+:root[data-skin=retik] :is(.card,.smcard,.qk,.tb,.tkvc,.tktab,.cgrpc,.ct,.icard,.sech+.smcard,.mod,.exk,.sxk,.vq,.bq){border-radius:28px!important;border-left-color:transparent!important;border-right-color:transparent!important;border-bottom-color:transparent!important;box-shadow:var(--rt-sh)!important}
+:root[data-skin=retik] .sum .card:not(:first-child),:root[data-skin=retik] .card.m,:root[data-skin=retik] .qk{background:#fff!important}
+:root[data-skin=retik] .sum .card:first-child{background:var(--rt-blue)!important;box-shadow:0 30px 50px -26px rgba(37,99,235,.65),inset 0 1px 0 rgba(255,255,255,.35)!important;border-radius:28px!important}
+:root[data-skin=retik] .sum .card:first-child p{color:rgba(255,255,255,.82)!important}
+:root[data-skin=retik] .tb{border-radius:999px!important;background:#fff!important;box-shadow:var(--rt-sh2)!important}
+:root[data-skin=retik] .tb>div{border-color:#eceff4!important}
+:root[data-skin=retik] .tb label,:root[data-skin=retik] .tb small{color:var(--hmut)!important;letter-spacing:.04em}
+/* buttons: white pills; primary = electric blue; dark pill for chips/selected */
+:root[data-skin=retik] .btn,:root[data-skin=retik] .drbtn,:root[data-skin=retik] .tkbtn{border-radius:999px!important}
+:root[data-skin=retik] .btn:not(.pri){background:#fff!important;border:0!important;box-shadow:var(--rt-sh2)!important;color:var(--hink)!important}
+:root[data-skin=retik] .btn.pri,:root[data-skin=retik] .drbtn.pri,:root[data-skin=retik] .ibtn,:root[data-skin=retik] .tab.main{background:var(--rt-blue)!important;color:#fff!important;border:0!important;box-shadow:0 16px 28px -14px rgba(37,99,235,.75),inset 0 1px 0 rgba(255,255,255,.4)!important}
+:root[data-skin=retik] .btn.pri *{color:#fff!important}
+:root[data-skin=retik] .chip2.on:not(.cc),:root[data-skin=retik] .chips button.sel,:root[data-skin=retik] .mav,:root[data-skin=retik] .itabs button[aria-selected=true],:root[data-skin=retik] .tktf button.on{background:var(--rt-dark)!important;border-color:var(--rt-dark)!important;color:#fff!important}
+:root[data-skin=retik] .chip2,:root[data-skin=retik] .chips button,:root[data-skin=retik] .tktf button{border-radius:999px!important;background:#fff!important;border-color:transparent!important;box-shadow:var(--rt-sh2)}
+:root[data-skin=retik] .chip2.on:not(.cc),:root[data-skin=retik] .chips button.sel,:root[data-skin=retik] .tktf button.on{box-shadow:0 12px 22px -12px rgba(0,0,0,.5)}
+/* sidebar: white rail, dark active pill */
+:root[data-skin=retik] #sb{background:linear-gradient(180deg,#fff,#f7f8fa)!important;box-shadow:0 0 0 1px rgba(24,32,60,.04),24px 0 60px -40px rgba(24,32,60,.3)!important}
+:root[data-skin=retik] #sb::after{display:none!important}
+:root[data-skin=retik] .sbbr b{background:none!important;-webkit-text-fill-color:var(--hink)!important;color:var(--hink)!important}
+:root[data-skin=retik] .sbh,:root[data-skin=retik] .sbgh{color:var(--hmut)!important;letter-spacing:.14em}
+:root[data-skin=retik] .sbco{border-radius:22px!important;border:0!important;box-shadow:var(--rt-sh2)!important}
+:root[data-skin=retik] .sbi{border-radius:999px!important;border:0!important}
+:root[data-skin=retik] .sbic{border-radius:50%!important;border:0!important;background:#f1f2f5!important;color:var(--hink)!important}
+:root[data-skin=retik] .sbi.on{background:var(--rt-dark)!important;color:#fff!important;box-shadow:0 16px 26px -14px rgba(0,0,0,.55)!important}
+:root[data-skin=retik] .sbi.on *{color:#fff!important}
+:root[data-skin=retik] .sbi.on .sbic{background:#fff!important}:root[data-skin=retik] .sbi.on .sbic *{color:var(--rt-dark)!important;stroke:var(--rt-dark)!important}
+:root[data-skin=retik] .sbi.on .sbb{background:var(--rt-blue)!important;color:#fff!important}
+:root[data-skin=retik] .sbi.on::before{display:none!important}
+:root[data-skin=retik] .sbp{background:#e7e9ee!important}:root[data-skin=retik] .sbp em{background:var(--rt-blue)!important}
+:root[data-skin=retik] .sbb{background:#eaf1ff!important;color:#2563eb!important}
+:root[data-skin=retik] .sbft{border-radius:22px!important;border:0!important;box-shadow:var(--rt-sh2)!important}
+/* tables */
+:root[data-skin=retik] #mepwrap,:root[data-skin=retik] .tblwrap,:root[data-skin=retik] .tktw2{border-radius:28px!important;border:0!important;box-shadow:var(--rt-sh)!important}
+:root[data-skin=retik] thead th,:root[data-skin=retik] #mepwrap thead th{background:var(--rt-dark)!important;color:#dbe6ff!important;border-bottom:0!important}
+:root[data-skin=retik] #mepwrap tbody tr:not(.cgrp):hover>td{background:#f4f8ff!important}
+:root[data-skin=retik] #mepwrap tbody tr:not(.cgrp):hover>td.v{box-shadow:inset 4px 0 0 #2563eb}
+:root[data-skin=retik] #mepwrap .cpill{background:#eaf1ff;color:#2563eb}
+/* headings / numbers: lighter, larger like the reference */
+:root[data-skin=retik] h2,:root[data-skin=retik] .sech h2{font-weight:600!important;letter-spacing:-.02em}
+:root[data-skin=retik] .num,:root[data-skin=retik] .qk b{font-weight:500!important;letter-spacing:-.03em}
+:root[data-skin=retik] .tkhb div{background:var(--rt-dark)!important}
+:root[data-skin=retik] .tkhb div:first-child{background:var(--rt-blue)!important}
+/* inputs */
+:root[data-skin=retik] input:not([type=checkbox]):not([type=radio]),:root[data-skin=retik] select,:root[data-skin=retik] textarea{border-radius:16px}
+
+/* b188b · Retik hero overrides */
+:root[data-skin=retik] .kpi.hero{background:var(--rt-blue)!important;box-shadow:0 30px 50px -26px rgba(37,99,235,.65),inset 0 1px 0 rgba(255,255,255,.35)!important;border-radius:28px!important}
+:root[data-skin=retik] .kpi.hero .kl,:root[data-skin=retik] .kpi.hero .ks{color:rgba(255,255,255,.82)!important}
+:root[data-skin=retik] .kpi.hero .kv b{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important}
+:root[data-skin=retik] .sxhero{background:var(--rt-blue)!important;border:0!important;border-radius:28px!important;box-shadow:0 30px 60px -30px rgba(37,99,235,.6),inset 0 1px 0 rgba(255,255,255,.35)!important}
+:root[data-skin=retik] .sxaur{opacity:.25}
+:root[data-skin=retik] .sxkick{color:#fff}
+:root[data-skin=retik] .sxbig{background:none!important;-webkit-text-fill-color:#fff;color:#fff!important;filter:none!important;font-weight:300}
+:root[data-skin=retik] .sxhl p{color:rgba(255,255,255,.85)}
+:root[data-skin=retik] .sxview button.on,:root[data-skin=retik] .sxb.gold{background:#fff!important;color:#1d4ed8!important;box-shadow:0 8px 20px rgba(0,0,0,.18)!important}
+:root[data-skin=retik] .sxview button.on small{color:#4d6fbf}
+:root[data-skin=retik] .sxed{border-color:rgba(255,255,255,.7);color:#fff!important}
+:root[data-skin=retik] .smhero{background:var(--rt-blue)!important;border:0!important;border-radius:28px!important}
+
+td.vdc small i{font-style:normal;opacity:.6}
+:root[data-skin=retik] .sxview>span{color:rgba(255,255,255,.8)}
+:root[data-skin=retik] .sxview button:not(.on){color:#fff}
+:root[data-skin=retik] .sxview button small{color:rgba(255,255,255,.72)}
+:root[data-skin=retik] .kpi.hero .rb{stroke:rgba(255,255,255,.28)!important}
+:root[data-skin=retik] .kpi.hero svg circle:not(.rb){stroke:#fff!important}
 </style><script>
 /* ===================== ARABIC ===================== */
 (()=>{const D={
