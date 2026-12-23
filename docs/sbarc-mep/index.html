@@ -7291,7 +7291,7 @@ function csSlides(){const D=csData();CSD={};const R=D.R,W=R.filter(x=>x.ty==='wi
  const S7=`<div class="css ask"><span class="csk">WHAT WE ASK</span><h2>Four actions that clear the backlog</h2><ol class="csask"><li><b>More inspectors</b><span>${need} inspections a day are needed to close ${nfx(open)} C/D WIRs in ${open?Math.ceil(open/need):'—'} working days; the consultant returns ${rpd?rpd.toFixed(1):'—'} a day now.</span></li><li><b>A fixed daily timetable</b><span>5 inspectors · 07:00–18:00 · 20-minute slots · Saturday to Thursday — as in our closure plan.</span><button type="button" class="rqb pri" data-cdplan="1">📅 Closure plan PDF</button></li><li><b>Re-inspect resubmitted WIRs first</b><span>${nfx(D.rs.length)} WIRs are already corrected and resubmitted — the next step is the consultant’s.</span></li><li><b>All comments in the first review</b><span>${nfx(rep.length)} documents got new comments on later revisions; one complete review per document.</span></li></ol></div>`;
  return[S1,S2,S3,S4,S5,S6,S7]}
 function csOpen(i){let d=$('#csdk');if(!d){d=document.createElement('div');d.id='csdk';document.body.appendChild(d)}const SL=csSlides();CSI=Math.max(0,Math.min(SL.length-1,i||0));
- d.innerHTML=`<div class="cstop"><span class="csbrand">SBARC · CONSULTANT DELAY CASE <small class="csver">build 248</small></span><div class="csnav"><button type="button" class="cspk" data-cspack="1">⬇ Evidence pack (PDF)</button><button type="button" data-csn="-1" aria-label="Previous slide">‹</button><span>${CSI+1} / ${SL.length}</span><button type="button" data-csn="1" aria-label="Next slide">›</button><button type="button" data-csn="x" aria-label="Close">✕</button></div></div><div class="csstage">${SL[CSI]}</div><div class="csdots">${SL.map((_,k)=>`<button type="button" data-csgo="${k}" class="${k===CSI?'on':''}" aria-label="Slide ${k+1}"></button>`).join('')}</div><aside class="csdr" hidden></aside>`;
+ d.innerHTML=`<div class="cstop"><span class="csbrand">SBARC · CONSULTANT DELAY CASE <small class="csver">build 249</small></span><div class="csnav"><button type="button" class="cspk" data-cspack="1">⬇ Evidence pack (PDF)</button><button type="button" data-csn="-1" aria-label="Previous slide">‹</button><span>${CSI+1} / ${SL.length}</span><button type="button" data-csn="1" aria-label="Next slide">›</button><button type="button" data-csn="x" aria-label="Close">✕</button></div></div><div class="csstage">${SL[CSI]}</div><div class="csdots">${SL.map((_,k)=>`<button type="button" data-csgo="${k}" class="${k===CSI?'on':''}" aria-label="Slide ${k+1}"></button>`).join('')}</div><aside class="csdr" hidden></aside>`;
  d.classList.add('on');document.documentElement.classList.add('wxlock')}
 function csDrill(k){const o=CSD[k],d=$('#csdk .csdr');if(!d)return;if(!o){const L=csData().locked;d.innerHTML=`<div class="csdrh"><div><span class="csk">DETAILS</span><h3>${L?'The consultant delay records are locked':'No records here yet'}</h3><p>${L?'They are protected by the section password. Unlock them once and every number in this presentation opens its documents and evidence.':'Sync Aconex (Quality → ⇪ Aconex sync) to fill this part.'}</p></div><div><button type="button" class="csx" data-csdx="1" aria-label="Close details">✕</button></div></div><div class="csdrb"><div class="cslk"><i>${L?'🔐':'⇪'}</i><b>${L?'Unlock Consultant delays':'Sync from Aconex'}</b><p>${L?'Quality → ⏱ Consultant delays → enter the section password. Then open this presentation again.':'After the sync, open this presentation again.'}</p><button type="button" class="rqb pri" data-csunlock="1">${L?'Go to Consultant delays':'Go to Quality'}</button></div></div>`;d.hidden=false;requestAnimationFrame(()=>d.classList.add('on'));return}
  d.innerHTML=`<div class="csdrh"><div><span class="csk">DETAILS · ${o.rows.length} ITEM${o.rows.length===1?'':'S'}</span><h3>${esc(o.title)}</h3>${o.note?`<p>${esc(o.note)}</p>`:''}</div><div>${o.ev.length?`<button type="button" class="rqb pri" data-cslpdf="${esc(k)}">⬇ PDF pack</button>`:''}<button type="button" class="rqb" data-cscsv="${esc(k)}">⬇ Excel</button><button type="button" class="csx" data-csdx="1" aria-label="Close details">✕</button></div></div><div class="csdrb">${o.ev.length?'<p class="cshint">👆 Tap any row to open its evidence sheet</p>':''}${o.rows.length?`<table><thead><tr>${o.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${o.rows.map((r,ri)=>`<tr${o.ev[ri]?` class="csevr" data-csev="${esc(k)}|${ri}" tabindex="0"`:''}>${r.map(c=>`<td>${typeof c==='string'&&/^<b/.test(c)?c:esc(String(c))}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<p class="csp">No items.</p>'}</div>`;d.hidden=false;requestAnimationFrame(()=>d.classList.add('on'))}
@@ -9095,8 +9095,64 @@ function sySub(N){const at=N.at||new Date().toISOString(),out={up:0,ad:0},ty=no=
   const Q=S.subtrk||{};[['cable',(no,t)=>ele(no)&&/etap|short circuit|load flow|voltage drop|cable|burden/i.test(t)?{}:null],['elv',(no,t)=>ele(no)&&RQSYS.some(q=>q[0].test(t))?{}:null],['ele',no=>ele(no)?{}:null]].forEach(([k,nw])=>{const D=Q[k];if(!D||!D.L)return;const L=run(D.L,nw);if(L)D.L=L;D.at=at})});return out}
 cdlMerge=(f=>async function(e){const r=await f(e);try{const u=Uint8Array.from(atob(e.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),N=JSON.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
  if(N.sub&&N.sub.length){r.sub=sySub(N);try{renderTracking();renderReports()}catch(x){}}if(N.sdr&&N.sdr.M)change(()=>{S.sdr=N.sdr});if(N.ncr&&Array.isArray(N.ncr.L)&&N.ncr.L.length){change(()=>{S.ncr=N.ncr});try{renderQuality()}catch(x){}}}catch(x){console.error(x);toast('Inspections updated, but the submittal part could not be read')}return r})(cdlMerge);
+/* ===================== 3D site: villas, buildings, external works (view of master plan ARC-0016) ===================== */
+let S3V=null,S3L=null,S3P='',S3ON=true,S3LIST=null,S3BAD=false;try{S3ON=localStorage.getItem('sbarc-3d')!=='0'}catch(e){}
+const S3C={};const s3Court=id=>{if(!S3C.n){S3C.n={};S.rows.forEach(r=>{S3C.n[r.v]=CTAG[r.c]});}if(S3C.n[id])return S3C.n[id];const c=drCtr(id);return c?Object.values(CTAG).sort((a,b)=>Math.hypot(a[0]-c[0],a[1]-c[1])-Math.hypot(b[0]-c[0],b[1]-c[1]))[0]:null};
+const s3Load=()=>S3L||(S3L=new Promise((ok,no)=>{const c=document.createElement('canvas');if(!c.getContext('webgl2')){no(new Error('no webgl2'));return}const s=document.createElement('script');s.src='vendor/site3d.min.js?v=1';s.onload=()=>ok(window.SITE3D);s.onerror=()=>{S3L=null;no(new Error('load'))};document.head.appendChild(s)}));
+const S3I={m:'<path d="M3 11l9-7 9 7M6 9v10h12V9"/>',t:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/>',l:'<path d="M4 12a8 8 0 1 0 3-6.2M4 4v4.5h4.5"/>',r:'<path d="M20 12a8 8 0 1 1-3-6.2M20 4v4.5h-4.5"/>',f:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'};
+const s3Ic=k=>`<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${S3I[k]}</svg>`;
+const s3Mb=k=>document.body.classList.contains('mobon')?document.querySelector(`#mob [data-s3m="${k}"]`):0;const S3H={v:()=>s3Mb('v')!==0?s3Mb('v'):document.querySelector('#vilview .plan'),b:()=>s3Mb('b')!==0?s3Mb('b'):document.querySelector('#bldx .bplan'),x:()=>document.querySelector('#exlay .exmap')};
+const S3N={v:'Villas',b:'Buildings',x:'Site'};
+function s3Shell(k){const w=S3H[k]();if(!w)return null;const mb=w.classList.contains('s3mw'),on=(S3ON||mb)&&!S3BAD&&!(k==='x'&&EXMODE!=='view');w.classList.toggle('is3d',on);
+ let b=w.querySelector('.s3bar');if(!b){b=document.createElement('div');b.className='s3bar';b.innerHTML=`${mb?'':'<div class="s3sw" role="group" aria-label="Layout"><button type="button" data-s3="3d">3D</button><button type="button" data-s3="2d">2D</button></div>'}<div class="s3vw"><button type="button" data-s3="home">${s3Ic('m')}<span>${S3N[k]}</span></button>${k==='v'?`<button type="button" data-s3="plan"><span>Master plan</span></button>`:''}<button type="button" data-s3="top">${s3Ic('t')}<span>Top</span></button></div>`;w.appendChild(b);
+  const z=document.createElement('div');z.className='s3zb';z.innerHTML=`<button type="button" data-s3="in" aria-label="Zoom in">＋</button><button type="button" data-s3="out" aria-label="Zoom out">−</button><button type="button" data-s3="left" aria-label="Turn left">${s3Ic('l')}</button><button type="button" data-s3="right" aria-label="Turn right">${s3Ic('r')}</button><button type="button" data-s3="fs" aria-label="Full screen">${s3Ic('f')}</button>`;w.appendChild(z)}
+ b.querySelectorAll('[data-s3="3d"],[data-s3="2d"]').forEach(x=>{const a=(x.dataset.s3==='3d')===on;x.classList.toggle('on',a);x.setAttribute('aria-pressed',a)});b.hidden=S3BAD||(k==='x'&&EXMODE!=='view');
+ let h=w.querySelector('.s3');if(on&&!h){h=document.createElement('div');h.className='s3';h.innerHTML='<div class="s3wait"><i></i>Building the 3D site…</div>';w.insertBefore(h,w.firstChild);if(S3IO)S3IO.observe(h)}
+ return on?h:null}
+const s3Vis=el=>el&&el.offsetParent!==null&&el.clientWidth>0;
+const S3IO=window.IntersectionObserver?new IntersectionObserver(L=>{if(L.some(e=>e.isIntersecting))s3Go()},{rootMargin:'250px'}):null;
+async function s3Go(){for(const k of['v','b','x']){const h=s3Shell(k);if(!h||!s3Vis(h))continue;const r=h.getBoundingClientRect();if(r.top>innerHeight+260||r.bottom<-260)continue;await s3Put(k,h);return}}
+async function s3Put(k,h){if(S3PB){S3PB=2;return}S3PB=1;try{const L=await s3Load();if(!h.isConnected){S3PB=0;s3Go();return}
+  const opt={mode:k,label:{v:'Villas in 3D, coloured by progress',b:'Buildings in 3D with progress',x:'External works in 3D'}[k],focus:k==='v'?{c:[1230,850],z:.7}:null,onPick:id=>{const fw=document.querySelector('.s3fs');if(fw)s3Fs(fw,false);const mob=s3Mb(k);if(k==='v'){const i=S.rows.findIndex(r=>r.v===id);if(i<0)return;if(mob){MOB.vv=i;mobRender();$('#mob .mbody').scrollTop=0}else villaCard(i)}else if(k==='b'){const i=(S.bld||[]).findIndex(b=>b.c===id);if(i<0)return;if(mob){MOB.bb=i;mobRender();$('#mob .mbody').scrollTop=0}else openBld(i)}}};
+  const nw=!S3V;if(nw){S3V=L.create(h,{villas:PLAN_P,bpos:BPOS,court:s3Court,...opt,onLost:()=>{const v=S3V;S3V=null;S3P='';try{v&&v.dispose()}catch(e){}setTimeout(s3Go,400)}});await S3V.ready}
+  if(!S3V)return;if(S3V.cv0!==h){S3V.attach(h,opt);S3V.cv0=h}const w=h.querySelector('.s3wait');if(w)w.remove();
+  if(S3P!==k){S3V.trees(k!=='x');S3V.reset(k==='v'&&!matchMedia('(prefers-reduced-motion: reduce)').matches);S3P=k}s3Data(k)}catch(e){if(!S3V){S3BAD=true;['v','b','x'].forEach(s3Shell)}else console.warn(e)}finally{const a=S3PB;S3PB=0;if(a===2)s3Go()}}
+let S3PB=0;
+function s3Data(k){if(!S3V||S3P!==k)return;const d={};let mk=[],cl=[];
+ if(k==='v'){const vis=new Set((S3LIST||S.rows.map(r=>({r}))).map(x=>x.r.v)),A={};S.rows.forEach(r=>{const v=pval(r),hold=r.p.some(x=>x<0),sn=(r.sn||[]).filter(s=>!s.done).length,on=vis.has(r.v);d[r.v]={col:pcol(r),txt:v==null?'—':v>=100?'✓':Math.round(v)+'%',on,cls:(hold?'hold ':'')+(v>=100?'done':''),bad:sn||'',aria:`Villa ${r.v}, ${v==null?'no data':v+' percent'}`};if(on&&v!=null){const a=A[r.c]=A[r.c]||[0,0];a[0]+=Math.min(100,v);a[1]++}});
+  cl=Object.entries(A).filter(([c])=>CTAG[c]).map(([c,a])=>{const p=Math.round(a[0]/a[1]);return{n:c,p:CTAG[c],txt:p+'%',col:bcol(p)}})}
+ else S.rows.forEach(r=>{d[r.v]={col:'#cbb69a',lab:false}});
+ if(k==='b')(S.bld||[]).forEach(b=>{const t=bT(b)??0;d[b.c]={col:bcol(t),txt:t+'%',bad:(b.sn||[]).filter(s=>!s.done).length||'',aria:`Building ${b.c} ${t} percent`}});
+ if(k==='x')mk=s3Ext();
+ S3V.set(d);S3V.clusters(cl);S3V.marks(mk);if(k!=='x')S3V.overlay(false)}
+function s3Ext(){const f=exFind(EXL);if(!f)return[];const x=f.x,K=exKind(x),DC='#34d399',AC='#f0a73a',mk=[];
+ if(K==='pc'){const id=x.id;exLab(id).then(()=>{if(EXL!==id||S3P!=='x'||!S3V)return;const im=new Image();im.onload=()=>{if(EXL!==id||S3P!=='x'||!S3V)return;S3V.paint(g=>{g.globalAlpha=.92;g.drawImage(im,0,0,2471,1981);g.globalAlpha=1});S3V.overlay(true)};im.src=exPaint(id,pcSt(x),id==='soft'?[194,65,90]:[240,167,58])}).catch(()=>{});S3V.overlay(false)}
+ else{S3V.paint(g=>{g.lineCap='round';if(K==='draw')rtOf(x).rt.forEach(r=>{for(const o of[['rgba(7,18,38,.75)',24],[0,15]])for(let i=1;i<r.p.length;i++){g.strokeStyle=o[0]||(r.d[i-1]==='1'?DC:AC);g.lineWidth=o[1];g.beginPath();g.moveTo(...r.p[i-1]);g.lineTo(...r.p[i]);g.stroke()}});
+   if(K==='zone')(x.sub||[]).forEach(sb=>{const q=EXZ[sb[0]];if(!q)return;const c=sb[1]>=100?DC:sb[1]>=50?AC:'#ec6a45';g.beginPath();g.arc(q[0],q[1],112,0,7);g.globalAlpha=.42;g.fillStyle=c;g.fill();g.globalAlpha=1;g.strokeStyle=c;g.lineWidth=9;g.stroke()})});S3V.overlay(true);
+  if(K==='zone')(x.sub||[]).forEach((sb,i)=>{const q=EXZ[sb[0]];if(q)mk.push({n:esc(sb[0]),txt:sb[1]+'%',p:q,col:sb[1]>=100?DC:sb[1]>=50?AC:'#ec6a45',fn:()=>{if(isEd()){EXZP=i;renderExLay()}}})})}
+ if(x.id==='bike')EXBK.forEach((q,i)=>{const v=bikeSec(x,i);mk.push({n:'Section '+(i+1),txt:v+'%',p:q,col:v>=100?DC:AC})});return mk}
+{const a=renderPlan;renderPlan=function(l){a(l);S3LIST=l;s3Shell('v');if(S3P==='v')s3Data('v');s3Go()};const b=renderBPlan;renderBPlan=function(){b();s3Shell('b');if(S3P==='b')s3Data('b');s3Go()};
+ const x=renderExLay;renderExLay=function(){const w=document.querySelector('#exlay .exmap'),fs=w&&w.classList.contains('s3fs');x();if(fs){const n=document.querySelector('#exlay .exmap');if(n)n.classList.add('s3fs')}s3Shell('x');s3Go()}}
+function s3Fs(w,v){w.classList.toggle('s3fs',v);document.body.classList.toggle('s3open',v);if(S3V){S3V.full(v);S3V.draw(6);setTimeout(()=>S3V&&S3V.view('home'),160)}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s3]');if(!b){if(e.target.closest('[data-vt],.vt,nav,#menu'))setTimeout(s3Go,60);return}const a=b.dataset.s3,w=b.closest('.s3mw,.plan,.exmap');
+ if(a==='3d'||a==='2d'){S3ON=a==='3d';try{localStorage.setItem('sbarc-3d',S3ON?'1':'0')}catch(x){}if(!S3ON&&w.classList.contains('s3fs'))s3Fs(w,false);['v','b','x'].forEach(s3Shell);s3Go();return}
+ if(a==='fs'){s3Fs(w,!w.classList.contains('s3fs'));return}if(!S3V)return;
+ if(a==='in')S3V.zoom(.72);if(a==='out')S3V.zoom(1.38);if(a==='left')S3V.turn(.5);if(a==='right')S3V.turn(-.5);if(a==='home'||a==='top'||a==='plan')S3V.view(a)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const w=document.querySelector('.s3fs');if(w)s3Fs(w,false)}});
+{const v=mVillas;mVillas=function(){const h=v();return(MOB.vv==null&&!S3BAD?'<div class="s3mw" data-s3m="v"></div>':'')+h};const b=mBlds;mBlds=function(){const h=b();return(MOB.bb==null&&!S3BAD?'<div class="s3mw" data-s3m="b"></div>':'')+h};
+ const m=mobRender;mobRender=function(){const f=document.querySelector('#mob .s3fs'),t=f&&f.dataset.s3m;m();if(t){const n=document.querySelector(`#mob [data-s3m="${t}"]`);if(n)n.classList.add('s3fs');else if(document.body.classList.contains('s3open')){document.body.classList.remove('s3open');if(S3V)S3V.full(false)}}S3LIST=s3Mb('v')?null:S3LIST;s3Go()}}
 /*TASK-END*/
 /*TEAM-END*/
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -11287,6 +11343,46 @@ tr[data-wy]{cursor:pointer}tr[data-wy].on td{background:#eef4ff}
 @media(max-width:760px){.pcnav.qdnav{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:100%;min-width:0}.pcnav.qdnav::-webkit-scrollbar{display:none}.pcnav.qdnav>button{flex:0 0 auto;white-space:nowrap}#qebody,#tmq{min-width:0;max-width:100%}}
 
 /*SDNAV*/@media(min-width:761px){.pcnav.qdnav{max-width:100%;overflow-x:auto;scrollbar-width:thin}.pcnav.qdnav>button{white-space:nowrap;flex:0 0 auto}}@media(min-width:761px) and (max-width:1500px){.pcnav.qdnav>button{padding-inline:12px}}
+/*S3D*/
+.s3{position:relative;width:100%;aspect-ratio:1.8;max-height:78vh;min-height:360px;background:#cbbca6;overflow:hidden;user-select:none;-webkit-user-select:none}
+.s3c{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;outline:none}
+.s3l{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.s3l button{position:absolute;left:0;top:0;pointer-events:auto;border:0;cursor:pointer;font-family:inherit;transform-origin:50% 100%;will-change:transform;white-space:nowrap}
+.s3t{display:inline-flex;align-items:center;gap:5px;padding:3px 7px 3px 6px;border-radius:9px;background:#fff;color:#14213a;font-size:12.5px;line-height:1.2;font-weight:800;box-shadow:0 5px 12px -4px rgba(20,20,30,.6);border-bottom:3px solid var(--c)!important}
+.s3t:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.s3t i{font-style:normal;font-weight:700;color:#52607a;display:none}.s3t.nm i,.s3t.hv i{display:inline}
+.s3t em{font-style:normal;font-size:10.5px;background:#c2410c;color:#fff;border-radius:8px;padding:1px 5px}
+.s3t.done{background:#0f766e;color:#fff}.s3t.done i{color:#d5f5ee}.s3t.done:before{display:none}
+.s3t.hold{background:#b91c1c;color:#fff}.s3t.hold i{color:#ffe0dd}
+.s3t.hv{z-index:9999!important;outline:2px solid #14213a}
+.s3k{display:grid;justify-items:center;padding:6px 10px;border-radius:12px;background:#fff;color:#14213a;box-shadow:0 6px 16px -5px rgba(20,20,30,.65);border-bottom:4px solid var(--c)!important;transform-origin:50% 50%!important}
+.s3k i{font-style:normal;font-size:11px;font-weight:700;color:#52607a}.s3k b{font-size:15px;line-height:1.1}
+.s3wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;color:#5b4a34}
+.s3wait i{width:18px;height:18px;border-radius:50%;border:3px solid rgba(91,74,52,.25);border-top-color:#5b4a34;animation:s3sp .9s linear infinite}@keyframes s3sp{to{transform:rotate(360deg)}}
+.is3d>.planscroll,.is3d>.exscroll,.is3d>.exzb,.is3d>.pzoom{display:none!important}
+.bplan,.exmap{position:relative}
+.s3bar{position:absolute;left:14px;top:14px;z-index:5;display:flex;gap:8px;flex-wrap:wrap}.s3bar[hidden]{display:none}
+.s3sw,.s3vw{display:flex;background:#fff;border-radius:12px;padding:3px;box-shadow:0 8px 20px -10px rgba(20,30,50,.7)}
+.s3bar button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:#26344f;font:700 13px/1 inherit;font-family:inherit;cursor:pointer}
+.s3bar button:hover{background:#edf2fa}.s3bar .on{background:#14213a!important;color:#fff!important}
+.s3vw,.s3zb{display:none}.is3d .s3vw{display:flex}
+.is3d .s3zb{display:grid;position:absolute;right:14px;top:14px;z-index:5;gap:7px}
+.s3zb button{width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:12px;background:#fff;color:#26344f;font-size:21px;cursor:pointer;box-shadow:0 8px 20px -10px rgba(20,30,50,.7)}
+.s3zb button:hover{background:#edf2fa}
+.s3bar button:focus-visible,.s3zb button:focus-visible,.s3l button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.s3fs{position:fixed!important;inset:0!important;z-index:9000!important;margin:0!important;border-radius:0!important;max-height:none!important}
+.s3fs .s3{position:absolute;inset:0;height:100%;max-height:none;aspect-ratio:auto}
+.s3fs .s3bar{top:max(14px,env(safe-area-inset-top))}.s3fs .s3zb{top:max(14px,env(safe-area-inset-top))}
+body.s3open{overflow:hidden}
+@media(max-width:700px){.s3{aspect-ratio:auto;height:min(118vw,68vh);min-height:330px;max-height:none}.s3bar{left:8px;top:8px;gap:6px;max-width:calc(100% - 66px)}.s3bar button{padding:0 9px;font-size:12px}.s3vw svg{display:none}.is3d .s3zb{right:8px;top:8px}.s3zb button{width:40px;height:40px}}
+.plan:has(>.s3bar) .pkpi{top:66px}
+.exmap .s3bar svg,.exmap .s3zb svg{width:17px!important;height:17px!important;aspect-ratio:1!important}
+.s3fs .plegend{position:absolute!important;left:0;right:0;bottom:0;z-index:5}
+.s3mw{position:relative;border-radius:18px;overflow:hidden;margin:0 0 14px;background:#cbbca6}.s3mw .s3{height:min(82vw,54vh);min-height:290px;aspect-ratio:auto}.s3mw.s3fs .s3{height:100%}
+@media(max-width:700px){.s3mw:not(.s3fs) [data-s3=left],.s3mw:not(.s3fs) [data-s3=right]{display:none}}
+body.s3open .mnav{display:none}
+:not(.is3d)>.s3{display:none}
+:root[data-skin=retik] #exsvg #expimg{filter:none!important}
 /*INTROCSS*/
 #wxintro.sx2{--u:min(1vw,.5vh);display:block;text-align:center;color:#fff;font-family:Barlow,Outfit,system-ui,sans-serif;background:#0b1430;overflow:hidden;transition:opacity .7s ease;user-select:none;-webkit-tap-highlight-color:transparent}
 #wxintro.sx2.out{opacity:0;transform:none}
