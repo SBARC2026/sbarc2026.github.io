@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SBARC compound in 3D</title>
+<meta name="description" content="SBARC, Al Khafji, in 3D.">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="icon" href="../icon-192.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#fdf8ef;--soft:#e6dccb;--glass:rgba(24,26,28,.58);--line:rgba(255,244,222,.20);--sand:#f1c987;--dark:#1c1a17}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;height:100%;overflow:hidden;background:#c9b394;color:var(--ink);font:500 15px/1.4 Figtree,system-ui,sans-serif}
+#v{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0;cursor:grab}#v:active{cursor:grabbing}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px;white-space:nowrap}
+button:focus-visible,input:focus-visible{outline:2px solid var(--sand);outline-offset:2px}
+.g{background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-radius:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="v" tabindex="0" aria-label="3D model of the SBARC compound. Drag to turn, scroll to zoom, press a villa to see it."></canvas>
+
+<style>
+#top{position:fixed;left:24px;right:24px;top:20px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;gap:16px}#top>*{pointer-events:auto}
+h1{font:600 34px/1 Cinzel,Georgia,serif;margin:0;letter-spacing:.03em;text-shadow:0 2px 18px rgba(0,0,0,.45)}#top p{margin:6px 0 0;font-size:15px;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+#find{display:flex;align-items:center;gap:4px;padding:0 6px 0 14px}#find input{width:176px;height:44px;background:none;border:0;font-size:16px}#find input::placeholder{color:var(--soft)}#find button{padding:0 12px;color:var(--sand);font-weight:600}
+#back{padding:0 16px;margin:0 0 12px;font-size:14px}#bad{position:absolute;right:0;top:54px;padding:8px 14px;font-size:14px}
+</style>
+<div id="top"><div><button id="back" class="g">Back to the app</button><h1>SBARC</h1><p>Al Khafji. 104 villas by the sea.</p></div>
+<form id="find" class="g"><input id="q" placeholder="Find villa R5-12" autocomplete="off" autocapitalize="characters" aria-label="Villa number" list="vl"><button>Go</button><datalist id="vl"></datalist></form></div>
+
+<style>
+#bot{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;max-width:calc(100vw - 24px)}
+.row{display:flex;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:4px}.row::-webkit-scrollbar{display:none}.row button{flex:none;padding:0 16px;border-radius:12px}.row button:hover{background:rgba(255,255,255,.12)}.row button[aria-pressed=true]{background:var(--sand);color:var(--dark);font-weight:600}
+#main button{font-weight:600}#main i{width:1px;background:var(--line);margin:8px 6px;flex:none}
+#time{display:flex;align-items:center;gap:0}
+#time input{appearance:none;-webkit-appearance:none;width:170px;height:44px;background:none;margin:0 12px;flex:none}
+#time input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#8cc4ee,#ffc06e 48%,#d9705a 66%,#25336b)}#time input::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#8cc4ee,#ffc06e 48%,#d9705a 66%,#25336b)}
+#time input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;margin-top:-8px;box-shadow:0 1px 6px rgba(0,0,0,.4)}#time input::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff}
+#cap{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);padding:12px 20px;font-size:18px;text-align:center;max-width:min(560px,calc(100vw - 32px))}#cap b{display:block;font-weight:600}#cap span{color:var(--soft);font-size:15px}
+#card{position:fixed;right:24px;top:92px;width:250px;padding:18px 20px 14px}#card h2{font:600 28px/1.1 Cinzel,Georgia,serif;margin:0 0 6px}#card p{margin:0 0 12px;color:var(--soft)}#card div{display:flex;gap:8px;flex-wrap:wrap}#card button{padding:0 14px;border-radius:12px;background:rgba(255,255,255,.13)}#card button:first-child{background:var(--sand);color:var(--dark);font-weight:600}
+#pad{position:fixed;right:24px;bottom:150px;display:grid;grid-template-columns:repeat(3,56px);gap:6px}#pad button{height:56px;font-size:22px;touch-action:none;user-select:none;-webkit-user-select:none}#pad button:first-child{grid-column:2}#pad button:nth-child(2){grid-column:1}
+[hidden]{display:none!important}
+@media(max-width:760px){#top{left:14px;right:14px;top:12px}h1{font-size:25px}#top p{font-size:14px;max-width:150px}#find input{width:124px}#bot{bottom:12px;gap:8px}.row button{padding:0 13px}#cap{bottom:164px;font-size:16px}#card{right:14px;left:14px;width:auto;top:auto;bottom:168px;padding:14px 16px}#pad{bottom:170px;right:14px}#time input{width:120px}}
+</style>
+<div id="cap" class="g" hidden><b></b><span></span></div>
+<div id="card" class="g" hidden><h2></h2><p></p><div><button id="near">Look closer</button><button id="photo">Photo view</button><button id="close">Close</button></div></div>
+<style>
+#ph{position:fixed;inset:0;z-index:5;background:#16130f;display:grid;place-items:center}#ph .fr{position:absolute;inset:0;overflow:hidden}#ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .9s}#ph img.on{opacity:1}#ph .fl img{transform:scaleX(-1)}
+#ph .bar{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;padding:4px;max-width:calc(100vw - 24px)}#ph .bar button{padding:0 18px;border-radius:12px;font-weight:600}#ph .bar button[aria-pressed=true]{background:var(--sand);color:var(--dark)}
+#ph h2{position:absolute;left:24px;top:20px;margin:0;font:600 28px/1.1 Cinzel,Georgia,serif;text-shadow:0 2px 14px rgba(0,0,0,.6)}#ph h2 small{display:block;font:500 15px/1.5 Figtree,system-ui,sans-serif}
+@media(min-width:761px) and (min-aspect-ratio:3/2){#ph img{object-fit:cover}}@media(max-width:760px){#ph h2{left:14px;top:14px;font-size:24px}}
+</style>
+<div id="ph" role="dialog" aria-label="Photo view" hidden><div class="fr"><img id="pd" alt=""><img id="pn" alt=""></div><h2><span></span><small></small></h2><div class="bar g"><button data-n="0" aria-pressed="true">Day</button><button data-n="1" aria-pressed="false">Evening</button><button id="phx">Back to 3D</button></div></div>
+<div id="pad" hidden><button class="g" data-k="f" aria-label="Walk forward">↑</button><button class="g" data-k="l" aria-label="Turn left">←</button><button class="g" data-k="b" aria-label="Walk back">↓</button><button class="g" data-k="r" aria-label="Turn right">→</button></div>
+<div id="bot"><div class="row g" id="main"><button id="tour" aria-pressed="false">Fly over</button><button id="visit" aria-pressed="false">Site visit</button><button id="walk" aria-pressed="false">Walk</button><i></i>
+<button data-p="home">Whole site</button><button data-p="gate">Main gate</button><button data-p="admin">Administration</button><button data-p="c9">Cluster 9</button><button data-p="beach">Beach front</button><button data-p="foot">Football</button></div>
+<div class="row g" id="time"><button data-t="0">Day</button><button data-t=".5">Sunset</button><button data-t="1">Night</button><input id="tod" type="range" min="0" max="1" step=".01" value="0" aria-label="Time of day"><button id="full">Full screen</button></div></div>
+
+<style>#load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;background:linear-gradient(#a9cbe4,#f2d9b4 62%,#c9a878);color:#2a231a;transition:opacity .9s;text-align:center;padding:20px}#load strong{font:600 clamp(44px,9vw,84px)/1 Cinzel,Georgia,serif;letter-spacing:.04em}#load u{display:block;width:min(300px,70vw);height:4px;border-radius:2px;background:rgba(42,35,26,.2);overflow:hidden}#load u b{display:block;height:100%;width:0;background:#2a231a;transition:width .3s}#load p{margin:0;font-size:17px}</style>
+<div id="load"><strong>SBARC</strong><p id="msg">Opening the compound</p><u><b></b></u></div>
+
+<script type="module">
+import {build} from './scene.js';
+document.getElementById('back').onclick=()=>{if(window.opener)window.close();setTimeout(()=>{location.href='../'},150)};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],load=$('#load');
+const types={A:'courtyard terrace villa',B:'corner villa',C:'garden villa',X:'executive villa'};
+try{
+  const S=await build($('#v'),p=>{$('#load b').style.width=Math.round(p*100)+'%'});window.S=S;if(innerWidth<760)$('#q').placeholder='R5-12';
+  const P={home:()=>S.home(),gate:()=>S.go(83,168,95,.55,.3,2.8,5),admin:()=>S.go(-20,150,190,.62,.52),c9:()=>S.go(S.c9[0],S.c9[1],150,.2,.6),beach:()=>S.go(205,-190,190,2.55,.42),foot:()=>S.go(S.pitch[0],S.pitch[1],120,.95,.5,2.8,1)};
+  const cap=(a,b)=>{const c=$('#cap');c.hidden=!a;if(a){c.firstChild.textContent=a;c.lastChild.textContent=b||''}};
+  const card=v=>{$('#card').hidden=!v;if(!v){S.unselect();return}$('#card h2').textContent=v.id;$('#card p').textContent=(v.t==='X'?'Executive villa':'Type '+v.id.slice(0,2)+' villa')+(v.c?', Cluster '+v.c:'')};
+  S.onPick=v=>{if(v){S.villa(v);card(v)}else card(null)};
+  S.onMode=m=>{for(const k of['tour','visit','walk'])$('#'+k).setAttribute('aria-pressed',m===k);$('#pad').hidden=m!=='walk';if(m!=='orbit')card(null);
+    m==='walk'?(cap('Walking on the promenade','Drag to look around. Use the arrows to walk.'),setTimeout(()=>S.mode()==='walk'&&cap(),5000)):m==='orbit'&&cap()};
+  const steps=[['Cluster 9 to the beach front','By golf cart'],['Beach front','The car is waiting'],['Beach front to Administration','By car, along the ring road'],['Administration','Last stop before leaving'],['To the main gate','By car'],['Main gate','Thank you for your visit']];
+  let vs=-1;S.onVisit=i=>{if(i===vs)return;vs=i;i<6?cap(...steps[i]):cap();if(i===5)setTimeout(()=>S.mode()!=='visit'&&cap(),2600)};
+  S.onTime=t=>{$('#tod').value=t};
+  $('#tour').onclick=()=>{vs=-1;cap();S.mode()==='tour'?S.stop():S.tour()};$('#visit').onclick=()=>{vs=-1;S.mode()==='visit'?S.stop():S.visit()};$('#walk').onclick=()=>S.walk(S.mode()!=='walk');
+  $$('[data-p]').forEach(b=>b.onclick=()=>{card(null);cap();P[b.dataset.p]()});
+  $$('[data-t]').forEach(b=>b.onclick=()=>{S.time(+b.dataset.t);$('#tod').value=b.dataset.t});$('#tod').oninput=e=>S.time(+e.target.value);
+  $('#close').onclick=()=>card(null);$('#near').onclick=()=>{const v=S.sel;if(!v)return;const a=S.ctl.getAzimuthalAngle();S.go(v.x,v.z,24,a,.16,1.8,3.4)};
+  const shut=()=>{$('#ph').hidden=true;$('#photo').focus()},eve=n=>{$('#pd').classList.toggle('on',!n);$('#pn').classList.toggle('on',n);$$('#ph [data-n]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.n==='1')===n))};
+  $('#photo').onclick=()=>{const v=S.sel;if(!v)return;const p=v.id.slice(0,2),flip=p==='R4'||p==='R5'||p==='XY'||(p==='R3'&&v.id!=='R3-11'),nm=v.t==='X'?'Executive villa':'Type '+p+' villa';$('#ph .fr').classList.toggle('fl',flip);$('#pd').src='data/photo_'+v.t+'_day.jpg';$('#pn').src='data/photo_'+v.t+'_evening.jpg';$('#pd').alt=nm+' in daylight';$('#pn').alt=nm+' in the evening';$('#ph h2 span').textContent=v.id;$('#ph h2 small').textContent=nm;eve(+$('#tod').value>.6);$('#ph').hidden=false;$('#phx').focus()};
+  $$('#ph [data-n]').forEach(b=>b.onclick=()=>eve(b.dataset.n==='1'));$('#phx').onclick=shut;addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ph').hidden)shut()});
+  $('#vl').innerHTML=S.villas.map(v=>`<option value="${v.id}">`).join('');
+  $('#find').onsubmit=e=>{e.preventDefault();let q=$('#q').value.toUpperCase().replace(/[^A-Z0-9]/g,'');const v=S.villas.find(v=>{const m=v.id.match(/^R(\d)-(\d+)$/);return v.id.replace('-','')===q||(m&&q.replace(/^R/,'')===m[1]+(+m[2]))});if(v){S.villa(v);card(v);cap();$('#q').blur()}else{cap('No villa with that number','Try R1-01 to R6-11, XV or XY');setTimeout(()=>cap(),2600)}};
+  $$('#pad button').forEach(b=>{b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);S.press(b.dataset.k,1)};b.onpointerup=b.onpointercancel=()=>S.press(b.dataset.k,0)});
+  $('#full').hidden=!document.documentElement.requestFullscreen;$('#full').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{$('#full').hidden=true})};
+  load.style.opacity=0;setTimeout(()=>load.remove(),950);S.home(4.5);
+}catch(e){console.error(e);$('#msg').textContent='The 3D view could not open on this device. Please try Chrome on a laptop.';$('#load u').remove()}
+</script></body></html>
