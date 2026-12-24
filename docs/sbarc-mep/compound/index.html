@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SBARC compound in 3D</title>
-<meta name="description" content="SBARC, Al Khafji, in 3D.">
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="icon" href="../icon-192.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="claude:search" content="Interactive 3D model of the SBARC compound in Al Khafji, built in Blender from the approved top view: 104 villas, Administration, main gate, football pitch and beach front. Drag to turn, zoom, click a villa, fly like a drone, walk at eye level, and move from day to sunset to night.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#fdf8ef;--soft:#e6dccb;--glass:rgba(24,26,28,.58);--line:rgba(255,244,222,.20);--sand:#f1c987;--dark:#1c1a17}
@@ -20,9 +18,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--sand);outline-o
 #top{position:fixed;left:24px;right:24px;top:20px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;gap:16px}#top>*{pointer-events:auto}
 h1{font:600 34px/1 Cinzel,Georgia,serif;margin:0;letter-spacing:.03em;text-shadow:0 2px 18px rgba(0,0,0,.45)}#top p{margin:6px 0 0;font-size:15px;text-shadow:0 1px 10px rgba(0,0,0,.6)}
 #find{display:flex;align-items:center;gap:4px;padding:0 6px 0 14px}#find input{width:176px;height:44px;background:none;border:0;font-size:16px}#find input::placeholder{color:var(--soft)}#find button{padding:0 12px;color:var(--sand);font-weight:600}
-#back{padding:0 16px;margin:0 0 12px;font-size:14px}#bad{position:absolute;right:0;top:54px;padding:8px 14px;font-size:14px}
+#bad{position:absolute;right:0;top:54px;padding:8px 14px;font-size:14px}
 </style>
-<div id="top"><div><button id="back" class="g">Back to the app</button><h1>SBARC</h1><p>Al Khafji. 104 villas by the sea.</p></div>
+<div id="top"><div><h1>SBARC</h1><p>Al Khafji. 104 villas by the sea.</p></div>
 <form id="find" class="g"><input id="q" placeholder="Find villa R5-12" autocomplete="off" autocapitalize="characters" aria-label="Villa number" list="vl"><button>Go</button><datalist id="vl"></datalist></form></div>
 
 <style>
@@ -40,7 +38,7 @@ h1{font:600 34px/1 Cinzel,Georgia,serif;margin:0;letter-spacing:.03em;text-shado
 @media(max-width:760px){#top{left:14px;right:14px;top:12px}h1{font-size:25px}#top p{font-size:14px;max-width:150px}#find input{width:124px}#bot{bottom:12px;gap:8px}.row button{padding:0 13px}#cap{bottom:164px;font-size:16px}#card{right:14px;left:14px;width:auto;top:auto;bottom:168px;padding:14px 16px}#pad{bottom:170px;right:14px}#time input{width:120px}}
 </style>
 <div id="cap" class="g" hidden><b></b><span></span></div>
-<div id="card" class="g" hidden><h2></h2><p></p><div><button id="near">Look closer</button><button id="photo">Photo view</button><button id="close">Close</button></div></div>
+<div id="card" class="g" hidden><h2></h2><p></p><div><button id="near">Look closer</button><button id="photo">Photo view</button><button id="winb">From the windows</button><button id="close">Close</button></div></div>
 <style>
 #ph{position:fixed;inset:0;z-index:5;background:#c6b5a1;display:grid;place-items:center}#pc{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;outline:0}#pc.dr{cursor:grabbing}
 #ph .bar{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;padding:4px;max-width:calc(100vw - 24px)}#ph .bar button{padding:0 18px;border-radius:12px;font-weight:600}#ph .bar button[aria-pressed=true]{background:var(--sand);color:var(--dark)}
@@ -49,7 +47,11 @@ h1{font:600 34px/1 Cinzel,Georgia,serif;margin:0;letter-spacing:.03em;text-shado
 </style>
 <div id="ph" role="dialog" aria-label="Photo view" hidden><canvas id="pc" role="img" aria-label="The complete villa. Drag to turn it."></canvas><h2><span></span><small></small></h2><div class="bar g"><button data-n="0" aria-pressed="true">Day</button><button data-n="1" aria-pressed="false">Evening</button><button id="phx">Back to 3D</button></div></div>
 <div id="pad" hidden><button class="g" data-k="f" aria-label="Walk forward">↑</button><button class="g" data-k="l" aria-label="Turn left">←</button><button class="g" data-k="b" aria-label="Walk back">↓</button><button class="g" data-k="r" aria-label="Turn right">→</button></div>
-<div id="bot"><div class="row g" id="main"><button id="tour" aria-pressed="false">Fly over</button><button id="walk" aria-pressed="false">Walk</button><i></i>
+<style>
+.sunui{display:grid;gap:4px;justify-items:center;padding:10px 16px 12px;width:min(520px,calc(100vw - 24px))}.sud{display:flex;max-width:100%;overflow-x:auto;scrollbar-width:none}.sud button{padding:0 14px;border-radius:12px;font-weight:600}.sud button[aria-pressed=true]{background:var(--sand);color:var(--dark)}.suh{display:flex;align-items:center;gap:14px;width:100%}.suh b{flex:none;width:84px;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}.suh input{appearance:none;-webkit-appearance:none;flex:1;height:44px;margin:0;background:none}
+.suh input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#25336b,#f0a765 14%,#9fd0f2 32%,#9fd0f2 62%,#f08f56 82%,#25336b)}.suh input::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#25336b,#f0a765 14%,#9fd0f2 32%,#9fd0f2 62%,#f08f56 82%,#25336b)}.suh input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#ffe2a3;margin-top:-9px;box-shadow:0 0 0 3px rgba(255,226,163,.35),0 1px 6px rgba(0,0,0,.4)}.suh input::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#ffe2a3}
+@media(max-width:430px){.sud button{padding:0 9px!important;font-size:14.5px}}.sunui p{margin:0;font-size:15px;color:var(--ink);text-align:center;text-wrap:balance}
+</style><div id="bot"><div id="sun" class="g" hidden></div><div class="row g" id="main"><button id="tour" aria-pressed="false">Fly over</button><button id="walk" aria-pressed="false">Walk</button><button id="sunb" aria-pressed="false">Sun and shade</button><i></i>
 <button data-p="home">Whole site</button><button data-p="gate">Main gate</button><button data-p="admin">Administration</button><button data-p="c9">Cluster 9</button><button data-p="beach">Beach front</button><button data-p="foot">Football</button></div>
 <div class="row g" id="time"><button data-t="0">Day</button><button data-t=".5">Sunset</button><button data-t="1">Night</button><input id="tod" type="range" min="0" max="1" step=".01" value="0" aria-label="Time of day"><button id="full">Full screen</button></div></div>
 
@@ -58,8 +60,7 @@ h1{font:600 34px/1 Cinzel,Georgia,serif;margin:0;letter-spacing:.03em;text-shado
 
 <script src="v360.js"></script>
 <script type="module">
-import {build} from './scene.js';
-document.getElementById('back').onclick=()=>{if(window.opener)window.close();setTimeout(()=>{location.href='../'},150)};
+import {build,windowView} from './scene.js';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],load=$('#load');
 const types={A:'courtyard terrace villa',B:'corner villa',C:'garden villa',X:'executive villa'};
 try{
@@ -73,6 +74,8 @@ try{
   S.onTime=t=>{$('#tod').value=t};
   $('#tour').onclick=()=>{cap();S.mode()==='tour'?S.stop():S.tour()};$('#walk').onclick=()=>S.walk(S.mode()!=='walk');
   $$('[data-p]').forEach(b=>b.onclick=()=>{card(null);cap();P[b.dataset.p]()});
+  $('#winb').onclick=async()=>{const v=S.sel;if(!v)return;card(null);const h=['#top','#bot'].map($);h.forEach(x=>x.style.visibility='hidden');await windowView(S,document.body,{id:v.id,room:'Master bedroom|1',label:'Back to 3D',close:()=>{h.forEach(x=>x.style.visibility='');S.sunOff();S.villa(v);card(v);if(!$('#sun').hidden)SU.go()}})};
+  let SU=null;const sunOn=w=>{$('#sun').hidden=!w;$('#time').hidden=w;$('#sunb').setAttribute('aria-pressed',w);if(w){SU?SU.go():SU=S.sunUI($('#sun'))}else S.sunOff()};$('#sunb').onclick=()=>sunOn($('#sun').hidden);
   $$('[data-t]').forEach(b=>b.onclick=()=>{S.time(+b.dataset.t);$('#tod').value=b.dataset.t});$('#tod').oninput=e=>S.time(+e.target.value);
   $('#close').onclick=()=>card(null);$('#near').onclick=()=>{const v=S.sel;if(!v)return;const a=S.ctl.getAzimuthalAngle();S.go(v.x,v.z,24,a,.16,1.8,3.4)};
   let V=null;const shut=()=>{$('#ph').hidden=true;V&&V.kill();V=null;$('#photo').focus()},eve=n=>{V&&V.evening(n);$$('#ph [data-n]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.n==='1')===n))};
