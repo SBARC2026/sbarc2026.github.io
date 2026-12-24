@@ -42,20 +42,21 @@ h1{font:600 34px/1 Cinzel,Georgia,serif;margin:0;letter-spacing:.03em;text-shado
 <div id="cap" class="g" hidden><b></b><span></span></div>
 <div id="card" class="g" hidden><h2></h2><p></p><div><button id="near">Look closer</button><button id="photo">Photo view</button><button id="close">Close</button></div></div>
 <style>
-#ph{position:fixed;inset:0;z-index:5;background:#16130f;display:grid;place-items:center}#ph .fr{position:absolute;inset:0;overflow:hidden}#ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .9s}#ph img.on{opacity:1}#ph .fl img{transform:scaleX(-1)}
+#ph{position:fixed;inset:0;z-index:5;background:#c6b5a1;display:grid;place-items:center}#pc{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;outline:0}#pc.dr{cursor:grabbing}
 #ph .bar{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;padding:4px;max-width:calc(100vw - 24px)}#ph .bar button{padding:0 18px;border-radius:12px;font-weight:600}#ph .bar button[aria-pressed=true]{background:var(--sand);color:var(--dark)}
-#ph h2{position:absolute;left:24px;top:20px;margin:0;font:600 28px/1.1 Cinzel,Georgia,serif;text-shadow:0 2px 14px rgba(0,0,0,.6)}#ph h2 small{display:block;font:500 15px/1.5 Figtree,system-ui,sans-serif}
-@media(min-width:761px) and (min-aspect-ratio:3/2){#ph img{object-fit:cover}}@media(max-width:760px){#ph h2{left:14px;top:14px;font-size:24px}}
+#ph h2{position:absolute;left:24px;top:20px;margin:0;font:600 28px/1.1 Cinzel,Georgia,serif;text-shadow:0 1px 12px rgba(0,0,0,.55)}#ph h2 small{display:block;font:500 15px/1.5 Figtree,system-ui,sans-serif}
+@media(max-width:760px){#ph h2{left:14px;top:14px;font-size:24px}}
 </style>
-<div id="ph" role="dialog" aria-label="Photo view" hidden><div class="fr"><img id="pd" alt=""><img id="pn" alt=""></div><h2><span></span><small></small></h2><div class="bar g"><button data-n="0" aria-pressed="true">Day</button><button data-n="1" aria-pressed="false">Evening</button><button id="phx">Back to 3D</button></div></div>
+<div id="ph" role="dialog" aria-label="Photo view" hidden><canvas id="pc" role="img" aria-label="The complete villa. Drag to turn it."></canvas><h2><span></span><small></small></h2><div class="bar g"><button data-n="0" aria-pressed="true">Day</button><button data-n="1" aria-pressed="false">Evening</button><button id="phx">Back to 3D</button></div></div>
 <div id="pad" hidden><button class="g" data-k="f" aria-label="Walk forward">↑</button><button class="g" data-k="l" aria-label="Turn left">←</button><button class="g" data-k="b" aria-label="Walk back">↓</button><button class="g" data-k="r" aria-label="Turn right">→</button></div>
-<div id="bot"><div class="row g" id="main"><button id="tour" aria-pressed="false">Fly over</button><button id="visit" aria-pressed="false">Site visit</button><button id="walk" aria-pressed="false">Walk</button><i></i>
+<div id="bot"><div class="row g" id="main"><button id="tour" aria-pressed="false">Fly over</button><button id="walk" aria-pressed="false">Walk</button><i></i>
 <button data-p="home">Whole site</button><button data-p="gate">Main gate</button><button data-p="admin">Administration</button><button data-p="c9">Cluster 9</button><button data-p="beach">Beach front</button><button data-p="foot">Football</button></div>
 <div class="row g" id="time"><button data-t="0">Day</button><button data-t=".5">Sunset</button><button data-t="1">Night</button><input id="tod" type="range" min="0" max="1" step=".01" value="0" aria-label="Time of day"><button id="full">Full screen</button></div></div>
 
 <style>#load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;background:linear-gradient(#a9cbe4,#f2d9b4 62%,#c9a878);color:#2a231a;transition:opacity .9s;text-align:center;padding:20px}#load strong{font:600 clamp(44px,9vw,84px)/1 Cinzel,Georgia,serif;letter-spacing:.04em}#load u{display:block;width:min(300px,70vw);height:4px;border-radius:2px;background:rgba(42,35,26,.2);overflow:hidden}#load u b{display:block;height:100%;width:0;background:#2a231a;transition:width .3s}#load p{margin:0;font-size:17px}</style>
 <div id="load"><strong>SBARC</strong><p id="msg">Opening the compound</p><u><b></b></u></div>
 
+<script src="v360.js"></script>
 <script type="module">
 import {build} from './scene.js';
 document.getElementById('back').onclick=()=>{if(window.opener)window.close();setTimeout(()=>{location.href='../'},150)};
@@ -67,17 +68,15 @@ try{
   const cap=(a,b)=>{const c=$('#cap');c.hidden=!a;if(a){c.firstChild.textContent=a;c.lastChild.textContent=b||''}};
   const card=v=>{$('#card').hidden=!v;if(!v){S.unselect();return}$('#card h2').textContent=v.id;$('#card p').textContent=(v.t==='X'?'Executive villa':'Type '+v.id.slice(0,2)+' villa')+(v.c?', Cluster '+v.c:'')};
   S.onPick=v=>{if(v){S.villa(v);card(v)}else card(null)};
-  S.onMode=m=>{for(const k of['tour','visit','walk'])$('#'+k).setAttribute('aria-pressed',m===k);$('#pad').hidden=m!=='walk';if(m!=='orbit')card(null);
+  S.onMode=m=>{for(const k of['tour','walk'])$('#'+k).setAttribute('aria-pressed',m===k);$('#pad').hidden=m!=='walk';if(m!=='orbit')card(null);
     m==='walk'?(cap('Walking on the promenade','Drag to look around. Use the arrows to walk.'),setTimeout(()=>S.mode()==='walk'&&cap(),5000)):m==='orbit'&&cap()};
-  const steps=[['Cluster 9 to the beach front','By golf cart'],['Beach front','The car is waiting'],['Beach front to Administration','By car, along the ring road'],['Administration','Last stop before leaving'],['To the main gate','By car'],['Main gate','Thank you for your visit']];
-  let vs=-1;S.onVisit=i=>{if(i===vs)return;vs=i;i<6?cap(...steps[i]):cap();if(i===5)setTimeout(()=>S.mode()!=='visit'&&cap(),2600)};
   S.onTime=t=>{$('#tod').value=t};
-  $('#tour').onclick=()=>{vs=-1;cap();S.mode()==='tour'?S.stop():S.tour()};$('#visit').onclick=()=>{vs=-1;S.mode()==='visit'?S.stop():S.visit()};$('#walk').onclick=()=>S.walk(S.mode()!=='walk');
+  $('#tour').onclick=()=>{cap();S.mode()==='tour'?S.stop():S.tour()};$('#walk').onclick=()=>S.walk(S.mode()!=='walk');
   $$('[data-p]').forEach(b=>b.onclick=()=>{card(null);cap();P[b.dataset.p]()});
   $$('[data-t]').forEach(b=>b.onclick=()=>{S.time(+b.dataset.t);$('#tod').value=b.dataset.t});$('#tod').oninput=e=>S.time(+e.target.value);
   $('#close').onclick=()=>card(null);$('#near').onclick=()=>{const v=S.sel;if(!v)return;const a=S.ctl.getAzimuthalAngle();S.go(v.x,v.z,24,a,.16,1.8,3.4)};
-  const shut=()=>{$('#ph').hidden=true;$('#photo').focus()},eve=n=>{$('#pd').classList.toggle('on',!n);$('#pn').classList.toggle('on',n);$$('#ph [data-n]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.n==='1')===n))};
-  $('#photo').onclick=()=>{const v=S.sel;if(!v)return;const p=v.id.slice(0,2),flip=p==='R4'||p==='R5'||p==='XY'||(p==='R3'&&v.id!=='R3-11'),nm=v.t==='X'?'Executive villa':'Type '+p+' villa';$('#ph .fr').classList.toggle('fl',flip);$('#pd').src='data/photo_'+v.t+'_day.jpg';$('#pn').src='data/photo_'+v.t+'_evening.jpg';$('#pd').alt=nm+' in daylight';$('#pn').alt=nm+' in the evening';$('#ph h2 span').textContent=v.id;$('#ph h2 small').textContent=nm;eve(+$('#tod').value>.6);$('#ph').hidden=false;$('#phx').focus()};
+  let V=null;const shut=()=>{$('#ph').hidden=true;V&&V.kill();V=null;$('#photo').focus()},eve=n=>{V&&V.evening(n);$$('#ph [data-n]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.n==='1')===n))};
+  $('#photo').onclick=()=>{const v=S.sel;if(!v)return;const p=v.id.slice(0,2),flip=p==='R4'||p==='R5'||p==='XY'||(p==='R3'&&v.id!=='R3-11');$('#ph').hidden=false;$('#pc').replaceWith($('#pc').cloneNode());V=v360($('#pc'),{type:v.t,flip,base:'data/'});$('#ph h2 span').textContent=v.id;$('#ph h2 small').textContent=(v.t==='X'?'Executive villa':'Type '+p+' villa')+'. Drag to turn it.';eve(+$('#tod').value>.6);$('#phx').focus()};
   $$('#ph [data-n]').forEach(b=>b.onclick=()=>eve(b.dataset.n==='1'));$('#phx').onclick=shut;addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ph').hidden)shut()});
   $('#vl').innerHTML=S.villas.map(v=>`<option value="${v.id}">`).join('');
   $('#find').onsubmit=e=>{e.preventDefault();let q=$('#q').value.toUpperCase().replace(/[^A-Z0-9]/g,'');const v=S.villas.find(v=>{const m=v.id.match(/^R(\d)-(\d+)$/);return v.id.replace('-','')===q||(m&&q.replace(/^R/,'')===m[1]+(+m[2]))});if(v){S.villa(v);card(v);cap();$('#q').blur()}else{cap('No villa with that number','Try R1-01 to R6-11, XV or XY');setTimeout(()=>cap(),2600)}};
