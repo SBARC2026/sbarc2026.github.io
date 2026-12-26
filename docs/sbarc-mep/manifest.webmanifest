@@ -1,12 +1,12 @@
 {
- "name": "SBARC",
- "short_name": "SBARC",
- "description": "Daily MEP & ARC progress for the SBARC villas",
+ "name": "Chevron Camp",
+ "short_name": "Chevron Camp",
+ "description": "Daily MEP & ARC progress for the Chevron Camp villas",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#0a1a33",
- "theme_color": "#0a1a33",
+ "background_color": "#20140a",
+ "theme_color": "#20140a",
  "icons": [
   {
    "src": "icon-192.png",
