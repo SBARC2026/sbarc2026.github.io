@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Chevron Camp, Al Khafji</title>
+<title>SBARC, Al Khafji</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#14110d">
 <meta name="referrer" content="no-referrer">
-<meta property="og:title" content="Chevron Camp, Al Khafji"><meta property="og:description" content="Your home by the sea.">
+<meta property="og:title" content="SBARC, Al Khafji"><meta property="og:description" content="Your home by the sea.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <link rel="icon" href="../icon-192.png">
 <style>
@@ -87,11 +87,21 @@ details{border-top:1px solid #dfd2bc}details:first-of-type{border:0}summary{padd
 <style id="cccss">@font-face{font-family:'Camp';src:url(../fonts/camp.woff2) format('woff2');font-weight:700;font-display:swap}
 /* the name */
 :root body .ccn,:root .ccn{font-family:'Camp',Georgia,serif!important;font-weight:700!important;font-style:normal!important;letter-spacing:0!important;word-spacing:-.04em;text-transform:none!important;white-space:nowrap;display:inline-block;line-height:1.1;font-size:.64em}
-@media(max-width:700px){:root body .shw .shm .shh1{font-size:15.4vw!important}}
+@media(max-width:700px){:root body .shw .shm .shh1{font-size:27vw!important}}
+/* the logo: Al-Kharafi above, SBARC under it */
+.sbbr.cck{flex-direction:column;align-items:center!important;gap:8px!important;text-align:center;padding-top:8px}.sbbr.cck img{width:84px!important;height:84px!important;border-radius:50%!important;box-shadow:0 10px 26px -10px rgba(0,0,0,.55)!important}.sbbr.cck b{font-size:52px!important;line-height:1!important}.sbbr.cck small{display:block;margin-top:4px}
+:root body h1.brand.cck{display:inline-flex!important;flex-direction:column;align-items:center!important;gap:3px!important}.brand.cck img{width:84px;height:84px;display:block;border-radius:50%;box-shadow:0 10px 26px -12px rgba(0,0,0,.6)}.brand.cck .ccn{font-size:32px!important;line-height:1!important}
+@media(max-width:700px){.brand.cck img{width:58px;height:58px}.brand.cck .ccn{font-size:25px!important}}
+.shw .shh1{font-size:clamp(80px,min(14vw,24vh),280px)!important}
+html:root:root body.locked #login.lx.lxfl{--wf:clamp(76px,min(10.5vw,19vh),240px);--lw:clamp(112px,min(11vw,21vh),240px)}html:root:root body.locked #login.lx.lxfl .logos{margin:auto 0 0 calc(var(--wf)*1.93 - var(--lw)/2)!important;zoom:1!important}html:root:root body.locked #login.lx.lxfl .cclg{display:block;width:clamp(112px,min(11vw,21vh),240px);height:auto;filter:drop-shadow(0 18px 34px rgba(12,6,2,.6))}
+html:root:root body.locked #login.lx.lxfl .lx-word{font-size:clamp(76px,min(10.5vw,19vh),240px)!important}html:root:root body.locked #login.lx.lxfl .lx-brand{margin-top:clamp(4px,1vh,14px)!important}
+@media(max-width:859px){html:root:root body.locked #login.lx.lxfl .logos{align-self:center!important;margin:0 auto!important}html:root:root body.locked #login.lx.lxfl .cclg{width:min(27vw,14vh)}html:root:root body.locked #login.lx.lxfl .lx-word{font-size:min(20vw,96px)!important;margin-top:4px!important}}
+#login .ccgc{position:absolute;z-index:6;left:clamp(20px,3.4vw,56px);top:clamp(18px,3.4vh,40px);padding:9px 14px;border-radius:12px;background:#fff;box-shadow:0 14px 30px -16px rgba(12,6,2,.7)}#login .ccgc img{display:block;width:clamp(112px,9.5vw,176px);height:auto}
+@media(max-width:859px){#login .ccgc{left:12px;top:12px;padding:5px 8px;border-radius:9px}#login .ccgc img{width:72px}}
 </style></head>
 <body>
 <div id="pl"></div><div id="sh"></div>
-<div class="lo"><span class="ccn">Chevron Camp</span></div><button type="button" class="lg" id="lg"></button>
+<div class="lo"><span class="ccn">SBARC</span></div><button type="button" class="lg" id="lg"></button>
 <main id="in" aria-live="polite"></main><article id="pp"></article>
 <div id="fv"></div><div id="ff"></div><div id="bk"></div>
 <div id="fm"><div id="cp" aria-live="polite"></div><div id="ct"></div></div>
@@ -113,7 +123,7 @@ const snd={on:true,x:null,start(){if(this.x)return;const A=window.AudioContext||
  vol(v,s=2){if(!this.x)return;const g=this.m.gain,T=this.x.currentTime;g.cancelScheduledValues(T);g.setValueAtTime(g.value,T);g.linearRampToValueAtTime(this.on?v:0,T+s);this.v=v},room(i){if(!this.x)return;this.lp.frequency.linearRampToValueAtTime(i?520:9000,this.x.currentTime+1.6);this.b.gain.linearRampToValueAtTime(i?.012:.05,this.x.currentTime+1.6)}};
 /* ---------- the realistic plan ---------- */
 let V=null;const has=window.SITE3D&&document.createElement('canvas').getContext('webgl2');
-const plan=()=>plan.p||(plan.p=new Promise((ok,no)=>{if(!has)return no();V=SITE3D.create($('#pl'),{villas:P,bpos:B,court:q=>{const p=P[q]||B[q],c=p&&[(p[0]+(p[4]??p[0]))/2,(p[1]+(p[5]??p[1]))/2];return c?C.slice().sort((x,y)=>Math.hypot(x[0]-c[0],x[1]-c[1])-Math.hypot(y[0]-c[0],y[1]-c[1]))[0]:null},photo:'../mp/a16-',life:'../compound/data/life.json',mode:'v',label:t('Chevron Camp by the sea','كامب شيفرون على البحر'),focus:null,ph:{x:.5,y:.5,z:1},onPick(){},onVoid(){},onLost:()=>location.reload()});
+const plan=()=>plan.p||(plan.p=new Promise((ok,no)=>{if(!has)return no();V=SITE3D.create($('#pl'),{villas:P,bpos:B,court:q=>{const p=P[q]||B[q],c=p&&[(p[0]+(p[4]??p[0]))/2,(p[1]+(p[5]??p[1]))/2];return c?C.slice().sort((x,y)=>Math.hypot(x[0]-c[0],x[1]-c[1])-Math.hypot(y[0]-c[0],y[1]-c[1]))[0]:null},photo:'../mp/a16-',life:'../compound/data/life.json',mode:'v',label:t('SBARC by the sea','سبارك على البحر'),focus:null,ph:{x:.5,y:.5,z:1},onPick(){},onVoid(){},onLost:()=>location.reload()});
  V.ready.then(()=>{const d={};Object.keys(P).forEach(v=>d[v]={col:'#cbb69a',txt:'',pc:null});V.set(d);V.full(true);V.photo.state(false);V.photo.setTime(1);V.photo.lights=1;ok(V)}).catch(no)}));
 const bg=()=>{$('#pl').style.background='#0b0f18 url(../op4'+(innerWidth>innerHeight?'l':'p')+'.webp) center/cover'};
 const vc=v=>{const p=P[v];return p?[0,1].map(k=>p.filter((_,i)=>i%2===k).reduce((x,y)=>x+y,0)/(p.length/2)):null};
@@ -122,7 +132,7 @@ let tk=0;const roll=()=>{if(!V||!tk)return;V.draw(2);requestAnimationFrame(roll)
 /* ---------- opening page ---------- */
 let D=null,K=null;const mode=/[#&]p=/.test(location.hash)?'p':/[#&]c=/.test(location.hash)?'c':'s';
 function paint(){H.lang=L;H.dir=a()?'rtl':'ltr';$('#lg').textContent=t('العربية','English');$('#lg').lang=t('ar','en');$('.lo').hidden=mode==='s';if(mode==='p'){if(D)file();return}const i=$('#in');
- if(K){i.innerHTML=`<p class="k"><span class="ccn">Chevron Camp</span></p><h1>${t('This link is closed','هذا الرابط مغلق')}</h1><p class="s">${t('Please ask the person who sent it to you for a new one.','يرجى طلب رابط جديد من الشخص الذي أرسله إليك.')}</p>`;return}
+ if(K){i.innerHTML=`<p class="k"><span class="ccn">SBARC</span></p><h1>${t('This link is closed','هذا الرابط مغلق')}</h1><p class="s">${t('Please ask the person who sent it to you for a new one.','يرجى طلب رابط جديد من الشخص الذي أرسله إليك.')}</p>`;return}
  if(mode==='c'&&!D){i.innerHTML=`<p class="k">${t('One moment','لحظة من فضلك')}</p>`;return}
  if(mode==='s'){i.innerHTML=`<p class="k">${t('Al Khafji','الخفجي')}</p><h1>${t('A home by the sea','بيت على البحر')}</h1><div class="row"><button type="button" class="g" data-a="film">${t('Begin','ابدأ')}</button><span>${t('Best on a large screen, with sound','يُفضّل على شاشة كبيرة مع الصوت')}</span></div>`;return}
  const now=(D.st||[]).find(x=>x[1]===1)||(D.st||[]).find(x=>!x[1]),all=(D.st||[]).length&&!now;
@@ -178,7 +188,7 @@ let F=null;async function film(){if(F)return;const v=D&&D.v||'R5-07',me=!!(D&&D.
   const noT=()=>{f.live=false;if(f.T){f.T.kill();f.T=null}},scene=async()=>{const e=await Promise.race([pre(),wait(20000)]);if(!f.on)throw E;if(e)f.E=e;return e||null},via=sh=>{const c=fv.querySelector('.via');if(c){c.classList.remove('go');c.style.transition='none';c.style.opacity=sh?1:0;c.style.display=sh?'':'none'}const w=fv.querySelector('.vis');if(w)w.style.display=sh?'none':'';return c};
   const CH=[
    async()=>{ /* the sea */
-    snd.room(false);snd.vol(.55,4);tk=1;roll();if(ok){o.hold=0;o.ts=0;o.setTime(1);o.cine({x:.6,y:.44,z:1.9,a:-.06,p:0},0);o.cine({x:.5,y:.5,z:1.1,a:.02,p:0},15)}bk.classList.remove('on');await sleep(2.2);say(['Chevron Camp','By the sea in Al Khafji'],['كامب شيفرون','على البحر في الخفجي'],1);pre();await sleep(6.6);say();await sleep(2.2)},
+    snd.room(false);snd.vol(.55,4);tk=1;roll();if(ok){o.hold=0;o.ts=0;o.setTime(1);o.cine({x:.6,y:.44,z:1.9,a:-.06,p:0},0);o.cine({x:.5,y:.5,z:1.1,a:.02,p:0},15)}bk.classList.remove('on');await sleep(2.2);say(['SBARC','By the sea in Al Khafji'],['سبارك','على البحر في الخفجي'],1);pre();await sleep(6.6);say();await sleep(2.2)},
    ok&&place('beach',0,3.6,['Mornings begin at the water',''],['صباحك يبدأ عند البحر','']),
    ok&&place('gate',0,5.4,['The way home',''],['الطريق إلى البيت','']),
    ok&&place('garden',0,5.2,['Shaded walks between the homes',''],['ممرات مظللة بين البيوت','']),
@@ -221,7 +231,7 @@ async function load(){const m=location.hash.match(/[#&]([cp])=([^&.]+)\.([^&]+)/
 const home=()=>{if(!V||mode==='p')return;const o=V.photo;o.setTime(1);o.ts=.008;const c=D&&vc(D.v);if(c){o.cine({x:.5,y:.5,z:1.2,a:0,p:0},0);o.cine(at(c,innerWidth>innerHeight?4.6:3.4,innerWidth>innerHeight?-.13*(a()?-1:1):0),still?0.01:7)}else{o.cine({x:.5,y:.5,z:1.25,a:-.02,p:0},0);o.cine({x:.52,y:.5,z:1.12,a:.02,p:0},still?.01:26,1)}if(!still){tk=1;roll();setTimeout(()=>{if(!F)tk=0},27000)}V.draw(4)};
 window.HOME={film,floors,inside,get D(){return D},get F(){return F},get FV(){return FV},get V(){return V},snd,set(d){D=d;paint()}};
 addEventListener('hashchange',()=>location.reload());if(mode!=='p')H.classList.add('full');paint();
-(async()=>{if(mode!=='s'){try{await load()}catch(e){K=1;H.classList.add('full');if(mode==='p'){$('#in').innerHTML=`<p class="k"><span class="ccn">Chevron Camp</span></p><h1>${t('Not ready yet','غير جاهز بعد')}</h1><p class="s">${t('This home file has not been published, or the code was replaced.','لم يُنشر ملف هذا البيت بعد، أو تم استبدال الرمز.')}</p>`;bg();return}}paint()}if(mode==='p')return;try{await plan();home()}catch(e){bg()}})();
+(async()=>{if(mode!=='s'){try{await load()}catch(e){K=1;H.classList.add('full');if(mode==='p'){$('#in').innerHTML=`<p class="k"><span class="ccn">SBARC</span></p><h1>${t('Not ready yet','غير جاهز بعد')}</h1><p class="s">${t('This home file has not been published, or the code was replaced.','لم يُنشر ملف هذا البيت بعد، أو تم استبدال الرمز.')}</p>`;bg();return}}paint()}if(mode==='p')return;try{await plan();home()}catch(e){bg()}})();
 })();
 
 </script>

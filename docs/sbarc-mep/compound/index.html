@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chevron Camp compound in 3D</title>
-<meta name="description" content="Chevron Camp, Al Khafji, in 3D.">
+<title>SBARC compound in 3D</title>
+<meta name="description" content="SBARC, Al Khafji, in 3D.">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="icon" href="../icon-192.png">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
@@ -16,9 +16,19 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--sand);outline-o
 </style><style id="cccss">@font-face{font-family:'Camp';src:url(../fonts/camp.woff2) format('woff2');font-weight:700;font-display:swap}
 /* the name */
 :root body .ccn,:root .ccn{font-family:'Camp',Georgia,serif!important;font-weight:700!important;font-style:normal!important;letter-spacing:0!important;word-spacing:-.04em;text-transform:none!important;white-space:nowrap;display:inline-block;line-height:1.1;font-size:.64em}
-@media(max-width:700px){:root body .shw .shm .shh1{font-size:15.4vw!important}}
+@media(max-width:700px){:root body .shw .shm .shh1{font-size:27vw!important}}
+/* the logo: Al-Kharafi above, SBARC under it */
+.sbbr.cck{flex-direction:column;align-items:center!important;gap:8px!important;text-align:center;padding-top:8px}.sbbr.cck img{width:84px!important;height:84px!important;border-radius:50%!important;box-shadow:0 10px 26px -10px rgba(0,0,0,.55)!important}.sbbr.cck b{font-size:52px!important;line-height:1!important}.sbbr.cck small{display:block;margin-top:4px}
+:root body h1.brand.cck{display:inline-flex!important;flex-direction:column;align-items:center!important;gap:3px!important}.brand.cck img{width:84px;height:84px;display:block;border-radius:50%;box-shadow:0 10px 26px -12px rgba(0,0,0,.6)}.brand.cck .ccn{font-size:32px!important;line-height:1!important}
+@media(max-width:700px){.brand.cck img{width:58px;height:58px}.brand.cck .ccn{font-size:25px!important}}
+.shw .shh1{font-size:clamp(80px,min(14vw,24vh),280px)!important}
+html:root:root body.locked #login.lx.lxfl{--wf:clamp(76px,min(10.5vw,19vh),240px);--lw:clamp(112px,min(11vw,21vh),240px)}html:root:root body.locked #login.lx.lxfl .logos{margin:auto 0 0 calc(var(--wf)*1.93 - var(--lw)/2)!important;zoom:1!important}html:root:root body.locked #login.lx.lxfl .cclg{display:block;width:clamp(112px,min(11vw,21vh),240px);height:auto;filter:drop-shadow(0 18px 34px rgba(12,6,2,.6))}
+html:root:root body.locked #login.lx.lxfl .lx-word{font-size:clamp(76px,min(10.5vw,19vh),240px)!important}html:root:root body.locked #login.lx.lxfl .lx-brand{margin-top:clamp(4px,1vh,14px)!important}
+@media(max-width:859px){html:root:root body.locked #login.lx.lxfl .logos{align-self:center!important;margin:0 auto!important}html:root:root body.locked #login.lx.lxfl .cclg{width:min(27vw,14vh)}html:root:root body.locked #login.lx.lxfl .lx-word{font-size:min(20vw,96px)!important;margin-top:4px!important}}
+#login .ccgc{position:absolute;z-index:6;left:clamp(20px,3.4vw,56px);top:clamp(18px,3.4vh,40px);padding:9px 14px;border-radius:12px;background:#fff;box-shadow:0 14px 30px -16px rgba(12,6,2,.7)}#login .ccgc img{display:block;width:clamp(112px,9.5vw,176px);height:auto}
+@media(max-width:859px){#login .ccgc{left:12px;top:12px;padding:5px 8px;border-radius:9px}#login .ccgc img{width:72px}}
 </style></head><body>
-<canvas id="v" tabindex="0" aria-label="3D model of the Chevron Camp compound. Drag to turn, scroll to zoom, press a villa to see it."></canvas>
+<canvas id="v" tabindex="0" aria-label="3D model of the SBARC compound. Drag to turn, scroll to zoom, press a villa to see it."></canvas>
 
 <style>
 #top{position:fixed;left:24px;right:24px;top:20px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;gap:16px}#top>*{pointer-events:auto}
@@ -26,7 +36,7 @@ h1{font:600 34px/1 Cinzel,Georgia,serif;margin:0;letter-spacing:.03em;text-shado
 #find{display:flex;align-items:center;gap:4px;padding:0 6px 0 14px}#find input{width:176px;height:44px;background:none;border:0;font-size:16px}#find input::placeholder{color:var(--soft)}#find button{padding:0 12px;color:var(--sand);font-weight:600}
 #back{padding:0 16px;margin:0 0 12px;font-size:14px}#bad{position:absolute;right:0;top:54px;padding:8px 14px;font-size:14px}
 </style>
-<div id="top"><div><button id="back" class="g">Back to the app</button><h1><span class="ccn">Chevron Camp</span></h1><p>Al Khafji. 104 villas by the sea.</p></div>
+<div id="top"><div><button id="back" class="g">Back to the app</button><h1><span class="ccn">SBARC</span></h1><p>Al Khafji. 104 villas by the sea.</p></div>
 <form id="find" class="g"><input id="q" placeholder="Find villa R5-12" autocomplete="off" autocapitalize="characters" aria-label="Villa number" list="vl"><button>Go</button><datalist id="vl"></datalist></form></div>
 
 <style>
@@ -62,7 +72,7 @@ h1{font:600 34px/1 Cinzel,Georgia,serif;margin:0;letter-spacing:.03em;text-shado
 <div class="row g" id="time"><button data-t="0">Day</button><button data-t=".5">Sunset</button><button data-t="1">Night</button><input id="tod" type="range" min="0" max="1" step=".01" value="0" aria-label="Time of day"><button id="full">Full screen</button></div></div>
 
 <style>#load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;background:linear-gradient(#a9cbe4,#f2d9b4 62%,#c9a878);color:#2a231a;transition:opacity .9s;text-align:center;padding:20px}#load strong{font:600 clamp(44px,9vw,84px)/1 Cinzel,Georgia,serif;letter-spacing:.04em}#load u{display:block;width:min(300px,70vw);height:4px;border-radius:2px;background:rgba(42,35,26,.2);overflow:hidden}#load u b{display:block;height:100%;width:0;background:#2a231a;transition:width .3s}#load p{margin:0;font-size:17px}</style>
-<div id="load"><strong><span class="ccn">Chevron Camp</span></strong><p id="msg">Opening the compound</p><u><b></b></u></div>
+<div id="load"><strong><span class="ccn">SBARC</span></strong><p id="msg">Opening the compound</p><u><b></b></u></div>
 
 <script src="v360.js"></script>
 <script type="module">
