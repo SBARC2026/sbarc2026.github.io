@@ -74,7 +74,7 @@ export async function build(canvas,onProgress,root=''){
   }
   function geo(buf,mirror){
     const [nv,ni]=new Uint32Array(buf,0,2), st=24, dv=new DataView(buf,8,nv*st), p=new Float32Array(nv*3), n=new Int8Array(nv*3), c=new Uint8Array(nv*3), m=new Uint8Array(nv), u=new Uint16Array(nv*2);
-    for(let i=0;i<nv;i++){const o=i*st;for(let k=0;k<3;k++){p[i*3+k]=dv.getFloat32(o+k*4,true);n[i*3+k]=dv.getInt8(o+12+k);c[i*3+k]=dv.getUint8(o+16+k)}m[i]=dv.getUint8(o+19);u[i*2]=dv.getUint16(o+20,true);u[i*2+1]=dv.getUint16(o+22,true);if(mirror){p[i*3]*=-1;n[i*3]*=-1}}
+    for(let i=0;i<nv;i++){const o=i*st;for(let k=0;k<3;k++){p[i*3+k]=dv.getFloat32(o+k*4,true);n[i*3+k]=dv.getInt8(o+12+k);c[i*3+k]=dv.getUint8(o+16+k)}if(c[i*3]===133&&c[i*3+2]===48||c[i*3]===102&&c[i*3+2]===31||c[i*3]===209&&c[i*3+2]===191){c[i*3]=76;c[i*3+1]=45;c[i*3+2]=23}m[i]=dv.getUint8(o+19);u[i*2]=dv.getUint16(o+20,true);u[i*2+1]=dv.getUint16(o+22,true);if(mirror){p[i*3]*=-1;n[i*3]*=-1}}
     const ix=new Uint32Array(buf.slice(8+nv*st,8+nv*st+ni*4)); if(mirror)for(let i=0;i<ni;i+=3){const t=ix[i];ix[i]=ix[i+1];ix[i+1]=t}
     const g=new THREE.BufferGeometry();
     g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(n,3,true));g.setAttribute('color',new THREE.BufferAttribute(c,3,true));g.setAttribute('mid',new THREE.BufferAttribute(m,1,true));g.setAttribute('lmuv',new THREE.BufferAttribute(u,2,true));g.setIndex(new THREE.BufferAttribute(ix,1));return g;
