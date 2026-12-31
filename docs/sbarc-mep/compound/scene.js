@@ -31,21 +31,21 @@ export async function build(canvas,onProgress,root=''){
   for(const k of ['A','B','C','X','H','S','W']){T[k].flipY=true;T[k].channel=1}
 
   /* ---------- shared light values ---------- */
-  const U={uNight:{value:0},uTime:{value:0},uNoise:{value:T.noise},uGrc:{value:T.grc},uWarm:{value:new THREE.Color(1,.62,.28)}};
+  const U={uNight:{value:0},uTime:{value:0},uNoise:{value:T.noise},uGrc:{value:T.grc},uWarm:{value:new THREE.Color(1,.62,.28)},uBd:{value:0},uRd:{value:0},uSt:{value:new THREE.Vector4(1,1,1,1)},uFl:{value:0}};S.U=U;S.THREE=THREE;
 
   /* ---------- building material: one draw per building group ---------- */
   function mat(lm){
     const m=new THREE.MeshStandardMaterial({roughness:.92,metalness:0,side:THREE.DoubleSide,vertexColors:true});
     m.onBeforeCompile=s=>{
       Object.assign(s.uniforms,U,{uLm:{value:lm||T.noise},uHas:{value:lm?1:0}});
-      s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute float mid;attribute vec2 lmuv;varying float vMid;varying vec2 vLm;varying vec3 vWp;varying float vSeed;')
+      s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute float mid;attribute vec2 lmuv;varying float vMid;varying vec2 vLm;varying vec3 vWp;varying float vSeed;\n#ifdef USE_INSTANCING\nattribute vec4 ip;attribute float it;\n#endif\nvarying vec4 vIp;varying float vIt;')
         .replace('#include <begin_vertex>',`#include <begin_vertex>
-          vMid=mid;vLm=lmuv;vec4 wq=vec4(position,1.);vSeed=0.;
+          vMid=mid;vLm=lmuv;vec4 wq=vec4(position,1.);vSeed=0.;vIp=vec4(1.);vIt=-1.;
           #ifdef USE_INSTANCING
-            wq=instanceMatrix*wq;vSeed=fract(instanceMatrix[3].x*.137+instanceMatrix[3].z*.071);
+            wq=instanceMatrix*wq;vSeed=fract(instanceMatrix[3].x*.137+instanceMatrix[3].z*.071);vIp=ip;vIt=it;
           #endif
           vWp=(modelMatrix*wq).xyz;`);
-      s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D uLm,uNoise,uGrc;uniform float uHas,uNight;uniform vec3 uWarm;varying float vMid;varying vec2 vLm;varying vec3 vWp;varying float vSeed;\nvec4 lmv;float gMat;vec3 vcol;')
+      s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D uLm,uNoise,uGrc;uniform float uHas,uNight;uniform vec3 uWarm;varying float vMid;varying vec2 vLm;varying vec3 vWp;varying float vSeed;\nvec4 lmv;float gMat;vec3 vcol,bdE;uniform float uBd,uRd,uFl,uTime;uniform vec4 uSt;varying vec4 vIp;varying float vIt;')
         .replace('#include <color_fragment>',`gMat=floor(vMid*255./40.+.5);vcol=vColor.rgb;
           if(gMat>4.5){ // approved GRC / cast aluminium screen: 575 mm tile, vertex colour carries local metres
             vec2 q=vcol.rg*8./.575*(vcol.b>.5?1.:1.4);vec2 fw=fwidth(q);float lod=max(fw.x,fw.y);float g=mix(texture2D(uGrc,q).r,.60,smoothstep(.25,.9,lod));
@@ -57,13 +57,26 @@ export async function build(canvas,onProgress,root=''){
           else if(gMat<1.5)diffuseColor.rgb=vec3(.022,.032,.04);
           else if(gMat<2.5)diffuseColor.rgb=vec3(.93,.92,.90);
           else if(gMat<3.5)diffuseColor.rgb=vec3(.7,.6,.45);
-          else diffuseColor.rgb=vec3(.03,.33,.42);`)
+          else diffuseColor.rgb=vec3(.03,.33,.42);
+          bdE=vec3(0.);
+          if(uBd>.5&&vIt>-.5&&vWp.y>.12){ // the compound builds itself: concrete, then lines of pipes and cables, then finishing, then glass. What is missing is a red ghost
+            float hh=vWp.y/7.9;vec4 q=clamp(uSt*1.35-vSeed*.35,0.,1.)*vIp;float an2=an.y;bool red=uRd>.01&&hh>vIt;
+            if(red){float ln=step(.5,fract(vWp.y*2.2-uTime*.25)),gr=step(.86,max(fract(wu.x*.55),fract(wu.y*.55)));if(max(ln*.55,gr)<.5||uRd<fract(sin(dot(floor(gl_FragCoord.xy*.5),vec2(12.9,78.2)))*43758.5))discard;diffuseColor.rgb=vec3(.10,.006,.004);bdE=vec3(1.15,.085,.05)*(.42+.75*gr);gMat=0.;}
+            else{
+              if(hh>q.x)discard;
+              float fe=smoothstep(.035,0.,q.x-hh)*step(.004,uSt.x)*step(uSt.x,.995);bdE+=vec3(1.6,.85,.22)*fe*1.6;
+              vec3 cn=vec3(.30,.295,.285)*(.72+.35*n1+.22*n2);float jn=smoothstep(.03,.0,abs(fract(vWp.y/1.2)-.5)*.3)*.0;
+              bool fin=hh<=q.z;if(!fin){if(gMat>.5&&gMat<1.5)diffuseColor.rgb=vec3(.02);else if(gMat<.5||gMat>1.5)diffuseColor.rgb=cn;}
+              if(gMat>.5&&gMat<1.5){if(hh>q.w){diffuseColor.rgb=vec3(.012);gMat=0.;}else bdE+=vec3(1.,.66,.30)*uFl*1.5;}
+              float f2=smoothstep(.03,0.,abs(q.z-hh))*step(.004,uSt.z)*step(uSt.z,.995);bdE+=vec3(1.5,1.1,.5)*f2;
+              float ml=max(smoothstep(.055,.02,abs(fract(wu.x*.62+.5)-.5)),smoothstep(.05,.018,abs(fract(wu.y*.62+.5)-.5)));float mk=step(hh,q.y)*step(.004,uSt.y)*(1.-uSt.z*step(hh,q.z));vec3 mc=mix(vec3(.12,.42,1.5),vec3(.06,1.15,.95),step(.5,fract(floor(wu.x*.62)*.5)));float pu=.55+.9*exp(-pow((fract(vWp.y*.16+wu.x*.05-uTime*.5)-.5)*5.,2.));bdE+=mc*ml*mk*pu*1.25;
+            }}`)
         .replace('#include <roughnessmap_fragment>','float roughnessFactor=gMat>.5&&gMat<1.5||gMat>3.5?.07:roughness;')
         .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
           if(gMat<.5&&vcol.r>.55&&an.y<.5){vec2 q1=wu*vec2(.55,.9);float e=.004;float h0=texture2D(uNoise,q1).r+.6*texture2D(uNoise,wu*2.1).b,hx=texture2D(uNoise,q1+vec2(e,0.)).r+.6*texture2D(uNoise,wu*2.1+vec2(e*2.,0.)).b,hy=texture2D(uNoise,q1+vec2(0.,e)).r+.6*texture2D(uNoise,wu*2.1+vec2(0.,e*2.)).b;
             float fd=smoothstep(110.,12.,distance(cameraPosition,vWp));vec3 tx=normalize(dFdx(-vViewPosition)),ty=normalize(dFdy(-vViewPosition));normal=normalize(normal+((h0-hx)*tx+(h0-hy)*ty)*1.5*fd*mix(.28,1.,smoothstep(2.,16.,distance(cameraPosition,vWp))));}`)
         .replace('#include <emissivemap_fragment>',`
-          float r0=fract(sin(floor(vcol.r*255.+.5)*1.731+floor(vSeed*977.+.5)*.713)*437.5);
+          totalEmissiveRadiance+=bdE;float r0=fract(sin(floor(vcol.r*255.+.5)*1.731+floor(vSeed*977.+.5)*.713)*437.5);
           vec3 wl=uWarm*uNight;
           if(gMat>.5&&gMat<1.5&&vcol.b>.3)totalEmissiveRadiance+=wl*(r0>.34?.55+.75*r0:.03)*mix(vec3(1.),vec3(1.05,1.12,1.5),step(.86,r0));
           else if(gMat>2.5&&gMat<3.5)totalEmissiveRadiance+=wl*5.;
@@ -97,7 +110,7 @@ export async function build(canvas,onProgress,root=''){
     L.forEach(v=>{const a=-(v.a+(v.f?Math.PI:0)),C=Math.cos(a),N=Math.sin(a);sp.forEach(q=>shr.push([v.x+q[0]*C+q[1]*N,v.z-q[0]*N+q[1]*C]))});
     // plan axes: local x = (cos a, sin a); local y is down the plan, flipped when mirrored
     L.forEach((v,i)=>{const r=v.f?Math.PI:0;m.makeRotationY(-(v.a+r));m.setPosition(v.x,0.02,v.z);im.setMatrixAt(i,m);v.im=im;v.i=i});
-    im.userData.L=L; im.frustumCulled=false; pick.push(im); solid(im);}}
+    {const N=L.length,ip=new THREE.InstancedBufferAttribute(new Float32Array(N*4).fill(1),4),it=new THREE.InstancedBufferAttribute(new Float32Array(N).fill(1),1);G.setAttribute('ip',ip);G.setAttribute('it',it);im.userData.ip=ip;im.userData.it=it}im.userData.L=L; im.frustumCulled=false; pick.push(im); solid(im);}}
 
   /* ---------- ground ---------- */
   const [gx0,gz0,gx1,gz1]=D.b,[fx0,fz0,fx1,fz1]=D.f;
@@ -327,6 +340,7 @@ diffuseColor.rgb=k<.5?pc:k<1.5?vec3(.012,.016,.02):k<2.5?vec3(.016):k<3.5?vec3(.
   const look=new V3();
   const fit=()=>cam.aspect<.8?1.55:cam.aspect<1.2?1.22:1;
   S.go=(tx,tz,dist,az,el,sec=2.8,ty=3)=>{stop();if(mode==='walk')S.walk(false);dist*=fit();const t=new V3(tx,ty,tz),p=new V3(tx+dist*Math.cos(el)*Math.sin(az),ty+dist*Math.sin(el),tz+dist*Math.cos(el)*Math.cos(az)),far=cam.position.distanceTo(p);fly={a:cam.position.clone(),b:p,c:ctl.target.clone(),d:t,k:0,s:sec*clamp(.6+far/600,.6,1.5),up:Math.min(110,far*.16)}};
+  S.vals=(id,a,k)=>{const q=S.villas.find(z=>z.id===id);if(!q)return;q.im.userData.ip.setXYZW(q.i,a[0],a[1],a[2],a[3]);q.im.userData.it.setX(q.i,k);q.im.userData.ip.needsUpdate=q.im.userData.it.needsUpdate=true};S.shade=on=>{pick.forEach(o=>o.castShadow=on);ren.shadowMap.needsUpdate=true};
   S.home=(s=3)=>cam.aspect<.8?S.go(20,10,500,-1.12,.78,s):S.go(42,38,690,.42,.62,s);
   S.villa=v=>{const f=v.a+Math.PI;let dx,dz; // stand on the street side
     if(v.t==='X'){dx=Math.cos(f);dz=Math.sin(f)}else{const s=v.t==='C'?1:-1;const uy=[-Math.sin(v.a)*(v.f?-1:1),Math.cos(v.a)*(v.f?-1:1)];dx=uy[0]*s;dz=uy[1]*s}
@@ -374,7 +388,7 @@ diffuseColor.rgb=k<.5?pc:k<1.5?vec3(.012,.016,.02):k<2.5?vec3(.016):k<3.5?vec3(.
     let pl=0;const PB=host.querySelector('.sup'),IC=[PB.innerHTML,'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'],halt=()=>{pl=0;PB.innerHTML=IC[0];PB.setAttribute('aria-pressed','false')},run=()=>{const id=pl=Date.now(),[a,b]=S.sunDay(d),A0=a-.35,B0=b+.45;let t0=performance.now(),last=0;PB.innerHTML=IC[1];PB.setAttribute('aria-pressed','true');const fr=n=>{if(pl!==id)return;if(!host.isConnected||host.hidden)return halt();if(n-last>60){last=n;const k=(n-t0)/18000;I.value=A0+(B0-A0)*Math.min(1,k);go();if(k>=1)return halt()}requestAnimationFrame(fr)};requestAnimationFrame(fr)};PB.onclick=()=>pl?halt():run();I.oninput=()=>{halt();go()};host.onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;d=+b.dataset.d;host.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',x===b));go()};go();return{go}};
   /* what you see from a room: just outside its own window */
   S.view=(id,q,f)=>{const v=S.villas.find(z=>z.id===id);if(!v||!q)return false;S.unselect();stop();const a=w2(v,q[0],q[1]),b=w2(v,q[0]+q[2]*10,q[1]+q[3]*10);arr={vw:1,p:new V3(a[0],f*3.39+Math.min(1.55,Math.max(q[5]+.75,1.45))*.96,a[1]),h:Math.atan2(b[1]-a[1],b[0]-a[0]),up:f>0,mx:0,my:0,sx:0,sy:0};arr.p.x+=Math.cos(arr.h)*.35;arr.p.z+=Math.sin(arr.h)*.35;mode='arrive';ctl.enabled=false;cam.fov=cam.aspect<.8?72:50;return true};
-  S.arT=()=>!arr?0:arr.w>0?-1:arr.t;S.look=(x,y)=>{if(arr){arr.mx=x;arr.my=y}};S.kill=()=>{dead=true;run=false;if(FL)FL.kill();ac.abort();try{scene.traverse(o=>{o.geometry&&o.geometry.dispose();for(const m of[].concat(o.material||[])){for(const k in m)m[k]&&m[k].isTexture&&m[k].dispose();m.dispose()}});scene.clear();ctl.dispose();ren.dispose();ren.forceContextLoss()}catch(e){}};
+  S.arrP=()=>[arr.cv.getPointAt(0),arr.c.clone()];S.arT=()=>!arr?0:arr.w>0?-1:arr.t;S.look=(x,y)=>{if(arr){arr.mx=x;arr.my=y}};S.kill=()=>{dead=true;run=false;if(FL)FL.kill();ac.abort();try{scene.traverse(o=>{o.geometry&&o.geometry.dispose();for(const m of[].concat(o.material||[])){for(const k in m)m[k]&&m[k].isTexture&&m[k].dispose();m.dispose()}});scene.clear();ctl.dispose();ren.dispose();ren.forceContextLoss()}catch(e){}};
 
   S.walk=on=>{if(on){S.unselect();stop();mode='walk';ctl.enabled=false;const p=promP.at(promP.len*.80);cam.position.set(p[0],1.72,p[1]);yaw=-p[2]-Math.PI/2;pitch=.03}else if(mode==='walk'){mode='orbit';ctl.enabled=true;const d=new V3();cam.getWorldDirection(d);ctl.target.copy(cam.position).addScaledVector(d,30).setY(2);cam.position.y=12}S.onMode&&S.onMode(mode)};
   S.press=(k,on)=>on?keys.add(k):keys.delete(k);
@@ -412,7 +426,8 @@ diffuseColor.rgb=k<.5?pc:k<1.5?vec3(.012,.016,.02):k<2.5?vec3(.016):k<3.5?vec3(.
     mm.makeScale(0,0,0);blob.setMatrixAt(cars.count,mm);
     cars.up();blob.instanceMatrix.needsUpdate=true;
     if(FL)FL.step(dt,cam,mode==='arrive'&&arr&&!arr.vw?1:0);
-    if(mode==='tour'){ft+=dt;const u=ease(clamp(ft/TD,0,1))*.35+clamp(ft/TD,0,1)*.65;cp.getPoint(u,cp0);cl.getPoint(u,cl0);const k=ft<2.5&&!still?1-Math.exp(-dt*(1.2+ft*3)):1;cam.position.lerp(cp0,k);look.lerp(cl0,k);cam.lookAt(look);const i=u*(tour.length-1),j=Math.min(tour.length-2,Math.floor(i));want=lerp(tour[j].t,tour[j+1].t,i-j);S.onTime&&S.onTime(want);if(ft>=TD){stop()}}
+    if(S.cf){S.cf(dt,cam,look);cam.lookAt(look)}
+    else if(mode==='tour'){ft+=dt;const u=ease(clamp(ft/TD,0,1))*.35+clamp(ft/TD,0,1)*.65;cp.getPoint(u,cp0);cl.getPoint(u,cl0);const k=ft<2.5&&!still?1-Math.exp(-dt*(1.2+ft*3)):1;cam.position.lerp(cp0,k);look.lerp(cl0,k);cam.lookAt(look);const i=u*(tour.length-1),j=Math.min(tour.length-2,Math.floor(i));want=lerp(tour[j].t,tour[j+1].t,i-j);S.onTime&&S.onTime(want);if(ft>=TD){stop()}}
     else if(mode==='arrive'&&arr&&arr.vw){arr.sx+=(arr.mx-arr.sx)*Math.min(1,dt*2.6);arr.sy+=(arr.my-arr.sy)*Math.min(1,dt*2.6);const h=arr.h+arr.sx*.95+Math.sin(t*.12)*.03;cam.position.copy(arr.p);cam.position.y+=Math.sin(t*.5)*.006;look.set(arr.p.x+Math.cos(h)*20,arr.p.y+(arr.up?-1.4:.6)-(cam.aspect<.8?2.6:0)-arr.sy*7,arr.p.z+Math.sin(h)*20);cam.lookAt(look)}
     else if(mode==='arrive'&&arr){if(arr.w>0)arr.w--;else arr.t=Math.min(1,arr.t+dt/arr.sec);const q=arr.t,u=q<.5?2*q*q:1-2*(1-q)*(1-q),e=lerp(q,u,.72);arr.cv.getPointAt(clamp(e,0,1),cp0);cam.position.copy(cp0);cam.position.y+=Math.sin(t*7.2)*.012*clamp((e-.35)*4,0,1)*(1-e);arr.cv.getPointAt(Math.min(1,e+.2),pA);pA.sub(cp0);if(pA.lengthSq()<1)pA.copy(arr.d).sub(cp0);pA.normalize().multiplyScalar(cp0.distanceTo(arr.d)).add(cp0);pA.y=lerp(pA.y,arr.d.y,.8);cl0.lerpVectors(arr.c,pA,ease(clamp(e*1.7-.1,0,1))).lerp(arr.d,ease(clamp((e-.72)/.26,0,1)));ren.toneMappingExposure=arr.ex*(1+1.5*ease(clamp((e-.8)/.2,0,1)));arr.sx=(arr.sx||0)+(arr.mx-(arr.sx||0))*Math.min(1,dt*3);arr.sy=(arr.sy||0)+(arr.my-(arr.sy||0))*Math.min(1,dt*3);{const k=1-q*q,dx=cl0.x-cp0.x,dz=cl0.z-cp0.z,an=arr.sx*.45*k,c=Math.cos(an),n=Math.sin(an);cl0.x=cp0.x+dx*c-dz*n;cl0.z=cp0.z+dx*n+dz*c;cl0.y-=arr.sy*Math.hypot(dx,dz)*.22*k}look.copy(cl0);cam.lookAt(look);if(arr.t>=1&&arr.done){const f=arr.done;arr.done=null;f()}}
     else if(mode==='walk'){const f=(keys.has('f')?1:0)-(keys.has('b')?1:0),r=(keys.has('r')?1:0)-(keys.has('l')?1:0);yaw-=r*dt*1.25;const s=f*dt*4.4;cam.position.x-=Math.sin(yaw)*s;cam.position.z-=Math.cos(yaw)*s;cam.position.x=clamp(cam.position.x,-360,370);cam.position.z=clamp(cam.position.z,-250,300);cam.position.y=1.72+(f?Math.sin(t*9)*.025:0);cam.rotation.set(pitch,yaw,0,'YXZ');look.copy(cam.position)}
@@ -426,7 +441,8 @@ diffuseColor.rgb=k<.5?pc:k<1.5?vec3(.012,.016,.02):k<2.5?vec3(.016):k<3.5?vec3(.
   cam.position.set(330,260,520);ctl.target.set(40,3,10);setTime(0);want=0;refresh(1);step(.016);
   let last=performance.now(),acc=0,fr=0,run=true;S.pause=p=>{run=!p};
   function frame(n){if(dead)return;requestAnimationFrame(frame);if(!run||document.hidden){last=n;return}const raw=(n-last)/1000;last=n;step(Math.min(mode==='arrive'?.25:.1,raw));ren.render(scene,cam);
-    acc+=raw;if(++fr===45){const f=fr/acc;if(f<27&&ratio>.75){ratio=Math.max(.75,ratio*.84);ren.setPixelRatio(ratio);size()}else if(f>56&&ratio<Math.min(devicePixelRatio||1,1.75)){ratio=Math.min(ratio*1.08,1.75);ren.setPixelRatio(ratio);size()}fr=0;acc=0;S.fps=f}}
+    S.adj(raw)}
+  S.adj=raw=>{acc+=raw;if(++fr===45){const f=fr/acc;if(f<27&&ratio>.75){ratio=Math.max(.75,ratio*.84);ren.setPixelRatio(ratio);size()}else if(f>56&&ratio<Math.min(devicePixelRatio||1,1.75)){ratio=Math.min(ratio*1.08,1.75);ren.setPixelRatio(ratio);size()}fr=0;acc=0;S.fps=f}}
   requestAnimationFrame(frame);
   return S;
 }
