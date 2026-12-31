@@ -31,7 +31,7 @@ export async function build(canvas,onProgress,root=''){
   for(const k of ['A','B','C','X','H','S','W']){T[k].flipY=true;T[k].channel=1}
 
   /* ---------- shared light values ---------- */
-  const U={uNight:{value:0},uTime:{value:0},uNoise:{value:T.noise},uGrc:{value:T.grc},uWarm:{value:new THREE.Color(1,.62,.28)},uBd:{value:0},uRd:{value:0},uSt:{value:new THREE.Vector4(1,1,1,1)},uFl:{value:0}};S.U=U;S.THREE=THREE;
+  const U={uNight:{value:0},uTime:{value:0},uNoise:{value:T.noise},uGrc:{value:T.grc},uWarm:{value:new THREE.Color(1,.62,.28)},uBd:{value:0},uRd:{value:0},uSt:{value:new THREE.Vector4(1,1,1,1)},uFl:{value:0},uSp:{value:-1},uWv:{value:0}};S.U=U;S.THREE=THREE;
 
   /* ---------- building material: one draw per building group ---------- */
   function mat(lm){
@@ -45,7 +45,7 @@ export async function build(canvas,onProgress,root=''){
             wq=instanceMatrix*wq;vSeed=fract(instanceMatrix[3].x*.137+instanceMatrix[3].z*.071);vIp=ip;vIt=it;
           #endif
           vWp=(modelMatrix*wq).xyz;`);
-      s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D uLm,uNoise,uGrc;uniform float uHas,uNight;uniform vec3 uWarm;varying float vMid;varying vec2 vLm;varying vec3 vWp;varying float vSeed;\nvec4 lmv;float gMat;vec3 vcol,bdE;uniform float uBd,uRd,uFl,uTime;uniform vec4 uSt;varying vec4 vIp;varying float vIt;')
+      s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D uLm,uNoise,uGrc;uniform float uHas,uNight;uniform vec3 uWarm;varying float vMid;varying vec2 vLm;varying vec3 vWp;varying float vSeed;\nvec4 lmv;float gMat;vec3 vcol,bdE;uniform float uBd,uRd,uFl,uTime,uSp;uniform vec4 uSt;varying vec4 vIp;varying float vIt;')
         .replace('#include <color_fragment>',`gMat=floor(vMid*255./40.+.5);vcol=vColor.rgb;
           if(gMat>4.5){ // approved GRC / cast aluminium screen: 575 mm tile, vertex colour carries local metres
             vec2 q=vcol.rg*8./.575*(vcol.b>.5?1.:1.4);vec2 fw=fwidth(q);float lod=max(fw.x,fw.y);float g=mix(texture2D(uGrc,q).r,.60,smoothstep(.25,.9,lod));
@@ -59,7 +59,7 @@ export async function build(canvas,onProgress,root=''){
           else if(gMat<3.5)diffuseColor.rgb=vec3(.7,.6,.45);
           else diffuseColor.rgb=vec3(.03,.33,.42);
           bdE=vec3(0.);
-          if(uBd>.5&&vIt>-.5&&vWp.y>.12){ // the compound builds itself: concrete, then lines of pipes and cables, then finishing, then glass. What is missing is a red ghost
+          if(uBd>.5&&vIt>-.5&&vWp.y>.12&&(uSp<0.||gl_FragCoord.x<uSp)){ // the compound builds itself: concrete, then lines of pipes and cables, then finishing, then glass. What is missing is a red ghost
             float hh=vWp.y/7.9;vec4 q=clamp(uSt*1.35-vSeed*.35,0.,1.)*vIp;float an2=an.y;bool red=uRd>.01&&hh>vIt;
             if(red){float ln=step(.5,fract(vWp.y*2.2-uTime*.25)),gr=step(.86,max(fract(wu.x*.55),fract(wu.y*.55)));if(max(ln*.55,gr)<.5||uRd<fract(sin(dot(floor(gl_FragCoord.xy*.5),vec2(12.9,78.2)))*43758.5))discard;diffuseColor.rgb=vec3(.10,.006,.004);bdE=vec3(1.15,.085,.05)*(.42+.75*gr);gMat=0.;}
             else{
@@ -77,7 +77,7 @@ export async function build(canvas,onProgress,root=''){
             float fd=smoothstep(110.,12.,distance(cameraPosition,vWp));vec3 tx=normalize(dFdx(-vViewPosition)),ty=normalize(dFdy(-vViewPosition));normal=normalize(normal+((h0-hx)*tx+(h0-hy)*ty)*1.5*fd*mix(.28,1.,smoothstep(2.,16.,distance(cameraPosition,vWp))));}`)
         .replace('#include <emissivemap_fragment>',`
           totalEmissiveRadiance+=bdE;float r0=fract(sin(floor(vcol.r*255.+.5)*1.731+floor(vSeed*977.+.5)*.713)*437.5);
-          vec3 wl=uWarm*uNight;
+          vec3 wl=uWarm*uNight*(uSp>=0.&&gl_FragCoord.x<uSp?.10:1.)*(uSp>=0.&&gl_FragCoord.x>=uSp?2.3:1.);
           if(gMat>.5&&gMat<1.5&&vcol.b>.3)totalEmissiveRadiance+=wl*(r0>.34?.55+.75*r0:.03)*mix(vec3(1.),vec3(1.05,1.12,1.5),step(.86,r0));
           else if(gMat>2.5&&gMat<3.5)totalEmissiveRadiance+=wl*5.;
           else if(gMat>3.5)totalEmissiveRadiance+=vec3(.05,.55,.62)*uNight*.9;
@@ -117,7 +117,7 @@ export async function build(canvas,onProgress,root=''){
   const gm=new THREE.MeshStandardMaterial({roughness:.96,map:T.ground});
   gm.onBeforeCompile=s=>{Object.assign(s.uniforms,U,{uGlow:{value:T.glow},uFar:{value:T.far},uB:{value:new THREE.Vector4(...D.b)},uF:{value:new THREE.Vector4(...D.f)}});
     s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWp;').replace('#include <begin_vertex>','#include <begin_vertex>\nvWp=(modelMatrix*vec4(position,1.)).xyz;');
-    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D uGlow,uFar,uNoise;uniform vec4 uB,uF;uniform float uNight;uniform vec3 uWarm;varying vec3 vWp;vec2 gq;float inn;')
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D uGlow,uFar,uNoise;uniform float uSp;uniform vec4 uB,uF;uniform float uNight;uniform vec3 uWarm;varying vec3 vWp;vec2 gq;float inn;')
       .replace('#include <map_fragment>',`gq=(vWp.xz-uB.xy)/(uB.zw-uB.xy);vec2 fq=(vWp.xz-uF.xy)/(uF.zw-uF.xy);
         vec2 e=smoothstep(vec2(0.),vec2(.03),gq)*smoothstep(vec2(0.),vec2(.03),1.-gq);inn=e.x*e.y;vec2 h=smoothstep(vec2(0.),vec2(.10),fq)*smoothstep(vec2(0.),vec2(.10),1.-fq);
         vec3 c0=vec3(.56,.435,.315),cf=texture2D(uFar,vec2(fq.x,1.-fq.y)).rgb,cg=texture2D(map,vec2(gq.x,1.-gq.y)).rgb;
@@ -125,17 +125,17 @@ export async function build(canvas,onProgress,root=''){
         float a=texture2D(uNoise,vWp.xz*.31).b,b=texture2D(uNoise,vWp.xz*.06).g,d=texture2D(uNoise,vWp.xz*.9).b,far=smoothstep(260.,40.,distance(cameraPosition,vWp));
         float gr=clamp((c.g-max(c.r,c.b))*9.,0.,1.);
         c*=1.+(a-.5)*.5*(.4+.6*far)+(b-.5)*.22+(d-.5)*far*(.35+gr*.6);diffuseColor.rgb=c*1.02;`)
-      .replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=(diffuseColor.rgb+.02)*uWarm*uNight*inn*texture2D(uGlow,vec2(gq.x,1.-gq.y)).r*2.6;');};
+      .replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=(diffuseColor.rgb+.02)*uWarm*uNight*inn*texture2D(uGlow,vec2(gq.x,1.-gq.y)).r*2.6*(uSp>=0.?(gl_FragCoord.x<uSp?.10:2.1):1.);');};
   const gr=new THREE.Mesh(new THREE.PlaneGeometry(9000,9000,1,1).rotateX(-Math.PI/2),gm);gr.receiveShadow=true;scene.add(gr);
 
   /* ---------- sea ---------- */
   const a=new V3(D.sh[0],0,D.sh[1]),b=new V3(D.sh[2],0,D.sh[3]),sd=b.clone().sub(a).normalize(),sn=new V3(sd.z,0,-sd.x);if(sn.z>0)sn.negate();
-  const seaU={uTime:U.uTime,uNoise:U.uNoise,uSun:{value:new V3(0,1,0)},uSunC:{value:new THREE.Color()},uSky:{value:new THREE.Color()},uHor:{value:new THREE.Color()},uA:{value:a},uN:{value:sn},uL:{value:1},uFogD:{value:.00048}};
+  const seaU={uWv:U.uWv,uTime:U.uTime,uNoise:U.uNoise,uSun:{value:new V3(0,1,0)},uSunC:{value:new THREE.Color()},uSky:{value:new THREE.Color()},uHor:{value:new THREE.Color()},uA:{value:a},uN:{value:sn},uL:{value:1},uFogD:{value:.00048}};
   const sea=new THREE.Mesh(new THREE.PlaneGeometry(9000,5000,1,1).rotateX(-Math.PI/2),new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:seaU,
     vertexShader:'varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',
-    fragmentShader:`uniform float uTime,uL,uFogD;uniform sampler2D uNoise;uniform vec3 uSun,uSunC,uSky,uHor,uA,uN;varying vec3 w;
+    fragmentShader:`uniform float uTime,uL,uFogD,uWv;uniform sampler2D uNoise;uniform vec3 uSun,uSunC,uSky,uHor,uA,uN;varying vec3 w;
       void main(){float d=dot(w-uA,uN);float t=uTime;vec2 p=w.xz;float dist=distance(cameraPosition,w);
-        float edge=d+(texture2D(uNoise,p*.004+vec2(t*.002,0.)).g-.5)*14.+sin(t*.5+dot(p,vec2(.01,.013)))*2.2;
+        float edge=d+uWv+(texture2D(uNoise,p*.004+vec2(t*.002,0.)).g-.5)*14.+sin(t*.5+dot(p,vec2(.01,.013)))*2.2;
         vec2 e=vec2(.35,0.);
         #define H(q) (texture2D(uNoise,(q)*.022+t*vec2(.006,.004)).r+texture2D(uNoise,(q)*.055-t*vec2(.009,.011)).r*.6)
         float h=H(p),hx=H(p+e.xy*4.),hz=H(p+e.yx*4.);float k=1.1*smoothstep(2600.,60.,dist)+.14;vec3 n=normalize(vec3((h-hx)*k,1.,(h-hz)*k));
@@ -150,7 +150,7 @@ export async function build(canvas,onProgress,root=''){
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`}));
-  sea.position.copy(a).add(b).multiplyScalar(.5).addScaledVector(sn,2480).setY(.12);sea.rotation.y=-Math.atan2(sd.z,sd.x);sea.renderOrder=2;scene.add(sea);
+  sea.position.copy(a).add(b).multiplyScalar(.5).addScaledVector(sn,2452).setY(.12);S.shore={a,b,sn,sd};sea.rotation.y=-Math.atan2(sd.z,sd.x);sea.renderOrder=2;scene.add(sea);
 
   /* ---------- sky ---------- */
   const skyU={uTop:{value:new THREE.Color()},uHor:seaU.uHor,uSun:seaU.uSun,uSunC:seaU.uSunC,uNoise:U.uNoise,uTime:U.uTime,uNight:U.uNight,uCl:{value:new THREE.Color()}};
@@ -300,7 +300,7 @@ diffuseColor.rgb=k<.5?pc:k<1.5?vec3(.012,.016,.02):k<2.5?vec3(.016):k<3.5?vec3(.
   const TC={thobe:TH,abaya:AB,guest:GU,child:KD,player:[0x2f6db5,0xe8e8e8,0x30353c]};for(const k in TC)man(k,W.filter(w=>w.k===k).length+(k==='player'?17:8));W.forEach(w=>{const C=TC[w.k];w.col=new THREE.Color(C[Math.floor(rnd()*C.length)]);w.ph=rnd();w.s=.95+rnd()*.09});
   // football: two teams of eight and a referee
   const fA=[(640-1560)*.25,(1030-1160)*.25],fB=[(888-1560)*.25,(1140-1160)*.25],fC=[(690-1560)*.25,(1462-1160)*.25],pt=(u,v)=>[fA[0]+(fB[0]-fA[0])*u+(fC[0]-fB[0])*v,fA[1]+(fB[1]-fA[1])*u+(fC[1]-fB[1])*v];
-  S.pitch=pt(.5,.5);const F0=pt(.5,.08),F1=pt(.5,.92);
+  S.pt=pt;S.pitch=pt(.5,.5);const F0=pt(.5,.08),F1=pt(.5,.92);
   const team=[0xc4201a,0xf6f6f6].map((c,t)=>[new THREE.Color(c),new THREE.Color(t?0x2f9a4f:0xe08a1c)]),base=[[.5,.03],[.25,.2],[.75,.2],[.5,.27],[.2,.42],[.8,.42],[.42,.5],[.6,.46]],PLY=[0,1].flatMap(t=>base.map(([u,v],i)=>({t,i,hu:u,hv:t?1-v:v,u,v:t?1-v:v,a:0})));
   const ballM=new THREE.Mesh(new THREE.SphereGeometry(.24,12,8),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.4}));scene.add(ballM);const ball={u:.5,v:.5,fu:.5,fv:.5,tu:.5,tv:.5,t:1,T:1,h:0,o:0};
   function football(dt){const t0=U.uTime.value;ball.t+=dt/ball.T;if(ball.t>=1){const own=PLY[ball.o],mates=PLY.filter(p=>p.t===(rnd()<.8?own.t:1-own.t)&&p!==own),w=mates.map(p=>1/(.08+Math.abs(Math.hypot((p.u-ball.u)*62,(p.v-ball.v)*105)-19)/19)+(own.t?ball.v-p.v:p.v-ball.v)*3);let r=rnd()*w.reduce((a,b)=>a+Math.max(.1,b),0),j=0;while(j<w.length-1&&(r-=Math.max(.1,w[j]))>0)j++;const m=mates[j];ball.fu=ball.u;ball.fv=ball.v;ball.tu=clamp(m.u+(rnd()-.5)*.06,.05,.95);ball.tv=clamp(m.v+(own.t?-.04:.04),.05,.95);const d=Math.hypot((ball.tu-ball.fu)*62,(ball.tv-ball.fv)*105);ball.T=.7+d/15;ball.h=d>22?3.2:.2;ball.t=0;ball.o=PLY.indexOf(m)}
@@ -419,7 +419,7 @@ diffuseColor.rgb=k<.5?pc:k<1.5?vec3(.012,.016,.02):k<2.5?vec3(.016):k<3.5?vec3(.
       else if(w.x!=null)placeP(w.k,w.x,w.z,w.a,w.s,w.col,(g,i)=>CW.anim(g,w.k,i,'idle',t*.16+w.ph));
       else if(w.c){w.a+=w.v/w.r*dt;w.ph+=Math.abs(w.v)*dt/1.75;placeP(w.k,w.c[0]+Math.cos(w.a)*w.r,w.c[1]+Math.sin(w.a)*w.r,w.a+(w.v>0?1.57:-1.57),w.s,w.col,(g,i)=>CW.anim(g,w.k,i,'run',w.ph))}
       else{w.d=(w.d+w.v*dt+promP.len)%promP.len;const q=promP.at(w.d),run=w.k==='player';w.ph+=Math.abs(w.v)*dt/CW.P[w.k].stride;const h=q[2]+(w.v<0?Math.PI:0);if(w.h==null)w.h=h;w.h+=Math.atan2(Math.sin(h-w.h),Math.cos(h-w.h))*Math.min(1,dt*5);placeP(w.k,q[0]-Math.sin(q[2])*w.o,q[1]+Math.cos(q[2])*w.o,w.h,w.s,w.col,(g,i)=>CW.anim(g,w.k,i,run?'run':'walk',w.ph))}}
-    football(dt);for(const k in folk)folk[k].end();
+    ballM.visible=!S.nf;if(!S.nf)football(dt);for(const k in folk)folk[k].end();
     shU.uL.value.copy(sun.position).sub(sun.target.position).normalize();shU.uA.value=.44*(1-U.uNight.value);
     boats.forEach((g,i)=>{const u=g.userData,s=((u.s+t*(1.6+i*.5)*(i%2?-1:1)+700)%1400+1400)%1400-700;g.position.copy(a).add(b).multiplyScalar(.5).addScaledVector(sn,u.d).addScaledVector(sd,s).setY(.1+Math.sin(t*.8+i)*.12);g.rotation.set(Math.sin(t*.7+i)*.05,-Math.atan2(sd.z,sd.x)+(i%2?Math.PI:0),.06)});
     for(let i=0;i<18;i++){const f=t*.16+i*.35,R=60+i*4,x=250+Math.cos(f)*R,z=-230+Math.sin(f)*R*.6;mm.makeRotationY(-f);mm.scale(new V3(1,1+Math.sin(t*7+i)*1.6,1));mm.setPosition(x,38+i%5*3,z);gulls.setMatrixAt(i,mm)}gulls.instanceMatrix.needsUpdate=true;
